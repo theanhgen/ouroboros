@@ -14,6 +14,7 @@ identical across processes and machines.
 """
 
 import hashlib
+import hmac
 import logging
 import math
 import struct
