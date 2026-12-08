@@ -169,6 +169,12 @@ def snr_estimate(dim: int, n_items: int) -> float:
     if n_items <= 0:
         return float("inf")
     snr = math.sqrt(dim / n_items)
+    # Validate that SNR is reliable (>= sqrt(2) ~ 1.41)
+    if snr < math.sqrt(2):
+        raise ValueError(
+            f"dim ({dim}) must be >= 2 * n_items ({2 * n_items}) for reliable SNR; "
+            f"SNR would be {snr:.2f} < ~1.41"
+        )
     if snr < 2.0:
         log.warning(
             "HRR storage near capacity: SNR=%.2f (dim=%d, n_items=%d)",
