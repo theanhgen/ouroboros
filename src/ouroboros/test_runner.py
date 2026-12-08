@@ -268,7 +268,15 @@ def extract_failure_location(failure_detail: FailureDetail) -> tuple[str, Option
     # First, try to extract location from the failure message
     parsed_file, parsed_line = _parse_location_from_string(failure_detail.message, "message")
     
-    # If we found location info from the message, use it; otherwise use original
+    # If message doesn't have location, try the traceback
+    if not parsed_file or parsed_line is None:
+        tb_file, tb_line = _parse_location_from_string(failure_detail.traceback, "traceback")
+        if tb_file:
+            parsed_file = tb_file
+        if tb_line is not None:
+            parsed_line = tb_line
+    
+    # If we found location info from message/traceback, use it; otherwise use original
     if parsed_file:
         file_path = parsed_file
     else:
@@ -575,8 +583,15 @@ def _parse_pytest_output(output: str) -> dict:
         # Extract traceback for this test
         tb = ""
         if test_name:
+            # Handle parametrized tests: pytest traceback headers use dots for :: and 
+            # keep brackets for parameters, e.g., "test_func[param]" -> "test_func[param]"
+            # Class methods: "TestClass::test_method[param]" -> "TestClass.test_method[param]"
             dot_name = test_name.replace("::", ".")
-            header_pattern = rf"(?:ERROR at (?:setup|teardown)\s+of\s+)?(?:{re.escape(test_name)}|{re.escape(dot_name)})"
+            # Build header pattern that matches pytest's traceback header format
+            # which uses underscores and the test node ID with brackets intact
+            escaped_test_name = re.escape(test_name)
+            escaped_dot_name = re.escape(dot_name)
+            header_pattern = rf"(?:ERROR at (?:setup|teardown)\s+of\s+)?(?:{escaped_test_name}|{escaped_dot_name})"
         else:
             header_pattern = rf"ERROR collecting (?:[^\n]*[/\\])?{re.escape(file_path)}"
         tb_pattern = (
@@ -596,12 +611,21 @@ def _parse_pytest_output(output: str) -> dict:
             if error_lines:
                 message = error_lines[-1]
 
-        # Try to extract line number from traceback sections
+        # Try to extract line number from traceback sections using robust parser
         line_num = None
         search_target = tb if tb else output
+        
+        # First try the simple file:line pattern
         line_match = re.search(rf"{re.escape(file_path)}:(\d+)", search_target)
         if line_match:
             line_num = int(line_match.group(1))
+        else:
+            # Fall back to comprehensive location parsing from traceback/message
+            parsed_file, parsed_line = _parse_location_from_string(search_target, "traceback")
+            if parsed_line is not None:
+                line_num = parsed_line
+                if parsed_file:
+                    file_path = parsed_file
 
         result["failures"].append(
             FailureDetail(
