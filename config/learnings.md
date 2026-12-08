@@ -1,4 +1,3 @@
-2026-11-07 | add_test | Add comprehensive unit tests for test_failure_triage and clu | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-07 | refactor | Extract duplicate text normalization helpers (_FILLER, _norm | failed | no code generated
 2026-11-07 | refactor | Move text normalization helper functions (_normalize_text_fo | failed | no plan generated
 2026-11-08 | add_test | Add comprehensive unit tests for internal helper functions i | failed | no plan generated
@@ -98,3 +97,4 @@
 2026-12-08 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-08 | refactor | Refactor metrics.py to use storage_helper utilities for JSON | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | success | tests: 1494 -> 1494
+2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | success | tests: 1494 -> 1494
