@@ -1,4 +1,3 @@
-2026-11-07 | add_test | Add comprehensive tests for failure clustering and triage fu | failed | no code generated
 2026-11-07 | refactor | Consolidate JSON I/O operations in backlog.py by creating a  | failed | reviewer rejected
 2026-11-07 | add_test | Add comprehensive integration tests for the failure triage s | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
 2026-11-07 | add_test | Add comprehensive unit tests for failure clustering and tria | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-08 | refactor | Consolidate metrics.py's custom JSON I/O and path resolution | failed | reviewer rejected
 2026-12-08 | refactor | Consolidate knowledge_base.py's custom JSON I/O and path res | failed | generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block 
 2026-12-08 | fix_bug | Fix test_index_code_normalization in src/ouroboros/memory.py | success | tests: 1493 -> 1494
+2026-12-08 | refactor | Refactor knowledge_base.py to use storage_helper utilities f | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
