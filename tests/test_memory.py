@@ -1296,6 +1296,34 @@ def test_run_hygiene_calls_contradict_with_no_numpy(temp_store, monkeypatch):
     assert _fact_by_id(temp_store, fact_id) is not None
 
 
+def test_index_code_normalization(tmp_path) -> None:
+    """Ensure facts are normalized consistently, preventing data loss."""
+    db_path = tmp_path / "memory.db"
+    store = MemoryStore(db_path=db_path)
+
+    try:
+        # Test 1: file content ending with newline
+        file_path = "/test/foo.py"
+        content_with_newline = "def hello():\n    pass\n"
+        ids1 = store.index_code(file_path, content_with_newline)
+        count1 = store.fact_count()
+        ids2 = store.index_code(file_path, content_with_newline)
+        count2 = store.fact_count()
+        assert ids1 == ids2, f"Fact IDs differ on re‑indexing of unchanged file (got {ids1} vs {ids2})"
+        assert count1 == count2, f"Fact count changed after re‑indexing (got {count1} vs {count2})"
+
+        # Test 2: content with leading/trailing spaces and newline
+        content_stripped = "   def foo():\n       pass   \n   "
+        ids3 = store.index_code("/test/bar.py", content_stripped)
+        count3 = store.fact_count()
+        ids4 = store.index_code("/test/bar.py", content_stripped)
+        count4 = store.fact_count()
+        assert ids3 == ids4, f"Fact IDs differ with stripped content (got {ids3} vs {ids4})"
+        assert count3 == count4, f"Fact count changed with stripped content (got {count3} vs {count4})"
+    finally:
+        store.close()
+
+
 def test_index_code_parse_failure_with_existing_ast_facts_preserves_and_rebuilds_hrr(temp_store):
     """When AST parsing fails but AST-derived facts exist, only AST-derived facts are preserved and HRR vectors are rebuilt."""
     import textwrap
