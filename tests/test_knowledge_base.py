@@ -3,15 +3,51 @@ import os
 import shutil
 import tempfile
 from pathlib import Path
+from typing import Any, Dict, List, Optional
 from unittest.mock import MagicMock, patch
-from ouroboros.knowledge_base import load_kb, save_kb, add_entries, get_summary
+
+from ouroboros.knowledge_base import load_kb, save_kb, add_entries, get_summary, set_test_storage, clear_test_storage
+
+
+class MockStorage:
+    """In-memory mock of OuroborosStorage for test isolation."""
+
+    def __init__(self):
+        self._entries: List[Dict[str, Any]] = []
+        self._migrations: set = set()
+        self._fingerprints: set = set()
+
+    def migration_done(self, marker: str) -> bool:
+        return marker in self._migrations
+
+    def mark_migration_done(self, marker: str) -> None:
+        self._migrations.add(marker)
+
+    def append_knowledge(self, entry: Dict[str, Any], fingerprint: str) -> bool:
+        if fingerprint in self._fingerprints:
+            return False
+        self._fingerprints.add(fingerprint)
+        self._entries.append(entry)
+        return True
+
+    def append_knowledge_batch(self, pairs: List[tuple]) -> None:
+        for entry, fingerprint in pairs:
+            self.append_knowledge(entry, fingerprint)
+
+    def get_knowledge_entries(self) -> List[Dict[str, Any]]:
+        return self._entries.copy()
+
 
 class TestKnowledgeBase:
     def setup_method(self):
         self.tmp_dir = Path(tempfile.mkdtemp())
         self.kb_file = self.tmp_dir / "knowledge_base.json"
+        # Create fresh mock storage for each test
+        self.mock_storage = MockStorage()
+        set_test_storage(self.mock_storage)
 
     def teardown_method(self):
+        clear_test_storage()
         shutil.rmtree(self.tmp_dir)
 
     def test_load_kb_empty(self):
@@ -67,7 +103,7 @@ class TestKnowledgeBase:
         kb = {
             "entries": [{"ts": 100, "insight": "i1"}],
             "summary_cache": "old summary",
-            "summary_updated_at": 50 # very old
+            "summary_updated_at": 50  # very old
         }
         # Force refresh via age
         summary = get_summary(MagicMock(), kb, path=str(self.kb_file))
@@ -81,7 +117,7 @@ class TestKnowledgeBase:
         kb = {
             "entries": [{"ts": now - 100, "insight": "i1"}],
             "summary_cache": "recent summary",
-            "summary_updated_at": now - 50 # recent
+            "summary_updated_at": now - 50  # recent
         }
         summary = get_summary(MagicMock(), kb, path=str(self.kb_file))
         assert summary == "recent summary"

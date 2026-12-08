@@ -24,10 +24,27 @@ KB_MIGRATION = "knowledge_entries_v1"
 _SUMMARY_MAX_AGE = 86400  # 24 hours
 _SUMMARY_NEW_ENTRY_THRESHOLD = 20
 
+# Test-only storage override for isolation
+_test_storage: Optional["OuroborosStorage"] = None
+
+
+def set_test_storage(storage: "OuroborosStorage") -> None:
+    """Set a test storage instance (for test isolation)."""
+    global _test_storage
+    _test_storage = storage
+
+
+def clear_test_storage() -> None:
+    """Clear the test storage override."""
+    global _test_storage
+    _test_storage = None
+
 
 def _storage() -> "OuroborosStorage":
     from .storage import OuroborosStorage
 
+    if _test_storage is not None:
+        return _test_storage
     return OuroborosStorage()
 
 
