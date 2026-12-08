@@ -213,6 +213,103 @@ class MetricRecord:
 
 
 class OuroborosStorage:
+    def _ensure_initialized(self):
+        """Ensure database directory exists and schema is created. Idempotent."""
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        # Use a direct connection to avoid recursion through _connect()
+        conn = sqlite3.connect(self.db_path)
+        try:
+            conn.execute("PRAGMA foreign_keys = ON")
+            with conn:
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS cycles (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        ts REAL NOT NULL,
+                        task_type TEXT,
+                        model TEXT,
+                        status TEXT,
+                        description TEXT
+                    )
+                """)
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS metrics (
+                        cycle_id INTEGER PRIMARY KEY,
+                        tokens_in INTEGER DEFAULT 0,
+                        tokens_out INTEGER DEFAULT 0,
+                        cost REAL DEFAULT 0.0,
+                        FOREIGN KEY (cycle_id) REFERENCES cycles (id)
+                    )
+                """)
+                # Append-only history. These lived in JSON files that were read
+                # and rewritten whole on every cycle, which is why each had a cap
+                # -- comment_history alone was 102 KB of a 169 KB state.json. The
+                # caps meant the agent continuously discarded its own history to
+                # keep the file small; a table has no such pressure.
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS comment_history (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        ts REAL NOT NULL,
+                        post_id TEXT,
+                        comment_id TEXT,
+                        -- Content hash, not (post_id, comment_id): comment_id is
+                        -- null on every historical record, and SQLite treats NULL
+                        -- as distinct from NULL, so a UNIQUE over those columns
+                        -- would let a re-run insert everything again.
+                        fingerprint TEXT UNIQUE,
+                        payload TEXT NOT NULL
+                    )
+                """)
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_comment_history_ts "
+                    "ON comment_history (ts DESC)"
+                )
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS improvement_history (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        ts REAL NOT NULL,
+                        task_id TEXT,
+                        outcome TEXT,
+                        -- Identity is the task and its timestamp, but hashed for
+                        -- the same NULL reason as above.
+                        fingerprint TEXT UNIQUE,
+                        payload TEXT NOT NULL
+                    )
+                """)
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_improvement_history_ts "
+                    "ON improvement_history (ts DESC)"
+                )
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS knowledge_entries (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        ts REAL NOT NULL,
+                        fingerprint TEXT UNIQUE,
+                        payload TEXT NOT NULL
+                    )
+                """)
+                # Explicit completion markers. Inferring "already migrated" from
+                # a non-empty table is wrong: a partial import leaves rows behind,
+                # and the next start would skip the remaining legacy records and
+                # then strip the file that still held them.
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS migrations (
+                        name TEXT PRIMARY KEY,
+                        completed_at REAL NOT NULL
+                    )
+                """)
+                conn.execute("""
+                    CREATE TABLE IF NOT EXISTS embeddings (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        content_type TEXT, -- 'code' | 'failure' | 'cycle'
+                        ref_id TEXT, -- file path, task_id, etc.
+                        content TEXT,
+                        embedding TEXT, -- JSON string of float list
+                        ts REAL
+                    )
+                """)
+        finally:
+            conn.close()
+
     @contextmanager
     def _connect(self):
         """A connection that is committed on success and always closed.
@@ -226,6 +323,7 @@ class OuroborosStorage:
         cycle that does not exist was accepted, counted by get_total_cost, and
         invisible to get_recent_cycles -- a cost no cycle accounts for.
         """
+        self._ensure_initialized()
         conn = sqlite3.connect(self.db_path)
         try:
             conn.execute("PRAGMA foreign_keys = ON")
@@ -239,97 +337,7 @@ class OuroborosStorage:
             db_path = get_repo_root() / "config" / "ouroboros.db"
         
         self.db_path = db_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_db()
-
-    def _init_db(self):
-        with self._connect() as conn:
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS cycles (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts REAL NOT NULL,
-                    task_type TEXT,
-                    model TEXT,
-                    status TEXT,
-                    description TEXT
-                )
-            """)
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS metrics (
-                    cycle_id INTEGER PRIMARY KEY,
-                    tokens_in INTEGER DEFAULT 0,
-                    tokens_out INTEGER DEFAULT 0,
-                    cost REAL DEFAULT 0.0,
-                    FOREIGN KEY (cycle_id) REFERENCES cycles (id)
-                )
-            """)
-            # Append-only history. These lived in JSON files that were read
-            # and rewritten whole on every cycle, which is why each had a cap
-            # -- comment_history alone was 102 KB of a 169 KB state.json. The
-            # caps meant the agent continuously discarded its own history to
-            # keep the file small; a table has no such pressure.
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS comment_history (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts REAL NOT NULL,
-                    post_id TEXT,
-                    comment_id TEXT,
-                    -- Content hash, not (post_id, comment_id): comment_id is
-                    -- null on every historical record, and SQLite treats NULL
-                    -- as distinct from NULL, so a UNIQUE over those columns
-                    -- would let a re-run insert everything again.
-                    fingerprint TEXT UNIQUE,
-                    payload TEXT NOT NULL
-                )
-            """)
-            conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_comment_history_ts "
-                "ON comment_history (ts DESC)"
-            )
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS improvement_history (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts REAL NOT NULL,
-                    task_id TEXT,
-                    outcome TEXT,
-                    -- Identity is the task and its timestamp, but hashed for
-                    -- the same NULL reason as above.
-                    fingerprint TEXT UNIQUE,
-                    payload TEXT NOT NULL
-                )
-            """)
-            conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_improvement_history_ts "
-                "ON improvement_history (ts DESC)"
-            )
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS knowledge_entries (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ts REAL NOT NULL,
-                    fingerprint TEXT UNIQUE,
-                    payload TEXT NOT NULL
-                )
-            """)
-            # Explicit completion markers. Inferring "already migrated" from
-            # a non-empty table is wrong: a partial import leaves rows behind,
-            # and the next start would skip the remaining legacy records and
-            # then strip the file that still held them.
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS migrations (
-                    name TEXT PRIMARY KEY,
-                    completed_at REAL NOT NULL
-                )
-            """)
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS embeddings (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    content_type TEXT, -- 'code' | 'failure' | 'cycle'
-                    ref_id TEXT, -- file path, task_id, etc.
-                    content TEXT,
-                    embedding TEXT, -- JSON string of float list
-                    ts REAL
-                )
-            """)
+        self._ensure_initialized()
 
     def record_cycle(self, record: CycleRecord) -> int:
         with self._connect() as conn:
