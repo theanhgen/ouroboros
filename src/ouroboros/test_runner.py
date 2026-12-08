@@ -566,6 +566,10 @@ def _parse_pytest_output(output: str) -> dict:
     ):
         file_path = match.group(1)
         test_name = match.group(2) or ""
+        # Strip "ERROR " prefix from test names (collection errors)
+        # This ensures test names match between FAILED and ERROR lines for clustering
+        if test_name.startswith("ERROR "):
+            test_name = test_name[len("ERROR "):]
         message = match.group(3) or ""
 
         # Extract traceback for this test
