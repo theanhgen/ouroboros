@@ -473,19 +473,21 @@ def _normalize_file_path(file_path: str) -> str:
     # Get path components using Path.parts for cross-platform consistency
     parts = absolute_path.parts
     
-    # Filter out 'src/ouroboros/' directory component from any position
+    # Find 'src/ouroboros' sequence and keep only parts AFTER it
     # This ensures identical logical test failures are grouped together
     # regardless of OS path separators or whether the path is absolute/relative
-    filtered_parts = []
-    i = 0
-    while i < len(parts):
-        # Skip 'src/ouroboros' prefix if present anywhere in the path
-        if i < len(parts) - 1 and parts[i] == 'src' and parts[i+1] == 'ouroboros':
-            i += 2
-            continue
-        
-        filtered_parts.append(parts[i])
-        i += 1
+    start_index = None
+    for i in range(len(parts) - 1):
+        if parts[i] == 'src' and parts[i + 1] == 'ouroboros':
+            start_index = i + 2  # Start after 'src/ouroboros'
+            break
+    
+    if start_index is not None and start_index < len(parts):
+        # Keep only the parts after 'src/ouroboros'
+        filtered_parts = parts[start_index:]
+    else:
+        # Fallback: keep all parts if 'src/ouroboros' not found
+        filtered_parts = parts
     
     # Join filtered parts with dots for consistent categorization
     normalized = '.'.join(filtered_parts)
