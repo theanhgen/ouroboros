@@ -464,6 +464,13 @@ def truncate_to_tokens(text: str, max_tokens: int, *, label: str = "content") ->
 
 
 
+# Output caps for the planning and edit calls; reasoning tokens count against
+# them. 24000/16000 truncated ~10 cycles on 2026-11-07..09 (config/learnings.md).
+# north-mini-code:free allows 64000 completion tokens; 32000 leaves headroom.
+PLAN_MAX_TOKENS = 32000
+EDIT_MAX_TOKENS = 32000
+
+
 def chat_completion(
     client: Any,
     system_prompt: str,
@@ -655,7 +662,7 @@ def plan_code_change(
     # A truncated reply is now a failure, so leave real headroom: measured on
     # the Pi, north-mini-code at effort=high reasons ~3.5k tokens before the
     # plan text, and half the calls hit a 4000 cap.
-    content, usage = chat_completion(client, system, user, model, max_tokens=24000,
+    content, usage = chat_completion(client, system, user, model, max_tokens=PLAN_MAX_TOKENS,
                                      on_error=on_error)
     return (content if content else None, usage)
 
@@ -848,7 +855,7 @@ def generate_code(
 
     content, usage = chat_completion(
         client, _EDIT_SYSTEM_PROMPT, user, model,
-        max_tokens=16000,
+        max_tokens=EDIT_MAX_TOKENS,
         on_error=on_error,
     )
     if not content:
@@ -872,7 +879,7 @@ def generate_code(
             "character from the Current Code above."
         )
         retry_content, retry_usage = chat_completion(
-            client, _EDIT_SYSTEM_PROMPT, retry_user, model, max_tokens=16000, on_error=on_error,
+            client, _EDIT_SYSTEM_PROMPT, retry_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=on_error,
         )
         if retry_usage and usage:
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
