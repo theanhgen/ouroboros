@@ -1,4 +1,3 @@
-2026-11-07 | add_test | Add unit tests for test_failure_triage and cluster_failures_ | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-07 | refactor | Extract duplicate JSON I/O helper functions into src/ourobor | failed | no code generated
 2026-11-07 | add_test | Add comprehensive unit tests for test_failure_triage and clu | failed | no code generated
 2026-11-07 | refactor | Create src/ouroboros/storage_helper.py to consolidate duplic | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
@@ -98,3 +97,4 @@
 2026-12-08 | fix_bug | Fix the _parse_pytest_output function in src/ouroboros/test_ | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | failed | PR creation failed
 2026-12-08 | refactor | Extract the duplicate _connect/_init_db logic in OuroborosSt | success | tests: 1494 -> 1494
+2026-12-08 | fix_bug | Fix the `snr_estimate` function in src/ouroboros/holographic | reverted | Test regression detected: 0 failures before, 1 after
