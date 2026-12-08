@@ -333,3 +333,4 @@ class TestMetrics:
         assert "Tests: 60 LOC" in summary
         assert "Success rate (30d): 58.3%" in summary
         assert "7d trend: src +10 LOC, tests +10 LOC, rate +8.3%" in summary
+
