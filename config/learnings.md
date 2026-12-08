@@ -1,4 +1,3 @@
-2026-11-07 | add_test | Add comprehensive unit tests for test_failure_triage and clu | failed | no code generated
 2026-11-07 | refactor | Create src/ouroboros/storage_helper.py to consolidate duplic | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-11-07 | refactor | Move the three JSON I/O helper functions _normalize_text_for | failed | no code generated
 2026-11-07 | add_test | Add comprehensive unit tests for test_failure_triage and clu | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-08 | refactor | Extract the duplicate _connect/_init_db logic in OuroborosSt | success | tests: 1494 -> 1494
 2026-12-08 | fix_bug | Fix the `snr_estimate` function in src/ouroboros/holographic | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-08 | fix_bug | Add validation in snr_estimate to raise ValueError when dim  | success | tests: 1494 -> 1494
+2026-12-08 | add_test | Add a dedicated test file tests/test_holographic.py with foc | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
