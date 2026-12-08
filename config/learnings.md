@@ -1,4 +1,3 @@
-2026-11-07 | refactor | Move the three JSON I/O helper functions _normalize_text_for | failed | no code generated
 2026-11-07 | add_test | Add comprehensive unit tests for test_failure_triage and clu | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-11-07 | fix_bug | Fix runtime NameError bugs in src/ouroboros/backlog.py by ex | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-11-07 | refactor | Move duplicate JSON I/O helper functions _normalize_text_for | failed | no plan generated
@@ -98,3 +97,4 @@
 2026-12-08 | fix_bug | Add validation in snr_estimate to raise ValueError when dim  | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Add a dedicated test file tests/test_holographic.py with foc | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | failed | PR creation failed
+2026-12-08 | fix_bug | Fix the `encode_atom` function in src/ouroboros/holographic. | success | tests: 1494 -> 1494
