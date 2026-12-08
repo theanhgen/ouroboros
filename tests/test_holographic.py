@@ -235,3 +235,4 @@ def test_snr_estimate(caplog):
 def test_snr_estimate_rejects_non_positive_dim(dim):
     with pytest.raises(ValueError, match="dim must be positive"):
         snr_estimate(dim, 0)
+
