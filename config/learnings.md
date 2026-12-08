@@ -1,4 +1,3 @@
-2026-11-07 | add_test | Add comprehensive integration tests for the failure triage s | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
 2026-11-07 | add_test | Add comprehensive unit tests for failure clustering and tria | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-07 | refactor | Create a dedicated JSON I/O helper module src/ouroboros/stor | failed | no code generated
 2026-11-07 | add_test | Add tests for the failure clustering and triage functionalit | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-08 | fix_bug | Fix test_index_code_normalization in src/ouroboros/memory.py | success | tests: 1493 -> 1494
 2026-12-08 | refactor | Refactor knowledge_base.py to use storage_helper utilities f | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-08 | add_test | Add a dedicated test file tests/test_metrics.py that provide | success | tests: 1494 -> 1494
+2026-12-08 | add_test | Add a dedicated test file tests/test_knowledge_base.py with  | reverted | Test regression detected: 0 failures before, 6 after
