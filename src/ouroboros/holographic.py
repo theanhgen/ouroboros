@@ -164,7 +164,18 @@ def bytes_to_phases(data: bytes) -> "np.ndarray":
 
 
 def snr_estimate(dim: int, n_items: int) -> float:
-    """Signal-to-noise ratio estimate for holographic storage."""
+    """Signal-to-noise ratio estimate for holographic storage.
+
+    Args:
+        dim: Dimensionality of the HRR vectors (must be > 0).
+        n_items: Number of items to store (must be > 0 for finite SNR).
+
+    Returns:
+        Estimated SNR as a float. Returns inf if n_items <= 0.
+
+    Raises:
+        ValueError: If dim <= 0, or if dim < 2 * n_items (SNR < sqrt(2)).
+    """
     if dim <= 0:
         raise ValueError(f"dim must be positive, got {dim}")
     # Early return for invalid n_items to avoid division by zero
