@@ -167,6 +167,7 @@ def snr_estimate(dim: int, n_items: int) -> float:
     """Signal-to-noise ratio estimate for holographic storage."""
     if dim <= 0:
         raise ValueError(f"dim must be positive, got {dim}")
+    # Early return for invalid n_items to avoid division by zero
     if n_items <= 0:
         return float("inf")
     snr = math.sqrt(dim / n_items)
