@@ -1,4 +1,3 @@
-2026-11-08 | refactor | Move text normalization helpers from src/ouroboros/backlog.p | failed | no code generated
 2026-11-08 | add_test | Add comprehensive unit tests for test_failure_triage and clu | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-08 | add_test | Add comprehensive unit tests for the failure clustering and  | failed | no code generated
 2026-11-08 | refactor | Extract duplicate text normalization helpers (_normalize_tex | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_github_improvement.py with focused unit te | failed | reviewer rejected
 2026-12-09 | refactor | Refactor knowledge_base.py to use storage_helper utilities f | reverted | Test regression detected: 0 failures before, 17 after
 2026-12-09 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 438 > 200
