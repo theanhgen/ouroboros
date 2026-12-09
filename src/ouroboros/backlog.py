@@ -186,13 +186,19 @@ def content_overlap(a: str, b: str) -> float:
 
     Examples:
         >>> content_overlap("add user authentication", "implement user login")
-        0.5  # "user" overlap, "authentication" vs "login" differ
-
+        0.5
         >>> content_overlap("fix memory leak in parser", "fix memory leak in parser")
-        1.0  # Exact duplicate - perfect overlap
-
+        1.0
         >>> content_overlap("add new feature", "completely different task")
-        0.0  # No content word overlap
+        0.0
+        >>> content_overlap("", "anything")
+        0.0
+        >>> content_overlap("   ", "anything")
+        0.0
+        >>> content_overlap("a an the", "anything")
+        0.0
+        >>> content_overlap("it is", "anything")
+        0.0
     """
     wa, wb = _content_words(a), _content_words(b)
     if not wa or not wb:
