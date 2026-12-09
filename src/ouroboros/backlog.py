@@ -200,7 +200,12 @@ def content_overlap(a: str, b: str) -> float:
         >>> content_overlap("it is", "anything")
         0.0
     """
+    # Early return for empty/whitespace-only inputs
+    if not a or not a.strip() or not b or not b.strip():
+        return 0.0
+
     wa, wb = _content_words(a), _content_words(b)
+    # Safety net: catch cases where normalization yields no content words
     if not wa or not wb:
         return 0.0
     return len(wa & wb) / len(wa | wb)
@@ -247,10 +252,14 @@ def item_coverage(source: str, target: str) -> float:
         ...               "add new admin panel")
         0.0  # No content word overlap - missing all key concepts
     """
+    # Early return for empty/whitespace-only inputs
+    if not source or not source.strip() or not target or not target.strip():
+        return 0.0
+
     source_words = _content_words(source)
     target_words = _content_words(target)
     
-    # Handle edge cases: no content words in either source or target
+    # Safety net: catch cases where normalization yields no content words
     if not source_words or not target_words:
         return 0.0
     
