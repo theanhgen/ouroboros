@@ -1,4 +1,3 @@
-2026-11-08 | add_test | Add comprehensive unit tests for the failure clustering and  | failed | no code generated
 2026-11-08 | refactor | Extract duplicate text normalization helpers (_normalize_tex | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-08 | refactor | Extract duplicate JSON I/O helper functions and standardize  | failed | out of scope: targets 5 files, cap is 3
 2026-11-08 | fix_bug | Fix runtime NameError bugs in src/ouroboros/backlog.py by ex | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 438 > 200
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 208 > 200
+2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 387 > 200
