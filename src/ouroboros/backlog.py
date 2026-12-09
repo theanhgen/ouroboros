@@ -199,6 +199,8 @@ def content_overlap(a: str, b: str) -> float:
         0.0
         >>> content_overlap("it is", "anything")
         0.0
+        >>> content_overlap("", "")
+        0.0
     """
     # Early return for empty/whitespace-only inputs
     if not a or not a.strip() or not b or not b.strip():
@@ -251,6 +253,17 @@ def item_coverage(source: str, target: str) -> float:
         >>> item_coverage("refactor authentication logic to use dependency injection", 
         ...               "add new admin panel")
         0.0  # No content word overlap - missing all key concepts
+
+        >>> item_coverage("", "anything")
+        0.0
+        >>> item_coverage("   ", "anything")
+        0.0
+        >>> item_coverage("a an the", "anything")
+        0.0
+        >>> item_coverage("it is", "anything")
+        0.0
+        >>> item_coverage("", "")
+        0.0
     """
     # Early return for empty/whitespace-only inputs
     if not source or not source.strip() or not target or not target.strip():
