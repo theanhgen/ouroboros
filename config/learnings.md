@@ -1,4 +1,3 @@
-2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
 2026-11-08 | refactor | Extract common path resolution and JSON I/O helpers into sto | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-11-08 | fix_bug | Fix file path normalization in test failure clustering to st | failed | no plan generated
 2026-11-08 | fix_bug | Extract duplicate text normalization helper functions (_FILL | failed | no plan generated
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-09 | refactor | Refactor `knowledge_base.py` to use `update_json_file` from  | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | failed | reviewer rejected
