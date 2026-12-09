@@ -1,4 +1,3 @@
-2026-11-08 | add_test | Add unit tests for _normalize_file_path function in test_run | failed | no code generated
 2026-11-08 | refactor | Refactor src/ouroboros/backlog.py and src/ouroboros/metrics. | failed | no plan generated
 2026-11-08 | refactor | Extract common JSON I/O and path resolution utilities into s | failed | no plan generated
 2026-11-08 | fix_bug | Modify _normalize_file_path in src/ouroboros/test_runner.py  | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1504 -> 1504
 2026-12-09 | fix_bug | Fix `snr_estimate` in `src/ouroboros/holographic.py` to hand | success | tests: 1504 -> 1511
 2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | duplicate | already completed: Fix `item_coverage` in `src/ouroboros/backlog.py` to handle 
+2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1511 -> 1511
