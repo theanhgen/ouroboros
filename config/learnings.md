@@ -1,4 +1,3 @@
-2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | no code generated
 2026-11-08 | refactor | Extract common JSON I/O and path resolution utilities into s | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-11-08 | add_test | Add unit tests for _normalize_file_path function in test_run | failed | no code generated
 2026-11-08 | refactor | Refactor src/ouroboros/backlog.py and src/ouroboros/metrics. | failed | no plan generated
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EditMismatch: test_holographic.py: not one of the files prov
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1504 -> 1504
+2026-12-09 | fix_bug | Fix `snr_estimate` in `src/ouroboros/holographic.py` to hand | success | tests: 1504 -> 1511
