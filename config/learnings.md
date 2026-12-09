@@ -1,4 +1,3 @@
-2026-11-08 | fix_bug | Fix file path normalization in improvement_runner.py's _find | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
 2026-11-08 | add_test | Add dedicated unit tests for storage_helper.py functions (tr | failed | no plan generated
 2026-11-09 | fix_bug | Fix the _normalize_file_path function in src/ouroboros/test_ | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
 2026-11-09 | fix_bug | Fix _normalize_file_path in src/ouroboros/test_runner.py to  | failed | no code generated
@@ -98,3 +97,4 @@
 2026-12-09 | refactor | Make `snr_estimate` in `src/ouroboros/holographic.py` less r | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-09 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to not f | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | success | tests: 1511 -> 1511
+2026-12-09 | fix_bug | Fix `append_knowledge_batch` in `src/ouroboros/storage.py` t | reverted | Test regression detected: 0 failures before, 6 after
