@@ -1,4 +1,3 @@
-2026-11-08 | fix_bug | Fix file path normalization in _normalize_file_path to corre | failed | no plan generated
 2026-11-08 | fix_bug | Fix file path normalization in _normalize_file_path to corre | failed | no code generated
 2026-11-08 | fix_bug | Fix _normalize_file_path in src/ouroboros/test_runner.py to  | failed | no code generated
 2026-11-08 | refactor | Replace duplicated JSON I/O patterns in backlog.py and metri | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | duplicate | already completed: Fix `item_coverage` in `src/ouroboros/backlog.py` to handle 
+2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | reviewer rejected
