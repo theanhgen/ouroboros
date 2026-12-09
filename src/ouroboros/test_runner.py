@@ -170,6 +170,31 @@ class RunnerOutcome:
         return self.cluster_failures_by_root_cause()
 
 
+def _is_special_file_reference(file_path: str) -> bool:
+    """
+    Check if a file path is a Python special reference that shouldn't be treated as a real file.
+    
+    Special references include:
+    - <string>, <stdin>, <module>
+    - <frozen ...> patterns (importlib internals)
+    - Any path starting with '<' and ending with '>'
+    
+    Args:
+        file_path: The file path to check
+        
+    Returns:
+        True if the path is a special reference, False otherwise
+    """
+    if not file_path:
+        return False
+    
+    # Check for angle-bracket special references
+    if file_path.startswith('<') and file_path.endswith('>'):
+        return True
+    
+    return False
+
+
 def _parse_location_from_string(location_string: str, source: str = "") -> tuple[Optional[str], Optional[int]]:
     """
     Parse location information from a string containing file/line information.
@@ -178,6 +203,9 @@ def _parse_location_from_string(location_string: str, source: str = "") -> tuple
     - 'file:line' patterns (e.g., 'src/test.py:42')
     - 'File "filename", line N' patterns from tracebacks
     - Error messages that contain location information
+    
+    Special Python references like <string>, <stdin>, <module>, <frozen importlib._bootstrap>
+    are skipped in favor of real file paths.
     
     Args:
         location_string: The string to parse for location information
@@ -193,36 +221,36 @@ def _parse_location_from_string(location_string: str, source: str = "") -> tuple
     
     # Pattern 1: file:line format (most common in failure messages)
     file_line_pattern = r'(?:^|\s)([/\w\.-]+)\.(\w+):(\d+)'
-    match = re.search(file_line_pattern, location_string)
-    if match:
+    for match in re.finditer(file_line_pattern, location_string):
         file_path = match.group(1) + '.' + match.group(2)
         line_number = int(match.group(3))
-        return (file_path, line_number)
+        if not _is_special_file_reference(file_path):
+            return (file_path, line_number)
     
     # Pattern 2: File "filename", line N format (from Python tracebacks)
     file_line_traceback_pattern = r'File\s+"([^"]+)",\s*line\s+(\d+)'
-    match = re.search(file_line_traceback_pattern, location_string)
-    if match:
+    for match in re.finditer(file_line_traceback_pattern, location_string):
         file_path = match.group(1)
         line_number = int(match.group(2))
-        return (file_path, line_number)
+        if not _is_special_file_reference(file_path):
+            return (file_path, line_number)
     
     # Pattern 3: file:line format with .py extension
     file_line_py_pattern = r'(?:^|\s)([/\w\.-]+):(\d+)'
-    match = re.search(file_line_py_pattern, location_string)
-    if match:
+    for match in re.finditer(file_line_py_pattern, location_string):
         file_path = match.group(1)
         line_number = int(match.group(2))
-        return (file_path, line_number)
+        if not _is_special_file_reference(file_path):
+            return (file_path, line_number)
     
     # Pattern 4: Extract file path and line from error messages with context
     # Look for patterns like: in file.py line 42, etc.
     context_pattern = r'(?:in|at)\s+([/\w\.-]+)\s+(?:line|on)?\s*(\d+)'
-    match = re.search(context_pattern, location_string, re.IGNORECASE)
-    if match:
+    for match in re.finditer(context_pattern, location_string, re.IGNORECASE):
         file_path = match.group(1)
         line_number = int(match.group(2))
-        return (file_path, line_number)
+        if not _is_special_file_reference(file_path):
+            return (file_path, line_number)
     
     return (None, None)
 
