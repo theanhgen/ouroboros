@@ -272,8 +272,8 @@ def item_coverage(source: str, target: str) -> float:
     source_words = _content_words(source)
     target_words = _content_words(target)
     
-    # Safety net: catch cases where normalization yields no content words
-    if not source_words or not target_words:
+    # Safety net: guard against empty source_words (the denominator)
+    if not source_words:
         return 0.0
     
     # Calculate intersection size (words that appear in both source and target)
