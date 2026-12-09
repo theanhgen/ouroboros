@@ -1,4 +1,3 @@
-2026-11-08 | refactor | Extract duplicate text normalization helper functions (_FILL | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-08 | add_test | Add unit tests for storage_helper.load_json_file atomic writ | failed | no code generated
 2026-11-08 | add_test | Add comprehensive unit tests for _load_json_list and _bounde | failed | no plan generated
 2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | failed | reviewer rejected
 2026-12-09 | fix_bug | Fix `extract_failure_location` in `src/ouroboros/test_runner | failed | reviewer rejected
+2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1494 -> 1494
