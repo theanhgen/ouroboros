@@ -1,4 +1,3 @@
-2026-11-08 | fix_bug | Fix file path normalization in test failure clustering to co | failed | no code generated
 2026-11-08 | fix_bug | Fix file path normalization in _normalize_file_path to corre | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
 2026-11-08 | refactor | Extract text normalization helper functions (_FILLER, _norma | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | no code generated
@@ -98,3 +97,4 @@
 2026-12-09 | fix_bug | Fix `_build_failed_attempts_context` in `src/ouroboros/impro | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | reviewer rejected
+2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EditMismatch: test_holographic.py: not one of the files prov
