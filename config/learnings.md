@@ -1,4 +1,3 @@
-2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | no plan generated
 2026-11-08 | refactor | Extract duplicate JSON I/O helper functions into src/ourobor | failed | out of scope: targets 4 files, cap is 3
 2026-11-08 | refactor | Extract text normalization helper functions (_FILLER, _norma | failed | no plan generated
 2026-11-08 | refactor | Consolidate duplicate JSON I/O helper functions into src/our | failed | no code generated
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | reverted | Test regression detected: 0 failures before, 16 after
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | no code generated
+2026-12-09 | fix_bug | Fix the `snr_estimate` function in `src/ouroboros/holographi | success | tests: 1494 -> 1494
