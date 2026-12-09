@@ -1,4 +1,3 @@
-2026-11-08 | fix_bug | Modify _normalize_file_path in src/ouroboros/test_runner.py  | failed | reviewer rejected
 2026-11-08 | fix_bug | Fix file path normalization in _normalize_file_path to corre | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-08 | fix_bug | Update _normalize_file_path in src/ouroboros/test_runner.py  | failed | no plan generated
 2026-11-08 | fix_bug | Fix file path normalization in _normalize_file_path to corre | failed | no code generated
@@ -98,3 +97,4 @@
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1511 -> 1511
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | success | tests: 1511 -> 1511
