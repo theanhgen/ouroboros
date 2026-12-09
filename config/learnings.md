@@ -1,4 +1,3 @@
-2026-11-08 | refactor | Extract the four text normalization helper functions (_FILLE | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
 2026-11-08 | fix_bug | Fix runtime NameError bugs in src/ouroboros/backlog.py by ex | failed | no plan generated
 2026-11-08 | add_test | Add comprehensive unit tests for cluster_failures_by_root_ca | failed | planning call failed: TruncatedResponse: hit max_tokens=24000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-09 | add_test | Add unit tests for issue_scouting.py module covering the cor | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
