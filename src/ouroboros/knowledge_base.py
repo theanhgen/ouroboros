@@ -7,11 +7,13 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from .storage import load_json_file, save_json_file, update_json_file
+from .storage import OuroborosStorage, load_json_file, save_json_file, update_json_file
 
 log = logging.getLogger(__name__)
 
-KB_PATH = os.path.expanduser("~/.config/moltbook/knowledge_base.json")
+KB_DIR = os.path.expanduser("~/.config/moltbook")
+KB_FILENAME = "knowledge_base.json"
+KB_PATH = os.path.join(KB_DIR, KB_FILENAME)
 KB_DEFAULT = {"entries": [], "summary_cache": "", "summary_updated_at": 0}
 
 # Kept for the migration only. Entries live in SQLite now and are not capped:
@@ -41,8 +43,6 @@ def clear_test_storage() -> None:
 
 
 def _storage() -> "OuroborosStorage":
-    from .storage import OuroborosStorage
-
     if _test_storage is not None:
         return _test_storage
     return OuroborosStorage()
@@ -50,8 +50,6 @@ def _storage() -> "OuroborosStorage":
 
 def entry_fingerprint(entry: Dict[str, Any]) -> str:
     """Stable identity for an entry, which carries no id of its own."""
-    from .storage import OuroborosStorage
-
     return OuroborosStorage.record_fingerprint(
         json.dumps(entry, sort_keys=True, default=str)
     )
@@ -172,18 +170,18 @@ def get_summary(
     if summary:
         kb["summary_cache"] = summary
         kb["summary_updated_at"] = now
-        # Refactored manual load-modify-save pattern into atomic utility call
         path_to_use = path or KB_PATH
-        
-        def _update_scalars(data: Any) -> Dict[str, Any]:
+
+        def _update_scalars(data: Dict[str, Any]) -> Dict[str, Any]:
             scalars = dict(data)
             scalars["summary_cache"] = summary
             scalars["summary_updated_at"] = now
             return scalars
 
         update_json_file(path_to_use, _update_scalars, default=KB_DEFAULT)
-        
+
         return summary
 
     # Fallback to cached if generation fails
     return cached
+
