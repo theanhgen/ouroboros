@@ -643,7 +643,8 @@ def _retry_with_root_cause(
             revert_changes(retry_changes, repo_root)
             return None
 
-    if retry_test.failed > test_before.failed or retry_test.errors > test_before.errors:
+    if (retry_test.failed > test_before.failed or retry_test.errors > test_before.errors
+            or lessons.newly_failing(test_before, retry_test)):
         log.warning("[retry] Corrected code still regresses, reverting")
         refused = revert_changes(retry_changes, repo_root)
         if refused:
@@ -738,10 +739,13 @@ def validate_improvement(
     result.test_after = run_tests(repo_root)
     log.info("Tests after: %s", result.test_after.summary())
 
-    # Check for regression (failures/errors)
+    # Check for regression (failures/errors). By name too (lesson 16): one
+    # test fixed and another broken leaves the counts where they were.
+    new_failures = lessons.newly_failing(result.test_before, result.test_after)
     has_regression = (
         result.test_after.failed > result.test_before.failed
         or result.test_after.errors > result.test_before.errors
+        or bool(new_failures)
     )
 
     # Check for coverage regression (Quality Gate)
@@ -781,6 +785,10 @@ def validate_improvement(
             result.details = (
                 f"Test regression detected: {result.test_before.failed} failures before, "
                 f"{result.test_after.failed} after"
+            )
+        elif new_failures and result.test_after.errors <= result.test_before.errors:
+            result.details = (
+                f"Test regression detected: newly failing: {', '.join(new_failures[:3])}"
             )
         else:
             result.details = (
@@ -1769,6 +1777,15 @@ def _run_improvement_cycle(
     gate = lessons.hollow_reason(
         task.task_type, improvement_result.test_before, improvement_result.test_after,
     )
+    if gate is None:
+        # Lesson 16: half a bug fixed is still a bug, and auto-merge would ship it.
+        gate = lessons.partial_fix_reason(
+            task.task_type, improvement_result.test_before, improvement_result.test_after,
+            task.description,
+        ) or lessons.moved_goalposts(
+            task.task_type, improvement_result.test_before, improvement_result.test_after,
+            improvement_result.changes,
+        )
     if gate is None and task.task_type == "fix_bug":
         gate = lessons.reproduction_failure(improvement_result.changes, repo_root)
     if gate is not None:

@@ -62,6 +62,8 @@ def repo(tmp_path):
     ("Unproven fix: the new tests already pass without the fix", "unproven", "merit"),
     ("Hollow add_test: the change adds no passing test (1494 -> 1494 passed)", "hollow", "merit"),
     ("No-op: the generated edit leaves every file exactly as it was", "no-op", "merit"),
+    ("Partial fix: 1 failing test(s) in scope still fail: test_b", "partial", "mechanical"),
+    ("Moved the goalposts: the change deleted failing test(s) test_a instead of making them pass", "moved-goalposts", "merit"),
     ("something nobody has seen", "other", "unknown"),
     ("", "other", "unknown"),
     (None, "other", "unknown"),
@@ -701,3 +703,97 @@ def test_a_merged_task_naming_the_issue_closes_it_and_no_other():
     issues = [_issue(7), _issue(17), _issue(70)]
     done = lessons.owner_requests_done(issues, ("theanhgen",), "Add retries to fetch (#7)")
     assert [i["number"] for i in done] == [7]
+
+
+# ------------------------------------------- lesson 16: judge tests by name, not count
+
+def _named(passed, *failing):
+    from ouroboros.test_runner import FailureDetail
+    details = [FailureDetail(test_name=t.split("::")[1], file=t.split("::")[0], line=None,
+                             message="", traceback="") for t in failing]
+    return RunnerOutcome(passed=passed, failed=len(failing), failure_details=details,
+                         returncode=1 if failing else 0)
+
+
+A = "tests/test_backends.py::test_collect_changes_decodes_quoted_porcelain_paths"
+B = "tests/test_backends.py::test_commit_auto_state_decodes_quoted_porcelain_paths"
+C = "tests/test_memory.py::test_index_code_repeated_parse_failure_refreshes_fallback"
+
+
+def test_partial_fix_is_not_a_fix():
+    """Bench 2026-12-10: 4 of 5 false merges fixed one of two failing tests in a file."""
+    reason = lessons.partial_fix_reason("fix_test", _named(215, A, B), _named(216, B))
+    assert reason.startswith("Partial fix") and "test_commit_auto_state" in reason
+    assert lessons.partial_fix_reason("fix_bug", _named(215, A, B), _named(216, B))
+    assert lessons.partial_fix_reason("fix_test", _named(215, A, B), _named(217)) is None
+    # an unrelated failure in another file is not this task's to fix
+    assert lessons.partial_fix_reason("fix_test", _named(215, A, C), _named(216, C)) is None
+    assert lessons.partial_fix_reason("refactor", _named(215, A, B), _named(216, B)) is None
+    # ...unless the task names it (bench 5e61e164: the test_memory half was named, and left)
+    named = "Fix it; test_index_code_repeated_parse_failure_refreshes_fallback expects ValueError"
+    assert lessons.partial_fix_reason("fix_test", _named(215, A, C), _named(216, C), named)
+
+
+OLD_TESTS = '''import pytest
+
+def test_a():
+    assert f() == 1
+
+@pytest.mark.parametrize("d", [0, -1])
+def test_b(d):
+    with pytest.raises(ValueError):
+        g(d)
+'''
+TA, TB = "tests/test_x.py::test_a", "tests/test_x.py::test_b[0]"
+
+
+def test_deleting_a_failing_test_is_not_a_fix():
+    """Bench 0463a730: a fix_bug rewrote the test file without the two failing tests."""
+    gone = CodeChange("tests/test_x.py", OLD_TESTS, "def test_other():\n    pass\n", "d")
+    reason = lessons.moved_goalposts("fix_bug", _named(5, TA, TB), _named(6), [gone])
+    assert reason.startswith("Moved the goalposts") and "test_a" in reason and "test_b" in reason
+    assert lessons.moved_goalposts("fix_test", _named(5, TA, TB), _named(6), [gone])
+
+
+def test_editing_a_failing_test_is_a_fix_only_for_fix_test():
+    edited = CodeChange("tests/test_x.py", OLD_TESTS, OLD_TESTS.replace("== 1", "== 2"), "d")
+    assert "edited" in lessons.moved_goalposts("fix_bug", _named(5, TA), _named(6), [edited])
+    assert lessons.moved_goalposts("fix_test", _named(5, TA), _named(6), [edited]) is None
+    # reformatting or adding a test next to it is not an edit
+    added = CodeChange("tests/test_x.py", OLD_TESTS, "# c\n" + OLD_TESTS + "\ndef test_c():\n    pass\n", "d")
+    assert lessons.moved_goalposts("fix_bug", _named(5, TA), _named(6), [added]) is None
+    # a change that leaves the test file alone moved nothing
+    src = CodeChange("src/ouroboros/x.py", "a", "b", "d")
+    assert lessons.moved_goalposts("fix_bug", _named(5, TA), _named(6), [src]) is None
+
+
+def test_newly_failing_sees_a_swap_the_count_hides():
+    """Bench 2026-12-10: 2 failed -> 1 failed, but the 1 was a test that used to pass."""
+    assert lessons.newly_failing(_named(1316, A, B), _named(1317, C)) == [C]
+    assert lessons.newly_failing(_named(1316, A, B), _named(1317, B)) == []
+    # no names to compare (unparsed output): leave it to the count check
+    assert lessons.newly_failing(_named(10), RunnerOutcome(passed=9, failed=1, returncode=1)) == []
+
+
+def test_validate_reverts_a_swap(monkeypatch):
+    from ouroboros import improvement
+    from ouroboros.improvement import ImprovementTask, validate_improvement
+
+    monkeypatch.setattr(improvement, "run_tests", lambda root: _named(1317, C))
+    monkeypatch.setattr(improvement, "apply_changes", lambda *a, **k: None)
+    monkeypatch.setattr(improvement, "revert_changes", lambda *a, **k: [])
+    task = ImprovementTask("t", "fix_test", "fix", ["src/ouroboros/memory.py"], "r")
+    change = CodeChange("src/ouroboros/memory.py", "a", "b", "d")
+    result = validate_improvement(task, [change], Path("/tmp/repo"), baseline=_named(1316, A, B))
+    assert result.status == "reverted"
+    assert "test_index_code_repeated_parse_failure_refreshes_fallback" in result.details
+
+
+def test_cycle_reverts_a_partial_fix_and_opens_no_pr(cycle, repo):
+    cycle.task = _task("fix_test", f"Fix {_q('div')} in src/ouroboros/calc.py", ["src/ouroboros/calc.py"])
+    cycle.changes = [CodeChange("src/ouroboros/calc.py", BUGGY, FIXED, "fix")]
+    cycle.before, cycle.after = _named(215, A, B), _named(216, B)
+    result = _run(repo)
+    assert result.status == "reverted" and result.details.startswith("Partial fix"), result.details
+    cycle.git.commit_changes.assert_not_called()
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == BUGGY

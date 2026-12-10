@@ -29,6 +29,7 @@ counts as a success, so the agent must not be the one to edit them.
 
 from __future__ import annotations
 
+import ast
 import logging
 import re
 import subprocess
@@ -59,6 +60,8 @@ _FAILURE_RULES: Tuple[Tuple[str, str, "re.Pattern[str]"], ...] = tuple(
         ("no-op", "merit", r"^No-op\b"),
         ("unproven", "merit", r"^Unproven\b"),
         ("hollow", "merit", r"^Hollow\b"),
+        ("partial", "mechanical", r"^Partial fix\b"),
+        ("moved-goalposts", "merit", r"^Moved the goalposts\b"),
         ("edit-mismatch", "mechanical", r"EditMismatch|SEARCH block"),
         ("empty-reply", "mechanical", r"EmptyChanges|model returned nothing|no code generated|no plan generated"),
         ("truncated", "mechanical", r"TruncatedResponse|max_tokens|finish_reason=length"),
@@ -89,6 +92,7 @@ _MECHANICAL_ADVICE = {
     "llm-error": "the backend failed; the idea itself was never tested",
     "pr-creation": "the commit or PR step failed; usually the change was empty",
     "too-big": "split it: propose only the first self-contained step",
+    "partial": "it fixed only some of the failing tests in scope; retry with every one of them in scope",
 }
 
 
@@ -263,6 +267,96 @@ def hollow_reason(task_type: str, before: Any, after: Any) -> Optional[str]:
             return "Hollow fix_test: no test was failing"
         if a_bad >= b_bad:
             return f"Hollow fix_test: failing tests {b_bad} -> {a_bad}"
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Lesson 16: judge tests by name, not by count
+# ---------------------------------------------------------------------------
+# Bench 2026-12-10: 5 of 28 tasks ended "success" without fixing the bug.
+# Four fixed one of two failing tests in a file (2 failed -> 1 failed); one
+# fixed both and broke a test that used to pass, which the count also hid.
+
+def _failing_ids(outcome: Any) -> Set[str]:
+    """file::test of every failure and error the run named."""
+    ids = set()
+    for d in getattr(outcome, "failure_details", None) or []:
+        ids.add(f"{d.file}::{d.test_name}" if d.test_name else d.file)
+    return ids
+
+
+def newly_failing(before: Any, after: Any) -> List[str]:
+    """Tests failing after a change that were not failing before it.
+
+    Empty when the after-run named no failures: then only its counts are
+    known, and the count check is all there is.
+    """
+    return sorted(_failing_ids(after) - _failing_ids(before))
+
+
+def partial_fix_reason(task_type: str, before: Any, after: Any,
+                       description: str = "") -> Optional[str]:
+    """Why a fix left part of the bug in place, or None.
+
+    In scope are the failures in a test file where the change made something
+    pass, and failures the task names. Any other failure is left alone: it is
+    not this task's.
+    """
+    if task_type not in ("fix_test", "fix_bug"):
+        return None
+    b_ids, a_ids = _failing_ids(before), _failing_ids(after)
+    fixed_files = {t.split("::")[0] for t in b_ids - a_ids}
+    left = sorted(t for t in b_ids & a_ids
+                  if t.split("::")[0] in fixed_files or _func_name(t) in (description or ""))
+    if not left:
+        return None
+    names = ", ".join(t.split("::")[-1] for t in left[:3])
+    return f"Partial fix: {len(left)} failing test(s) in scope still fail: {names}"
+
+
+def _func_name(test_id: str) -> str:
+    """tests/x.py::TestC::test_y[0] -> test_y"""
+    return test_id.split("::")[-1].split("[")[0]
+
+
+def _function_ast(source: str, name: str) -> Optional[str]:
+    """The named test function's AST (decorators included, formatting not), or None."""
+    try:
+        tree = ast.parse(source or "")
+    except SyntaxError:
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name:
+            return ast.dump(node)
+    return None
+
+
+def moved_goalposts(task_type: str, before: Any, after: Any, changes: Sequence[Any]) -> Optional[str]:
+    """Why a failing test stopped failing because the change edited it, or None.
+
+    Bench 2026-12-10: a fix_bug rewrote tests/test_holographic.py and dropped
+    the two tests it was meant to make pass. Deleting a failing test is never a
+    fix. Editing one is, for fix_test only, whose job can be a wrong test.
+    """
+    by_path = {c.file_path: c for c in changes or []}
+    deleted, edited = [], []
+    for test_id in sorted(_failing_ids(before) - _failing_ids(after)):
+        change = by_path.get(test_id.split("::")[0])
+        if change is None or "::" not in test_id:
+            continue
+        name = _func_name(test_id)
+        old = _function_ast(change.original_content, name)
+        if old is None:
+            continue
+        new = _function_ast(change.new_content, name)
+        if new is None:
+            deleted.append(name)
+        elif new != old and task_type != "fix_test":
+            edited.append(name)
+    if deleted:
+        return f"Moved the goalposts: the change deleted failing test(s) {', '.join(sorted(set(deleted))[:3])} instead of making them pass"
+    if edited:
+        return f"Moved the goalposts: the change edited failing test(s) {', '.join(sorted(set(edited))[:3])} instead of the code under test"
     return None
 
 

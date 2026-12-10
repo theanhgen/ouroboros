@@ -99,6 +99,11 @@ written up, posting stops until the history grows.
   the same bar, and an edit reply with no SEARCH/REPLACE blocks is asked for
   once more. The suite runs once before a change, not twice; a new test that
   fails is put on the backlog as a bug to decide instead of being dropped.
+  Tests are compared by name, not count: a change that fixes one test and
+  breaks another is a regression, a fix that leaves a failing test in scope
+  (same file, or named by the task) is a partial fix, and a failing test that
+  "passes" because the change deleted it (or, outside `fix_test`, edited it)
+  is moved goalposts. All three are reverted instead of merged.
 - **Asking it for work.** Open an issue yourself and label it
   `ouroboros-task`. Identify sees it first, above its own ideas; the issue is
   closed when a merged task names its number. Both the label and an
