@@ -1,4 +1,3 @@
-2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | failed | PR creation failed
 2026-12-08 | refactor | Extract the duplicate _connect/_init_db logic in OuroborosSt | success | tests: 1494 -> 1494
 2026-12-08 | fix_bug | Fix the `snr_estimate` function in src/ouroboros/holographic | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-08 | fix_bug | Add validation in snr_estimate to raise ValueError when dim  | success | tests: 1494 -> 1494
@@ -98,3 +97,4 @@
 2026-12-10 | fix_bug | Fix `MemoryStore.index_code` in `src/ouroboros/memory.py` to | duplicate | cooldown: src/ouroboros/memory.py::index_code was already changed succ
 2026-12-10 | add_test | Create tests/test_memory.py with focused unit tests for Memo | failed | generation failed: EditMismatch: test_memory_store_index_code_hrr_and_categorie
 2026-12-10 | fix_bug | Implement failure taxonomy in src/ouroboros/retry.py to dist | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-10 | add_test | Add unit tests for `analyze_issue` and `apply_github_fix` in | reverted | Test regression detected: 0 failures before, 1 after
