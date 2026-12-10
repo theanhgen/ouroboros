@@ -1,0 +1,60 @@
+name: Watchdog
+
+# An agent that has stopped cannot report that it has stopped. Between
+# 2026-11-09 and 2026-12-08 ouroboros merged nothing and nobody noticed for a
+# month. This runs on GitHub, independent of the Pi, and keeps one issue open
+# while the agent is silent; GitHub notifies the repository owner when it opens.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 500
+
+      - name: Check for silence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Every cycle auto-commits state files first, so a quiet main branch
+          # means the Pi, its timer or its network is down.
+          ALIVE_HOURS: "6"
+          # No merged improvement for this long means it runs but ships nothing.
+          SHIPPING_HOURS: "48"
+          TITLE: "[watchdog] ouroboros has gone silent"
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          last_any=$(git log -1 --format=%ct --author=ouroboros-bot origin/main || echo 0)
+          last_ship=$(git log -1 --format=%ct --grep='^ouroboros: ' origin/main || echo 0)
+          last_any=${last_any:-0}; last_ship=${last_ship:-0}
+          problems=""
+          if [ $(( now - last_any )) -gt $(( ALIVE_HOURS * 3600 )) ]; then
+            problems="$problems
+          - No commit from ouroboros-bot for $(( (now - last_any) / 3600 ))h (limit ${ALIVE_HOURS}h). The Pi, \`ouroboros-self-improve.timer\` or its network is down, or every cycle is skipping (an open improvement PR blocks them all). Check: \`ssh rubrum 'systemctl status ouroboros-self-improve.timer; journalctl -u ouroboros-self-improve.service -n 50'\`"
+          fi
+          if [ $(( now - last_ship )) -gt $(( SHIPPING_HOURS * 3600 )) ]; then
+            problems="$problems
+          - No improvement merged for $(( (now - last_ship) / 3600 ))h (limit ${SHIPPING_HOURS}h). It may be running and failing every cycle. Check the tail of \`config/learnings.md\`."
+          fi
+          existing=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number -q '.[0].number' || true)
+          if [ -n "$problems" ]; then
+            body="Checked $(date -u +%Y-%m-%dT%H:%MZ).
+          $problems"
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body "$body"
+            else
+              gh issue create --title "$TITLE" --body "$body"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "Activity is back: last bot commit $(( (now - last_any) / 60 ))m ago, last merged improvement $(( (now - last_ship) / 3600 ))h ago."
+          fi

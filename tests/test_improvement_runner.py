@@ -264,7 +264,9 @@ def _followup_body(files, marker="<!-- ouroboros:auto-issue:0123456789ab -->"):
 
 def _failed(description, files):
     task = ImprovementTask("t", "fix_bug", description, files, "why")
-    return ImprovementResult(task=task, status="failed", details="Generation failed")
+    # A merit failure: mechanical ones no longer file follow-ups (lessons.worth_a_followup).
+    return ImprovementResult(task=task, status="reverted",
+                             details="Test regression detected: 0 failures before, 1 after")
 
 
 @patch("ouroboros.improvement_runner.git_ops.create_issue")

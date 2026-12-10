@@ -303,6 +303,23 @@ def create_issue(repo: Path, title: str, body: str) -> str:
     return result.stdout.strip()
 
 
+def close_issue(repo: Path, url: str, comment: str) -> bool:
+    """Close an issue with a comment. False (logged) if gh could not."""
+    try:
+        subprocess.run(
+            ["gh", "issue", "close", url, "--comment", comment],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=60,
+        )
+        return True
+    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
+        log.warning("Could not close issue %s", url)
+        return False
+
+
 # Deduplication has to see every open issue. At 100, once the agent had filed
 # more than a page of follow-ups the oldest fell off the end and were filed
 # again (2026-09-26: 177 open, 174 of them follow-ups).
@@ -310,11 +327,11 @@ _ISSUE_LIST_LIMIT = 1000
 
 
 def list_open_issues(repo: Path) -> Optional[List[Dict[str, str]]]:
-    """Open issues as [{"body", "url"}], or None if gh could not list them."""
+    """Open issues as [{"body", "url", "title"}], or None if gh could not list them."""
     try:
         result = subprocess.run(
             ["gh", "issue", "list", "--state", "open", "--limit", str(_ISSUE_LIST_LIMIT),
-             "--json", "body,url"],
+             "--json", "body,url,title"],
             cwd=repo,
             capture_output=True,
             text=True,

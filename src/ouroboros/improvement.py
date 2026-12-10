@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from . import backends, git_ops, llm, prompts
+from . import backends, git_ops, lessons, llm, prompts
 from .codebase import get_codebase_summary, get_repo_root, read_file_raw
 from .config import SafetyConfig
 from .evaluation import (
@@ -846,6 +846,12 @@ def _build_failed_attempts_context(history: List[EvaluationRecord], max_entries:
         line = f"- [{r.task_type}] {r.description}"
         if r.feedback:
             line += f" -- feedback: {r.feedback[:120]}"
+            # Lesson 4: a broken pipeline is not a bad idea. Say which it was,
+            # so an edit mismatch is retried smaller instead of abandoned, and
+            # a regression is abandoned instead of retried.
+            hint = lessons.failure_hint(r.feedback)
+            if hint:
+                line += f" -- {hint}"
         lines.append(line)
     return "\n".join(lines)
 
@@ -1350,6 +1356,18 @@ def _run_improvement_cycle(
     rates_ctx = _build_success_rate_context(history)
     if rates_ctx:
         final_ctx = f"{final_ctx}\n\n{rates_ctx}"
+    # Lessons 2, 5, 6: what is cooling down, which follow-ups are still open,
+    # and the numbers the cycle is meant to move. Open issues come from the
+    # runner through state, so this module makes no extra gh call.
+    for lesson_ctx in (
+        lessons.cooling_targets_context(history, repo_root),
+        lessons.open_followups_context(
+            state.get("open_issues") if isinstance(state.get("open_issues"), list) else None
+        ),
+        lessons.scoreboard_context(history, state),
+    ):
+        if lesson_ctx:
+            final_ctx = f"{final_ctx}\n\n{lesson_ctx}"
     final_ctx = f"{final_ctx}\n\n{_scope_context(config)}"
     if stale_type:
         final_ctx = (
@@ -1494,6 +1512,26 @@ def _run_improvement_cycle(
             f"already completed: {duplicate_of[:60]}",
         )
         return None
+
+    # Lesson 2: done means done. _already_completed matches wording, and a
+    # reworded task got past it: content_overlap was "fixed" five times in two
+    # days (#490..#501). Key on the (file, symbol) the task is about instead.
+    # Not while the suite is red, and never for fix_test: a change that broke
+    # a function this week has to be fixable this week. fix_test is held to
+    # "fewer failures after" instead, which cannot repeat.
+    baseline_red = test_results.failed > 0 or test_results.errors > 0
+    cooldown = None if baseline_red or task.task_type == "fix_test" else lessons.target_cooldown(
+        lessons.task_targets(task.description, task.target_files, repo_root), history,
+    )
+    if cooldown is not None:
+        log.info("[improve] Skipping: target cooling down -- %s", cooldown)
+        _fire("cycle_end", f"Skipped: {cooldown}")
+        _append_learning(
+            repo_root,
+            f"{_today()} | {task.task_type} | {task.description[:60]} | duplicate | "
+            f"cooldown: {cooldown[:60]}",
+        )
+        return None
     log.info("[improve] Identified: [%s] %s", task.task_type, task.description)
     _fire("task_identified", f"Task: [{task.task_type}] {task.description}", {
         "task_type": task.task_type,
@@ -1570,6 +1608,19 @@ def _run_improvement_cycle(
         _append_learning(repo_root, f"{_today()} | {task.task_type} | {task.description[:60]} | failed | " + (f"generation failed: {gen_errors[0][:60]}" if gen_errors else "no code generated"))
         return improvement_result
 
+    # Lesson 3: an edit that leaves every file as it was is not a change. It
+    # passed review and the suite, then died at "git commit" with nothing to
+    # commit -- five "PR creation failed" cycles on 2026-12-08..09.
+    real_changes = lessons.drop_noop_changes(changes, repo_root)
+    if not real_changes:
+        log.warning("[improve] Generated edit changes nothing")
+        improvement_result.status = "failed"
+        improvement_result.details = "No-op: the generated edit leaves every file exactly as it was"
+        _fire("failed", f"No-op edit: {task.description[:100]}")
+        record_improvement(improvement_result, repo_root, model=model)
+        _append_learning(repo_root, f"{_today()} | {task.task_type} | {task.description[:60]} | failed | no-op edit")
+        return improvement_result
+    changes = real_changes
     improvement_result.changes = changes
 
     # Step 5.5: Peer Review (Consensus)
@@ -1637,6 +1688,27 @@ def _run_improvement_cycle(
         )
         return improvement_result
 
+    # Lessons 1 and 3: passing the suite is not the same as gaining something.
+    # An add_test that adds no test, or a fix_bug whose test passes without the
+    # fix, is reverted here instead of merged.
+    gate = lessons.hollow_reason(
+        task.task_type, improvement_result.test_before, improvement_result.test_after,
+    )
+    if gate is None and task.task_type == "fix_bug":
+        gate = lessons.reproduction_failure(improvement_result.changes, repo_root)
+    if gate is not None:
+        log.warning("[improve] %s", gate)
+        refused = revert_changes(improvement_result.changes, repo_root)
+        improvement_result.status = "failed" if refused else "reverted"
+        improvement_result.details = gate + (f"; revert refused for: {', '.join(refused)}" if refused else "")
+        _fire("reverted", f"Reverted: {task.description[:80]}\n{gate}")
+        record_improvement(improvement_result, repo_root, model=model)
+        _append_learning(
+            repo_root,
+            f"{_today()} | {task.task_type} | {task.description[:60]} | {improvement_result.status} | {gate[:80]}",
+        )
+        return improvement_result
+
     # Step 7: Create PR
     log.info("[improve] Creating PR...")
     branch_name = git_ops.make_branch_name(task.task_type)
@@ -1668,10 +1740,15 @@ def _run_improvement_cycle(
             if git_ops.auto_merge_pr(repo_root, pr_url):
                 _fire("auto_merged", f"Auto-merged: {pr_url}")
 
-    except Exception:
+    except Exception as exc:
         log.exception("[improve] Failed to create PR")
         improvement_result.status = "failed"
-        improvement_result.details = "PR creation failed"
+        # Keep git's own words. "PR creation failed" alone hid that the commit
+        # had nothing in it, five times running.
+        stderr = (getattr(exc, "stderr", "") or "").strip()
+        improvement_result.details = "PR creation failed" + (
+            f": {stderr.splitlines()[-1][:160]}" if stderr else ""
+        )
         _fire("failed", "PR creation failed")
     finally:
         git_ops.checkout_branch(repo_root, original_branch)

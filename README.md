@@ -83,6 +83,20 @@ written up, posting stops until the history grows.
   changes there are operator commits.
 - **Caps**: 3 files and 200 lines per change, and
   `max_improvements_per_day` attempts in a rolling 24h window.
+- **Lessons** (`lessons.py`, forbidden to the agent, added 2026-12-10). A
+  change has to gain something to ship: a `fix_bug` needs a test that fails
+  without the fix (checked by putting the old source back and running it);
+  an `add_test` has to raise the passing count; an edit that changes nothing
+  stops before review. A (file, function) that shipped in the last 7 days, or
+  failed 3 times, is skipped unattempted. Identify sees a scoreboard (ship
+  rate, how many failures were the pipeline's fault, Moltbook upvotes), the
+  targets cooling down and the open follow-up issues; follow-ups are no longer
+  filed for mechanical failures and are closed when a merged PR changes the
+  same function.
+- **Watchdog** (`.github/workflows/watchdog.yml`, every 6h on GitHub). Opens
+  one issue when ouroboros-bot has not committed for 6h or nothing has merged
+  for 48h, and closes it when activity returns. Expect it to fire while you
+  have the timer stopped.
 
 ## Documentation
 
