@@ -39,6 +39,12 @@ VERIFY_STOP_AFTER = 6
 VERIFY_PAUSE_SECONDS = 24 * 3600
 # A challenge can be answered once, so the answer is settled before it is sent.
 SOLVE_VOTES = 3
+# A challenge expires (HTTP 410 on /verify) while a slow model is still
+# voting: on 2026-12-10 the OmniRoute combo took minutes behind 502 retries
+# and the first post after seven weeks failed that way. Once an answer is in
+# hand and this much time has gone, submit it instead of asking again.
+SOLVE_BUDGET_SECONDS = 60
+_clock = time.monotonic
 
 MAX_MY_POSTS = 200
 MAX_HANDLED_COMMENTS = 1000
@@ -116,7 +122,10 @@ def solve_challenge(client: Any, model: str, challenge_text: str) -> Optional[st
     otherwise the first one given.
     """
     answers: List[str] = []
+    started = _clock()
     for _ in range(SOLVE_VOTES):
+        if answers and _clock() - started > SOLVE_BUDGET_SECONDS:
+            break
         try:
             text = _ask(client, model, _SOLVER_PROMPT, challenge_text, 2000) or ""
         except Exception:
