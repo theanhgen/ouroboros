@@ -97,7 +97,12 @@ written up, posting stops until the history grows.
   proposal a gate rejects is followed by up to two more asks that are told
   why, a reviewer rejection gets one revision that is reviewed again under
   the same bar, and an edit reply with no SEARCH/REPLACE blocks is asked for
-  once more.
+  once more. The suite runs once before a change, not twice; a new test that
+  fails is put on the backlog as a bug to decide instead of being dropped.
+- **Asking it for work.** Open an issue yourself and label it
+  `ouroboros-task`. Identify sees it first, above its own ideas; the issue is
+  closed when a merged task names its number. Both the label and an
+  allowlisted author are required: the repository is public.
 - **Watchdog** (`.github/workflows/watchdog.yml`, every 6h on GitHub). Opens
   one issue when ouroboros-bot has not committed for 6h or nothing has merged
   for 48h, and closes it when activity returns. Expect it to fire while you

@@ -1505,3 +1505,29 @@ def test_index_code_parse_failure_filters_stale_content_prefix_fact_and_rebuilds
                     (f"cat:{cat}",),
                 ).fetchone()
                 assert bank is None, f"Unexpected memory bank for category {cat}"
+
+
+
+def test_a_category_over_capacity_still_accepts_facts(tmp_path):
+    """add_fact raised from _rebuild_bank once a category passed dim/2 facts (2026-12-08..10)."""
+    if not hrr.HAS_NUMPY:
+        pytest.skip("numpy not installed")
+    store = MemoryStore(tmp_path / "m.db", hrr_dim=8)
+    for i in range(6):
+        store.add_fact(f"[failure] attempt number {i} on module{i}", category="failure")
+    assert store._conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0] == 6
+    assert store._conn.execute("SELECT COUNT(*) FROM memory_banks WHERE bank_name='cat:failure'").fetchone()[0] == 0
+
+
+def test_retrieved_context_drops_repeats_and_the_doubled_tag():
+    class _R:
+        def search(self, q, limit):
+            f = {"category": "failure", "trust_score": 0.4, "score": 0.5,
+                 "content": "[failure] Fix div in calc.py: regression"}
+            return [dict(f), dict(f), dict(f, content="[failure] Fix mul in calc.py: no-op")]
+
+    im = IndexManager.__new__(IndexManager)
+    im._retriever = _R()
+    ctx = im.retrieve_relevant_context("Fix div")
+    assert "[failure] [failure]" not in ctx
+    assert ctx.count("Fix div") == 1 and "Fix mul" in ctx

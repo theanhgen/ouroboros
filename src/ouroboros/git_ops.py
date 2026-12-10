@@ -327,11 +327,11 @@ _ISSUE_LIST_LIMIT = 1000
 
 
 def list_open_issues(repo: Path) -> Optional[List[Dict[str, str]]]:
-    """Open issues as [{"body", "url", "title"}], or None if gh could not list them."""
+    """Open issues as [{"body", "url", "title", "number", "labels", "author"}], or None if gh could not list them."""
     try:
         result = subprocess.run(
             ["gh", "issue", "list", "--state", "open", "--limit", str(_ISSUE_LIST_LIMIT),
-             "--json", "body,url,title"],
+             "--json", "body,url,title,number,labels,author"],
             cwd=repo,
             capture_output=True,
             text=True,

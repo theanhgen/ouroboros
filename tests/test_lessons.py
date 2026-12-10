@@ -615,3 +615,89 @@ def test_generate_code_asks_again_when_the_reply_has_no_blocks():
     changes, _ = _llm.generate_code(client, "plan", {"a.py": "x = 1\n"}, "", model="m:free")
     assert changes == [{"file_path": "a.py", "new_content": "x = 2\n", "description": "edit a.py"}]
     assert len(seen) == 2 and "contained no SEARCH/REPLACE blocks" in seen[1]["messages"][-1]["content"]
+
+
+
+# -- lesson 13: one baseline run per cycle -----------------------------------
+
+def test_validation_reuses_the_cycles_baseline_run(repo, monkeypatch):
+    calls = []
+    after = _outcome(11)
+    monkeypatch.setattr(improvement, "run_tests", lambda _r: calls.append(1) or after)
+    task = improvement.ImprovementTask("t", "add_test", "Add a test", ["tests/test_calc.py"], "e")
+    change = CodeChange("tests/test_calc.py", "", "def test_x():\n    assert True\n", "t")
+    baseline = _outcome(10)
+    result = improvement.validate_improvement(task, [change], repo, config=SafetyConfig(), baseline=baseline)
+    assert result.test_before is baseline
+    assert calls == [1], "only the after-run; the before-run is the cycle's baseline"
+
+
+def test_the_cycle_hands_its_baseline_to_validation(cycle, repo, monkeypatch):
+    seen = {}
+
+    def validate(task, changes, root, **k):
+        seen.update(k)
+        return ImprovementResult(task=task, changes=changes, status="failed", details="x")
+
+    monkeypatch.setattr(improvement, "validate_improvement", validate)
+    cycle.task = _task("refactor", f"Refactor {_q('div')} in src/ouroboros/calc.py", ["src/ouroboros/calc.py"])
+    cycle.changes = [CodeChange("src/ouroboros/calc.py", BUGGY, FIXED, "r")]
+    _run(repo)
+    assert seen.get("baseline") is cycle.before
+
+
+# -- lesson 14: a failing new test is a bug candidate ------------------------
+
+def _failing(name, file="tests/test_calc.py"):
+    from ouroboros.test_runner import FailureDetail
+    out = _outcome(10, failed=1)
+    out.failure_details = [FailureDetail(name, file, 3, "assert 1 == 0", "")]
+    return out
+
+
+def _reverted(after, files=("tests/test_calc.py",)):
+    return ImprovementResult(task=None, status="reverted", test_before=_outcome(10), test_after=after,
+                             changes=[CodeChange(f, "", "x", "t") for f in files])
+
+
+def test_a_new_test_that_fails_becomes_a_bug_candidate(repo, monkeypatch):
+    import ouroboros.backlog as backlog
+    added = []
+    monkeypatch.setattr(backlog, "add_item", lambda *a, **k: added.append((a, k)))
+    improvement._offer_failing_test_as_bug(repo, _reverted(_failing("test_div_by_zero")))
+    assert len(added) == 1
+    (_root, task_type, description), kw = added[0]
+    assert task_type == "fix_bug" and "test_div_by_zero" in description
+    assert kw["source"] == "failing-new-test"
+
+
+def test_a_failure_outside_the_new_tests_is_not_a_bug_candidate(repo, monkeypatch):
+    import ouroboros.backlog as backlog
+    added = []
+    monkeypatch.setattr(backlog, "add_item", lambda *a, **k: added.append(a))
+    improvement._offer_failing_test_as_bug(repo, _reverted(_failing("test_other", "tests/test_other.py")))
+    assert added == []
+
+
+# -- lesson 15: owner requests -----------------------------------------------
+
+def _issue(number, labels=("ouroboros-task",), author="theanhgen", body="Do the thing"):
+    return {"number": number, "title": f"Task {number}", "body": body, "url": f"https://gh/i/{number}",
+            "labels": [{"name": l} for l in labels], "author": {"login": author}}
+
+
+def test_only_labelled_issues_by_an_allowlisted_author_are_owner_requests():
+    issues = [_issue(3), _issue(1), _issue(2, labels=()), _issue(4, author="stranger")]
+    asked = lessons.owner_requests(issues, ("theanhgen",))
+    assert [i["number"] for i in asked] == [1, 3]
+
+
+def test_owner_requests_lead_the_context_and_ask_for_the_number():
+    ctx = lessons.owner_requests_context([_issue(7, body="Add retries to the fetcher")], ("theanhgen",))
+    assert "#7" in ctx and "Add retries" in ctx and "(#12)" in ctx
+
+
+def test_a_merged_task_naming_the_issue_closes_it_and_no_other():
+    issues = [_issue(7), _issue(17), _issue(70)]
+    done = lessons.owner_requests_done(issues, ("theanhgen",), "Add retries to fetch (#7)")
+    assert [i["number"] for i in done] == [7]

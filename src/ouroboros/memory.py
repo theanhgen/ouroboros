@@ -772,9 +772,19 @@ class MemoryStore:
             self._conn.execute("DELETE FROM memory_banks WHERE bank_name = ?", (bank_name,))
             self._conn.commit()
             return
+        # A bank over holographic capacity is noise, and nothing reads banks
+        # anyway (retrieval scores each fact's own vector). Since #482 made
+        # snr_estimate raise past capacity, building one here raised out of
+        # add_fact on every write to "code" (737 facts) and "failure" (1149),
+        # after the row was stored but before the caller could go on: success
+        # facts and trust feedback stopped from 2026-12-08, silently. Drop the
+        # bank instead of building a meaningless one.
+        if len(rows) * 2 > self.hrr_dim:
+            self._conn.execute("DELETE FROM memory_banks WHERE bank_name = ?", (bank_name,))
+            self._conn.commit()
+            return
         vectors = [hrr.bytes_to_phases(row["hrr_vector"]) for row in rows]
         bank_vector = hrr.bundle(*vectors)
-        hrr.snr_estimate(self.hrr_dim, len(vectors))
         self._conn.execute(
             "INSERT INTO memory_banks (bank_name, vector, dim, fact_count, updated_at) "
             "VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP) "
@@ -1176,7 +1186,7 @@ class IndexManager:
             text += f": {details[:300]}"
         self._store.add_fact(text, category="success", tags=task_id)
 
-    def retrieve_relevant_context(self, query: str, limit: int = 5) -> str:
+    def retrieve_relevant_context(self, query: str, limit: int = 8) -> str:
         """Search memory for relevant past experiences.
 
         The only retrieval entry point that swallows failures, and the only one
@@ -1205,11 +1215,22 @@ class IndexManager:
         if not results:
             return ""
         parts = ["### Relevant Past Context (Holographic Memory)"]
+        seen = set()
         for fact in results:
             if fact.get("score", 0) < 0.1:
                 continue
+            content = fact["content"]
+            tag = f"[{fact['category']}]"
+            if content.startswith(tag):
+                content = content[len(tag):].lstrip()  # it was shown as "[failure] [failure] ..."
+            # The same failed task is stored once per attempt (one had 50 copies),
+            # so five results could be two facts. Show each once.
+            key = content[:100]
+            if key in seen:
+                continue
+            seen.add(key)
             parts.append(
-                f"- [{fact['category']}] {fact['content'][:200]} "
+                f"- {tag} {content[:200]} "
                 f"(trust: {fact['trust_score']:.2f})"
             )
         return "\n".join(parts) if len(parts) > 1 else ""

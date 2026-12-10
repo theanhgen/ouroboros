@@ -286,6 +286,15 @@ def _close_settled_followups(repo_root: Any, merged: List[Any]) -> List[str]:
             comment = f"Settled by {record.pr_url}, which changed {target}. Closed automatically."
             if git_ops.close_issue(repo_root, url, comment):
                 closed.append(url)
+        # Lesson 15: an owner request closes when a merged task names it.
+        for issue in lessons.owner_requests_done(
+            issues, SafetyConfig().github_issue_author_allowlist, record.description,
+        ):
+            url = issue.get("url") or ""
+            if url and url not in closed and git_ops.close_issue(
+                repo_root, url, f"Done in {record.pr_url}. Closed automatically; reopen if it is not.",
+            ):
+                closed.append(url)
     return closed
 
 
