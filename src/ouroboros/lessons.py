@@ -422,6 +422,51 @@ def followups_to_close(
     return out
 
 
+OWNER_TASK_LABEL = "ouroboros-task"
+
+
+def _login(author: Any) -> str:
+    return (author.get("login") if isinstance(author, dict) else str(author or "")).lower()
+
+
+def owner_requests(issues: Optional[Sequence[Dict[str, Any]]], allowlist: Iterable[str]) -> List[Dict[str, Any]]:
+    """Open issues the owner asked the agent to do: labelled AND by an allowlisted author.
+
+    Two gates on purpose. The repository is public; the label can only be set
+    by someone with triage rights, and the author check re-verifies who wrote
+    the text that reaches a code-editing, auto-merging agent.
+    """
+    allowed = {a.lower() for a in allowlist if a}
+    out = []
+    for issue in issues or []:
+        labels = {(l.get("name") if isinstance(l, dict) else str(l)) for l in (issue.get("labels") or [])}
+        if OWNER_TASK_LABEL in labels and _login(issue.get("author")) in allowed:
+            out.append(issue)
+    return sorted(out, key=lambda i: int(i.get("number") or 0))
+
+
+def owner_requests_context(issues: Optional[Sequence[Dict[str, Any]]], allowlist: Iterable[str],
+                           limit: int = 3) -> str:
+    """Lesson 15: work the owner asked for comes first."""
+    asked = owner_requests(issues, allowlist)
+    if not asked:
+        return ""
+    lines = ["### Requested by the owner -- do the first one that fits the scope limits",
+             "Put its number, like (#12), in your description so it closes when your PR merges. "
+             "If it is too big, propose only its first self-contained step."]
+    for issue in asked[:limit]:
+        body = " ".join((issue.get("body") or "").split())[:500]
+        lines.append(f"- #{issue.get('number')} {issue.get('title', '')}: {body}")
+    return "\n".join(lines)
+
+
+def owner_requests_done(issues: Optional[Sequence[Dict[str, Any]]], allowlist: Iterable[str],
+                        description: str) -> List[Dict[str, Any]]:
+    """The owner requests a merged task names by number, e.g. "(#12)"."""
+    return [i for i in owner_requests(issues, allowlist)
+            if re.search(rf"#{int(i.get('number') or 0)}\b", description or "")]
+
+
 def open_followups_context(issues: Optional[Sequence[Dict[str, str]]], limit: int = 5) -> str:
     """The oldest open follow-ups, offered as candidate work so they get done."""
     auto = [i for i in (issues or []) if _AUTO_ISSUE_MARK in (i.get("body") or "")]

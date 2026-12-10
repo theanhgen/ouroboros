@@ -682,8 +682,13 @@ def validate_improvement(
     config: SafetyConfig | None = None,
     model: str = DEFAULT_OPENAI_MODEL,
     on_event: EventCallback = None,
+    baseline: Optional[RunnerOutcome] = None,
 ) -> ImprovementResult:
     """Apply changes, run tests, revert if tests regress.
+
+    `baseline` is a run of the same, unchanged tree from earlier in the
+    cycle. Passing it skips a second identical full-suite run: nothing between
+    the cycle's analysis step and here writes to the tree.
 
     If tests regress and client is provided with config.max_retry_on_failure > 0,
     performs root cause analysis and retries once.
@@ -693,8 +698,8 @@ def validate_improvement(
     config = config or SafetyConfig()
     result = ImprovementResult(task=task, changes=changes)
 
-    # Run tests before changes
-    result.test_before = run_tests(repo_root)
+    # Run tests before changes (or reuse the cycle's run of the same tree)
+    result.test_before = baseline if baseline is not None else run_tests(repo_root)
     log.info("Tests before: %s", result.test_before.summary())
 
     # Hard safety gate: if the baseline test run did not actually execute any
@@ -1083,7 +1088,9 @@ def _record_cycle_memory(ctx: Dict[str, Any]) -> None:
             memory.index_failure(task.task_id, task.description, result.details or "")
             memory.record_outcome_feedback(task.description, success=False)
     except Exception:
-        log.debug("Memory indexing failed", exc_info=True)
+        # Warning, not debug: at debug this hid a dead feedback loop for two
+        # days (2026-12-08..10, _rebuild_bank raising out of add_fact).
+        log.warning("Memory indexing failed", exc_info=True)
 
 
 def _finalize_backlog(ctx: Dict[str, Any]) -> None:
@@ -1364,6 +1371,10 @@ def _run_improvement_cycle(
     # Lessons 2, 5, 6: what is cooling down, which follow-ups are still open,
     # and the numbers the cycle is meant to move. Open issues come from the
     # runner through state, so this module makes no extra gh call.
+    open_issues = state.get("open_issues") if isinstance(state.get("open_issues"), list) else None
+    owner_ctx = lessons.owner_requests_context(open_issues, config.github_issue_author_allowlist)
+    if owner_ctx:
+        final_ctx = f"{owner_ctx}\n\n{final_ctx}"
     for lesson_ctx in (
         lessons.cooling_targets_context(history, repo_root),
         lessons.open_followups_context(
@@ -1719,10 +1730,13 @@ def _run_improvement_cycle(
     # Step 6: Validate (apply, test, revert if needed, retry on regression)
     log.info("[improve] Validating changes...")
     _fire("validating", f"Validating: {task.description[:100]}")
+    # Lesson 13: the analysis step already ran the suite on this same tree
+    # (identify, plan, generate and review only read), so reuse it -- a third
+    # of every cycle's time was a duplicate full-suite run.
     validation_result = validate_improvement(
         task, changes, repo_root,
         client=client, config=config, model=model,
-        on_event=on_event,
+        on_event=on_event, baseline=test_results,
     )
     # Merge validation result
     improvement_result.test_before = validation_result.test_before
@@ -1733,6 +1747,9 @@ def _run_improvement_cycle(
 
     if improvement_result.status == "reverted":
         _fire("reverted", f"Reverted: {task.description[:80]}\n{improvement_result.details}")
+
+    if improvement_result.status == "reverted" and task.task_type == "add_test":
+        _offer_failing_test_as_bug(repo_root, improvement_result)
 
     if improvement_result.status != "success":
         log.warning("[improve] Improvement failed: %s", improvement_result.status)
@@ -1833,6 +1850,44 @@ def _run_improvement_cycle(
 
     _fire("cycle_end", f"Cycle complete: {improvement_result.status}")
     return improvement_result
+
+
+def _offer_failing_test_as_bug(repo_root: Path, result: "ImprovementResult") -> None:
+    """Lesson 14: a new test that fails is a bug report until shown otherwise.
+
+    16 regressions in the week to 2026-12-10, 6 of them add_test: a new test
+    asserted something the code does not do, and the cycle reverted it and
+    forgot. Either the code is wrong -- a real bug, already reproduced -- or
+    the test is. Put it on the backlog at the priority the next cycle is
+    offered, so it gets decided instead of lost.
+
+    Only when every new failure is in a test file this change wrote; a
+    failure elsewhere means the change broke something, not that it found it.
+    """
+    try:
+        after, before = result.test_after, result.test_before
+        if after is None or not after.failure_details:
+            return
+        written = {c.file_path for c in result.changes if lessons._is_test_path(c.file_path)}
+        if not written:
+            return
+        old = {(f.file, f.test_name) for f in (before.failure_details if before else [])}
+        new = [f for f in after.failure_details if (f.file, f.test_name) not in old]
+        if not new or not all(any(str(f.file or "").endswith(w) or w.endswith(str(f.file or "")) for w in written)
+                              for f in new):
+            return
+        first = new[0]
+        description = (
+            f"Decide and act on a failing test the agent wrote: {first.file}::{first.test_name} fails with "
+            f"{(first.message or '').strip()[:200]!r}. Read the code under test and its docstring. If the code "
+            "is wrong, recreate this test and fix the code (the test is the reproduction). If the test's "
+            "expectation is wrong, drop it and say why in evidence."
+        )
+        from . import backlog as _backlog
+        _backlog.add_item(repo_root, "fix_bug", description, priority=8, source="failing-new-test")
+        log.info("[improve] Failing new test offered as a bug candidate: %s", first.test_name)
+    except Exception:
+        log.warning("Could not offer the failing test as a bug candidate", exc_info=True)
 
 
 def _today() -> str:
