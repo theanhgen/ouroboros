@@ -1,4 +1,3 @@
-2026-11-09 | refactor | Replace duplicated JSON I/O and path resolution in src/ourob | failed | no plan generated
 2026-12-08 | refactor | Consolidate metrics.py's custom JSON I/O and path resolution | failed | no code generated
 2026-12-08 | refactor | Consolidate metrics.py's custom JSON I/O and path resolution | failed | reviewer rejected
 2026-12-08 | refactor | Consolidate knowledge_base.py's custom JSON I/O and path res | failed | generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block 
@@ -98,3 +97,4 @@
 2026-12-10 | fix_bug | Fix `load_post_generation_prompt` in `src/ouroboros/prompts. | success | tests: 1524 -> 1524
 2026-12-10 | add_test | Add comprehensive unit tests for edge cases in src/ouroboros | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-10 | add_test | Create tests/test_holographic.py with focused unit tests cov | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-10 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
