@@ -64,6 +64,7 @@ _FAILURE_RULES: Tuple[Tuple[str, str, "re.Pattern[str]"], ...] = tuple(
         ("truncated", "mechanical", r"TruncatedResponse|max_tokens|finish_reason=length"),
         ("llm-error", "mechanical", r"Planning call failed|Generation failed|rate.?limit|\b429\b|timed? ?out|APIError|LLM error"),
         ("pr-creation", "mechanical", r"PR creation failed"),
+        ("review-unread", "mechanical", r"not a rejection"),
         ("too-big", "mechanical", r"Too many lines changed|Too many files|targets \d+ files, cap"),
         ("out-of-scope", "merit", r"Out of scope|forbidden"),
         ("reviewer", "merit", r"Reviewer rejection|reviewer rejected"),

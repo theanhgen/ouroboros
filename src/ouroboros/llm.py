@@ -880,6 +880,17 @@ def generate_code(
     ], usage
 
 
+def _parses_as_review(content: str) -> bool:
+    """Whether a reviewer reply holds a JSON object with an 'approved' key."""
+    if "{" not in (content or ""):
+        return False
+    try:
+        data = json.loads(content[content.find("{"):content.rfind("}") + 1])
+    except ValueError:
+        return False
+    return isinstance(data, dict) and "approved" in data
+
+
 def review_code_changes(
     client: Any,
     task: dict,
@@ -907,6 +918,24 @@ def review_code_changes(
     if call_errors:
         log.warning("review_code_changes: the review call failed: %s", call_errors[0])
         return False, f"Review call failed (not a rejection): {call_errors[0]}", usage
+    if not _parses_as_review(content):
+        # Lesson 12: on 2026-12-10 the first supervised cycle to reach review
+        # got "approved: true" as prose and died on it. Ask once more for the
+        # JSON alone. Still fail-closed: the verdict is never read out of prose,
+        # and a second unreadable reply fails exactly as before.
+        log.info("review_code_changes: reply was not a JSON verdict; asking once more")
+        retry_user = (
+            f"{user}\n\n## Your previous reply\n{content[:2000]}\n\n## Problem\n"
+            "It was not a JSON object. Reply with ONLY a JSON object with keys "
+            "'approved' (boolean), 'feedback' (string), 'concerns' (list)."
+        )
+        retry_content, retry_usage = chat_completion(
+            client, system, retry_user, model, max_tokens=8000, on_error=call_errors.append
+        )
+        if retry_usage and usage:
+            usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
+        if not call_errors and retry_content.strip():
+            content = retry_content
     if not content.strip():
         log.warning("review_code_changes: reviewer returned empty output")
         return False, "Reviewer returned no output (not a rejection).", usage

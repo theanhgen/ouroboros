@@ -56,6 +56,8 @@ def repo(tmp_path):
     ("Too many lines changed: 413 > 200", "too-big", "mechanical"),
     ("Planning call failed: 429 Too Many Requests", "llm-error", "mechanical"),
     ("Reviewer rejection: the change breaks X", "reviewer", "merit"),
+    ("Reviewer rejection: Reviewer output was not valid JSON (not a rejection): approved: true", "review-unread", "mechanical"),
+    ("Reviewer rejection: Review call failed (not a rejection): 429", "llm-error", "mechanical"),
     ("Test regression detected: 0 failures before, 6 after", "regression", "merit"),
     ("Unproven fix: the new tests already pass without the fix", "unproven", "merit"),
     ("Hollow add_test: the change adds no passing test (1494 -> 1494 passed)", "hollow", "merit"),
@@ -560,6 +562,38 @@ def test_a_review_that_failed_to_run_is_not_revised(cycle, repo, monkeypatch):
          [(False, "Reviewer returned no output (not a rejection).", None)])
     result = _run(repo)
     assert result.status == "failed" and len(gens) == 1
+
+
+def _review_client(replies, seen):
+    it = iter(replies)
+
+    def create(**kw):
+        seen.append(kw)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=next(it)),
+                                                        finish_reason="stop")],
+                               usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1))
+
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+
+
+def test_a_prose_verdict_is_asked_for_again_as_json():
+    """Lesson 12: the first supervised cycle to reach review died on "approved: true"."""
+    from ouroboros import llm as _llm
+    seen = []
+    ok, feedback, _ = _llm.review_code_changes(
+        _review_client(["approved: true", '{"approved": true, "feedback": "fine", "concerns": []}'], seen),
+        {"description": "d"}, [{"file_path": "a.py", "new_content": "x", "description": "d"}], model="m:free")
+    assert ok is True and feedback == "fine" and len(seen) == 2
+
+
+def test_a_second_prose_verdict_still_fails_closed():
+    from ouroboros import llm as _llm
+    seen = []
+    ok, feedback, _ = _llm.review_code_changes(
+        _review_client(["approved: true", "approved: true"], seen),
+        {"description": "d"}, [{"file_path": "a.py", "new_content": "x", "description": "d"}], model="m:free")
+    assert ok is False and "not a rejection" in feedback
+    assert not lessons.worth_a_followup("Reviewer rejection: " + feedback)
 
 
 def test_generate_code_asks_again_when_the_reply_has_no_blocks():
