@@ -1,0 +1,433 @@
+"""What the improvement cycle has learned about its own work.
+
+Lessons written down after reading 100 cycles of production history
+(2026-12-08..10: 24 successes, 55 failures, 18 reverts):
+
+1. Prove a bug before fixing it. `content_overlap` was "fixed" five times for a
+   ZeroDivisionError that an early return already prevented (#490..#501). A
+   fix_bug change must carry a test that fails without the fix.
+2. Know when something is done. Rewording a task got it past the 0.8
+   description-overlap dedup, so the same function was targeted again and
+   again. Work is keyed on (file, symbol) and cools down for a week.
+3. Count only real gains. #499, "Create tests/test_holographic.py with correct
+   unit tests ...", merged as one line: `import logging`. 15 of 24 "successes"
+   left the test count where it was. An add_test change that adds no passing
+   test, or a change that changes nothing, is not a success.
+4. Tell a broken pipeline from a bad idea. EditMismatch, truncated replies and
+   a commit with nothing in it are failures of the machinery, not of the task.
+5. Close your own loop: follow-up issues are closed when the work lands, and
+   no longer filed for failures that track nothing.
+6. Aim at numbers that matter (cycle success rate, mechanical failure share,
+   Moltbook reception) instead of only adding tests.
+
+(7, the silence watchdog, lives in .github/workflows/watchdog.yml: an agent
+that has stopped cannot report that it has stopped.)
+
+This module is in `forbidden_modification_paths`: these gates decide what
+counts as a success, so the agent must not be the one to edit them.
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+import subprocess
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+log = logging.getLogger(__name__)
+
+COOLDOWN_SECONDS = 7 * 86400
+MAX_FAILURES_PER_TARGET = 3
+REPRO_TIMEOUT_SECONDS = 120
+
+SUCCESS_OUTCOMES = ("success", "merged")
+FAILURE_OUTCOMES = ("failed", "reverted", "closed")
+
+# ---------------------------------------------------------------------------
+# Lesson 4: failure taxonomy
+# ---------------------------------------------------------------------------
+
+# (label, kind, pattern). First match wins. "mechanical" means the pipeline
+# broke, not the idea; "merit" means the change itself was wrong or worthless.
+_FAILURE_RULES: Tuple[Tuple[str, str, "re.Pattern[str]"], ...] = tuple(
+    (label, kind, re.compile(pattern, re.IGNORECASE))
+    for label, kind, pattern in (
+        ("no-op", "merit", r"^No-op\b"),
+        ("unproven", "merit", r"^Unproven\b"),
+        ("hollow", "merit", r"^Hollow\b"),
+        ("edit-mismatch", "mechanical", r"EditMismatch|SEARCH block"),
+        ("empty-reply", "mechanical", r"EmptyChanges|model returned nothing|no code generated|no plan generated"),
+        ("truncated", "mechanical", r"TruncatedResponse|max_tokens|finish_reason=length"),
+        ("llm-error", "mechanical", r"Planning call failed|Generation failed|rate.?limit|\b429\b|timed? ?out|APIError|LLM error"),
+        ("pr-creation", "mechanical", r"PR creation failed"),
+        ("too-big", "mechanical", r"Too many lines changed|Too many files|targets \d+ files, cap"),
+        ("out-of-scope", "merit", r"Out of scope|forbidden"),
+        ("reviewer", "merit", r"Reviewer rejection|reviewer rejected"),
+        ("regression", "merit", r"Test regression|New test errors|Coverage regression|Cannot validate"),
+    )
+)
+
+
+def classify_failure(details: Optional[str]) -> Tuple[str, str]:
+    """(label, kind) for a failure's details; kind is mechanical|merit|unknown."""
+    text = (details or "").strip()
+    for label, kind, pattern in _FAILURE_RULES:
+        if pattern.search(text):
+            return label, kind
+    return "other", "unknown"
+
+
+_MECHANICAL_ADVICE = {
+    "edit-mismatch": "the edit did not apply; retry only as a smaller edit to fewer, shorter regions",
+    "empty-reply": "the model returned no edit; retry only with a narrower, more concrete description",
+    "truncated": "the reply hit the token cap; retry only as a much smaller change",
+    "llm-error": "the backend failed; the idea itself was never tested",
+    "pr-creation": "the commit or PR step failed; usually the change was empty",
+    "too-big": "split it: propose only the first self-contained step",
+}
+
+
+def failure_hint(details: Optional[str]) -> str:
+    """One line telling the identify step how to read a past failure."""
+    label, kind = classify_failure(details)
+    if kind == "mechanical":
+        return f"mechanical failure ({label}): {_MECHANICAL_ADVICE.get(label, 'the pipeline broke, not the idea')}"
+    if kind == "merit":
+        return f"failed on merit ({label}): do not retry the same approach"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# Lesson 2: what a task targets, and when that target is cooling down
+# ---------------------------------------------------------------------------
+
+_PATH_RE = re.compile(r"\b((?:src|tests)/[\w./-]+?\.py)\b")
+_IDENT_PATTERNS = (
+    re.compile(r"`([A-Za-z_][\w.]*)(?:\(\))?`"),
+    re.compile(r"\b([A-Za-z_]\w*)\("),
+    re.compile(r"\b(?:function|method|class)\s+`?([A-Za-z_]\w*)"),
+    re.compile(r"\b([A-Za-z_]\w*)`?\s+(?:function|method)\b"),
+)
+
+Target = Tuple[str, Optional[str]]
+
+
+def _paths_in(text: str) -> Set[str]:
+    return set(_PATH_RE.findall(text or ""))
+
+
+def _identifiers_in(text: str) -> Set[str]:
+    found: Set[str] = set()
+    for pattern in _IDENT_PATTERNS:
+        for raw in pattern.findall(text or ""):
+            name = raw.rsplit(".", 1)[-1]
+            if len(name) >= 3 and name != "py":
+                found.add(name)
+    return found
+
+
+def _defines(source: str, name: str) -> bool:
+    pattern = rf"^\s*(?:async\s+)?(?:def|class)\s+{re.escape(name)}\b"
+    return re.search(pattern, source, re.MULTILINE) is not None
+
+
+def task_targets(description: str, target_files: Iterable[str], repo_root: Path) -> Set[Target]:
+    """The (file, symbol) pairs a task is about.
+
+    A symbol counts only if it is defined in one of the task's files, so prose
+    words never become targets. A test-file task naming no symbol is keyed on
+    the file alone: "add tests to tests/test_holographic.py" reworded eight
+    ways is still one target.
+    """
+    files = set(target_files or []) | _paths_in(description)
+    names = _identifiers_in(description)
+    targets: Set[Target] = set()
+    for f in sorted(files):
+        path = repo_root / f
+        try:
+            source = path.read_text(encoding="utf-8") if path.is_file() else ""
+        except OSError:
+            source = ""
+        hits = {n for n in names if source and _defines(source, n)}
+        if hits:
+            targets.update((f, n) for n in hits)
+        elif f.startswith("tests/"):
+            targets.add((f, None))
+    return targets
+
+
+def _mentions(text: str, target: Target) -> bool:
+    file, symbol = target
+    text = text or ""
+    if file not in text:
+        return False
+    if symbol is None:
+        return True
+    return re.search(rf"\b{re.escape(symbol)}\b", text) is not None
+
+
+def _label(target: Target) -> str:
+    return f"{target[0]}::{target[1]}" if target[1] else target[0]
+
+
+def _recent(history: Sequence[Any], now: float) -> List[Any]:
+    return [r for r in history if (getattr(r, "timestamp", 0) or 0) > now - COOLDOWN_SECONDS]
+
+
+def target_cooldown(
+    targets: Set[Target], history: Sequence[Any], now: Optional[float] = None,
+) -> Optional[str]:
+    """Why these targets must be left alone this week, or None.
+
+    Changed successfully in the last 7 days: done. Failed
+    MAX_FAILURES_PER_TARGET times: stop for a week. Mechanical failures count
+    too; three edit mismatches on one function say the task is the wrong
+    size, which is still a reason to move on.
+    """
+    if not targets:
+        return None
+    now = time.time() if now is None else now
+    recent = _recent(history, now)
+    for target in sorted(targets, key=_label):
+        hits = [r for r in recent if _mentions(getattr(r, "description", ""), target)]
+        if any(r.outcome in SUCCESS_OUTCOMES for r in hits):
+            return f"{_label(target)} was already changed successfully in the last 7 days"
+        failed = [r for r in hits if r.outcome in FAILURE_OUTCOMES]
+        if len(failed) >= MAX_FAILURES_PER_TARGET:
+            return f"{_label(target)} failed {len(failed)} times in the last 7 days"
+    return None
+
+
+def cooling_targets_context(
+    history: Sequence[Any], repo_root: Path, now: Optional[float] = None, limit: int = 15,
+) -> str:
+    """The targets on cooldown, for the identify prompt, so no cycle is spent on them."""
+    now = time.time() if now is None else now
+    recent = _recent(history, now)
+    reasons: Dict[Target, str] = {}
+    for r in reversed(recent):
+        for target in task_targets(getattr(r, "description", ""), (), repo_root):
+            if target in reasons:
+                continue
+            reason = target_cooldown({target}, recent, now)
+            if reason:
+                reasons[target] = reason
+    if not reasons:
+        return ""
+    lines = ["### Cooling down (do NOT target these; a task on them is skipped unattempted)"]
+    lines.extend(f"- {reason}" for reason in list(reasons.values())[:limit])
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Lesson 3: real gains only
+# ---------------------------------------------------------------------------
+
+def drop_noop_changes(changes: List[Any], repo_root: Path) -> List[Any]:
+    """The changes that would actually change a file on disk."""
+    real = []
+    for change in changes:
+        path = repo_root / change.file_path
+        try:
+            current = path.read_text(encoding="utf-8") if path.is_file() else None
+        except OSError:
+            current = None
+        if current is None or current != change.new_content:
+            real.append(change)
+    return real
+
+
+def _count(outcome: Any, attr: str) -> int:
+    return int(getattr(outcome, attr, 0) or 0) if outcome is not None else 0
+
+
+def hollow_reason(task_type: str, before: Any, after: Any) -> Optional[str]:
+    """Why a validated change gained nothing, or None if it gained something.
+
+    Only for the types whose gain is countable. refactor and improve_docs
+    legitimately keep the test count; fix_bug is judged by reproduction.
+    """
+    b_pass, a_pass = _count(before, "passed"), _count(after, "passed")
+    if task_type in ("add_test", "add_feature") and a_pass <= b_pass:
+        what = "adds no passing test" if task_type == "add_test" else "ships without a test that exercises it"
+        return f"Hollow {task_type}: the change {what} ({b_pass} -> {a_pass} passed)"
+    if task_type == "fix_test":
+        b_bad = _count(before, "failed") + _count(before, "errors")
+        a_bad = _count(after, "failed") + _count(after, "errors")
+        if b_bad == 0:
+            return "Hollow fix_test: no test was failing"
+        if a_bad >= b_bad:
+            return f"Hollow fix_test: failing tests {b_bad} -> {a_bad}"
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Lesson 1: prove the bug
+# ---------------------------------------------------------------------------
+
+def _is_test_path(path: str) -> bool:
+    return path.startswith("tests/") or Path(path).name.startswith("test_")
+
+
+def _run_test_files(repo_root: Path, test_paths: List[str]) -> Tuple[int, int, int, str]:
+    """(returncode, failed, errors, output) of pytest on just these files."""
+    from .test_runner import _parse_pytest_output
+
+    cmd = [sys.executable, "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", *test_paths]
+    try:
+        proc = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True,
+                              timeout=REPRO_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        return -1, 0, 0, "timed out"
+    output = proc.stdout + "\n" + proc.stderr
+    parsed = _parse_pytest_output(output)
+    return proc.returncode, int(parsed.get("failed", 0)), int(parsed.get("errors", 0)), output
+
+
+RunTestFiles = Callable[[Path, List[str]], Tuple[int, int, int, str]]
+
+
+def reproduction_failure(
+    changes: List[Any], repo_root: Path, run: Optional[RunTestFiles] = None,
+) -> Optional[str]:
+    """Why a fix_bug change does not prove its bug, or None if it does.
+
+    Expects the changes to be applied. Puts the pre-change source back with the
+    new tests kept, runs only those tests, and requires at least one to fail;
+    then restores the change whatever happened. The full suite has already
+    shown the tests pass with the fix.
+
+    Only a failing test counts, not a collection error. A test that imports a
+    function the change adds errors on the old code without showing any bug,
+    so "add a helper and test it" cannot pass as a fix.
+    """
+    run = run or _run_test_files
+    tests = [c for c in changes if _is_test_path(c.file_path)]
+    source = [c for c in changes if not _is_test_path(c.file_path)]
+    if not tests:
+        return ("Unproven fix: a fix_bug change must add or change a test that fails "
+                "without the fix; it changed no test")
+    if not source:
+        return "Unproven fix: the change touched only tests, so it fixed nothing (that is add_test)"
+
+    saved: List[Tuple[Path, str]] = []
+    try:
+        for change in source:
+            path = repo_root / change.file_path
+            saved.append((path, change.new_content))
+            if getattr(change, "existed_before", True) is False:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_text(change.original_content, encoding="utf-8")
+        code, failed, errors, output = run(repo_root, [c.file_path for c in tests])
+    finally:
+        for path, new_content in saved:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(new_content, encoding="utf-8")
+
+    if failed > 0 and code == 1:
+        return None
+    last = (output.strip().splitlines() or [""])[-1][:120]
+    if errors > 0:
+        return ("Unproven fix: the new tests cannot even load without the fix (they use "
+                f"something the change adds), so no existing bug was shown ({last})")
+    return ("Unproven fix: the new tests already pass without the fix, so the bug was "
+            f"never shown to exist ({last})")
+
+
+# ---------------------------------------------------------------------------
+# Lesson 6: a scoreboard
+# ---------------------------------------------------------------------------
+
+def scoreboard_context(history: Sequence[Any], state: Optional[Dict[str, Any]] = None,
+                       now: Optional[float] = None) -> str:
+    """The numbers the cycle should be moving, for the identify prompt."""
+    now = time.time() if now is None else now
+    week = _recent(history, now)
+    lines = ["### Scoreboard (last 7 days) -- pick work that moves these numbers"]
+    if week:
+        wins = sum(1 for r in week if r.outcome in SUCCESS_OUTCOMES)
+        fails = [r for r in week if r.outcome in FAILURE_OUTCOMES]
+        lines.append(f"- cycles that shipped: {wins}/{len(week)} ({int(100 * wins / len(week))}%)")
+        if fails:
+            kinds = Counter(classify_failure(r.feedback)[1] for r in fails)
+            labels = Counter(classify_failure(r.feedback)[0] for r in fails)
+            mech = kinds.get("mechanical", 0)
+            lines.append(f"- failures that were the pipeline's fault, not the idea's: {mech}/{len(fails)}")
+            lines.append("- top failure reasons: " + ", ".join(f"{k} {v}" for k, v in labels.most_common(5)))
+            if mech * 3 >= len(fails):
+                lines.append(
+                    "- Your own pipeline is a bottleneck. A fix to how edits are generated or "
+                    "applied (llm.py, backends.py) is worth more than another edge-case test."
+                )
+    state = state or {}
+    scored = [p for p in (state.get("my_posts") or []) if isinstance(p, dict) and "up" in p]
+    if scored:
+        recent = scored[-10:]
+        avg = sum(int(p.get("up") or 0) for p in recent) / len(recent)
+        best = max(recent, key=lambda p: int(p.get("up") or 0))
+        lines.append(f"- Moltbook: last {len(recent)} posts average {avg:.1f} upvotes; best "
+                     f"{best.get('up')} ({str(best.get('title', ''))[:60]!r})")
+    if state.get("verification_failures"):
+        lines.append(f"- Moltbook verification challenges failed in a row: "
+                     f"{state['verification_failures']} (ten suspends the account)")
+    return "\n".join(lines) if len(lines) > 1 else ""
+
+
+# ---------------------------------------------------------------------------
+# Lesson 5: follow-up issues
+# ---------------------------------------------------------------------------
+
+_AUTO_ISSUE_MARK = "<!-- ouroboros:auto-issue:"
+_NOT_WORTH_TRACKING = {"no-op", "unproven", "hollow", "out-of-scope"}
+
+
+def worth_a_followup(details: Optional[str]) -> bool:
+    """File a follow-up issue only for a failure that tracks a real, open problem.
+
+    A mechanical failure says nothing about the problem; an unproven or hollow
+    change says the problem may not exist. 40 follow-ups were open, read by
+    nothing, when this was written.
+    """
+    label, kind = classify_failure(details)
+    return kind != "mechanical" and label not in _NOT_WORTH_TRACKING
+
+
+def followups_to_close(
+    issues: Sequence[Dict[str, str]], description: str, target_files: Iterable[str], repo_root: Path,
+) -> List[Tuple[str, str]]:
+    """(url, target) for open auto follow-ups that a successful task has settled.
+
+    Matched on (file, symbol), never on wording, and only for auto issues.
+    """
+    done = task_targets(description, target_files, repo_root)
+    if not done:
+        return []
+    out: List[Tuple[str, str]] = []
+    for issue in issues:
+        body = issue.get("body") or ""
+        url = issue.get("url") or ""
+        if _AUTO_ISSUE_MARK not in body or not url:
+            continue
+        text = f"{issue.get('title') or ''}\n{body}"
+        for target in sorted(done, key=_label):
+            if _mentions(text, target):
+                out.append((url, _label(target)))
+                break
+    return out
+
+
+def open_followups_context(issues: Optional[Sequence[Dict[str, str]]], limit: int = 5) -> str:
+    """The oldest open follow-ups, offered as candidate work so they get done."""
+    auto = [i for i in (issues or []) if _AUTO_ISSUE_MARK in (i.get("body") or "")]
+    if not auto:
+        return ""
+    lines = ["### Open follow-up issues (prefer one of these if it still applies; it closes when done)"]
+    for issue in auto[-limit:]:
+        title = (issue.get("title") or "").replace("[ouroboros] follow-up: ", "")
+        lines.append(f"- {title[:140]}")
+    return "\n".join(lines)

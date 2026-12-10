@@ -8,12 +8,13 @@ import os
 import re
 import time
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 
-from . import backends, git_ops, llm
+from . import backends, git_ops, lessons, llm
 from .codebase import get_repo_root
 from .config import SafetyConfig, reviewer_safety_kwargs
-from .evaluation import check_pr_outcomes
+from .evaluation import TERMINAL_OUTCOMES, check_pr_outcomes, load_history
 from .improvement import ImprovementResult, ImprovementTask, run_improvement_cycle
 from .moltbook import load_runner_config, _send_telegram_message
 from .storage import save_json_file
@@ -242,6 +243,9 @@ def _maybe_create_followup_issue(repo_root: Any, cfg: Any, result: ImprovementRe
         return None
     if not result.task:
         return None
+    if not lessons.worth_a_followup(result.details):
+        # A broken pipeline, an empty edit or an unproven bug tracks nothing.
+        return None
 
     marker = _task_issue_marker(result.task)
     existing_url = _find_open_followup(repo_root, marker, result.task.target_files)
@@ -255,6 +259,34 @@ def _maybe_create_followup_issue(repo_root: Any, cfg: Any, result: ImprovementRe
     except Exception:
         log.exception("Failed to create follow-up issue for blocked improvement")
         return None
+
+
+def _close_settled_followups(repo_root: Any, merged: List[Any]) -> List[str]:
+    """Close open follow-ups whose (file, symbol) a just-merged PR changed.
+
+    Lesson 5. Runs on merge, not on PR creation: auto-merge waits for CI, and
+    a PR can still be closed unmerged. Matching is on (file, symbol), never on
+    wording, so a follow-up about another function in the same file stays open.
+    """
+    if not merged:
+        return []
+    issues = git_ops.list_open_issues(repo_root)
+    if not isinstance(issues, list):
+        return []
+    closed: List[str] = []
+    for record in merged:
+        try:
+            settled = lessons.followups_to_close(issues, record.description, (), Path(repo_root))
+        except Exception:
+            log.debug("Could not match follow-ups to close", exc_info=True)
+            continue
+        for url, target in settled:
+            if url in closed:
+                continue
+            comment = f"Settled by {record.pr_url}, which changed {target}. Closed automatically."
+            if git_ops.close_issue(repo_root, url, comment):
+                closed.append(url)
+    return closed
 
 
 def run_scheduled_self_improvement(
@@ -302,7 +334,22 @@ def run_scheduled_self_improvement(
         save_scheduler_state(state)
         return ScheduledImprovementRun("skipped_dirty_repo", state["last_error"])
 
-    check_pr_outcomes(repo_root, enable_auto_merge=getattr(cfg, "enable_auto_merge", False))
+    try:
+        pending_prs = {
+            (r.task_id, r.timestamp) for r in load_history(Path(repo_root))
+            if r.pr_url and r.outcome not in TERMINAL_OUTCOMES
+        }
+    except Exception:
+        log.debug("Could not snapshot pending PRs", exc_info=True)
+        pending_prs = set()
+    history = check_pr_outcomes(repo_root, enable_auto_merge=getattr(cfg, "enable_auto_merge", False))
+    try:
+        _close_settled_followups(repo_root, [
+            r for r in (history if isinstance(history, list) else [])
+            if (r.task_id, r.timestamp) in pending_prs and r.outcome == "merged"
+        ])
+    except Exception:
+        log.warning("Closing settled follow-ups failed", exc_info=True)
     open_prs = git_ops.has_open_improvement_prs(repo_root)
     if open_prs is not False:
         # None means the lookup failed; defer rather than risk a second PR for
@@ -332,6 +379,10 @@ def run_scheduled_self_improvement(
         client = llm.make_runner_client(cfg)
     combined_state = _load_feed_context_state()
     combined_state["self_improvement_scheduler"] = dict(state)
+    # Offered to identify as candidate work (lesson 5), and reused below to
+    # close the ones a successful cycle settles.
+    open_issues = git_ops.list_open_issues(repo_root)
+    combined_state["open_issues"] = open_issues if isinstance(open_issues, list) else None
 
     safety = SafetyConfig(
         enable_auto_merge=getattr(cfg, "enable_auto_merge", False),

@@ -101,6 +101,9 @@ class SafetyConfig:
         # The cycle's own instructions. The bench's outer loop scores edits to
         # this file; the cycle must not change what it is scored on.
         "program.md",
+        # The gates that decide whether a change counts as a gain (repro test,
+        # hollow-change check, target cooldown). The agent is scored by them.
+        "lessons.py",
     )
 
     # GitHub logins whose issues may drive an autonomous fix. This repository is

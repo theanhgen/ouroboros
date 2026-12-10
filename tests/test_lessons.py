@@ -1,0 +1,463 @@
+"""The lessons the cycle was taught on 2026-12-10, pinned against the cases that
+taught them. Descriptions below are the agent's own, from PRs #490..#503 and
+config/learnings.md.
+"""
+
+import time
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+
+from ouroboros import improvement, lessons
+from ouroboros.config import SafetyConfig
+from ouroboros.evaluation import EvaluationRecord
+from ouroboros.improvement import CodeChange, ImprovementResult
+from ouroboros.test_runner import RunnerOutcome
+
+NOW = 1_800_000_000.0
+BT = chr(96)
+
+
+def _q(name):
+    return f"{BT}{name}{BT}"
+
+
+def _rec(description, outcome, age_days=0.1, feedback="", task_type="fix_bug"):
+    return EvaluationRecord(task_id=f"t{abs(hash(description + outcome + str(age_days))) % 10**8}",
+                            task_type=task_type, description=description, outcome=outcome,
+                            feedback=feedback, timestamp=NOW - age_days * 86400)
+
+
+@pytest.fixture
+def repo(tmp_path):
+    src = tmp_path / "src" / "ouroboros"
+    src.mkdir(parents=True)
+    (src / "backlog.py").write_text(
+        "def content_overlap(a, b):\n    return 0.0\n\n\ndef item_coverage(a, b):\n    return 0.0\n",
+        encoding="utf-8")
+    (src / "holographic.py").write_text(
+        "def encode_text(t):\n    return t\n\n\ndef snr_estimate(d, n):\n    return 1.0\n",
+        encoding="utf-8")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_holographic.py").write_text("def test_x():\n    pass\n", encoding="utf-8")
+    return tmp_path
+
+
+# ------------------------------------------------------------ lesson 4: taxonomy
+
+@pytest.mark.parametrize("details,label,kind", [
+    ("generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block not found", "edit-mismatch", "mechanical"),
+    ("Generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=length)", "truncated", "mechanical"),
+    ("Generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks", "empty-reply", "mechanical"),
+    ("PR creation failed", "pr-creation", "mechanical"),
+    ("PR creation failed: nothing to commit, working tree clean", "pr-creation", "mechanical"),
+    ("Too many lines changed: 413 > 200", "too-big", "mechanical"),
+    ("Planning call failed: 429 Too Many Requests", "llm-error", "mechanical"),
+    ("Reviewer rejection: the change breaks X", "reviewer", "merit"),
+    ("Test regression detected: 0 failures before, 6 after", "regression", "merit"),
+    ("Unproven fix: the new tests already pass without the fix", "unproven", "merit"),
+    ("Hollow add_test: the change adds no passing test (1494 -> 1494 passed)", "hollow", "merit"),
+    ("No-op: the generated edit leaves every file exactly as it was", "no-op", "merit"),
+    ("something nobody has seen", "other", "unknown"),
+    ("", "other", "unknown"),
+    (None, "other", "unknown"),
+])
+def test_failures_are_classified(details, label, kind):
+    assert lessons.classify_failure(details) == (label, kind)
+
+
+def test_hints_say_retry_smaller_for_mechanical_and_stop_for_merit():
+    assert "smaller" in lessons.failure_hint("generation failed: EditMismatch: x")
+    assert "do not retry" in lessons.failure_hint("Test regression detected: 0 failures before, 1 after")
+    assert lessons.failure_hint("mystery") == ""
+
+
+def test_failed_attempts_context_carries_the_hint():
+    ctx = improvement._build_failed_attempts_context([
+        _rec("Refactor knowledge_base.py", "failed", feedback="generation failed: EditMismatch: x"),
+    ])
+    assert "mechanical failure (edit-mismatch)" in ctx
+
+
+# --------------------------------------------------------- lesson 2: done is done
+
+def test_targets_are_file_and_defined_symbol(repo):
+    d = f"Fix {_q('content_overlap')} in {_q('src/ouroboros/backlog.py')} to handle the case where both inputs are empty"
+    assert lessons.task_targets(d, ["src/ouroboros/backlog.py"], repo) == {
+        ("src/ouroboros/backlog.py", "content_overlap")}
+
+
+def test_prose_words_never_become_targets(repo):
+    d = "Improve handling of the case in src/ouroboros/backlog.py"
+    assert lessons.task_targets(d, [], repo) == set()
+
+
+def test_a_test_file_task_is_keyed_on_the_file(repo):
+    d = "Create tests/test_holographic.py with focused unit tests covering encode_atom, bind, unbind"
+    assert lessons.task_targets(d, ["tests/test_holographic.py"], repo) == {
+        ("tests/test_holographic.py", None)}
+
+
+def test_a_reworded_task_on_a_done_target_is_cooling(repo):
+    """#490..#501: content_overlap "fixed" five times, each time reworded."""
+    history = [_rec(f"Fix {_q('content_overlap')} in {_q('src/ouroboros/backlog.py')} to handle the case "
+                    "where both input strings are empty/whitespace-only after normalization", "merged", 0.5)]
+    reworded = (f"Fix {_q('content_overlap')} in {_q('src/ouroboros/backlog.py')} to also handle the case where "
+                "one string is empty/whitespace-only after normalization but the other is not")
+    targets = lessons.task_targets(reworded, ["src/ouroboros/backlog.py"], repo)
+    reason = lessons.target_cooldown(targets, history, NOW)
+    assert reason and "content_overlap" in reason and "already changed" in reason
+
+
+def test_another_function_in_the_same_file_is_not_cooling(repo):
+    history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    other = f"Fix {_q('item_coverage')} in src/ouroboros/backlog.py to guard empty source"
+    assert lessons.target_cooldown(lessons.task_targets(other, [], repo), history, NOW) is None
+
+
+def test_three_failures_cool_a_target_and_two_do_not(repo):
+    """encode_text: five reverts in a row on 2026-12-10."""
+    d = f"Fix {_q('encode_text')} in {_q('src/ouroboros/holographic.py')} to return the empty marker"
+    targets = lessons.task_targets(d, [], repo)
+    two = [_rec(d + f" v{i}", "reverted") for i in range(2)]
+    assert lessons.target_cooldown(targets, two, NOW) is None
+    three = two + [_rec(d + " v3", "failed")]
+    assert "failed 3 times" in lessons.target_cooldown(targets, three, NOW)
+
+
+def test_cooldown_expires_after_a_week(repo):
+    d = f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py"
+    history = [_rec(d, "merged", age_days=8)]
+    assert lessons.target_cooldown(lessons.task_targets(d, [], repo), history, NOW) is None
+
+
+def test_cooling_context_lists_the_targets(repo):
+    history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    ctx = lessons.cooling_targets_context(history, repo, NOW)
+    assert "Cooling down" in ctx and "src/ouroboros/backlog.py::content_overlap" in ctx
+    assert lessons.cooling_targets_context([], repo, NOW) == ""
+
+
+# ------------------------------------------------------ lesson 3: real gains only
+
+def test_noop_changes_are_dropped(repo):
+    same = (repo / "src/ouroboros/backlog.py").read_text(encoding="utf-8")
+    noop = CodeChange("src/ouroboros/backlog.py", same, same, "d")
+    real = CodeChange("src/ouroboros/holographic.py", "", "x = 1\n", "d")
+    new = CodeChange("tests/test_new.py", "", "def test_a(): pass\n", "d")
+    assert lessons.drop_noop_changes([noop, real, new], repo) == [real, new]
+    assert lessons.drop_noop_changes([noop], repo) == []
+
+
+def _outcome(passed, failed=0, errors=0):
+    return RunnerOutcome(passed=passed, failed=failed, errors=errors, returncode=0 if not failed else 1)
+
+
+def test_add_test_that_adds_no_test_is_hollow():
+    """#499: "Create tests/test_holographic.py ..." merged as one import line."""
+    reason = lessons.hollow_reason("add_test", _outcome(1511), _outcome(1511))
+    assert reason.startswith("Hollow add_test") and "1511 -> 1511" in reason
+    assert lessons.hollow_reason("add_test", _outcome(1511), _outcome(1523)) is None
+
+
+def test_add_feature_needs_a_test():
+    assert lessons.hollow_reason("add_feature", _outcome(10), _outcome(10))
+    assert lessons.hollow_reason("add_feature", _outcome(10), _outcome(11)) is None
+
+
+def test_fix_test_must_reduce_failures():
+    assert "no test was failing" in lessons.hollow_reason("fix_test", _outcome(10), _outcome(10))
+    assert lessons.hollow_reason("fix_test", _outcome(8, failed=2), _outcome(8, failed=2))
+    assert lessons.hollow_reason("fix_test", _outcome(8, failed=2), _outcome(10)) is None
+
+
+@pytest.mark.parametrize("task_type", ["refactor", "improve_docs", "fix_bug"])
+def test_types_without_a_countable_gain_are_not_judged_by_count(task_type):
+    assert lessons.hollow_reason(task_type, _outcome(10), _outcome(10)) is None
+
+
+# ---------------------------------------------------------- lesson 1: prove the bug
+
+BUGGY = "def div(a, b):\n    return a / b\n"
+FIXED = "def div(a, b):\n    if b == 0:\n        return 0.0\n    return a / b\n"
+PROVING_TEST = (
+    "import sys, pathlib\n"
+    "sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'src' / 'ouroboros'))\n"
+    "from calc import div\n\n"
+    "def test_div_by_zero():\n    assert div(1, 0) == 0.0\n"
+)
+NON_PROVING_TEST = (
+    "import sys, pathlib\n"
+    "sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'src' / 'ouroboros'))\n"
+    "from calc import div\n\n"
+    "def test_div():\n    assert div(4, 2) == 2\n"
+)
+
+
+def _applied(repo, test_body, source_new=FIXED, source_old=BUGGY):
+    src = repo / "src/ouroboros/calc.py"
+    src.write_text(source_new, encoding="utf-8")
+    test = repo / "tests/test_calc.py"
+    test.write_text(test_body, encoding="utf-8")
+    s = CodeChange("src/ouroboros/calc.py", source_old, source_new, "fix")
+    s.existed_before = True
+    t = CodeChange("tests/test_calc.py", "", test_body, "test")
+    t.existed_before = False
+    return [s, t]
+
+
+def test_a_fix_whose_test_fails_without_it_is_proven(repo):
+    changes = _applied(repo, PROVING_TEST)
+    assert lessons.reproduction_failure(changes, repo) is None
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == FIXED, "fix must be restored"
+
+
+def test_a_fix_whose_test_already_passes_is_unproven(repo):
+    """#497: a ZeroDivisionError fix for a function that already guarded it."""
+    changes = _applied(repo, NON_PROVING_TEST)
+    reason = lessons.reproduction_failure(changes, repo)
+    assert reason.startswith("Unproven fix: the new tests already pass")
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == FIXED
+
+
+def test_a_fix_without_a_test_is_unproven(repo):
+    change = CodeChange("src/ouroboros/backlog.py", "a", "b", "fix")
+    assert "changed no test" in lessons.reproduction_failure([change], repo)
+
+
+def test_a_fix_that_only_touches_tests_is_unproven(repo):
+    change = CodeChange("tests/test_x.py", "", "def test_a(): pass\n", "t")
+    assert "touched only tests" in lessons.reproduction_failure([change], repo)
+
+
+def test_a_new_source_file_is_removed_for_the_check_and_put_back(repo):
+    changes = _applied(repo, PROVING_TEST, source_old="")
+    changes[0].existed_before = False
+    seen = {}
+
+    def run(root, paths):
+        seen["exists_during"] = (root / "src/ouroboros/calc.py").exists()
+        return 2, 0, 1, "1 error"
+
+    reason = lessons.reproduction_failure(changes, repo, run=run)
+    assert seen["exists_during"] is False
+    assert "cannot even load" in reason, "a collection error is not a reproduced bug"
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == FIXED
+
+
+def test_a_test_of_a_new_helper_is_not_a_reproduction(repo):
+    """Errors on the old code because calc.safe_div does not exist there."""
+    test = PROVING_TEST.replace("from calc import div", "from calc import safe_div as div")
+    changes = _applied(repo, test, source_new=FIXED + "\n\ndef safe_div(a, b):\n    return div(a, b)\n")
+    reason = lessons.reproduction_failure(changes, repo)
+    assert reason and "cannot even load" in reason
+
+
+def test_the_fix_is_restored_even_if_the_check_crashes(repo):
+    changes = _applied(repo, PROVING_TEST)
+
+    def run(root, paths):
+        raise RuntimeError("pytest exploded")
+
+    with pytest.raises(RuntimeError):
+        lessons.reproduction_failure(changes, repo, run=run)
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == FIXED
+
+
+# --------------------------------------------------------- lesson 6: scoreboard
+
+def test_scoreboard_reports_rates_and_flags_a_broken_pipeline():
+    history = [
+        _rec("a", "merged"),
+        _rec("b", "failed", feedback="generation failed: EditMismatch: x"),
+        _rec("c", "failed", feedback="Generation failed: TruncatedResponse: hit max_tokens"),
+        _rec("d", "reverted", feedback="Test regression detected: 0 failures before, 1 after"),
+        _rec("old", "merged", age_days=30),
+    ]
+    state = {"my_posts": [{"title": "A", "up": 4}, {"title": "B", "up": 10}], "verification_failures": 2}
+    ctx = lessons.scoreboard_context(history, state, NOW)
+    assert "cycles that shipped: 1/4 (25%)" in ctx
+    assert "pipeline's fault, not the idea's: 2/3" in ctx
+    assert "Your own pipeline is a bottleneck" in ctx
+    assert "average 7.0 upvotes" in ctx and "best 10" in ctx
+    assert "failed in a row: 2" in ctx
+
+
+def test_scoreboard_is_empty_with_nothing_to_report():
+    assert lessons.scoreboard_context([], {}, NOW) == ""
+
+
+# ------------------------------------------------------ lesson 5: follow-ups
+
+MARK = "<!-- ouroboros:auto-issue:abc -->"
+
+
+def test_only_real_problems_get_a_followup():
+    assert lessons.worth_a_followup("Test regression detected: 0 failures before, 1 after")
+    assert lessons.worth_a_followup("Reviewer rejection: breaks X")
+    for details in ("generation failed: EditMismatch: x", "PR creation failed",
+                    "Unproven fix: ...", "Hollow add_test: ...", "No-op: ...", "Out of scope: x"):
+        assert not lessons.worth_a_followup(details), details
+
+
+def test_a_merged_fix_closes_followups_on_the_same_symbol_only(repo):
+    issues = [
+        {"url": "u1", "title": f"[ouroboros] follow-up: fix_bug - Fix {_q('content_overlap')} in src/ouroboros/backlog.py",
+         "body": "### Candidate files\n- " + _q("src/ouroboros/backlog.py") + "\n" + MARK},
+        {"url": "u2", "title": "[ouroboros] follow-up: add_test - tests for item_coverage in src/ouroboros/backlog.py",
+         "body": "item_coverage\n" + MARK},
+        {"url": "u3", "title": f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py",
+         "body": "written by a human, no marker"},
+    ]
+    merged = f"Fix {_q('content_overlap')} in {_q('src/ouroboros/backlog.py')} to handle empty inputs"
+    assert lessons.followups_to_close(issues, merged, (), repo) == [
+        ("u1", "src/ouroboros/backlog.py::content_overlap")]
+
+
+def test_open_followups_are_offered_as_work():
+    issues = [{"title": "[ouroboros] follow-up: add_test - Add tests for X", "body": MARK, "url": "u"},
+              {"title": "human issue", "body": "", "url": "h"}]
+    ctx = lessons.open_followups_context(issues)
+    assert "add_test - Add tests for X" in ctx and "human issue" not in ctx
+    assert lessons.open_followups_context(None) == ""
+
+
+# ------------------------------------------------ wired into the cycle itself
+
+def test_lessons_module_is_out_of_the_agents_reach():
+    assert "lessons.py" in SafetyConfig().forbidden_modification_paths
+    assert improvement._is_path_allowed("src/ouroboros/lessons.py", SafetyConfig()) is False
+
+
+@pytest.fixture
+def cycle(monkeypatch, repo):
+    """_run_improvement_cycle with every model call and git call faked."""
+    (repo / "src/ouroboros/calc.py").write_text(BUGGY, encoding="utf-8")
+    git = MagicMock()
+    git.has_open_improvement_prs.return_value = False
+    git.create_pr.return_value = "https://github.com/x/y/pull/1"
+    git.auto_merge_pr.return_value = True
+    recorded = []
+    env = SimpleNamespace(git=git, recorded=recorded, history=[], task={}, changes=[],
+                          before=_outcome(10), after=_outcome(11))
+    monkeypatch.setattr(improvement, "get_repo_root", lambda: repo)
+    monkeypatch.setattr(improvement, "improvements_today", lambda _r: 0)
+    monkeypatch.setattr(improvement, "git_ops", git)
+    monkeypatch.setattr(improvement, "load_history", lambda _r: env.history)
+    monkeypatch.setattr(improvement, "get_codebase_summary", lambda _r: "summary")
+    monkeypatch.setattr(improvement, "run_tests", lambda _r: env.before)
+    monkeypatch.setattr(improvement, "_assemble_feed_context", lambda *a, **k: "")
+    monkeypatch.setattr(improvement.backends, "make_backend_client", lambda *a, **k: MagicMock())
+    monkeypatch.setattr(improvement.llm, "identify_improvements", lambda *a, **k: (dict(env.task), None))
+    monkeypatch.setattr(improvement, "plan_improvement", lambda *a, **k: ("the plan", None))
+    monkeypatch.setattr(improvement, "generate_changes", lambda *a, **k: (env.changes, None))
+    monkeypatch.setattr(improvement.llm, "review_code_changes", lambda *a, **k: (True, "ok", None))
+    monkeypatch.setattr(improvement, "record_improvement", lambda r, *a, **k: recorded.append(r))
+
+    import ouroboros.memory as memory_mod
+
+    class _Mem:
+        def __init__(self, *a, **k):
+            pass
+
+        def retrieve_relevant_context(self, *_a, **_k):
+            return ""
+
+    monkeypatch.setattr(memory_mod, "IndexManager", _Mem)
+
+    def validate(task, changes, root, **_k):
+        improvement.apply_changes(changes, root, SafetyConfig())
+        return ImprovementResult(task=task, changes=changes, status="success",
+                                 test_before=env.before, test_after=env.after)
+
+    monkeypatch.setattr(improvement, "validate_improvement", validate)
+    return env
+
+
+def _task(task_type, description, files):
+    return {"task_type": task_type, "description": description, "target_files": files,
+            "evidence": "e", "priority": 5}
+
+
+def _run(repo):
+    return improvement._run_improvement_cycle({}, MagicMock(), {}, config=SafetyConfig(reviewer_model="r"))
+
+
+def test_cycle_reverts_an_unproven_fix_and_opens_no_pr(cycle, repo):
+    cycle.task = _task("fix_bug", f"Fix {_q('div')} in src/ouroboros/calc.py", ["src/ouroboros/calc.py", "tests/test_calc.py"])
+    cycle.changes = [CodeChange("src/ouroboros/calc.py", BUGGY, FIXED, "fix"),
+                     CodeChange("tests/test_calc.py", "", NON_PROVING_TEST, "t")]
+    result = _run(repo)
+    assert result.status == "reverted" and result.details.startswith("Unproven")
+    cycle.git.commit_changes.assert_not_called()
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == BUGGY
+    assert not (repo / "tests/test_calc.py").exists()
+
+
+def test_cycle_ships_a_proven_fix(cycle, repo):
+    cycle.task = _task("fix_bug", f"Fix {_q('div')} in src/ouroboros/calc.py", ["src/ouroboros/calc.py", "tests/test_calc.py"])
+    cycle.changes = [CodeChange("src/ouroboros/calc.py", BUGGY, FIXED, "fix"),
+                     CodeChange("tests/test_calc.py", "", PROVING_TEST, "t")]
+    result = _run(repo)
+    assert result.status == "success", result.details
+    cycle.git.commit_changes.assert_called_once()
+
+
+def test_cycle_stops_a_noop_before_review(cycle, repo, monkeypatch):
+    reviewed = []
+    monkeypatch.setattr(improvement.llm, "review_code_changes", lambda *a, **k: reviewed.append(1) or (True, "", None))
+    cycle.task = _task("add_test", "Create tests/test_holographic.py with unit tests", ["tests/test_holographic.py"])
+    same = (repo / "tests/test_holographic.py").read_text(encoding="utf-8")
+    cycle.changes = [CodeChange("tests/test_holographic.py", same, same, "t")]
+    result = _run(repo)
+    assert result.status == "failed" and result.details.startswith("No-op")
+    assert reviewed == []
+    cycle.git.commit_changes.assert_not_called()
+
+
+def test_cycle_reverts_a_hollow_add_test(cycle, repo):
+    cycle.after = _outcome(10)
+    cycle.task = _task("add_test", "Add tests to tests/test_holographic.py", ["tests/test_holographic.py"])
+    cycle.changes = [CodeChange("tests/test_holographic.py", "", "import logging\ndef test_x():\n    pass\n", "t")]
+    result = _run(repo)
+    assert result.status == "reverted" and result.details.startswith("Hollow add_test")
+    cycle.git.commit_changes.assert_not_called()
+
+
+def test_cycle_skips_a_target_that_is_cooling_down(cycle, repo):
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged", age_days=0)]
+    for r in cycle.history:
+        r.timestamp = time.time()
+    cycle.task = _task("fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py to also handle one empty side",
+                       ["src/ouroboros/backlog.py"])
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "x", "d")]
+    assert _run(repo) is None
+    assert cycle.recorded == []
+    learnings = (repo / "config/learnings.md").read_text(encoding="utf-8")
+    assert "cooldown: src/ouroboros/backlog.py::content_overlap" in learnings
+
+
+def test_a_red_suite_or_a_fix_test_ignores_the_cooldown(cycle, repo, monkeypatch):
+    """A function changed this week that broke the suite must be fixable this week."""
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    for r in cycle.history:
+        r.timestamp = time.time()
+    cycle.before = RunnerOutcome(passed=9, failed=1, errors=0, returncode=1)
+    cycle.after = RunnerOutcome(passed=10, failed=0, errors=0, returncode=0)
+    cycle.task = _task("fix_test", f"Fix the failing test for {_q('content_overlap')} in src/ouroboros/backlog.py",
+                       ["src/ouroboros/backlog.py"])
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "def content_overlap(a, b):\n    return 1.0\n", "d")]
+    result = _run(repo)
+    assert result is not None and result.status == "success", result and result.details
+
+
+def test_a_failed_commit_keeps_gits_reason(cycle, repo):
+    import subprocess
+    cycle.git.commit_changes.side_effect = subprocess.CalledProcessError(
+        1, ["git", "commit"], output="", stderr="On branch x\nnothing to commit, working tree clean\n")
+    cycle.task = _task("refactor", "Tidy src/ouroboros/backlog.py", ["src/ouroboros/backlog.py"])
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "def content_overlap(a, b):\n    return 1.0\n", "d")]
+    result = _run(repo)
+    assert result.details == "PR creation failed: nothing to commit, working tree clean"
