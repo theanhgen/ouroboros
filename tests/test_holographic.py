@@ -164,20 +164,12 @@ def test_encode_text_filters_stopwords_before_bundling():
     assert np.array_equal(filtered, expected)
     assert np.array_equal(filtered, encode_text("quick brown fox", dim=dim))
 
-def test_encode_text_falls_back_to_all_tokens_when_all_stopwords():
+def test_encode_text_returns_empty_marker_when_all_stopwords():
     dim = 128
     encoded = encode_text("to be or not to be", dim=dim)
-    expected = bundle(
-        encode_atom("to", dim),
-        encode_atom("be", dim),
-        encode_atom("or", dim),
-        encode_atom("not", dim),
-        encode_atom("to", dim),
-        encode_atom("be", dim),
-    )
+    expected = encode_atom("__hrr_empty__", dim)
 
     assert np.array_equal(encoded, expected)
-    assert not np.array_equal(encoded, encode_atom("__hrr_empty__", dim))
 
 def test_encode_text_filters_stopwords_after_case_and_punctuation_normalization():
     assert np.array_equal(

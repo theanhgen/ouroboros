@@ -136,8 +136,9 @@ def encode_text(text: str, dim: int = 1024) -> "np.ndarray":
     if not tokens:
         return encode_atom("__hrr_empty__", dim)
     content_tokens = [token for token in tokens if token not in STOPWORDS]
-    active_tokens = content_tokens or tokens
-    return bundle(*[encode_atom(token, dim) for token in active_tokens])
+    if not content_tokens:
+        return encode_atom("__hrr_empty__", dim)
+    return bundle(*[encode_atom(token, dim) for token in content_tokens])
 
 
 def encode_fact(content: str, entities: List[str], dim: int = 1024) -> "np.ndarray":
