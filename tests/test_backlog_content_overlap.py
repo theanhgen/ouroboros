@@ -57,6 +57,18 @@ class TestContentOverlap:
         # "it" and "is" are length 2, filtered out
         assert content_overlap("it is broken", "broken") == 1.0
 
+    def test_one_filler_only_one_content(self):
+        """Test one string with filler words only and one with content returns 0.0."""
+        # Filler words only vs content
+        assert content_overlap("a an the", "hello world") == 0.0
+        assert content_overlap("hello world", "a an the") == 0.0
+        # Short words only vs content
+        assert content_overlap("it is", "hello world") == 0.0
+        assert content_overlap("hello world", "it is") == 0.0
+        # Mixed filler and short words vs content
+        assert content_overlap("a an the it is", "hello world") == 0.0
+        assert content_overlap("hello world", "a an the it is") == 0.0
+
     def test_none_input(self):
         """Test that None input is handled gracefully."""
         assert content_overlap(None, "hello") == 0.0
