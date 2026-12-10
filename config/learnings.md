@@ -1,4 +1,3 @@
-2026-12-08 | refactor | Refactor knowledge_base.py to use storage_helper utilities f | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-08 | add_test | Add a dedicated test file tests/test_metrics.py that provide | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Add a dedicated test file tests/test_knowledge_base.py with  | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-08 | fix_bug | Fix the _normalize_file_path function in src/ouroboros/test_ | success | tests: 1494 -> 1494
@@ -98,3 +97,4 @@
 2026-12-10 | refactor | Extract duplicated JSON file I/O logic in src/ouroboros/eval | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-10 | fix_bug | Fix `MemoryStore.index_code` to properly handle the case whe | duplicate | cooldown: src/ouroboros/memory.py::index_code was already changed succ
 2026-12-10 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
+2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | failed | reviewer rejected
