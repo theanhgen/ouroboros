@@ -629,6 +629,33 @@ def test_auto_merge_pr_refuses_to_merge_without_checks(mock_run, stderr):
 
 
 @patch("ouroboros.git_ops.subprocess.run")
+def test_auto_merge_pr_merges_a_pr_that_is_already_green(mock_run):
+    """#509: --auto is refused on a "clean" PR, so a green PR was never merged."""
+    clean = _gh_error("GraphQL: Pull request Pull request is in clean status (enablePullRequestAutoMerge)")
+    mock_run.side_effect = [clean, _completed("pass\n"), _completed("")]
+    assert auto_merge_pr(Path("/repo"), "https://gh/pr/1") is True
+    last = mock_run.call_args_list[-1].args[0]
+    assert last[:3] == ["gh", "pr", "merge"] and "--auto" not in last
+
+
+@patch("ouroboros.git_ops.subprocess.run")
+def test_auto_merge_pr_does_not_merge_a_clean_pr_whose_checks_are_not_green(mock_run):
+    clean = _gh_error("GraphQL: Pull request Pull request is in clean status (enablePullRequestAutoMerge)")
+    mock_run.side_effect = [clean, _completed("pending\n"), _completed("")]
+    assert auto_merge_pr(Path("/repo"), "https://gh/pr/1") is False
+    assert mock_run.call_count == 2, "no merge call without a confirmed green"
+
+
+def test_checks_query_uses_a_command_the_pis_gh_has():
+    """gh 2.46 has no `gh pr checks --json`."""
+    with patch("ouroboros.git_ops.subprocess.run") as mock_run:
+        mock_run.return_value = _completed("pass")
+        get_pr_checks_status(Path("/repo"), "https://gh/pr/1")
+    cmd = mock_run.call_args.args[0]
+    assert cmd[:3] == ["gh", "pr", "view"] and "statusCheckRollup" in cmd
+
+
+@patch("ouroboros.git_ops.subprocess.run")
 def test_auto_merge_pr_unrelated_failure_returns_false(mock_run):
     mock_run.side_effect = _gh_error("could not resolve to a PullRequest")
     assert auto_merge_pr(Path("/repo"), "https://gh/pr/1") is False
@@ -712,16 +739,27 @@ def _checks_jq_query():
     return cmd[cmd.index("-q") + 1]
 
 
+def _run(status, conclusion):
+    return {"__typename": "CheckRun", "status": status, "conclusion": conclusion}
+
+
+def _ctx(state):
+    return {"__typename": "StatusContext", "state": state}
+
+
 @pytest.mark.parametrize(
     "states,expected",
     [
         ([], "pending"),
-        (["SUCCESS"], "pass"),
-        (["SUCCESS", "SUCCESS"], "pass"),
-        (["SUCCESS", "FAILURE"], "fail"),
-        (["FAILURE"], "fail"),
-        (["SUCCESS", "IN_PROGRESS"], "pending"),
-        (["QUEUED"], "pending"),
+        ([_run("COMPLETED", "SUCCESS")], "pass"),
+        ([_run("COMPLETED", "SUCCESS"), _ctx("SUCCESS")], "pass"),  # #509's real shape
+        ([_run("COMPLETED", "SUCCESS"), _run("COMPLETED", "FAILURE")], "fail"),
+        ([_run("COMPLETED", "CANCELLED")], "fail"),
+        ([_ctx("ERROR")], "fail"),
+        ([_run("COMPLETED", "SUCCESS"), _run("IN_PROGRESS", None)], "pending"),
+        ([_run("QUEUED", None)], "pending"),
+        ([_ctx("PENDING")], "pending"),
+        ([_run("COMPLETED", "NEUTRAL")], "pending"),
     ],
 )
 def test_checks_jq_query_semantics(states, expected):
@@ -736,7 +774,7 @@ def test_checks_jq_query_semantics(states, expected):
 
     out = subprocess.run(
         [jq, "-r", _checks_jq_query()],
-        input=json.dumps([{"state": s} for s in states]),
+        input=json.dumps({"statusCheckRollup": states}),
         capture_output=True,
         text=True,
         check=True,

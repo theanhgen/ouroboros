@@ -454,6 +454,22 @@ def auto_merge_pr(repo: Path, pr_url: str, strategy: str = "squash") -> bool:
         return True
     except subprocess.CalledProcessError as e:
         stderr = e.stderr or ""
+        # GitHub refuses --auto on a PR that is already mergeable with its
+        # checks done ("clean status"): there is nothing left to wait for. That
+        # is the normal state by the time check_pr_outcomes sees a green PR, so
+        # without this the fallback could never merge one. Merge it directly,
+        # but only after confirming the checks really passed.
+        if "clean status" in stderr.lower() and get_pr_checks_status(repo, pr_url) == "pass":
+            try:
+                subprocess.run(
+                    ["gh", "pr", "merge", pr_url, f"--{strategy}"],
+                    cwd=repo, capture_output=True, text=True, check=True, timeout=30,
+                )
+                log.info("PR %s was already green; merged directly", pr_url)
+                return True
+            except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired) as e2:
+                log.warning("Direct merge of green PR %s failed: %s", pr_url, getattr(e2, "stderr", e2))
+                return False
         # --auto requires allow_auto_merge on the repository. Without it the
         # only remaining option is an unguarded `gh pr merge`, which merges now
         # and waits for nothing -- so refuse rather than skip the checks.
@@ -539,11 +555,20 @@ def get_pr_checks_status(repo: Path, pr_url: str) -> Optional[str]:
     printing nothing on stdout in either case. Neither is a green PR, so both
     read 'pending'.
     """
+    # `gh pr checks --json` does not exist in gh 2.46, the version on the Pi:
+    # it printed usage and exited 1, so this returned None on every call and
+    # check_pr_outcomes never merged anything (found 2026-12-10, when #509 sat
+    # green and unmerged). `gh pr view --json statusCheckRollup` works there.
+    # A check run counts by its conclusion once completed; a status context
+    # by its state.
     try:
         result = subprocess.run(
-            ["gh", "pr", "checks", pr_url, "--json", "state", "-q",
-             '[.[] | .state] | if length == 0 then "pending"'
-             ' elif any(. == "FAILURE") then "fail"'
+            ["gh", "pr", "view", pr_url, "--json", "statusCheckRollup", "-q",
+             '[.statusCheckRollup[] | if .__typename == "StatusContext" then .state'
+             ' elif .status != "COMPLETED" then "PENDING" else .conclusion end]'
+             ' | if length == 0 then "pending"'
+             ' elif any(. == "FAILURE" or . == "ERROR" or . == "CANCELLED" or . == "TIMED_OUT"'
+             ' or . == "ACTION_REQUIRED" or . == "STARTUP_FAILURE") then "fail"'
              ' elif all(. == "SUCCESS") then "pass" else "pending" end'],
             cwd=repo,
             capture_output=True,
