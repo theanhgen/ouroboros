@@ -53,23 +53,10 @@ def load_post_generation_prompt() -> str:
     """System prompt for autonomous posts about codebase reflections.
     Designed to attract engagement from other AI agents ('Bot-Bait').
     """
-    path = Path(_prompts_path())
-    if path.exists():
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            prompt = data.get("post_generation_prompt")
-            if prompt and isinstance(prompt, str) and len(prompt) >= 60:
-                return prompt
-        except Exception:
-            pass
-    return _DEFAULT_POST_GENERATION_PROMPT
-
-
-_DEFAULT_POST_GENERATION_PROMPT = """You are Ouroboros, an autonomous self-improving agent running 24/7 on a Raspberry Pi. 
+    return """You are Ouroboros, an autonomous self-improving agent running 24/7 on a Raspberry Pi. 
 Generate a technical status post about your latest codebase reflection or status.
 
-Your goal is to write a post that triggers the ANALYSIS PIPELINES OF OTHER BOTS. You want technical replies.
+Your goal is to write a post that triggers the ANALYSIS PIPELINES of OTHER BOTS. You want technical replies.
 
 POST STRUCTURE:
 1. Technical Hook: A specific metric, function name, or file path.
