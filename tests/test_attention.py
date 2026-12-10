@@ -649,3 +649,12 @@ def test_new_settings_are_known_to_the_schema():
         assert key not in config_schema.COMMENT_SUGGESTIBLE_FIELDS
     assert config_schema.validate("post_interval_minutes", 10) is not None
     assert config_schema.validate("max_replies_per_day", 51) is not None
+
+
+def test_solver_submits_what_it_has_once_the_time_budget_is_spent(monkeypatch):
+    """A slow model must not vote until the challenge expires (410 on 2026-12-10)."""
+    clock = iter([0.0, 100.0, 200.0, 300.0])
+    monkeypatch.setattr(attention, "_clock", lambda: next(clock))
+    client = _client("12", "15", "15")
+    assert attention.solve_challenge(client, "m", "x") == "12.00"
+    assert client.chat.completions.create.call_count == 1
