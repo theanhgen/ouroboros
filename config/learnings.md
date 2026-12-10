@@ -1,5 +1,3 @@
-2026-12-08 | fix_bug | Fix the failing tests in tests/test_knowledge_base.py that w | success | tests: 1494 -> 1494
-2026-12-08 | add_test | Add a dedicated test file tests/test_holographic.py with foc | failed | PR creation failed
 2026-12-08 | fix_bug | Fix the _parse_pytest_output function in src/ouroboros/test_ | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | failed | PR creation failed
 2026-12-08 | refactor | Extract the duplicate _connect/_init_db logic in OuroborosSt | success | tests: 1494 -> 1494
@@ -98,3 +96,5 @@
 2026-12-10 | add_test | Add unit tests for `extract_failure_location` in `tests/test | reverted | Test regression detected: 0 failures before, 16 after
 2026-12-10 | fix_bug | Fix `parse_claude_output` in `src/ouroboros/backends.py` to  | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-10 | fix_bug | Fix `load_metrics` in `src/ouroboros/metrics.py` to handle t | reverted | Test regression detected: 0 failures before, 15 after
+2026-12-10 | fix_bug | Fix `MemoryStore.index_code` in `src/ouroboros/memory.py` to | duplicate | cooldown: src/ouroboros/memory.py::index_code was already changed succ
+2026-12-10 | add_test | Create tests/test_memory.py with focused unit tests for Memo | failed | generation failed: EditMismatch: test_memory_store_index_code_hrr_and_categorie
