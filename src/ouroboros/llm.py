@@ -829,6 +829,23 @@ def generate_code(
 
     blocks = parse_edit_blocks(content)
     if not blocks:
+        # Lesson 11: 13 cycles in the week to 2026-12-10 died here. A reply
+        # without blocks is usually prose about the change; one corrective ask
+        # that quotes the format recovers it for the price of one call.
+        log.info("generate_code: no SEARCH/REPLACE blocks in reply; asking once more")
+        retry_user = (
+            f"{user}\n\n## Your previous reply\n{content[:4000]}\n\n## Problem\n"
+            "It contained no SEARCH/REPLACE blocks, so nothing could be applied. "
+            "Reply again with ONLY the blocks, in exactly the format from the instructions."
+        )
+        retry_content, retry_usage = chat_completion(
+            client, edit_prompt, retry_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=on_error,
+        )
+        if retry_usage and usage:
+            usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
+        content = retry_content or content
+        blocks = parse_edit_blocks(retry_content or "")
+    if not blocks:
         log.warning("generate_code: no SEARCH/REPLACE blocks in reply; starts %r", content[:300])
         if on_error is not None:
             on_error("EmptyChanges: reply had no SEARCH/REPLACE blocks")

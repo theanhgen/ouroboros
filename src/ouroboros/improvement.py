@@ -1166,6 +1166,11 @@ def run_improvement_cycle(
 
 
 _MAX_STALE_ATTEMPTS = 2
+_MAX_IDENTIFY_ATTEMPTS = 3
+_NAMED_NO_TASK = (
+    "Your reply named no task. Reply with exactly one JSON object with keys "
+    "task_type, description, target_files, evidence, priority."
+)
 
 def _parse_react_answer(content: Optional[str]) -> Optional[Dict[str, Any]]:
     """Parse a ReAct final answer, or None (logged) when there is none."""
@@ -1375,65 +1380,65 @@ def _run_improvement_cycle(
             f"{_MAX_STALE_ATTEMPTS} '{stale_type}' attempts made no test progress. Pick another task type."
         )
 
-    task_data, id_err = llm.identify_improvements(
-        identify_client, codebase_summary, test_results.summary(), history_summary,
-        model=model, additional_context=final_ctx
-    )
+    # Lesson 9: a rejected proposal ends the identify attempt, not the cycle.
+    # On 2026-12-10 the first two supervised cycles under the cooldown both
+    # proposed a cooling target and idled; one more ask, told why, is far
+    # cheaper than a wasted 15-minute cycle.
+    baseline_red = test_results.failed > 0 or test_results.errors > 0
 
-    if id_err:
-        log.warning("[improve] LLM error during identification: %s", id_err)
-        _fire("failed", f"LLM error: {id_err}")
-        return None
-    if not task_data:
-        log.info("[improve] No improvements identified")
-        _fire("cycle_end", "No improvements identified")
-        return None
+    def _identify_gate(candidate: ImprovementTask) -> Optional[str]:
+        if stale_type and candidate.task_type == stale_type:
+            return (f"task type '{stale_type}' made no test progress in its last "
+                    f"{_MAX_STALE_ATTEMPTS} attempts")
+        duplicate_of = _already_completed(candidate, history)
+        if duplicate_of is not None:
+            return f"already completed: {duplicate_of[:80]}"
+        # Lesson 2: done means done, keyed on (file, symbol) because rewording
+        # got past _already_completed (content_overlap "fixed" five times,
+        # #490..#501). Not while the suite is red, and never for fix_test: a
+        # change that broke a function this week has to be fixable this week.
+        if baseline_red or candidate.task_type == "fix_test":
+            return None
+        cooldown = lessons.target_cooldown(
+            lessons.task_targets(candidate.description, candidate.target_files, repo_root), history,
+        )
+        return f"cooldown: {cooldown}" if cooldown else None
 
-    # Handle Tool Calls -- multi-step ReAct loop (up to 5 rounds)
-    if "_tool_calls" in task_data:
-        tool_calls = task_data["_tool_calls"]
-        # Continue the conversation the model started. Restarting it from a
-        # one-line system prompt dropped the task rules, the codebase summary
-        # and the required JSON keys, which a weaker model cannot recover.
-        messages = list(task_data.get("_messages") or [
-            {"role": "system", "content": "You are a code quality analyst."},
-        ]) + [
-            {"role": "assistant", "tool_calls": tool_calls}
-        ]
-        for tool_call in tool_calls:
-            tool_result = tool_runner.execute(tool_call.function.name, _tool_args(tool_call))
-            messages.append({
-                "tool_call_id": tool_call.id,
-                "role": "tool",
-                "name": tool_call.function.name,
-                "content": tool_result,
-            })
-
-        _MAX_REACT_ROUNDS = 5
-        for react_round in range(1, _MAX_REACT_ROUNDS + 1):
-            log.info("[improve] ReAct round %d/%d", react_round, _MAX_REACT_ROUNDS)
-            resp = llm.create_completion(
-                identify_client,
-                model=model,
-                messages=messages,
-                response_format={"type": "json_object"}
+    rejections: List[str] = []
+    task: Optional[ImprovementTask] = None
+    for identify_attempt in range(1, _MAX_IDENTIFY_ATTEMPTS + 1):
+        ask_ctx = final_ctx
+        if rejections:
+            ask_ctx = (
+                f"{final_ctx}\n\n### Rejected earlier in this cycle -- propose something DIFFERENT\n"
+                + "\n".join(f"- {r}" for r in rejections)
             )
-            msg = resp.choices[0].message
-            # If no tool calls, treat as final answer
-            if not msg.tool_calls:
-                task_data = _parse_react_answer(msg.content)
-                if task_data is None:
-                    break
-                if resp.usage:
-                    task_data["_usage"] = {
-                        "prompt_tokens": resp.usage.prompt_tokens,
-                        "completion_tokens": resp.usage.completion_tokens,
-                        "total_tokens": resp.usage.total_tokens,
-                    }
-                break
-            # More tool calls -- execute and feed results back
-            messages.append({"role": "assistant", "tool_calls": msg.tool_calls})
-            for tool_call in msg.tool_calls:
+        task_data, id_err = llm.identify_improvements(
+            identify_client, codebase_summary, test_results.summary(), history_summary,
+            model=model, additional_context=ask_ctx
+        )
+
+        if id_err:
+            log.warning("[improve] LLM error during identification: %s", id_err)
+            _fire("failed", f"LLM error: {id_err}")
+            return None
+        if not task_data:
+            log.info("[improve] Identify attempt %d returned nothing", identify_attempt)
+            rejections.append(_NAMED_NO_TASK)
+            continue
+
+        # Handle Tool Calls -- multi-step ReAct loop (up to 5 rounds)
+        if "_tool_calls" in task_data:
+            tool_calls = task_data["_tool_calls"]
+            # Continue the conversation the model started. Restarting it from a
+            # one-line system prompt dropped the task rules, the codebase summary
+            # and the required JSON keys, which a weaker model cannot recover.
+            messages = list(task_data.get("_messages") or [
+                {"role": "system", "content": "You are a code quality analyst."},
+            ]) + [
+                {"role": "assistant", "tool_calls": tool_calls}
+            ]
+            for tool_call in tool_calls:
                 tool_result = tool_runner.execute(tool_call.function.name, _tool_args(tool_call))
                 messages.append({
                     "tool_call_id": tool_call.id,
@@ -1441,11 +1446,67 @@ def _run_improvement_cycle(
                     "name": tool_call.function.name,
                     "content": tool_result,
                 })
-            if react_round == _MAX_REACT_ROUNDS:
-                log.info("[improve] ReAct loop hit max rounds (%d), forcing final answer", _MAX_REACT_ROUNDS)
-                # Force a final answer without tools. Say so: offered no tools,
-                # a model mid-investigation replied with empty content, and
-                # parsing that crashed the whole cycle (2026-09-25 00:29).
+
+            _MAX_REACT_ROUNDS = 5
+            for react_round in range(1, _MAX_REACT_ROUNDS + 1):
+                log.info("[improve] ReAct round %d/%d", react_round, _MAX_REACT_ROUNDS)
+                resp = llm.create_completion(
+                    identify_client,
+                    model=model,
+                    messages=messages,
+                    response_format={"type": "json_object"}
+                )
+                msg = resp.choices[0].message
+                # If no tool calls, treat as final answer
+                if not msg.tool_calls:
+                    task_data = _parse_react_answer(msg.content)
+                    if task_data is None:
+                        break
+                    if resp.usage:
+                        task_data["_usage"] = {
+                            "prompt_tokens": resp.usage.prompt_tokens,
+                            "completion_tokens": resp.usage.completion_tokens,
+                            "total_tokens": resp.usage.total_tokens,
+                        }
+                    break
+                # More tool calls -- execute and feed results back
+                messages.append({"role": "assistant", "tool_calls": msg.tool_calls})
+                for tool_call in msg.tool_calls:
+                    tool_result = tool_runner.execute(tool_call.function.name, _tool_args(tool_call))
+                    messages.append({
+                        "tool_call_id": tool_call.id,
+                        "role": "tool",
+                        "name": tool_call.function.name,
+                        "content": tool_result,
+                    })
+                if react_round == _MAX_REACT_ROUNDS:
+                    log.info("[improve] ReAct loop hit max rounds (%d), forcing final answer", _MAX_REACT_ROUNDS)
+                    # Force a final answer without tools. Say so: offered no tools,
+                    # a model mid-investigation replied with empty content, and
+                    # parsing that crashed the whole cycle (2026-09-25 00:29).
+                    messages.append({"role": "user", "content": prompts.load_program_section("react_final")})
+                    resp = llm.create_completion(
+                        identify_client,
+                        model=model,
+                        messages=messages,
+                        response_format={"type": "json_object"}
+                    )
+                    task_data = _parse_react_answer(resp.choices[0].message.content)
+                    if task_data is None:
+                        break
+                    if resp.usage:
+                        task_data["_usage"] = {
+                            "prompt_tokens": resp.usage.prompt_tokens,
+                            "completion_tokens": resp.usage.completion_tokens,
+                            "total_tokens": resp.usage.total_tokens,
+                        }
+
+            # Lesson 8: "{}" straight after a tool round is the model losing the
+            # thread, not a verdict that nothing needs doing; 57 cycles in the week
+            # to 2026-12-10 ended on it. Ask once more in the same conversation,
+            # with the tool results still in view and the keys spelled out.
+            if task_data is None or names_no_task(task_data):
+                log.info("[improve] ReAct answer named no task; asking once more")
                 messages.append({"role": "user", "content": prompts.load_program_section("react_final")})
                 resp = llm.create_completion(
                     identify_client,
@@ -1454,32 +1515,30 @@ def _run_improvement_cycle(
                     response_format={"type": "json_object"}
                 )
                 task_data = _parse_react_answer(resp.choices[0].message.content)
-                if task_data is None:
-                    break
-                if resp.usage:
-                    task_data["_usage"] = {
-                        "prompt_tokens": resp.usage.prompt_tokens,
-                        "completion_tokens": resp.usage.completion_tokens,
-                        "total_tokens": resp.usage.total_tokens,
-                    }
 
-    if task_data is None:
-        log.info("[improve] No improvements identified (unparseable final answer)")
-        _fire("cycle_end", "No improvements identified (unparseable final answer)")
-        return None
+        if task_data is None or names_no_task(task_data):
+            # A reply that parses but names no task -- "{}", which the attached
+            # _usage makes truthy -- became a fix_bug task with no description
+            # and no files (#213). It is never planned; it is asked again.
+            log.info("[improve] Identify attempt %d named no task", identify_attempt)
+            rejections.append(_NAMED_NO_TASK)
+            continue
+        candidate = ImprovementTask.from_llm_response(task_data)
+        reason = _identify_gate(candidate)
+        if reason is None:
+            task = candidate
+            break
+        log.info("[improve] Rejected proposal (attempt %d/%d): %s",
+                 identify_attempt, _MAX_IDENTIFY_ATTEMPTS, reason)
+        _append_learning(
+            repo_root,
+            f"{_today()} | {candidate.task_type} | {candidate.description[:60]} | duplicate | {reason[:70]}",
+        )
+        rejections.append(f"[{candidate.task_type}] {candidate.description[:120]} -- rejected: {reason}")
 
-    if names_no_task(task_data):
-        # A reply that parses but names no task -- "{}", which the attached
-        # _usage makes truthy -- became a fix_bug task with no description and
-        # no files. It spent a plan and a generate call, failed "EmptyChanges"
-        # and filed an empty follow-up issue (#213).
-        log.info("[improve] No improvements identified (answer named no task)")
-        _fire("cycle_end", "No improvements identified (answer named no task)")
-        return None
-    task = ImprovementTask.from_llm_response(task_data)
-    if stale_type and task.task_type == stale_type:
-        log.info("Skipping improvement: model proposed stale task type '%s' again", stale_type)
-        _fire("cycle_end", f"Skipped: stale '{stale_type}' proposed again")
+    if task is None:
+        log.info("[improve] No improvements identified (%d proposals rejected)", len(rejections))
+        _fire("cycle_end", f"No improvements identified ({len(rejections)} proposals rejected)")
         return None
     ctx["task"] = task
 
@@ -1502,36 +1561,6 @@ def _run_improvement_cycle(
         )
         return improvement_result
 
-    duplicate_of = _already_completed(task, history)
-    if duplicate_of is not None:
-        log.info("[improve] Skipping: already completed -- %s", duplicate_of[:100])
-        _fire("cycle_end", f"Skipped: already completed ({duplicate_of[:80]})")
-        _append_learning(
-            repo_root,
-            f"{_today()} | {task.task_type} | {task.description[:60]} | duplicate | "
-            f"already completed: {duplicate_of[:60]}",
-        )
-        return None
-
-    # Lesson 2: done means done. _already_completed matches wording, and a
-    # reworded task got past it: content_overlap was "fixed" five times in two
-    # days (#490..#501). Key on the (file, symbol) the task is about instead.
-    # Not while the suite is red, and never for fix_test: a change that broke
-    # a function this week has to be fixable this week. fix_test is held to
-    # "fewer failures after" instead, which cannot repeat.
-    baseline_red = test_results.failed > 0 or test_results.errors > 0
-    cooldown = None if baseline_red or task.task_type == "fix_test" else lessons.target_cooldown(
-        lessons.task_targets(task.description, task.target_files, repo_root), history,
-    )
-    if cooldown is not None:
-        log.info("[improve] Skipping: target cooling down -- %s", cooldown)
-        _fire("cycle_end", f"Skipped: {cooldown}")
-        _append_learning(
-            repo_root,
-            f"{_today()} | {task.task_type} | {task.description[:60]} | duplicate | "
-            f"cooldown: {cooldown[:60]}",
-        )
-        return None
     log.info("[improve] Identified: [%s] %s", task.task_type, task.description)
     _fire("task_identified", f"Task: [{task.task_type}] {task.description}", {
         "task_type": task.task_type,
@@ -1635,16 +1664,45 @@ def _run_improvement_cycle(
             base_url=getattr(config, "reviewer_base_url", None),
             api_key=getattr(config, "reviewer_api_key", None),
         )
-        approved, feedback, rev_usage = llm.review_code_changes(
-            review_client,
-            {"description": task.description},
-            [{"file_path": c.file_path, "new_content": c.new_content, "description": c.description} for c in changes],
-            model=config.reviewer_model
-        )
+        def _review(candidate_changes: List[CodeChange]) -> Tuple[bool, str]:
+            ok, text, usage = llm.review_code_changes(
+                review_client,
+                {"description": task.description},
+                [{"file_path": c.file_path, "new_content": c.new_content, "description": c.description}
+                 for c in candidate_changes],
+                model=config.reviewer_model
+            )
+            if usage:
+                improvement_result.total_usage["prompt_tokens"] += usage.get("prompt_tokens", 0)
+                improvement_result.total_usage["completion_tokens"] += usage.get("completion_tokens", 0)
+            return ok, text
 
-        if rev_usage:
-            improvement_result.total_usage["prompt_tokens"] += rev_usage.get("prompt_tokens", 0)
-            improvement_result.total_usage["completion_tokens"] += rev_usage.get("completion_tokens", 0)
+        approved, feedback = _review(changes)
+
+        # Lesson 10: a rejection names a concrete defect (program.md's review
+        # bar), so one revision that addresses it is worth trying before the
+        # whole cycle is thrown away -- 21 reviewer rejections in the week to
+        # 2026-12-10, the largest merit failure. The revision is reviewed
+        # again under the same bar; nothing about approval is loosened.
+        if not approved and "not a rejection" not in (feedback or ""):
+            log.info("[improve] Reviewer rejected; revising once with its feedback")
+            _fire("revising", f"Revising after review: {(feedback or '')[:100]}")
+            revised, revise_usage = generate_changes(
+                client, task,
+                f"{plan}\n\n## Reviewer feedback on the previous attempt -- fix every point\n{feedback}",
+                relevant_code, config, model=model, on_error=gen_errors.append,
+            )
+            if revise_usage:
+                improvement_result.total_usage["prompt_tokens"] += revise_usage.get("prompt_tokens", 0)
+                improvement_result.total_usage["completion_tokens"] += revise_usage.get("completion_tokens", 0)
+            revised = lessons.drop_noop_changes(revised or [], repo_root)
+            if revised:
+                approved, second = _review(revised)
+                if approved:
+                    changes = revised
+                    improvement_result.changes = changes
+                else:
+                    feedback = f"{feedback} || after one revision: {second}"
 
         if not approved:
             log.warning("[improve] Reviewer REJECTED changes: %s", feedback)

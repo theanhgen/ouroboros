@@ -461,3 +461,123 @@ def test_a_failed_commit_keeps_gits_reason(cycle, repo):
     cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "def content_overlap(a, b):\n    return 1.0\n", "d")]
     result = _run(repo)
     assert result.details == "PR creation failed: nothing to commit, working tree clean"
+
+
+
+# ------------------------------------------- lessons 8-11 (same day, second round)
+
+def _seq(monkeypatch, target, name, values):
+    it = iter(values)
+    calls = []
+
+    def fake(*a, **k):
+        calls.append((a, k))
+        return next(it)
+
+    monkeypatch.setattr(target, name, fake)
+    return calls
+
+
+def test_a_rejected_proposal_is_followed_by_another_ask(cycle, repo, monkeypatch):
+    """Lesson 9: the first two supervised cycles under the cooldown idled."""
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    for r in cycle.history:
+        r.timestamp = time.time()
+    cooled = _task("fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py again", ["src/ouroboros/backlog.py"])
+    fresh = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
+    calls = _seq(monkeypatch, improvement.llm, "identify_improvements", [(cooled, None), (fresh, None)])
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t.strip()\n", "d")]
+    result = _run(repo)
+    assert result is not None and result.task.description == "Tidy src/ouroboros/holographic.py"
+    second_ctx = calls[1][1]["additional_context"]
+    assert "Rejected earlier in this cycle" in second_ctx and "content_overlap" in second_ctx and "-- rejected:" in second_ctx
+
+
+def test_identify_gives_up_after_three_rejections(cycle, repo, monkeypatch):
+    calls = _seq(monkeypatch, improvement.llm, "identify_improvements", [({}, None)] * 3)
+    fired = []
+    assert improvement._run_improvement_cycle({}, MagicMock(), {}, config=SafetyConfig(reviewer_model="r"),
+                                              on_event=lambda t, m, d: fired.append(m)) is None
+    assert len(calls) == 3
+    assert any("3 proposals rejected" in m for m in fired)
+
+
+def test_an_empty_react_answer_gets_one_more_ask_in_the_same_conversation(cycle, repo, monkeypatch):
+    """Lesson 8: 57 cycles in a week ended on "{}" right after a tool round."""
+    import json as _json
+    tc = SimpleNamespace(id="1", function=SimpleNamespace(name="read_file", arguments='{"path": "x"}'))
+    asked = []
+    monkeypatch.setattr(improvement.llm, "identify_improvements",
+                        lambda *a, **k: asked.append(1) or ({"_tool_calls": [tc], "_messages": [{"role": "system", "content": "s"}]}, None))
+    monkeypatch.setattr(improvement.ToolRunner, "execute", lambda self, name, args: "file text")
+    good = _json.dumps(_task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"]))
+
+    def reply(content):
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(tool_calls=None, content=content))],
+                               usage=None)
+
+    calls = _seq(monkeypatch, improvement.llm, "create_completion", [reply("{}"), reply(good)])
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t.strip()\n", "d")]
+    result = _run(repo)
+    assert result is not None and result.task.task_type == "refactor"
+    assert len(calls) == 2
+    assert asked == [1], "recovered inside the conversation, not by starting identify over"
+    nudge = calls[1][1]["messages"][-1]
+    assert nudge["role"] == "user" and "JSON" in nudge["content"]
+
+
+def test_a_reviewer_rejection_gets_one_revision(cycle, repo, monkeypatch):
+    """Lesson 10: the revision is reviewed again under the same bar."""
+    cycle.task = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
+    first = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t[0]\n", "d")]
+    second = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t.strip()\n", "d")]
+    gens = _seq(monkeypatch, improvement, "generate_changes", [(first, None), (second, None)])
+    _seq(monkeypatch, improvement.llm, "review_code_changes",
+         [(False, "t[0] raises IndexError on empty input", None), (True, "ok", None)])
+    result = _run(repo)
+    assert result.status == "success", result.details
+    assert "IndexError on empty input" in gens[1][0][2], "the revision must see the feedback"
+    assert result.changes[0].new_content.endswith("t.strip()\n")
+
+
+def test_a_revision_that_is_rejected_again_fails_with_both_reasons(cycle, repo, monkeypatch):
+    cycle.task = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
+    ch = [CodeChange("src/ouroboros/holographic.py", "", "x = 1\n", "d")]
+    _seq(monkeypatch, improvement, "generate_changes", [(ch, None), ([CodeChange("src/ouroboros/holographic.py", "", "x = 2\n", "d")], None)])
+    _seq(monkeypatch, improvement.llm, "review_code_changes", [(False, "first", None), (False, "second", None)])
+    result = _run(repo)
+    assert result.status == "failed"
+    assert "first" in result.details and "after one revision: second" in result.details
+    cycle.git.commit_changes.assert_not_called()
+
+
+def test_a_review_that_failed_to_run_is_not_revised(cycle, repo, monkeypatch):
+    cycle.task = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", "", "x = 1\n", "d")]
+    gens = []
+    monkeypatch.setattr(improvement, "generate_changes", lambda *a, **k: gens.append(1) or (cycle.changes, None))
+    _seq(monkeypatch, improvement.llm, "review_code_changes",
+         [(False, "Reviewer returned no output (not a rejection).", None)])
+    result = _run(repo)
+    assert result.status == "failed" and len(gens) == 1
+
+
+def test_generate_code_asks_again_when_the_reply_has_no_blocks():
+    """Lesson 11: 13 cycles in a week died on EmptyChanges."""
+    from ouroboros import llm as _llm
+    replies = iter([
+        "I would change f to return 2.",
+        "a.py\n<<<<<<< SEARCH\nx = 1\n=======\nx = 2\n>>>>>>> REPLACE\n",
+    ])
+    seen = []
+
+    def create(**kw):
+        seen.append(kw)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=next(replies)),
+                                                        finish_reason="stop")],
+                               usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1))
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    changes, _ = _llm.generate_code(client, "plan", {"a.py": "x = 1\n"}, "", model="m:free")
+    assert changes == [{"file_path": "a.py", "new_content": "x = 2\n", "description": "edit a.py"}]
+    assert len(seen) == 2 and "contained no SEARCH/REPLACE blocks" in seen[1]["messages"][-1]["content"]
