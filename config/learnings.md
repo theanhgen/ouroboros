@@ -1,4 +1,3 @@
-2026-11-09 | add_feature | Implement bug fix verification mechanism that ties fixes to  | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
 2026-11-09 | refactor | Consolidate duplicated JSON I/O patterns in metrics.py to us | failed | no plan generated
 2026-11-09 | refactor | Replace duplicated JSON I/O and path resolution in src/ourob | failed | generation failed: TruncatedResponse: hit max_tokens=16000 (finish_reason=lengt
 2026-11-09 | refactor | Simplify _normalize_file_path in src/ouroboros/test_runner.p | failed | no plan generated
@@ -98,3 +97,4 @@
 2026-12-10 | add_test | Add comprehensive unit tests for src/ouroboros/holographic.p | failed | Too many lines changed: 413 > 200
 2026-12-10 | add_test | Add unit tests for edge cases in src/ouroboros/holographic.p | failed | reviewer rejected
 2026-12-10 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | failed | reviewer rejected
+2026-12-10 | add_test | Add unit tests for `extract_failure_location` function in te | failed | Too many lines changed: 231 > 200
