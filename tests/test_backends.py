@@ -90,6 +90,35 @@ def test_parse_codex_output_fallback_when_no_marker():
     assert backends.parse_codex_output("just text") == "just text"
 
 
+def test_parse_codex_output_fallbacks_to_previous_marker():
+    # Multiple codex markers; last one has empty content before 'tokens used'
+    stdout = (
+        "OpenAI Codex v0.1\n"
+        "--------\n"
+        "user\nhi\n"
+        "codex\nFirst answer\n"
+        "tokens used\n7,284\n"
+        "codex\n"
+        "\n"
+        "tokens used\n8,123\n"
+    )
+    # Should fall back to the previous non-empty marker's content
+    assert backends.parse_codex_output(stdout) == "First answer"
+
+
+def test_parse_codex_output_multiple_empty_markers_falls_back_to_raw():
+    # All markers have empty content; should return raw stdout
+    stdout = (
+        "OpenAI Codex v0.1\n"
+        "--------\n"
+        "codex\n"
+        "tokens used\n1,000\n"
+        "codex\n"
+        "tokens used\n2,000\n"
+    )
+    assert backends.parse_codex_output(stdout) == stdout.strip()
+
+
 # --------------------------------------------------------------------------- #
 # CLIClient duck-typing (no real subprocess)
 # --------------------------------------------------------------------------- #

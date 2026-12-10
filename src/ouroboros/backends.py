@@ -174,21 +174,28 @@ def parse_codex_output(stdout: str) -> str:
     follows the last bare ``codex`` marker line and precedes the ``tokens
     used`` footer. This heuristic is intentionally forgiving and falls back to
     the raw stdout when the markers are absent.
+
+    If the last marker has empty content, we iterate backwards through earlier
+    markers and return the first non-empty message.
     """
     lines = stdout.splitlines()
-    last_marker = -1
-    for i, line in enumerate(lines):
-        if line.strip() == "codex":
-            last_marker = i
-    if last_marker == -1:
+    markers = [i for i, line in enumerate(lines) if line.strip() == "codex"]
+    if not markers:
         return stdout.strip()
-    collected = []
-    for line in lines[last_marker + 1:]:
-        if line.strip().lower().startswith("tokens used"):
-            break
-        collected.append(line)
-    result = "\n".join(collected).strip()
-    return result or stdout.strip()
+
+    # Iterate backwards through markers to find the first non-empty message
+    for marker_idx in reversed(markers):
+        collected = []
+        for line in lines[marker_idx + 1:]:
+            if line.strip().lower().startswith("tokens used"):
+                break
+            collected.append(line)
+        result = "\n".join(collected).strip()
+        if result:
+            return result
+
+    # All markers had empty content; fall back to raw stdout
+    return stdout.strip()
 
 
 def _run_claude(
