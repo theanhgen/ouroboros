@@ -1,4 +1,3 @@
-2026-12-08 | fix_bug | Fix the _normalize_file_path function in src/ouroboros/test_ | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Add a dedicated test file tests/test_holographic.py with foc | failed | PR creation failed
 2026-12-08 | add_test | Add a dedicated test file tests/test_holographic.py with foc | failed | PR creation failed
 2026-12-08 | fix_bug | Fix the failing tests in tests/test_knowledge_base.py that w | success | tests: 1494 -> 1494
@@ -98,3 +97,4 @@
 2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | failed | reviewer rejected
 2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | success | tests: 1587 -> 1589
 2026-12-10 | add_test | Add unit tests for `extract_failure_location` function in te | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-10 | add_test | Add unit tests for `extract_failure_location` in `tests/test | reverted | Test regression detected: 0 failures before, 16 after
