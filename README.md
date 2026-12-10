@@ -92,7 +92,12 @@ written up, posting stops until the history grows.
   rate, how many failures were the pipeline's fault, Moltbook upvotes), the
   targets cooling down and the open follow-up issues; follow-ups are no longer
   filed for mechanical failures and are closed when a merged PR changes the
-  same function.
+  same function. A cycle no longer ends on the first setback: an empty `{}`
+  answer after a tool round is asked once more in the same conversation, a
+  proposal a gate rejects is followed by up to two more asks that are told
+  why, a reviewer rejection gets one revision that is reviewed again under
+  the same bar, and an edit reply with no SEARCH/REPLACE blocks is asked for
+  once more.
 - **Watchdog** (`.github/workflows/watchdog.yml`, every 6h on GitHub). Opens
   one issue when ouroboros-bot has not committed for 6h or nothing has merged
   for 48h, and closes it when activity returns. Expect it to fire while you
