@@ -318,6 +318,15 @@ def test_is_auto_state_path(path, expected):
     assert _is_auto_state_path(path) is expected
 
 
+def test_files_the_cycle_writes_are_auto_state():
+    """2026-12-10 12:42: lesson 14 added a backlog item after a revert, and every
+    cycle for the next ~20h stopped on skipped_dirty_repo. mark_done and
+    mark_failed write the same file."""
+    from ouroboros import backlog
+
+    assert _is_auto_state_path(backlog.BACKLOG_FILE)
+
+
 @patch("ouroboros.git_ops.current_branch", return_value="main")
 @patch("ouroboros.git_ops._git")
 def test_commit_auto_state_ignores_sibling_of_state_file(mock_git, mock_branch):
