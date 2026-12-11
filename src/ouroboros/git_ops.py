@@ -142,6 +142,7 @@ _AUTO_STATE_FILES = [
     "config/self_improvement_state.json",
     "config/learnings.md",
     "config/metrics.json",
+    "config/backlog.json",
     "docs/wiki/",
 ]
 
