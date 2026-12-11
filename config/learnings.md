@@ -1,4 +1,3 @@
-2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | failed | PR creation failed
 2026-12-08 | fix_bug | Fix the `encode_atom` function in src/ouroboros/holographic. | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-08 | refactor | Refactor metrics.py to use storage_helper utilities for JSON | reverted | Test regression detected: 0 failures before, 7 after
@@ -98,3 +97,4 @@
 2026-12-11 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-11 | refactor | Remove the redundant `test_failure_triage` method in `src/ou | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-11 | fix_bug | Add failure classification function to retry.py to distingui | reverted | Unproven fix: the new tests cannot even load without the fix (they use something
+2026-12-11 | fix_bug | Fix `load_metrics` in `src/ouroboros/metrics.py` to handle t | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
