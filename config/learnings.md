@@ -1,4 +1,3 @@
-2026-12-08 | refactor | Extract the duplicate _connect/_init_db logic in OuroborosSt | success | tests: 1494 -> 1494
 2026-12-08 | fix_bug | Fix the `snr_estimate` function in src/ouroboros/holographic | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-08 | fix_bug | Add validation in snr_estimate to raise ValueError when dim  | success | tests: 1494 -> 1494
 2026-12-08 | add_test | Add a dedicated test file tests/test_holographic.py with foc | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-10 | add_test | Create tests/test_memory.py with focused unit tests for Memo | failed | generation failed: EditMismatch: test_memory_store_index_code_hrr_and_categorie
 2026-12-10 | fix_bug | Implement failure taxonomy in src/ouroboros/retry.py to dist | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-10 | add_test | Add unit tests for `analyze_issue` and `apply_github_fix` in | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-11 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
