@@ -1,4 +1,3 @@
-2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | success | tests: 1494 -> 1494
 2026-12-09 | add_test | Create tests/test_github_improvement.py with focused unit te | failed | reviewer rejected
 2026-12-09 | refactor | Refactor knowledge_base.py to use storage_helper utilities f | reverted | Test regression detected: 0 failures before, 17 after
 2026-12-09 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-11 | fix_bug | Fix the `solve_challenge` function in `src/ouroboros/attenti | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-11 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-11 | add_test | Create tests/test_memory.py with focused unit tests for Memo | failed | reviewer rejected
+2026-12-12 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
