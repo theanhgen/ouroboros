@@ -1,4 +1,3 @@
-2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | no code generated
 2026-12-09 | fix_bug | Fix the `snr_estimate` function in `src/ouroboros/holographi | success | tests: 1494 -> 1494
 2026-12-09 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-12 | fix_bug | Fix data loss during knowledge base migration: non-dict entr | failed | generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block 
 2026-12-12 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | fix_bug | Fix data loss during knowledge base migration in `src/ourobo | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-13 | fix_bug | Fix data loss during knowledge base migration in `src/ourobo | failed | reviewer rejected
