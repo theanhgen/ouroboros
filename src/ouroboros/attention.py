@@ -123,9 +123,11 @@ def solve_challenge(client: Any, model: str, challenge_text: str) -> Optional[st
     """
     answers: List[str] = []
     started = _clock()
+    first_vote = True
     for _ in range(SOLVE_VOTES):
-        if answers and _clock() - started > SOLVE_BUDGET_SECONDS:
+        if not first_vote and _clock() - started > SOLVE_BUDGET_SECONDS:
             break
+        first_vote = False
         try:
             text = _ask(client, model, _SOLVER_PROMPT, challenge_text, 2000) or ""
         except Exception:

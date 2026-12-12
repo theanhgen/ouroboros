@@ -658,3 +658,17 @@ def test_solver_submits_what_it_has_once_the_time_budget_is_spent(monkeypatch):
     client = _client("12", "15", "15")
     assert attention.solve_challenge(client, "m", "x") == "12.00"
     assert client.chat.completions.create.call_count == 1
+
+
+def test_solver_respects_time_budget_on_subsequent_calls(monkeypatch):
+    """Budget is checked on every vote after the first, even without prior answers."""
+    clock = iter([0.0, 70.0, 140.0, 210.0])
+    monkeypatch.setattr(attention, "_clock", lambda: next(clock))
+
+    # First call takes 70s (over budget) and returns no number
+    # Second call should not happen because budget exceeded
+    client = _client("no number", "15.00")
+    result = attention.solve_challenge(client, "m", "x")
+    # Only first call made, no answer produced
+    assert result is None
+    assert client.chat.completions.create.call_count == 1
