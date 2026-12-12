@@ -163,11 +163,44 @@ def _is_auto_state_path(path: str) -> bool:
     return False
 
 
+STALE_LOCK_SECONDS = 600
+
+
+def _clear_stale_git_locks(repo: Path, max_age: float = STALE_LOCK_SECONDS) -> List[str]:
+    """Remove lock files a killed git left behind; return the ones removed.
+
+    git never removes a lock it did not create, so one left by a git killed
+    mid-commit fails every later commit with exit 128 until someone deletes
+    it (2026-12-11: ~34h of skipped_dirty_repo). Only locks older than
+    max_age go: no git on this repo holds one that long.
+    """
+    git_dir = repo / ".git"
+    if not git_dir.is_dir():
+        return []
+    candidates = [git_dir / name for name in ("index.lock", "HEAD.lock", "ORIG_HEAD.lock", "packed-refs.lock")]
+    refs = git_dir / "refs"
+    if refs.is_dir():
+        candidates.extend(refs.rglob("*.lock"))
+    now = time.time()
+    removed = []
+    for path in candidates:
+        try:
+            if path.is_file() and now - path.stat().st_mtime > max_age:
+                path.unlink()
+                removed.append(str(path.relative_to(repo)))
+        except OSError:
+            continue
+    if removed:
+        log.warning("Removed stale git lock(s) left by a killed git: %s", ", ".join(removed))
+    return removed
+
+
 def commit_auto_state(repo: Path) -> bool:
     """Commit auto-generated state files so the worktree stays clean.
 
     Returns True if a commit was created, False if there was nothing to commit.
     """
+    _clear_stale_git_locks(repo)
     porcelain = _git(repo, "status", "--porcelain", check=False).stdout
     if not porcelain.strip():
         return False
@@ -186,7 +219,8 @@ def commit_auto_state(repo: Path) -> bool:
     if not staged:
         return False
 
-    _git(repo, "commit", "-m", "chore: auto-commit state files before improvement cycle")
+    # 30s was not enough once on the Pi's SD card, and the kill left locks.
+    _git(repo, "commit", "-m", "chore: auto-commit state files before improvement cycle", timeout=120)
     try:
         _git(repo, "push", "origin", current_branch(repo), timeout=60)
     except Exception:

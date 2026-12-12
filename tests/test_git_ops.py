@@ -799,3 +799,51 @@ def test_open_issue_lookup_sees_past_the_first_hundred(mock_run):
     find_open_issue_by_marker(Path("/tmp/repo"), "<!-- ouroboros:auto-issue:abc -->")
     args = mock_run.call_args.args[0]
     assert int(args[args.index("--limit") + 1]) > 100
+
+
+
+def _real_repo(tmp_path):
+    import subprocess as sp
+
+    remote = tmp_path / "remote.git"
+    sp.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    repo = tmp_path / "repo"
+    (repo / "config").mkdir(parents=True)
+    run = lambda *a: sp.run(["git", *a], cwd=repo, check=True, capture_output=True)
+    run("init", "-q", "-b", "main")
+    run("config", "user.name", "t")
+    run("config", "user.email", "t@example.com")
+    (repo / "config/state.json").write_text("{}\n")
+    run("add", ".")
+    run("commit", "-q", "-m", "init")
+    run("remote", "add", "origin", str(remote))
+    run("push", "-q", "-u", "origin", "main")
+    return repo
+
+
+def test_stale_locks_from_a_killed_commit_do_not_wedge_auto_state(tmp_path):
+    """2026-12-11 11:01: an auto-state commit hit its 30s timeout and was killed
+    holding HEAD.lock and refs/heads/main.lock. Every commit after that exited
+    128 and every cycle for ~34h was skipped_dirty_repo."""
+    import os
+    import time
+
+    repo = _real_repo(tmp_path)
+    (repo / "config/state.json").write_text('{"a": 1}\n')
+    old = time.time() - 3600
+    for lock in (".git/HEAD.lock", ".git/refs/heads/main.lock"):
+        (repo / lock).write_text("")
+        os.utime(repo / lock, (old, old))
+
+    assert commit_auto_state(repo) is True
+    assert is_clean(repo)
+
+
+def test_a_fresh_lock_is_left_alone(tmp_path):
+    """A lock younger than the threshold may belong to a git that is still running."""
+    from ouroboros.git_ops import _clear_stale_git_locks
+
+    repo = _real_repo(tmp_path)
+    (repo / ".git/index.lock").write_text("")
+    assert _clear_stale_git_locks(repo) == []
+    assert (repo / ".git/index.lock").exists()
