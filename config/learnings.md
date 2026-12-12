@@ -1,5 +1,3 @@
-2026-12-08 | refactor | Refactor metrics.py to use storage_helper utilities for JSON | reverted | Test regression detected: 0 failures before, 7 after
-2026-12-08 | add_test | Create tests/test_holographic.py with focused unit tests for | success | tests: 1494 -> 1494
 2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | success | tests: 1494 -> 1494
 2026-12-09 | add_test | Create tests/test_github_improvement.py with focused unit te | failed | reviewer rejected
 2026-12-09 | refactor | Refactor knowledge_base.py to use storage_helper utilities f | reverted | Test regression detected: 0 failures before, 17 after
@@ -98,3 +96,5 @@
 2026-12-11 | fix_bug | Fix `load_metrics` in `src/ouroboros/metrics.py` to handle t | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-11 | fix_bug | Fix `run_scheduled_self_improvement` in `src/ouroboros/impro | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-11 | fix_bug | Fix the `solve_challenge` function in `src/ouroboros/attenti | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
+2026-12-11 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-11 | add_test | Create tests/test_memory.py with focused unit tests for Memo | failed | reviewer rejected
