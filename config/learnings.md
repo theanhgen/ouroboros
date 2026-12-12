@@ -1,4 +1,3 @@
-2026-12-09 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 438 > 200
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 208 > 200
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 387 > 200
@@ -98,3 +97,4 @@
 2026-12-12 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-12 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to r | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-12 | fix_bug | Fix data loss during knowledge base migration: non-dict entr | failed | generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block 
+2026-12-12 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to properl | failed | no code generated
