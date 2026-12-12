@@ -1,5 +1,3 @@
-2026-12-09 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-09 | add_test | Add unit tests for issue_scouting.py module covering the cor | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix data loss during knowledge base migration in `src/ourobo | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | fix_bug | Fix data loss during knowledge base migration in `src/ourobo | failed | reviewer rejected
 2026-12-13 | fix_bug | Fix `solve_challenge` in `src/ouroboros/attention.py` to res | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-13 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
+2026-12-13 | fix_bug | Fix `solve_challenge` in `src/ouroboros/attention.py` to res | success | tests: 1616 -> 1617
