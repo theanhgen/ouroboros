@@ -1,4 +1,3 @@
-2026-12-10 | fix_bug | Implement failure taxonomy in src/ouroboros/retry.py to dist | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-10 | add_test | Add unit tests for `analyze_issue` and `apply_github_fix` in | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-11 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-11 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
@@ -98,3 +97,4 @@
 2026-12-13 | fix_bug | Add a failure taxonomy to `src/ouroboros/retry.py` so `is_re | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | add_test | Create tests/test_lifecycle.py with unit tests for the lifec | success | tests: 1620 -> 1627
+2026-12-13 | add_test | Create tests/test_evaluation.py with focused unit tests for  | failed | Too many lines changed: 265 > 200
