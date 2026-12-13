@@ -62,6 +62,7 @@ _FAILURE_RULES: Tuple[Tuple[str, str, "re.Pattern[str]"], ...] = tuple(
         ("hollow", "merit", r"^Hollow\b"),
         ("partial", "mechanical", r"^Partial fix\b"),
         ("moved-goalposts", "merit", r"^Moved the goalposts\b"),
+        ("deleted-tests", "merit", r"^Deleted tests\b"),
         ("edit-mismatch", "mechanical", r"EditMismatch|SEARCH block"),
         ("empty-reply", "mechanical", r"EmptyChanges|model returned nothing|no code generated|no plan generated"),
         ("truncated", "mechanical", r"TruncatedResponse|max_tokens|finish_reason=length"),
@@ -329,6 +330,35 @@ def _function_ast(source: str, name: str) -> Optional[str]:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name:
             return ast.dump(node)
     return None
+
+
+def _test_names(source: str) -> Set[str]:
+    """Names of the test functions and methods in a test module's source."""
+    try:
+        tree = ast.parse(source or "")
+    except SyntaxError:
+        return set()
+    return {node.name for node in ast.walk(tree)
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test")}
+
+
+def deleted_tests(changes: Sequence[Any]) -> Optional[str]:
+    """Why a change is refused for deleting existing tests, or None.
+
+    Lesson 17. #527 (2026-12-13), a fix_bug to _repo_relative, rewrote
+    tests/test_improvement_runner.py without 10 of its tests; review and the
+    suite passed, it merged, and one of the deleted tests was the one its
+    change broke. A test moved to another file in the same change is kept.
+    """
+    tests = [c for c in changes or [] if _is_test_path(c.file_path)]
+    kept: Set[str] = set()
+    for c in tests:
+        kept |= _test_names(c.new_content)
+    gone = sorted({name for c in tests for name in _test_names(c.original_content)} - kept)
+    if not gone:
+        return None
+    shown = ", ".join(gone[:3]) + (f" and {len(gone) - 3} more" if len(gone) > 3 else "")
+    return f"Deleted tests: the change removes {len(gone)} existing test(s): {shown}"
 
 
 def moved_goalposts(task_type: str, before: Any, after: Any, changes: Sequence[Any]) -> Optional[str]:
