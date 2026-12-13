@@ -196,21 +196,12 @@ def _build_followup_issue_body(task: ImprovementTask, result: ImprovementResult,
 _CANDIDATE_FILES_RE = re.compile(r"^### Candidate files\n((?:- `[^`\n]+`\n?)+)", re.MULTILINE)
 
 
-def _repo_relative(path: str, repo_root: Optional[str] = None) -> str:
+def _repo_relative(path: str) -> str:
     """'/home/x/ouroboros/src/a.py' and 'src/a.py' name the same file."""
-    p = Path(path)
-    if repo_root is not None:
-        try:
-            rel = p.relative_to(Path(repo_root))
-            if rel.parts and rel.parts[0] in ("src", "tests"):
-                return str(rel)
-        except ValueError:
-            pass
-    # Fallback: for relative paths already starting with src/ or tests/, keep as-is
-    if not p.is_absolute():
-        parts = p.parts
-        if parts and parts[0] in ("src", "tests"):
-            return path
+    for anchor in ("src/", "tests/"):
+        idx = path.find(anchor)
+        if idx > 0 and path[idx - 1] == "/":
+            return path[idx:]
     return path
 
 
@@ -229,7 +220,7 @@ def _find_open_followup(repo_root: Any, marker: str, target_files: Any) -> Optio
     for issue in issues:
         if marker in issue.get("body", ""):
             return issue.get("url")
-    wanted = {_repo_relative(f, repo_root) for f in (target_files or [])}
+    wanted = {_repo_relative(f) for f in (target_files or [])}
     if not wanted:
         return None
     for issue in issues:
@@ -239,7 +230,7 @@ def _find_open_followup(repo_root: Any, marker: str, target_files: Any) -> Optio
         section = _CANDIDATE_FILES_RE.search(body)
         if not section:
             continue
-        named = {_repo_relative(f, repo_root) for f in re.findall(r"`([^`\n]+)`", section.group(1))}
+        named = {_repo_relative(f) for f in re.findall(r"`([^`\n]+)`", section.group(1))}
         if wanted & named:
             return issue.get("url")
     return None
