@@ -1,7 +1,4 @@
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
-2026-12-13 | add_test | Add unit tests for prompts.py module in tests/test_prompts.p | failed | Forbidden file modification: test_prompts.py; Too many lines changed: 463 > 200
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | reviewer rejected
 2026-12-13 | add_test | Create tests/test_storage_helper.py with unit tests for the  | failed | reviewer rejected
 2026-12-13 | add_test | Add unit tests for community_improvement.py module. The modu | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
@@ -98,3 +95,6 @@
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-13 | add_test | Add unit tests for RunnerOutcome.cluster_failures_by_root_ca | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-13 | add_test | Add unit tests for retry.py's backoff_delay function to veri | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
