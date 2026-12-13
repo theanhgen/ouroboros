@@ -1,6 +1,3 @@
-2026-12-10 | add_test | Add comprehensive unit tests for src/ouroboros/holographic.p | failed | Too many lines changed: 413 > 200
-2026-12-10 | add_test | Add unit tests for edge cases in src/ouroboros/holographic.p | failed | reviewer rejected
-2026-12-10 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | failed | reviewer rejected
 2026-12-10 | add_test | Add unit tests for `extract_failure_location` function in te | failed | Too many lines changed: 231 > 200
 2026-12-10 | fix_bug | Fix `load_post_generation_prompt` in `src/ouroboros/prompts. | success | tests: 1524 -> 1524
 2026-12-10 | add_test | Add comprehensive unit tests for edge cases in src/ouroboros | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +95,6 @@
 2026-12-13 | fix_bug | Fix brittle regex-based coverage extraction in `src/ouroboro | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Add a failure taxonomy to `src/ouroboros/retry.py` to distin | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to rai | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-13 | fix_bug | Replace the brittle regex-based coverage extraction in `src/ | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
