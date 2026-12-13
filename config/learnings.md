@@ -1,4 +1,3 @@
-2026-12-09 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to not f | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | success | tests: 1511 -> 1511
 2026-12-09 | fix_bug | Fix `append_knowledge_batch` in `src/ouroboros/storage.py` t | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-09 | refactor | Consolidate duplicate JSON file loading/saving logic across  | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
@@ -98,3 +97,4 @@
 2026-12-13 | add_test | Add unit tests for storage_helper.py's trim_json_list functi | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-13 | fix_bug | Fix `validate_suggestion` in `src/ouroboros/config_schema.py | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-13 | add_test | Add unit tests for codebase.py module in tests/test_codebase | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
+2026-12-13 | fix_bug | Fix JSON decode error handling in `src/ouroboros/backlog.py` | failed | generation failed: EditMismatch: src/ouroboros/storage.py: not one of the files
