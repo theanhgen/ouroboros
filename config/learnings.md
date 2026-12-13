@@ -1,5 +1,3 @@
-2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1511 -> 1511
-2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | success | tests: 1511 -> 1511
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | reviewer rejected
@@ -97,4 +95,6 @@
 2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
 2026-12-13 | add_test | Create tests/test_moltbook.py with unit tests for the Moltbo | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
+2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
