@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-13 | fix_bug | Fix `parse_claude_output` in `src/ouroboros/backends.py` to  | success | tests: 1617 -> 1618
-2026-12-13 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` to r | failed | no code generated
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
 2026-12-13 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for `test_failure_triage` and `cluster_failur | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-13 | add_test | Add direct unit tests for the helper functions in src/ourobo | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add unit tests for `extract_failure_location` in `src/ourobo | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
+2026-12-13 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-13 | add_test | Add unit tests for `parse_codex_output` in `src/ouroboros/ba | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
