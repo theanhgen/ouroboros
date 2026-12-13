@@ -1,4 +1,3 @@
-2026-12-10 | add_test | Create tests/test_holographic.py with focused unit tests cov | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-10 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-10 | add_test | Add unit tests for edge cases in src/ouroboros/holographic.p | failed | reviewer rejected
 2026-12-10 | refactor | Extract duplicated JSON file I/O logic in src/ouroboros/eval | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
@@ -98,3 +97,4 @@
 2026-12-13 | fix_bug | Fix `parse_value` in `src/ouroboros/config_schema.py` to cor | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_community_improvement.py with focused unit | success | tests: 1618 -> 1620
+2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | failed | reviewer rejected
