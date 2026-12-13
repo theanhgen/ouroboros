@@ -1,4 +1,3 @@
-2026-12-13 | fix_bug | Fix `parse_value` in `src/ouroboros/config_schema.py` to cor | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_community_improvement.py with focused unit | success | tests: 1618 -> 1620
 2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-13 | add_test | Add unit tests for `parse_claude_output`, `parse_codex_outpu | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
+2026-12-13 | refactor | Extract a shared `storage_helpers` module with common JSON r | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
