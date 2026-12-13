@@ -1,5 +1,3 @@
-2026-12-09 | fix_bug | Fix `extract_failure_location` in `src/ouroboros/test_runner | failed | reviewer rejected
-2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1494 -> 1494
 2026-12-09 | refactor | Refactor `src/ouroboros/knowledge_base.py` to use `update_js | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-09 | fix_bug | Fix `extract_failure_location` in `src/ouroboros/test_runner | success | tests: 1494 -> 1494
 2026-12-09 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering H | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-13 | add_test | Add unit tests for the Moltbook API client functions in `tes | reverted | Hollow add_test: the change adds no passing test (1617 -> 1617 passed)
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | failed | reviewer rejected
+2026-12-13 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-13 | fix_bug | Fix `parse_claude_output` in `src/ouroboros/backends.py` to  | success | tests: 1617 -> 1618
