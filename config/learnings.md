@@ -1,5 +1,3 @@
-2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | fix_bug | Fix `parse_value` in `src/ouroboros/config_schema.py` to cor | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_metrics.py with unit tests for the metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +96,5 @@
 2026-12-13 | add_test | Add unit tests for `is_retryable` in `src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
 2026-12-13 | add_feature | Add a `classify_failure(exc)` function to `src/ouroboros/ret | failed | reviewer rejected
+2026-12-13 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
