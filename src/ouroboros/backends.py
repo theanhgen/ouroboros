@@ -143,7 +143,10 @@ def _messages_to_prompt(system_prompt: str, user_prompt: str, want_json: bool) -
 
 def parse_claude_output(stdout: str) -> Tuple[str, Optional[Dict[str, int]]]:
     """Parse ``claude --output-format json`` stdout into (text, usage)."""
-    data = json.loads(stdout)
+    try:
+        data = json.loads(stdout)
+    except json.JSONDecodeError as exc:
+        raise CLIBackendError(f"claude produced invalid JSON: {exc}") from exc
     if data.get("is_error"):
         raise RuntimeError(f"claude reported error: {str(data.get('result', ''))[:300]}")
     text = data.get("result", "") or ""
