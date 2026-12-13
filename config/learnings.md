@@ -1,6 +1,3 @@
-2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
-2026-12-09 | refactor | Refactor `knowledge_base.py` to use `update_json_file` from  | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | Too many lines changed: 327 > 200
 2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-09 | fix_bug | Fix the `extract_failure_location` function in `src/ouroboro | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for `run_issue_scouting_cycle` in `tests/test | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | refactor | Extract a shared `write_json_atomic` helper in `src/ouroboro | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to properl | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
