@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to rai | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-13 | fix_bug | Replace the brittle regex-based coverage extraction in `src/ | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | fix_bug | Fix `parse_value` in `src/ouroboros/config_schema.py` to cor | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_community_improvement.py with focused unit | success | tests: 1618 -> 1620
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | add_test | Add unit tests for `apply_edit_blocks` in `src/ouroboros/llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add unit tests for `RunnerOutcome.cluster_failures_by_root_c | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-13 | add_test | Add unit tests for `parse_claude_output`, `parse_codex_outpu | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
