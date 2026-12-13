@@ -1,6 +1,3 @@
-2026-12-10 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to also  | success | tests: 1523 -> 1524
-2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to handl | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to retur | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to retur | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to retur | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to handl | success | tests: 1524 -> 1524
@@ -98,3 +95,6 @@
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_metrics.py with unit tests for the metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | fix_bug | Fix JSON decode error handling in `src/ouroboros/backlog.py` | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
+2026-12-13 | add_test | Create tests/test_knowledge_base.py with unit tests for the  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
