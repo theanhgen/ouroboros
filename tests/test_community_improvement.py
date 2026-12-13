@@ -420,6 +420,7 @@ def test_clear_archives_to_history():
         post_id="post-123",
         pr_url="https://github.com/repo/pull/42",
         selected_comment={"author": "alice", "content": "fix it"},
+        fallback_used=True,
     )
     state = _make_state(community_improvement=ci)
 
@@ -428,10 +429,17 @@ def test_clear_archives_to_history():
     assert state["community_improvement"] is None
     history = state["community_improvement_history"]
     assert len(history) == 1
-    assert history[0]["task_id"] == "abc12345"
-    assert history[0]["pr_url"] == "https://github.com/repo/pull/42"
-    assert history[0]["selected_author"] == "alice"
-    assert history[0]["archived_at"] is not None
+    entry = history[0]
+    # Verify all 9 required fields
+    assert entry["task_id"] == "abc12345"
+    assert entry["task_type"] == "fix_test"
+    assert entry["description"] == "Fix failing test_foo"
+    assert entry["status"] == "completed"
+    assert entry["post_id"] == "post-123"
+    assert entry["pr_url"] == "https://github.com/repo/pull/42"
+    assert entry["fallback_used"] is True
+    assert entry["selected_author"] == "alice"
+    assert entry["archived_at"] is not None
 
 
 def test_clear_caps_history():
@@ -449,6 +457,42 @@ def test_clear_caps_history():
     # The oldest entry should have been dropped
     assert state["community_improvement_history"][0]["task_id"] == "old-1"
     assert state["community_improvement_history"][-1]["task_id"] == "abc12345"
+
+
+def test_clear_does_nothing_when_none():
+    """clear_community_improvement does nothing when community_improvement is None."""
+    state = _make_state(community_improvement=None)
+    original_history = list(state["community_improvement_history"])
+
+    clear_community_improvement(state)
+
+    assert state["community_improvement"] is None
+    assert state["community_improvement_history"] == original_history
+
+
+def test_clear_handles_missing_optional_fields():
+    """clear_community_improvement handles missing optional fields gracefully."""
+    # Only required fields present (task_id and status)
+    ci = {"task_id": "minimal-123", "status": "completed"}
+    state = _make_state(community_improvement=ci)
+
+    clear_community_improvement(state)
+
+    assert state["community_improvement"] is None
+    history = state["community_improvement_history"]
+    assert len(history) == 1
+
+    entry = history[0]
+    assert entry["task_id"] == "minimal-123"
+    assert entry["status"] == "completed"
+    # Optional fields should be None or have sensible defaults
+    assert entry.get("task_type") is None
+    assert entry.get("description") is None
+    assert entry.get("post_id") is None
+    assert entry.get("pr_url") is None
+    assert entry.get("fallback_used") is False  # default
+    assert entry.get("selected_author") is None
+    assert entry["archived_at"] is not None
 
 
 def test_the_community_flow_routes_generated_code_through_the_gate(
