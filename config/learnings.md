@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for the | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for _pr | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-13 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-13 | fix_test | Run the test suite to identify the actual failing test `test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-13 | add_test | Add 5 new edge-case unit tests for `_extract_coverage_from_o | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | fix_bug | Add a failure taxonomy to `src/ouroboros/retry.py` so `is_re | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for all 10  | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | add_test | Add unit tests for `parse_agy_output` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | add_test | Create tests/test_knowledge_base.py with unit tests covering | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-13 | add_test | Add unit tests for `src/ouroboros/backends.py` covering the  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | add_test | Add unit tests for the failure location extraction functions | duplicate | cooldown: src/ouroboros/test_runner.py::_normalize_file_path was alrea
+2026-12-13 | add_test | Add unit tests for `config_schema.py` covering the `validate | failed | Too many lines changed: 236 > 200
