@@ -1,5 +1,3 @@
-2026-12-11 | fix_bug | Add failure classification function to retry.py to distingui | reverted | Unproven fix: the new tests cannot even load without the fix (they use something
-2026-12-11 | fix_bug | Fix `load_metrics` in `src/ouroboros/metrics.py` to handle t | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-11 | fix_bug | Fix `run_scheduled_self_improvement` in `src/ouroboros/impro | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-11 | fix_bug | Fix the `solve_challenge` function in `src/ouroboros/attenti | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-11 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix `resolve_binary` in `src/ouroboros/backends.py` to raise | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-13 | add_test | Create tests/test_codebase.py with focused unit tests for ex | failed | Too many lines changed: 380 > 200
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
