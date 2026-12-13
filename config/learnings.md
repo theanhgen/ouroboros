@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
-2026-12-13 | add_test | Create tests/test_moltbook.py with unit tests for the Moltbo | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
-2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
 2026-12-13 | add_test | Add unit tests for prompts.py module in tests/test_prompts.p | failed | Forbidden file modification: test_prompts.py; Too many lines changed: 463 > 200
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for `parse_agy_output` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | fix_bug | Fix `parse_claude_output`, `parse_codex_output`, and `parse_ | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Reading test_runner.py to understand its structure and find  | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
