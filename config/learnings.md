@@ -1,5 +1,3 @@
-2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1504 -> 1504
-2026-12-09 | fix_bug | Fix `snr_estimate` in `src/ouroboros/holographic.py` to hand | success | tests: 1504 -> 1511
 2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | duplicate | already completed: Fix `item_coverage` in `src/ouroboros/backlog.py` to handle 
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1511 -> 1511
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +96,5 @@
 2026-12-13 | refactor | Extract a shared `write_json_atomic` helper in `src/ouroboro | failed | out of scope: targets 4 files, cap is 3
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
+2026-12-13 | add_test | Create tests/test_moltbook.py with unit tests for the Moltbo | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
