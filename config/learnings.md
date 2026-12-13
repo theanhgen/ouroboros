@@ -1,5 +1,3 @@
-2026-12-13 | add_test | Create tests/test_knowledge_base.py with unit tests for the  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_storage_helper.py with unit tests for stor | failed | Too many lines changed: 441 > 200
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EditMismatch: {"path": "src/ouroboros/test_runner.py", "cont
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to pro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | add_test | Add unit tests for `modify_runner_config` in `src/ouroboros/ | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-13 | fix_bug | The test `test_apply_github_fix_fails_on_low_confidence` is  | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-13 | add_test | Extend tests/test_self_modify.py with additional unit tests  | reverted | Test regression detected: 0 failures before, 3 after
