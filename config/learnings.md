@@ -1,7 +1,4 @@
 2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | add_test | Create tests/test_community_improvement.py with focused unit | success | tests: 1618 -> 1620
-2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | failed | reviewer rejected
-2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix brittle regex-based coverage extraction in `src/ouroboro | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
@@ -98,3 +95,6 @@
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-13 | add_test | Add unit tests for `parse_claude_output`, `parse_codex_outpu | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
 2026-12-13 | refactor | Extract a shared `storage_helpers` module with common JSON r | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
+2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
