@@ -1,6 +1,3 @@
-2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-10 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1511 -> 1523
-2026-12-10 | refactor | Refactor `src/ouroboros/metrics.py` to use the shared `stora | failed | reviewer rejected
 2026-12-10 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to also  | success | tests: 1523 -> 1524
 2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to handl | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-10 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to retur | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | fix_bug | Fix `parse_value` in `src/ouroboros/config_schema.py` to cor | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-13 | add_test | Create tests/test_metrics.py with unit tests for the metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-13 | fix_bug | Fix JSON decode error handling in `src/ouroboros/backlog.py` | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
