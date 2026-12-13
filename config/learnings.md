@@ -1,6 +1,3 @@
-2026-12-11 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
-2026-12-11 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-11 | refactor | Remove the redundant `test_failure_triage` method in `src/ou | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-11 | fix_bug | Add failure classification function to retry.py to distingui | reverted | Unproven fix: the new tests cannot even load without the fix (they use something
 2026-12-11 | fix_bug | Fix `load_metrics` in `src/ouroboros/metrics.py` to handle t | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-11 | fix_bug | Fix `run_scheduled_self_improvement` in `src/ouroboros/impro | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_lifecycle.py with unit tests for the lifec | success | tests: 1620 -> 1627
 2026-12-13 | add_test | Create tests/test_evaluation.py with focused unit tests for  | failed | Too many lines changed: 265 > 200
 2026-12-13 | add_test | Add unit tests for `extract_code_metadata` and `get_function | failed | Too many lines changed: 377 > 200
+2026-12-13 | fix_bug | Fix `resolve_binary` in `src/ouroboros/backends.py` to raise | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-13 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
+2026-12-13 | add_test | Create tests/test_codebase.py with focused unit tests for ex | failed | Too many lines changed: 380 > 200
