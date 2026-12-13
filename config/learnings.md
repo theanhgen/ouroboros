@@ -1,5 +1,3 @@
-2026-12-10 | fix_bug | Fix `MemoryStore.index_code` to properly handle the case whe | duplicate | cooldown: src/ouroboros/memory.py::index_code was already changed succ
-2026-12-10 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
 2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | failed | reviewer rejected
 2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | success | tests: 1587 -> 1589
 2026-12-10 | add_test | Add unit tests for `extract_failure_location` function in te | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +96,5 @@
 2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix brittle regex-based coverage extraction in `src/ouroboro | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-13 | add_test | Add unit tests for the CodeASTVisitor class in src/ouroboros | failed | Too many lines changed: 539 > 200
