@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
-2026-12-13 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add a unit test in tests/test_backends.py for parse_codex_ou | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | add_test | Add unit tests for improvement_runner.py helper functions (_ | failed | Too many lines changed: 488 > 200
 2026-12-13 | add_test | Add unit tests for `run_issue_scouting_cycle` in `tests/test | duplicate | cooldown: src/ouroboros/issue_scouting.py::_build_issue_body failed 3 
@@ -98,3 +95,6 @@
 2026-12-13 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | add_test | Add unit tests for `parse_codex_output` in `src/ouroboros/ba | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | fix_bug | Fix `_next_due_ts` in `src/ouroboros/improvement_runner.py`  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
