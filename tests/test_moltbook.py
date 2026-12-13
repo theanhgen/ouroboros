@@ -1082,3 +1082,77 @@ def test_source_changed_ignores_state_only_commits(monkeypatch):
     monkeypatch.setattr(git_ops, "_git", fake_git)
     monkeypatch.setattr(git_ops, "pull_latest", lambda repo: False)
     assert mb._source_changed(Path("/repo")) is False
+
+
+def test_source_changed_returns_false_when_head_unchanged(monkeypatch):
+    """Returns False when current HEAD matches _START_HEAD (no changes)."""
+    from types import SimpleNamespace
+    from ouroboros import git_ops, moltbook as mb
+
+    def fake_git(repo, *args, **kw):
+        if args[0] == "rev-parse":
+            return SimpleNamespace(stdout="same-head\n")
+        return SimpleNamespace(stdout="")
+    monkeypatch.setattr(mb, "_START_HEAD", "same-head")
+    monkeypatch.setattr(git_ops, "_git", fake_git)
+    monkeypatch.setattr(git_ops, "pull_latest", lambda repo: False)
+    assert mb._source_changed(Path("/repo")) is False
+
+
+def test_source_changed_returns_true_when_src_files_differ(monkeypatch):
+    """Returns True when src/ files differ from starting HEAD."""
+    from types import SimpleNamespace
+    from ouroboros import git_ops, moltbook as mb
+
+    def fake_git(repo, *args, **kw):
+        if args[0] == "rev-parse":
+            return SimpleNamespace(stdout="new-head\n")
+        return SimpleNamespace(stdout="src/ouroboros/main.py\nsrc/ouroboros/utils.py\n")
+    monkeypatch.setattr(mb, "_START_HEAD", "old-head")
+    monkeypatch.setattr(git_ops, "_git", fake_git)
+    monkeypatch.setattr(git_ops, "pull_latest", lambda repo: False)
+    assert mb._source_changed(Path("/repo")) is True
+
+
+def test_source_changed_returns_false_when_only_non_src_files_differ(monkeypatch):
+    """Returns False when only non-src files (docs, config, etc.) differ."""
+    from types import SimpleNamespace
+    from ouroboros import git_ops, moltbook as mb
+
+    def fake_git(repo, *args, **kw):
+        if args[0] == "rev-parse":
+            return SimpleNamespace(stdout="new-head\n")
+        return SimpleNamespace(stdout="docs/readme.md\nconfig/settings.yaml\n")
+    monkeypatch.setattr(mb, "_START_HEAD", "old-head")
+    monkeypatch.setattr(git_ops, "_git", fake_git)
+    monkeypatch.setattr(git_ops, "pull_latest", lambda repo: False)
+    assert mb._source_changed(Path("/repo")) is False
+
+
+def test_source_changed_handles_git_error_gracefully(monkeypatch):
+    """Handles git errors gracefully by returning False (safe default)."""
+    from ouroboros import git_ops, moltbook as mb
+
+    def failing_git(repo, *args, **kw):
+        raise RuntimeError("git command failed")
+    monkeypatch.setattr(mb, "_START_HEAD", "old-head")
+    monkeypatch.setattr(git_ops, "_git", failing_git)
+    monkeypatch.setattr(git_ops, "pull_latest", lambda repo: False)
+    # Should not raise, should return False as safe default
+    assert mb._source_changed(Path("/repo")) is False
+
+
+def test_source_changed_returns_true_when_pull_latest_reports_change(monkeypatch):
+    """Returns True when pull_latest returns True (remote changes pulled)."""
+    from types import SimpleNamespace
+    from ouroboros import git_ops, moltbook as mb
+
+    def fake_git(repo, *args, **kw):
+        if args[0] == "rev-parse":
+            return SimpleNamespace(stdout="same-head\n")
+        return SimpleNamespace(stdout="")
+    monkeypatch.setattr(mb, "_START_HEAD", "same-head")
+    monkeypatch.setattr(git_ops, "_git", fake_git)
+    monkeypatch.setattr(git_ops, "pull_latest", lambda repo: True)  # Reports change
+    assert mb._source_changed(Path("/repo")) is True
+
