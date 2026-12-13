@@ -79,6 +79,18 @@ def test_parse_claude_output_error_raises():
         backends.parse_claude_output(stdout)
 
 
+def test_parse_claude_output_empty_or_malformed_raises_clibackenderror():
+    """Empty or invalid JSON from claude should raise CLIBackendError, not JSONDecodeError."""
+    with pytest.raises(backends.CLIBackendError):
+        backends.parse_claude_output("")
+    
+    with pytest.raises(backends.CLIBackendError):
+        backends.parse_claude_output("not json")
+    
+    with pytest.raises(backends.CLIBackendError):
+        backends.parse_claude_output("{invalid json")
+
+
 def test_parse_codex_output_extracts_final_answer():
     stdout = (
         "OpenAI Codex v0.1\n--------\nuser\nhi\ncodex\nOK done\ntokens used\n7,284\n"
