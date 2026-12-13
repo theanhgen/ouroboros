@@ -1,5 +1,3 @@
-2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | failed | PR creation failed
 2026-12-09 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering H | failed | reviewer rejected
 2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | success | tests: 1494 -> 1504
 2026-12-09 | fix_bug | Fix `_build_failed_attempts_context` in `src/ouroboros/impro | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
@@ -98,3 +96,5 @@
 2026-12-13 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add a unit test in tests/test_backends.py for parse_codex_ou | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | add_test | Add unit tests for improvement_runner.py helper functions (_ | failed | Too many lines changed: 488 > 200
+2026-12-13 | add_test | Add unit tests for `run_issue_scouting_cycle` in `tests/test | duplicate | cooldown: src/ouroboros/issue_scouting.py::_build_issue_body failed 3 
+2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | Too many lines changed: 226 > 200
