@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Add unit tests for the Moltbook API client functions in `tes | reverted | Hollow add_test: the change adds no passing test (1617 -> 1617 passed)
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for `_parse_pytest_output` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
 2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to correct | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-13 | fix_bug | Fix the failing test `test_apply_github_fix_fails_on_low_con | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-13 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to expl | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
