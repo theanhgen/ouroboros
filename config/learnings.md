@@ -1,5 +1,3 @@
-2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EditMismatch: test_holographic.py: not one of the files prov
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | fix_bug | Fix `content_overlap` in `src/ouroboros/backlog.py` to handl | success | tests: 1504 -> 1504
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Add unit tests for `extract_failure_location` in `tests/test | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | reverted | Test regression detected: 0 failures before, 14 after
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-13 | refactor | Extract a shared `write_json_atomic` helper in `src/ouroboro | failed | out of scope: targets 4 files, cap is 3
