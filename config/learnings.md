@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | Too many lines changed: 226 > 200
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | add_test | Add unit tests for `extract_failure_location` in `tests/test | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | reverted | Test regression detected: 0 failures before, 14 after
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | refactor | Extract a shared `write_json_atomic` helper in `src/ouroboro | failed | out of scope: targets 4 files, cap is 3
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-13 | fix_bug | Add explicit empty stdout check in `_run_agy` before calling | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `test_runner.py::_parse | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-13 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-13 | fix_bug | Add explicit empty stdout check in `_run_agy` before calling | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | add_test | Add unit tests for config_schema.py validation functions (va | reverted | New test errors detected: 0 errors before, 1 after
