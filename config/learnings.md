@@ -1,4 +1,3 @@
-2026-12-13 | add_test | Add unit tests for codebase.py module in tests/test_codebase | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
 2026-12-13 | fix_bug | Fix JSON decode error handling in `src/ouroboros/backlog.py` | failed | generation failed: EditMismatch: src/ouroboros/storage.py: not one of the files
 2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | success | tests: 1618 -> 1618
 2026-12-13 | fix_bug | Replace brittle regex-based coverage extraction in `src/ouro | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
@@ -98,3 +97,4 @@
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-13 | add_feature | Add a `classify_failure(exc)` function to `src/ouroboros/ret | failed | reviewer rejected
