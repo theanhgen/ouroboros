@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix JSON decode error handling in `src/ouroboros/backlog.py` | failed | generation failed: EditMismatch: src/ouroboros/storage.py: not one of the files
-2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | success | tests: 1618 -> 1618
-2026-12-13 | fix_bug | Replace brittle regex-based coverage extraction in `src/ouro | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | fix_bug | Fix `parse_value` in `src/ouroboros/config_schema.py` to cor | reverted | Test regression detected: 0 failures before, 3 after
@@ -97,4 +94,7 @@
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-13 | add_feature | Add a `classify_failure(exc)` function to `src/ouroboros/ret | failed | reviewer rejected
+2026-12-13 | add_test | Add unit tests for `is_retryable` in `src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
 2026-12-13 | add_feature | Add a `classify_failure(exc)` function to `src/ouroboros/ret | failed | reviewer rejected
