@@ -1,5 +1,3 @@
-2026-12-09 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | generation failed: EditMismatch: ouroboros/issue_scouting.py: not one of the fi
-2026-12-09 | refactor | Refactor `src/ouroboros/knowledge_base.py` to use `update_js | success | tests: 1494 -> 1494
 2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | failed | PR creation failed
 2026-12-09 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering H | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
 2026-12-13 | add_test | Add unit tests for the `test_runner.py` module's `_extract_c | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-13 | add_test | Add a unit test in tests/test_backends.py for parse_codex_ou | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | add_test | Add unit tests for improvement_runner.py helper functions (_ | failed | Too many lines changed: 488 > 200
