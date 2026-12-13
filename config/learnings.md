@@ -1,5 +1,3 @@
-2026-12-12 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to properl | failed | no code generated
-2026-12-12 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to properly r | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-12 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to check retr | failed | generation failed: EditMismatch: src/ouroboros/retry.py: SEARCH block not found
 2026-12-12 | fix_bug | Fix data loss during knowledge base migration: non-dict entr | failed | generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block 
 2026-12-12 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix empty stdout handling in CLI backend parsers (parse_clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | add_test | Add unit tests for the `_source_changed` function in `src/ou | success | tests: 1627 -> 1632
+2026-12-13 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | success | tests: 1632 -> 1633
