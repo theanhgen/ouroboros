@@ -1,4 +1,3 @@
-2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | success | tests: 1587 -> 1589
 2026-12-10 | add_test | Add unit tests for `extract_failure_location` function in te | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-10 | add_test | Add unit tests for `extract_failure_location` in `tests/test | reverted | Test regression detected: 0 failures before, 16 after
 2026-12-10 | fix_bug | Fix `parse_claude_output` in `src/ouroboros/backends.py` to  | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
@@ -98,3 +97,4 @@
 2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | add_test | Add unit tests for the CodeASTVisitor class in src/ouroboros | failed | Too many lines changed: 539 > 200
 2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for the | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for _pr | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
