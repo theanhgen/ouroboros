@@ -1,5 +1,3 @@
-2026-12-13 | add_test | Create tests/test_metrics.py with unit tests for the metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-13 | fix_bug | Fix JSON decode error handling in `src/ouroboros/backlog.py` | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-13 | add_test | Create tests/test_knowledge_base.py with unit tests for the  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
@@ -98,3 +96,5 @@
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-13 | fix_bug | Fix knowledge base entry deduplication in `add_entries`: cur | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EditMismatch: {"path": "src/ouroboros/test_runner.py", "cont
+2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to pro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | add_test | Add unit tests for `modify_runner_config` in `src/ouroboros/ | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
