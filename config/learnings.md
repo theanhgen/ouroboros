@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-13 | add_test | Add unit tests for the CodeASTVisitor class in src/ouroboros | failed | Too many lines changed: 539 > 200
 2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for the | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for _pr | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-13 | add_feature | Add a `classify_failure(exc)` function to `src/ouroboros/ret | failed | reviewer rejected
+2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for all 10  | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-13 | add_test | Add unit tests for `parse_agy_output` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | add_test | Create tests/test_knowledge_base.py with unit tests covering | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
