@@ -1,4 +1,3 @@
-2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-09 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | success | tests: 1511 -> 1511
 2026-12-09 | add_test | Create tests/test_holographic.py with correct unit tests for | failed | reviewer rejected
 2026-12-09 | add_test | Create tests/test_holographic.py with unit tests for the hol | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix `_repo_relative` in `src/ouroboros/improvement_runner.py | failed | reviewer rejected
+2026-12-13 | add_test | Add unit tests for prompts.py module in tests/test_prompts.p | failed | Forbidden file modification: test_prompts.py; Too many lines changed: 463 > 200
