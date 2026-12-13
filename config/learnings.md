@@ -1,6 +1,3 @@
-2026-12-10 | fix_bug | Fix `item_coverage` in `src/ouroboros/backlog.py` to handle  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-10 | add_test | Add unit tests for edge cases in src/ouroboros/holographic.p | failed | reviewer rejected
-2026-12-10 | refactor | Extract duplicated JSON file I/O logic in src/ouroboros/eval | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-10 | fix_bug | Fix `MemoryStore.index_code` to properly handle the case whe | duplicate | cooldown: src/ouroboros/memory.py::index_code was already changed succ
 2026-12-10 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
 2026-12-10 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | add_test | Create tests/test_community_improvement.py with focused unit | success | tests: 1618 -> 1620
 2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | failed | reviewer rejected
+2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
+2026-12-13 | fix_bug | Fix brittle regex-based coverage extraction in `src/ouroboro | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
+2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
