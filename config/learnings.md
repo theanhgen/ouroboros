@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for the Moltbook API client functions in `tes | reverted | Hollow add_test: the change adds no passing test (1617 -> 1617 passed)
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | failed | reviewer rejected
 2026-12-13 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | fix_bug | Fix `parse_claude_output` in `src/ouroboros/backends.py` to  | success | tests: 1617 -> 1618
 2026-12-13 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` to r | failed | no code generated
@@ -98,3 +95,6 @@
 2026-12-13 | fix_bug | Fix the failing test `test_apply_github_fix_fails_on_low_con | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to expl | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-13 | add_test | Add unit tests for `test_failure_triage` and `cluster_failur | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
+2026-12-13 | add_test | Add direct unit tests for the helper functions in src/ourobo | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-13 | add_test | Add unit tests for `extract_failure_location` in `src/ourobo | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
