@@ -1,6 +1,3 @@
-2026-12-10 | fix_bug | Fix `parse_claude_output` in `src/ouroboros/backends.py` to  | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
-2026-12-10 | fix_bug | Fix `load_metrics` in `src/ouroboros/metrics.py` to handle t | reverted | Test regression detected: 0 failures before, 15 after
-2026-12-10 | fix_bug | Fix `MemoryStore.index_code` in `src/ouroboros/memory.py` to | duplicate | cooldown: src/ouroboros/memory.py::index_code was already changed succ
 2026-12-10 | add_test | Create tests/test_memory.py with focused unit tests for Memo | failed | generation failed: EditMismatch: test_memory_store_index_code_hrr_and_categorie
 2026-12-10 | fix_bug | Implement failure taxonomy in src/ouroboros/retry.py to dist | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-10 | add_test | Add unit tests for `analyze_issue` and `apply_github_fix` in | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_prompts.py with focused unit tests for _pr | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-13 | fix_test | Run the test suite to identify the actual failing test `test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-13 | add_test | Add 5 new edge-case unit tests for `_extract_coverage_from_o | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-13 | fix_bug | Add a failure taxonomy to `src/ouroboros/retry.py` so `is_re | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
