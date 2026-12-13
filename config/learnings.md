@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add 5 new edge-case unit tests for `_extract_coverage_from_o | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
-2026-12-13 | fix_bug | Add a failure taxonomy to `src/ouroboros/retry.py` so `is_re | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | add_test | Create tests/test_lifecycle.py with unit tests for the lifec | success | tests: 1620 -> 1627
 2026-12-13 | add_test | Create tests/test_evaluation.py with focused unit tests for  | failed | Too many lines changed: 265 > 200
 2026-12-13 | add_test | Add unit tests for `extract_code_metadata` and `get_function | failed | Too many lines changed: 377 > 200
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for the failure location extraction functions | duplicate | cooldown: src/ouroboros/test_runner.py::_normalize_file_path was alrea
 2026-12-13 | add_test | Add unit tests for `config_schema.py` covering the `validate | failed | Too many lines changed: 236 > 200
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-14 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
+2026-12-14 | add_test | Add unit tests for `apply_edit_blocks` in `src/ouroboros/llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
