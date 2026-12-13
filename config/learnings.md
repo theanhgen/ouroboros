@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | reverted | Test regression detected: 0 failures before, 14 after
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | refactor | Extract a shared `write_json_atomic` helper in `src/ouroboro | failed | out of scope: targets 4 files, cap is 3
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | fix_bug | Fix `create_completion` in `src/ouroboros/llm.py` to retry o | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-13 | fix_bug | Add explicit empty stdout check in `_run_agy` before calling | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | add_test | Add unit tests for config_schema.py validation functions (va | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-13 | add_test | Add unit tests for `_extract_coverage_from_output` in `src/o | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
+2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
+2026-12-13 | add_test | Add unit tests for `parse_agy_output` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
