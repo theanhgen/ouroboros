@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | add_test | Create tests/test_storage_helper.py with unit tests for stor | failed | Too many lines changed: 441 > 200
 2026-12-13 | fix_bug | Fix brittle regex-based coverage extraction in `src/ouroboro | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
 2026-12-13 | fix_bug | Add a failure taxonomy to `src/ouroboros/retry.py` to distin | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for `modify_runner_config` in `src/ouroboros/ | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-13 | fix_bug | The test `test_apply_github_fix_fails_on_low_confidence` is  | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | add_test | Extend tests/test_self_modify.py with additional unit tests  | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-13 | add_test | Add unit tests for improvement_runner.py covering scheduler  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
