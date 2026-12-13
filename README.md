@@ -103,7 +103,9 @@ written up, posting stops until the history grows.
   breaks another is a regression, a fix that leaves a failing test in scope
   (same file, or named by the task) is a partial fix, and a failing test that
   "passes" because the change deleted it (or, outside `fix_test`, edited it)
-  is moved goalposts. All three are reverted instead of merged.
+  is moved goalposts. All three are reverted instead of merged. No change
+  may delete an existing test (moving one to another file in the same change
+  is fine).
 - **Asking it for work.** Open an issue yourself and label it
   `ouroboros-task`. Identify sees it first, above its own ideas; the issue is
   closed when a merged task names its number. Both the label and an

@@ -1774,7 +1774,8 @@ def _run_improvement_cycle(
     # Lessons 1 and 3: passing the suite is not the same as gaining something.
     # An add_test that adds no test, or a fix_bug whose test passes without the
     # fix, is reverted here instead of merged.
-    gate = lessons.hollow_reason(
+    # Lesson 17: no change may delete an existing test (#527 deleted 10).
+    gate = lessons.deleted_tests(improvement_result.changes) or lessons.hollow_reason(
         task.task_type, improvement_result.test_before, improvement_result.test_after,
     )
     if gate is None:

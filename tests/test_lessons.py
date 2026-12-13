@@ -64,6 +64,7 @@ def repo(tmp_path):
     ("No-op: the generated edit leaves every file exactly as it was", "no-op", "merit"),
     ("Partial fix: 1 failing test(s) in scope still fail: test_b", "partial", "mechanical"),
     ("Moved the goalposts: the change deleted failing test(s) test_a instead of making them pass", "moved-goalposts", "merit"),
+    ("Deleted tests: the change removes 10 existing test(s): test_a, test_b, test_c and 7 more", "deleted-tests", "merit"),
     ("something nobody has seen", "other", "unknown"),
     ("", "other", "unknown"),
     (None, "other", "unknown"),
@@ -797,3 +798,51 @@ def test_cycle_reverts_a_partial_fix_and_opens_no_pr(cycle, repo):
     assert result.status == "reverted" and result.details.startswith("Partial fix"), result.details
     cycle.git.commit_changes.assert_not_called()
     assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == BUGGY
+
+
+# ------------------------------------------- lesson 17: never delete a test
+
+RUNNER_TESTS = '''import pytest
+
+def test_reuses_open_followup():
+    assert True
+
+class TestScheduled:
+    def test_skips_until_due(self):
+        assert True
+
+def helper():
+    pass
+'''
+
+
+def test_a_change_that_deletes_tests_is_refused():
+    """#527: a fix_bug rewrote the test file without 10 of its tests and merged."""
+    gutted = CodeChange("tests/test_improvement_runner.py", RUNNER_TESTS, "def test_new():\n    pass\n", "d")
+    reason = lessons.deleted_tests([CodeChange("src/ouroboros/x.py", "a", "b", "d"), gutted])
+    assert reason.startswith("Deleted tests") and "test_reuses_open_followup" in reason
+    assert "test_skips_until_due" in reason
+
+
+def test_adding_moving_or_editing_tests_is_not_deleting():
+    added = CodeChange("tests/test_a.py", RUNNER_TESTS, RUNNER_TESTS + "\ndef test_more():\n    pass\n", "d")
+    new_file = CodeChange("tests/test_new.py", "", "def test_x():\n    pass\n", "d")
+    assert lessons.deleted_tests([added, new_file]) is None
+    # moved from one file to another in the same change
+    moved_from = CodeChange("tests/test_a.py", RUNNER_TESTS, "", "d")
+    moved_to = CodeChange("tests/test_b.py", "", RUNNER_TESTS, "d")
+    assert lessons.deleted_tests([moved_from, moved_to]) is None
+    # a non-test helper going away is not a deleted test
+    no_helper = CodeChange("tests/test_a.py", RUNNER_TESTS, RUNNER_TESTS.replace("def helper():\n    pass\n", ""), "d")
+    assert lessons.deleted_tests([no_helper]) is None
+
+
+def test_cycle_reverts_a_change_that_deletes_tests(cycle, repo):
+    (repo / "tests/test_runner_x.py").write_text(RUNNER_TESTS, encoding="utf-8")
+    cycle.task = _task("fix_bug", f"Fix {_q('div')} in src/ouroboros/calc.py", ["src/ouroboros/calc.py", "tests/test_runner_x.py"])
+    cycle.changes = [CodeChange("src/ouroboros/calc.py", BUGGY, FIXED, "fix"),
+                     CodeChange("tests/test_runner_x.py", RUNNER_TESTS, PROVING_TEST, "t")]
+    result = _run(repo)
+    assert result.status == "reverted" and result.details.startswith("Deleted tests"), result.details
+    cycle.git.commit_changes.assert_not_called()
+    assert (repo / "tests/test_runner_x.py").read_text(encoding="utf-8") == RUNNER_TESTS
