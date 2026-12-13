@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 3 times in the last 
-2026-12-13 | add_test | Add unit tests for improvement_runner.py scheduler helper fu | failed | reviewer rejected
-2026-12-13 | add_test | Create tests/test_storage_helper.py with unit tests for the  | failed | reviewer rejected
 2026-12-13 | add_test | Add unit tests for community_improvement.py module. The modu | reverted | Hollow add_test: the change adds no passing test (1618 -> 1618 passed)
 2026-12-13 | add_test | Add unit tests for storage_helper.py's trim_json_list functi | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-13 | fix_bug | Fix `validate_suggestion` in `src/ouroboros/config_schema.py | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for RunnerOutcome.cluster_failures_by_root_ca | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Add unit tests for retry.py's backoff_delay function to veri | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-13 | add_test | Create tests/test_llm.py with focused unit tests for the `tr | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-13 | add_test | Add unit tests for metrics.py's _policy_violation_messages a | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
