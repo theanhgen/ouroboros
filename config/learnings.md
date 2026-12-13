@@ -1,6 +1,3 @@
-2026-12-12 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to check retr | failed | generation failed: EditMismatch: src/ouroboros/retry.py: SEARCH block not found
-2026-12-12 | fix_bug | Fix data loss during knowledge base migration: non-dict entr | failed | generation failed: EditMismatch: src/ouroboros/knowledge_base.py: SEARCH block 
-2026-12-12 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | fix_bug | Fix data loss during knowledge base migration in `src/ourobo | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | fix_bug | Fix data loss during knowledge base migration in `src/ourobo | failed | reviewer rejected
 2026-12-13 | fix_bug | Fix `solve_challenge` in `src/ouroboros/attention.py` to res | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +95,6 @@
 2026-12-13 | add_test | Add unit tests for the `_source_changed` function in `src/ou | success | tests: 1627 -> 1632
 2026-12-13 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | success | tests: 1632 -> 1633
+2026-12-13 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-13 | fix_bug | Add explicit empty stdout handling in CLI backend parsers (p | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-13 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
