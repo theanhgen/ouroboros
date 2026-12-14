@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `_agy_quota_error` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-14 | fix_bug | Fix pytest output parsing in `src/ouroboros/test_runner.py:: | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | add_test | Add unit tests for `apply_github_fix` in `tests/test_github_ | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-14 | fix_bug | Fix `snr_estimate` in `src/ouroboros/holographic.py` to reje | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-14 | add_test | Add comprehensive unit tests for `_extract_coverage_from_out | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add unit tests for `run_scheduled_self_improvement` in `src/ | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Add unit tests for `parse_codex_output` in `src/ouroboros/ba | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-14 | fix_bug | Fix `load_kb` in `src/ouroboros/knowledge_base.py` to proper | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
+2026-12-14 | add_test | Add focused unit tests for `run_issue_scouting_cycle` in `sr | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
