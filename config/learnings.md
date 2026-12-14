@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Add explicit empty stdout check in `_run_agy` before calling | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-13 | add_test | Add unit tests for config_schema.py validation functions (va | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-13 | add_test | Add unit tests for `_extract_coverage_from_output` in `src/o | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
 2026-12-13 | add_test | Add unit tests for `parse_agy_output` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | fix_bug | Fix `parse_claude_output`, `parse_codex_output`, and `parse_ | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add unit tests for all functions in src/ouroboros/holographi | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-14 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-14 | add_test | Add edge-case unit tests in tests/test_backends.py for the C | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-14 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` to be case | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-14 | fix_bug | Fix the `apply_edit_blocks` function in `src/ouroboros/llm.p | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-14 | add_test | Add focused unit tests for the `trim_list` utility function  | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
