@@ -1,4 +1,3 @@
-2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | failed | Too many lines changed: 318 > 200
 2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix the pytest output parser in src/ouroboros/test_runner.py | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | fix_bug | Add comprehensive error handling to `run_issue_scouting_cycl | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
 2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | Refusing to overwrite tests/test_community_improvement.py: it exists but the cha
