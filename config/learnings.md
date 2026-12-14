@@ -1,6 +1,3 @@
-2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to treat `ssl | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-14 | add_test | Add unit tests for `RunnerOutcome.cluster_failures_by_root_c | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-14 | fix_bug | In src/ouroboros/retry.py, the `is_retryable` function doesn | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-14 | fix_bug | Fix parse_agy_output in src/ouroboros/backends.py to handle  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-14 | add_test | Create tests/test_holographic.py with unit tests for all pub | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
