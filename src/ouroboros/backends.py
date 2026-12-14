@@ -67,6 +67,10 @@ class CLIBackendError(RuntimeError):
     which is what separates this from a reply that merely failed to parse.
     """
 
+    def __init__(self, message: str, *, retryable: bool = False) -> None:
+        super().__init__(message)
+        self.retryable = retryable
+
 
 # agy retries RESOURCE_EXHAUSTED on its own, with backoff, until
 # --print-timeout, and says so only in its log. On 2026-09-11 the account's
@@ -463,7 +467,7 @@ class CLIClient:
         # caller that parses JSON to json.loads("") and a report of "Expecting
         # value: line 1 column 1 (char 0)" in place of what the backend did.
         if not text.strip():
-            raise CLIBackendError(f"{self.backend} exited 0 but printed nothing")
+            raise CLIBackendError(f"{self.backend} exited 0 but printed nothing", retryable=True)
         return text, usage
 
 
