@@ -86,6 +86,54 @@ def test_a_non_zero_exit_is_a_backend_error(tmp_path, fast_poll):
         backends._run_agy(agy, "hi", timeout=20)
 
 
+def test_empty_reply_is_retryable():
+    """Empty reply CLIBackendError should be marked retryable."""
+    exc = backends.CLIBackendError("agy exited 0 but printed nothing", retryable=True)
+    assert exc.retryable is True
+    assert retry.is_retryable(exc) is True
+
+
+def test_quota_exhausted_is_not_retryable():
+    """Quota exhausted CLIBackendError should NOT be retryable."""
+    exc = backends.CLIBackendError("agy quota exhausted: Individual quota reached")
+    assert exc.retryable is False
+    assert retry.is_retryable(exc) is False
+
+
+def test_nonzero_exit_is_not_retryable():
+    """Non-zero exit CLIBackendError should NOT be retryable."""
+    exc = backends.CLIBackendError("agy exited 1: boom")
+    assert exc.retryable is False
+    assert retry.is_retryable(exc) is False
+
+
+def test_timeout_is_not_retryable():
+    """Timeout CLIBackendError should NOT be retryable."""
+    exc = backends.CLIBackendError("agy timed out after 600s")
+    assert exc.retryable is False
+    assert retry.is_retryable(exc) is False
+
+
+def test_retry_decorator_retries_on_empty_reply(monkeypatch):
+    """The retry decorator should retry on empty-reply CLIBackendError."""
+    monkeypatch.setattr(retry.time, "sleep", lambda _d: None)
+    attempts = []
+
+    def flaky():
+        attempts.append(1)
+        if len(attempts) < 3:
+            raise backends.CLIBackendError("claude exited 0 but printed nothing", retryable=True)
+        return "success"
+
+    @retry.retry_with_backoff(max_attempts=4)
+    def wrapped():
+        return flaky()
+
+    result = wrapped()
+    assert result == "success"
+    assert len(attempts) == 3
+
+
 def test_a_successful_call_leaves_no_log_behind(tmp_path, fast_poll, monkeypatch):
     made = []
     real_mkstemp = backends.tempfile.mkstemp

@@ -20,6 +20,8 @@ import ssl
 import time
 from typing import Any, Callable, Optional, Tuple, Type
 
+from ouroboros.backends import CLIBackendError
+
 log = logging.getLogger(__name__)
 
 DEFAULT_MAX_ATTEMPTS = 4
@@ -84,6 +86,11 @@ def is_daily_quota_exhausted(exc: BaseException) -> bool:
 
 def is_retryable(exc: BaseException) -> bool:
     """Return True if exc looks transient and another attempt may succeed."""
+    # CLIBackendError with retryable=True means the backend produced no output
+    # (e.g., empty stdout) but may succeed on a retry.
+    if isinstance(exc, CLIBackendError) and getattr(exc, "retryable", False):
+        return True
+
     # A spent daily quota (OpenRouter's free-model limit) is a 429 that no
     # backoff within this call will outlast.
     if is_daily_quota_exhausted(exc):
