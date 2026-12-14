@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Fix empty stdout handling in CLI backend parsers (parse_clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-13 | fix_bug | Fix empty stdout handling in CLI backend parsers (parse_clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-13 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-13 | add_test | Add unit tests for the `_source_changed` function in `src/ou | success | tests: 1627 -> 1632
 2026-12-13 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | success | tests: 1632 -> 1633
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add comprehensive unit tests for `_extract_coverage_from_out | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | add_test | Add unit tests for `wiki.py` covering the page generator fun | failed | Too many lines changed: 224 > 200
+2026-12-14 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-14 | add_test | Add unit tests for `is_retryable` in `src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-14 | add_test | Add unit tests for test runner's parse_pytest_output functio | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
