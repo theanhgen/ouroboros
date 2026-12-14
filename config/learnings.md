@@ -1,4 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `src/ouroboros/policies.py` pure function | reverted | Hollow add_test: the change adds no passing test (1637 -> 1637 passed)
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/self_question.py` covering | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/knowledge_base.py` coverin | duplicate | cooldown: src/ouroboros/knowledge_base.py::get_summary was already cha
 2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Cannot validate change: fewer tests ran: 1637 before, 1594 after
