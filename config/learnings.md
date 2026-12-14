@@ -1,5 +1,3 @@
-2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-13 | add_feature | Add a `classify_failure(exc)` function to `src/ouroboros/ret | failed | reviewer rejected
 2026-12-13 | add_test | Create tests/test_holographic.py with unit tests for all 10  | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
@@ -98,3 +96,5 @@
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/prompts.py` to verify all  | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-14 | add_test | Add unit tests for src/ouroboros/metrics.py covering: (1) lo | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
