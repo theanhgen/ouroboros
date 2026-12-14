@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::extract_failure_location was a
-2026-12-13 | add_test | Add unit tests for `parse_agy_output` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-13 | fix_bug | Fix `parse_claude_output`, `parse_codex_output`, and `parse_ | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Reading test_runner.py to understand its structure and find  | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` to be case | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix the `apply_edit_blocks` function in `src/ouroboros/llm.p | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Add focused unit tests for the `trim_list` utility function  | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
+2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
+2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
