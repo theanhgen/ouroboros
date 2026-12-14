@@ -1,4 +1,3 @@
-2026-12-13 | add_test | Add unit tests for metrics.py's _policy_violation_messages a | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
@@ -98,3 +97,4 @@
 2026-12-14 | add_test | Add unit tests for two untested utility functions in src/our | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-14 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | reverted | Cannot validate change: fewer tests ran: 1637 before, 0 after
