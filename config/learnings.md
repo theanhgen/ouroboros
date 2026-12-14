@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `src/ouroboros/metrics.py` covering the ` | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-14 | add_test | Add unit tests for two untested utility functions in src/our | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-14 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | reverted | Cannot validate change: fewer tests ran: 1637 before, 0 after
 2026-12-14 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` to handle  | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Add change size validation in `agent_generate_changes` (src/ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-15 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py by ad | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-15 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
+2026-12-15 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
