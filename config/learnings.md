@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `truncate_to_tokens` in `src/ouroboros/ll | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-14 | fix_bug | Make parse_edit_blocks in src/ouroboros/llm.py case-insensit | failed | generation failed: EditMismatch: text = """### test1.py: not one of the files p
-2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-14 | add_test | Add unit tests for `improvement_runner.py` covering: (1) `_n | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
@@ -98,3 +95,6 @@
 2026-12-14 | add_feature | Add a failure classification function to src/ouroboros/retry | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
