@@ -1,4 +1,3 @@
-2026-12-13 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | add_test | Add unit tests for `parse_codex_output` in `src/ouroboros/ba | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
@@ -98,3 +97,4 @@
 2026-12-14 | fix_test | Fix test_parse_pytest_output_mixed and test_parse_pytest_out | failed | reviewer rejected
 2026-12-14 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/policies.py` pure function | reverted | Hollow add_test: the change adds no passing test (1637 -> 1637 passed)
+2026-12-14 | add_test | Add unit tests for `src/ouroboros/self_question.py` covering | reverted | Test regression detected: 0 failures before, 2 after
