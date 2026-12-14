@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-13 | fix_bug | Fix empty reply handling in `src/ouroboros/backends.py` for  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-13 | fix_bug | Fix `parse_claude_output`, `parse_codex_output`, and `parse_ | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Fix brittle regex-based coverage extraction in `src/ouroboro | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | fix_bug | Fix empty stdout handling in CLI backend parsers (parse_clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add unit tests for `_agy_quota_error` in `src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-14 | fix_bug | Fix pytest output parsing in `src/ouroboros/test_runner.py:: | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-14 | add_test | Add unit tests for `apply_github_fix` in `tests/test_github_ | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-14 | fix_bug | Fix `snr_estimate` in `src/ouroboros/holographic.py` to reje | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-14 | add_test | Add comprehensive unit tests for `_extract_coverage_from_out | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
