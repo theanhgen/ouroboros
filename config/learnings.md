@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add edge-case unit tests in tests/test_backends.py for the C | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-14 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` to be case | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-14 | fix_bug | Fix the `apply_edit_blocks` function in `src/ouroboros/llm.p | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Add focused unit tests for the `trim_list` utility function  | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
