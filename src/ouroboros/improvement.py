@@ -353,11 +353,29 @@ def apply_changes(
     was then refused at the write.
     """
     config = config or SafetyConfig()
+    # Every change is checked before any is written, so a refusal leaves the
+    # tree untouched.
+    targets = []
+    seen = set()
     for change in changes:
         if not _is_path_allowed(change.file_path, config):
             raise PermissionError(f"Cannot modify forbidden file: {change.file_path}")
-
         full_path = _resolved_inside(repo_root, change.file_path, config)
+        # An empty original on a file that has content means the change was
+        # made without reading it (an empty-SEARCH "create" for a file the
+        # model was never shown). Its revert would write "" over the real
+        # file: on 2026-12-14 that emptied a 500-line test file and wedged
+        # every cycle. Only a path's first change is judged: a later one
+        # edits what the earlier one wrote.
+        if (change.file_path not in seen and not change.original_content
+                and full_path.is_file() and full_path.stat().st_size):
+            raise PermissionError(
+                f"Refusing to overwrite {change.file_path}: it exists but the "
+                "change was made without reading it"
+            )
+        seen.add(change.file_path)
+        targets.append((change, full_path))
+    for change, full_path in targets:
         # Ground truth for the revert: taken from the filesystem here because
         # this is the last moment the pre-change tree still exists.
         change.existed_before = full_path.exists()
