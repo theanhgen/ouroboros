@@ -1,4 +1,3 @@
-2026-12-13 | add_test | Add unit tests for the `_source_changed` function in `src/ou | success | tests: 1627 -> 1632
 2026-12-13 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-13 | fix_bug | Fix `generate_incident_post` in `src/ouroboros/attention.py` | success | tests: 1632 -> 1633
 2026-12-13 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
@@ -98,3 +97,4 @@
 2026-12-14 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-14 | add_test | Add unit tests for `is_retryable` in `src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Add unit tests for test runner's parse_pytest_output functio | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
