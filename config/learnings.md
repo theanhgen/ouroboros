@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `src/ouroboros/self_question.py` covering | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | failed | Too many lines changed: 318 > 200
 2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Cannot validate change: fewer tests ran: 1637 before, 1594 after
+2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-14 | fix_bug | Add comprehensive error handling to `run_issue_scouting_cycl | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
+2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
