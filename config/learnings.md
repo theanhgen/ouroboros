@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for `parse_claude_output`, `parse_codex_outpu | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
-2026-12-13 | refactor | Extract a shared `storage_helpers` module with common JSON r | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
-2026-12-13 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Add unit tests for the `MemoryStore` class in `src/ouroboros | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
+2026-12-14 | add_test | Add unit tests for `src/ouroboros/prompts.py` to verify all  | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
+2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
