@@ -1,5 +1,3 @@
-2026-12-13 | add_test | Add unit tests for `parse_codex_output` in `src/ouroboros/ba | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
-2026-12-13 | add_test | Add unit tests for `extract_failure_location` and `_extract_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
 2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-13 | fix_bug | Fix `_next_due_ts` in `src/ouroboros/improvement_runner.py`  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
@@ -98,3 +96,5 @@
 2026-12-14 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/policies.py` pure function | reverted | Hollow add_test: the change adds no passing test (1637 -> 1637 passed)
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/self_question.py` covering | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
