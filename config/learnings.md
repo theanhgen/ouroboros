@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Add a failure taxonomy classifier to src/ouroboros/retry.py  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
-2026-12-13 | add_test | Add unit tests for `_parse_pytest_output` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
-2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to correct | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-13 | fix_bug | Fix the failing test `test_apply_github_fix_fails_on_low_con | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-13 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to expl | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Make parse_edit_blocks in src/ouroboros/llm.py case-insensit | failed | generation failed: EditMismatch: text = """### test1.py: not one of the files p
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-14 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-14 | add_test | Add unit tests for `improvement_runner.py` covering: (1) `_n | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-14 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
