@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-14 | add_test | Add unit tests for `wiki.py` covering the page generator fun | failed | Too many lines changed: 224 > 200
-2026-12-14 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-14 | add_test | Add unit tests for `is_retryable` in `src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Add unit tests for test runner's parse_pytest_output functio | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/llm.py` functions `parse_j | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Add unit tests for parse_codex_output in tests/test_backends | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-14 | fix_bug | Fix load_kb in src/ouroboros/knowledge_base.py to properly h | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
