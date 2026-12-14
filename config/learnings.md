@@ -1,6 +1,3 @@
-2026-12-13 | fix_bug | Reading test_runner.py to understand its structure and find  | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | add_test | Add unit tests for RunnerOutcome.cluster_failures_by_root_ca | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-14 | add_test | Add unit tests for `src/ouroboros/knowledge_base.py` coverin | duplicate | cooldown: src/ouroboros/knowledge_base.py::get_summary was already cha
+2026-12-14 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
