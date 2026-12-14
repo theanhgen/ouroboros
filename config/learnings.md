@@ -1,5 +1,3 @@
-2026-12-13 | fix_bug | Fix `validate_change_size` to correctly count files and line | failed | out of scope: targets forbidden file(s): src/ouroboros/policies.py, src/ou
-2026-12-13 | add_test | Create tests/test_evaluation.py with focused unit tests for  | failed | reviewer rejected
 2026-12-13 | fix_bug | Add a failure taxonomy classifier to src/ouroboros/retry.py  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-13 | add_test | Add unit tests for `_parse_pytest_output` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output was alrea
 2026-12-13 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +96,5 @@
 2026-12-14 | fix_bug | In src/ouroboros/retry.py, the `is_retryable` function doesn | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Add unit tests for `truncate_to_tokens` in `src/ouroboros/ll | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Make parse_edit_blocks in src/ouroboros/llm.py case-insensit | failed | generation failed: EditMismatch: text = """### test1.py: not one of the files p
+2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
