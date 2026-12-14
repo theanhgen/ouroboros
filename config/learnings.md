@@ -1,5 +1,3 @@
-2026-12-14 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-14 | fix_test | Fix test_parse_pytest_output_mixed and test_parse_pytest_out | failed | reviewer rejected
 2026-12-14 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/policies.py` pure function | reverted | Hollow add_test: the change adds no passing test (1637 -> 1637 passed)
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/self_question.py` covering | reverted | Test regression detected: 0 failures before, 2 after
@@ -98,3 +96,5 @@
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-14 | add_test | Add unit tests for `trim_list`, `trim_json_list`, `extract_i | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/git_ops.py` covering its c | failed | reviewer rejected
+2026-12-14 | add_test | Add unit tests for `src/ouroboros/knowledge_base.py` coverin | duplicate | cooldown: src/ouroboros/knowledge_base.py::get_summary was already cha
+2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
