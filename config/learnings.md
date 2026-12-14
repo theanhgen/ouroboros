@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add focused unit tests for the `trim_list` utility function  | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
-2026-12-14 | add_test | Add unit tests for four untested utility functions in src/ou | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
-2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/knowledge_base.py` coverin | duplicate | cooldown: src/ouroboros/knowledge_base.py::get_summary was already cha
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
+2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `tests/test | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-14 | add_feature | Add failure categorization to src/ouroboros/retry.py by intr | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-14 | add_test | Add unit tests for src/ouroboros/holographic.py::snr_estimat | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
