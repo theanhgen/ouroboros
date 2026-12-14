@@ -30,18 +30,21 @@ def _rec(description, outcome, age_days=0.1, feedback="", task_type="fix_bug"):
                             feedback=feedback, timestamp=NOW - age_days * 86400)
 
 
+# What the repo fixture holds. A change's original_content has to match it:
+# apply_changes refuses an empty original over a file with content.
+BACKLOG = "def content_overlap(a, b):\n    return 0.0\n\n\ndef item_coverage(a, b):\n    return 0.0\n"
+HOLOGRAPHIC = "def encode_text(t):\n    return t\n\n\ndef snr_estimate(d, n):\n    return 1.0\n"
+HOLOGRAPHIC_TEST = "def test_x():\n    pass\n"
+
+
 @pytest.fixture
 def repo(tmp_path):
     src = tmp_path / "src" / "ouroboros"
     src.mkdir(parents=True)
-    (src / "backlog.py").write_text(
-        "def content_overlap(a, b):\n    return 0.0\n\n\ndef item_coverage(a, b):\n    return 0.0\n",
-        encoding="utf-8")
-    (src / "holographic.py").write_text(
-        "def encode_text(t):\n    return t\n\n\ndef snr_estimate(d, n):\n    return 1.0\n",
-        encoding="utf-8")
+    (src / "backlog.py").write_text(BACKLOG, encoding="utf-8")
+    (src / "holographic.py").write_text(HOLOGRAPHIC, encoding="utf-8")
     (tmp_path / "tests").mkdir()
-    (tmp_path / "tests" / "test_holographic.py").write_text("def test_x():\n    pass\n", encoding="utf-8")
+    (tmp_path / "tests" / "test_holographic.py").write_text(HOLOGRAPHIC_TEST, encoding="utf-8")
     return tmp_path
 
 
@@ -150,7 +153,7 @@ def test_cooling_context_lists_the_targets(repo):
 def test_noop_changes_are_dropped(repo):
     same = (repo / "src/ouroboros/backlog.py").read_text(encoding="utf-8")
     noop = CodeChange("src/ouroboros/backlog.py", same, same, "d")
-    real = CodeChange("src/ouroboros/holographic.py", "", "x = 1\n", "d")
+    real = CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "x = 1\n", "d")
     new = CodeChange("tests/test_new.py", "", "def test_a(): pass\n", "d")
     assert lessons.drop_noop_changes([noop, real, new], repo) == [real, new]
     assert lessons.drop_noop_changes([noop], repo) == []
@@ -425,7 +428,7 @@ def test_cycle_stops_a_noop_before_review(cycle, repo, monkeypatch):
 def test_cycle_reverts_a_hollow_add_test(cycle, repo):
     cycle.after = _outcome(10)
     cycle.task = _task("add_test", "Add tests to tests/test_holographic.py", ["tests/test_holographic.py"])
-    cycle.changes = [CodeChange("tests/test_holographic.py", "", "import logging\ndef test_x():\n    pass\n", "t")]
+    cycle.changes = [CodeChange("tests/test_holographic.py", HOLOGRAPHIC_TEST, "import logging\ndef test_x():\n    pass\n", "t")]
     result = _run(repo)
     assert result.status == "reverted" and result.details.startswith("Hollow add_test")
     cycle.git.commit_changes.assert_not_called()
@@ -437,7 +440,7 @@ def test_cycle_skips_a_target_that_is_cooling_down(cycle, repo):
         r.timestamp = time.time()
     cycle.task = _task("fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py to also handle one empty side",
                        ["src/ouroboros/backlog.py"])
-    cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "x", "d")]
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", BACKLOG, "x", "d")]
     assert _run(repo) is None
     assert cycle.recorded == []
     learnings = (repo / "config/learnings.md").read_text(encoding="utf-8")
@@ -453,7 +456,7 @@ def test_a_red_suite_or_a_fix_test_ignores_the_cooldown(cycle, repo, monkeypatch
     cycle.after = RunnerOutcome(passed=10, failed=0, errors=0, returncode=0)
     cycle.task = _task("fix_test", f"Fix the failing test for {_q('content_overlap')} in src/ouroboros/backlog.py",
                        ["src/ouroboros/backlog.py"])
-    cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "def content_overlap(a, b):\n    return 1.0\n", "d")]
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", BACKLOG, "def content_overlap(a, b):\n    return 1.0\n", "d")]
     result = _run(repo)
     assert result is not None and result.status == "success", result and result.details
 
@@ -463,7 +466,7 @@ def test_a_failed_commit_keeps_gits_reason(cycle, repo):
     cycle.git.commit_changes.side_effect = subprocess.CalledProcessError(
         1, ["git", "commit"], output="", stderr="On branch x\nnothing to commit, working tree clean\n")
     cycle.task = _task("refactor", "Tidy src/ouroboros/backlog.py", ["src/ouroboros/backlog.py"])
-    cycle.changes = [CodeChange("src/ouroboros/backlog.py", "", "def content_overlap(a, b):\n    return 1.0\n", "d")]
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", BACKLOG, "def content_overlap(a, b):\n    return 1.0\n", "d")]
     result = _run(repo)
     assert result.details == "PR creation failed: nothing to commit, working tree clean"
 
@@ -491,7 +494,7 @@ def test_a_rejected_proposal_is_followed_by_another_ask(cycle, repo, monkeypatch
     cooled = _task("fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py again", ["src/ouroboros/backlog.py"])
     fresh = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
     calls = _seq(monkeypatch, improvement.llm, "identify_improvements", [(cooled, None), (fresh, None)])
-    cycle.changes = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t.strip()\n", "d")]
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "def encode_text(t):\n    return t.strip()\n", "d")]
     result = _run(repo)
     assert result is not None and result.task.description == "Tidy src/ouroboros/holographic.py"
     second_ctx = calls[1][1]["additional_context"]
@@ -522,7 +525,7 @@ def test_an_empty_react_answer_gets_one_more_ask_in_the_same_conversation(cycle,
                                usage=None)
 
     calls = _seq(monkeypatch, improvement.llm, "create_completion", [reply("{}"), reply(good)])
-    cycle.changes = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t.strip()\n", "d")]
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "def encode_text(t):\n    return t.strip()\n", "d")]
     result = _run(repo)
     assert result is not None and result.task.task_type == "refactor"
     assert len(calls) == 2
@@ -534,8 +537,8 @@ def test_an_empty_react_answer_gets_one_more_ask_in_the_same_conversation(cycle,
 def test_a_reviewer_rejection_gets_one_revision(cycle, repo, monkeypatch):
     """Lesson 10: the revision is reviewed again under the same bar."""
     cycle.task = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
-    first = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t[0]\n", "d")]
-    second = [CodeChange("src/ouroboros/holographic.py", "", "def encode_text(t):\n    return t.strip()\n", "d")]
+    first = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "def encode_text(t):\n    return t[0]\n", "d")]
+    second = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "def encode_text(t):\n    return t.strip()\n", "d")]
     gens = _seq(monkeypatch, improvement, "generate_changes", [(first, None), (second, None)])
     _seq(monkeypatch, improvement.llm, "review_code_changes",
          [(False, "t[0] raises IndexError on empty input", None), (True, "ok", None)])
@@ -547,8 +550,8 @@ def test_a_reviewer_rejection_gets_one_revision(cycle, repo, monkeypatch):
 
 def test_a_revision_that_is_rejected_again_fails_with_both_reasons(cycle, repo, monkeypatch):
     cycle.task = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
-    ch = [CodeChange("src/ouroboros/holographic.py", "", "x = 1\n", "d")]
-    _seq(monkeypatch, improvement, "generate_changes", [(ch, None), ([CodeChange("src/ouroboros/holographic.py", "", "x = 2\n", "d")], None)])
+    ch = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "x = 1\n", "d")]
+    _seq(monkeypatch, improvement, "generate_changes", [(ch, None), ([CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "x = 2\n", "d")], None)])
     _seq(monkeypatch, improvement.llm, "review_code_changes", [(False, "first", None), (False, "second", None)])
     result = _run(repo)
     assert result.status == "failed"
@@ -558,7 +561,7 @@ def test_a_revision_that_is_rejected_again_fails_with_both_reasons(cycle, repo, 
 
 def test_a_review_that_failed_to_run_is_not_revised(cycle, repo, monkeypatch):
     cycle.task = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
-    cycle.changes = [CodeChange("src/ouroboros/holographic.py", "", "x = 1\n", "d")]
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "x = 1\n", "d")]
     gens = []
     monkeypatch.setattr(improvement, "generate_changes", lambda *a, **k: gens.append(1) or (cycle.changes, None))
     _seq(monkeypatch, improvement.llm, "review_code_changes",

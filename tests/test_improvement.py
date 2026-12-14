@@ -256,6 +256,25 @@ def test_revert_keeps_an_existing_empty_file(tmp_path):
     assert target.read_text() == ""
 
 
+def test_a_blind_create_over_an_existing_file_is_refused_and_the_file_survives(tmp_path):
+    """An empty-SEARCH edit for a file the model was never shown is built as a
+    create: original_content "". Applied over the real file, its revert then
+    wrote "" back. On 2026-12-14 that emptied tests/test_test_runner.py (500
+    lines) and every later cycle stopped on skipped_dirty_repo."""
+    tests_dir = tmp_path / "tests"
+    tests_dir.mkdir()
+    target = tests_dir / "test_parser.py"
+    target.write_text("def test_one():\n    pass\n\ndef test_two():\n    pass\n")
+    before = target.read_text()
+
+    changes = [CodeChange("tests/test_parser.py", "", "def test_new():\n    pass\n", "blind create")]
+    with pytest.raises(PermissionError, match="without reading it"):
+        apply_changes(changes, tmp_path)
+    revert_changes(changes, tmp_path)
+
+    assert target.read_text() == before
+
+
 def test_revert_removes_a_new_file_touched_by_two_changes(tmp_path):
     """Two entries can name the same new file (create, then edit it). The
     second one is applied to a file the first just created, so it records
