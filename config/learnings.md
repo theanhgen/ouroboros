@@ -1,5 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `improvement_runner.py` covering: (1) `_n | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
-2026-12-14 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-14 | add_test | Create tests/test_config_schema.py with focused unit tests f | failed | Too many lines changed: 403 > 200
 2026-12-14 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` to be case | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +96,5 @@
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | reverted | Cannot validate change: fewer tests ran: 1637 before, 0 after
+2026-12-14 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to n | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
