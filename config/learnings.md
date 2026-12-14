@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Extend tests/test_self_modify.py with additional unit tests  | reverted | Test regression detected: 0 failures before, 3 after
-2026-12-13 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-13 | add_test | Add unit tests for improvement_runner.py covering scheduler  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-13 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-13 | add_test | Add unit tests for `apply_edit_blocks` in `src/ouroboros/llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-14 | add_test | Add unit tests for `trim_list` in `src/ouroboros/storage_hel | failed | reviewer rejected
 2026-12-14 | add_feature | Add a failure taxonomy classification function to src/ourobo | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
