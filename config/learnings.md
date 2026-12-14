@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for retry.py's backoff_delay function to veri | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-13 | add_test | Create tests/test_llm.py with focused unit tests for the `tr | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-13 | add_test | Add unit tests for metrics.py's _policy_violation_messages a | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-13 | fix_bug | Fix `parse_agy_output` in `src/ouroboros/backends.py` to exp | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-13 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/improvement_runner.py` cov | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-14 | add_test | Add unit tests for `src/ouroboros/metrics.py` covering the ` | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-14 | add_test | Add unit tests for two untested utility functions in src/our | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-14 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
