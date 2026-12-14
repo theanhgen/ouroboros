@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `apply_github_fix` in `tests/test_github_ | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-14 | fix_bug | Fix `snr_estimate` in `src/ouroboros/holographic.py` to reje | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-14 | add_test | Add comprehensive unit tests for `_extract_coverage_from_out | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | add_test | Add unit tests for `wiki.py` covering the page generator fun | failed | Too many lines changed: 224 > 200
 2026-12-14 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-14 | fix_bug | Fix `load_kb` in `src/ouroboros/knowledge_base.py` to proper | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
 2026-12-14 | add_test | Add focused unit tests for `run_issue_scouting_cycle` in `sr | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-14 | add_test | Add unit tests for `src/ouroboros/llm.py` functions `parse_j | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-14 | add_test | Add unit tests for parse_codex_output in tests/test_backends | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-14 | fix_bug | Fix load_kb in src/ouroboros/knowledge_base.py to properly h | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
