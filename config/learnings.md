@@ -1,6 +1,3 @@
-2026-12-13 | add_test | Add unit tests for the failure location extraction functions | duplicate | cooldown: src/ouroboros/test_runner.py::_normalize_file_path was alrea
-2026-12-13 | add_test | Add unit tests for `config_schema.py` covering the `validate | failed | Too many lines changed: 236 > 200
-2026-12-13 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | add_test | Add unit tests for `cluster_failures_by_root_cause` and `tes | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-14 | add_test | Add unit tests for `apply_edit_blocks` in `src/ouroboros/llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
@@ -98,3 +95,6 @@
 2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to treat `ssl | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
