@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Create tests/test_metrics.py with unit tests for src/ourobor | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-14 | add_feature | Make empty CLI backend replies retryable by adding a retryab | success | tests: 1638 -> 1643
-2026-12-15 | fix_bug | Add change size validation in `agent_generate_changes` (src/ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-15 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py by ad | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | failed | generation failed: EditMismatch: src/ouroboros/test_runner.py: SEARCH block not
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
+2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-15 | fix_bug | Fix the failing test in tests/test_github_improvement.py::Te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
