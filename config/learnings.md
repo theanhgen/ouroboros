@@ -1,5 +1,4 @@
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-15 | fix_bug | Fix subprocess.TimeoutExpired handling in src/ouroboros/back | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +97,4 @@
 2026-12-15 | fix_bug | Fix the `trim_json_list` function in src/ouroboros/storage_h | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with unit tests for run_ | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
+2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
