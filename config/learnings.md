@@ -1,5 +1,3 @@
-2026-12-15 | add_test | Add a test in tests/test_backends.py for CLIClient._invoke h | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | add_test | Create tests/test_codebase.py with focused unit tests for sr | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix double retry budget in identify_improvements fallback. W | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a new test file tests/test_retry_classification.py with  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
@@ -98,3 +96,5 @@
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Create tests/test_config_schema.py with unit tests for the c | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
