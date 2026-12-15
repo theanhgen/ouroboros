@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for the `MemoryStore` class in `src/ouroboros | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
-2026-12-14 | add_test | Add unit tests for `src/ouroboros/prompts.py` to verify all  | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
-2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-14 | add_test | Add unit tests for src/ouroboros/metrics.py covering: (1) lo | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | failed | Refusing to overwrite tests/test_test_runner.py: it exists but the change was ma
+2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-15 | fix_bug | Fix the failing test `tests/test_github_improvement.py::Test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-15 | add_feature | Add a failure classification function `classify_failure(exc: | failed | reviewer rejected
