@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | reverted | Cannot validate change: fewer tests ran: 1637 before, 0 after
 2026-12-14 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to n | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_test | Add unit tests for `make_backend_client` in tests/test_backe | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-15 | add_test | Add a test case for empty LLM reply handling in tests/test_r | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
