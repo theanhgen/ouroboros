@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix `load_kb` to not re-import legacy JSON entries on every  | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
-2026-12-15 | fix_bug | Make CLI backend timeouts retryable by setting retryable=Tru | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Wrap the main logic in run_issue_scouting_cycle with a try/e | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-15 | add_test | Add tests for the `is_daily_quota_exhausted` function in src | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix _auto_git_push in src/ouroboros/moltbook.py to use `git  | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a test in tests/test_issue_scouting.py that verifies run | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 7 t
+2026-12-15 | add_test | Add unit tests in tests/test_test_runner.py for the _extract | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
+2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
