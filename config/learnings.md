@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-15 | fix_bug | Fix subprocess.TimeoutExpired handling in src/ouroboros/back | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | add_test | Add unit tests for `classify_failure` and `failure_hint` in  | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-15 | fix_bug | Fix empty LLM reply handling in src/ouroboros/retry.py to tr | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with unit tests for run_ | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
