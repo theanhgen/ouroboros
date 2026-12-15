@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-15 | add_test | Create tests/test_moltbook.py with focused unit tests for sr | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
-2026-12-15 | fix_bug | Fix `CLIClient._invoke()` to wrap `subprocess.TimeoutExpired | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a new test file tests/test_metrics.py with focused unit  | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/improvement_runner.p | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add unit tests for `get_codebase_summary` in src/ouroboros/c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add unit tests for holographic.py encoding functions in test | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-15 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
