@@ -1,5 +1,3 @@
-2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-15 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py by ad | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-15 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-15 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
@@ -98,3 +96,5 @@
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix the failing test in tests/test_github_improvement.py::Te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
