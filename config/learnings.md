@@ -1,6 +1,3 @@
-2026-12-14 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` to handle  | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-14 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-15 | fix_bug | Fix `run_issue_scouting_cycle` to catch exceptions from `ide | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
+2026-12-15 | add_test | Add a unit test in tests/test_community_improvement.py that  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-15 | add_test | Create tests/test_prompts.py with unit tests for all 13 publ | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
