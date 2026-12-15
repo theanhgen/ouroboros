@@ -1,6 +1,3 @@
-2026-12-14 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-14 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to treat `ssl | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Make CLI backend timeouts retryable by setting retryable=Tru | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Wrap the main logic in run_issue_scouting_cycle with a try/e | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-15 | add_feature | Add a `classify_retry_reason(exc: BaseException) -> str` fun | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-15 | fix_bug | Fix CLIBackendError retryable flag for timeout in _run_claud | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
