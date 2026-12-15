@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Create tests/test_prompts.py with unit tests for all 13 publ | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
-2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-15 | add_test | Create tests/test_knowledge_base.py with unit tests for src/ | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-15 | add_test | Create tests/test_llm.py with focused unit tests for src/our | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all pub | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | add_test | Create tests/test_policies.py with focused unit tests for sr | reverted | Test regression detected: 0 failures before, 4 after
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 7 t
 2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
+2026-12-15 | add_test | Create tests/test_memory.py with unit tests for the memory m | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Add unit tests for the `github_improvement.py` module's `get | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-15 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
