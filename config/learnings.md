@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-15 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
-2026-12-15 | add_test | Add unit tests for `src/ouroboros/holographic.py` covering i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-15 | fix_bug | Fix `run_issue_scouting_cycle` to catch exceptions from `ide | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-15 | add_test | Add a unit test in tests/test_community_improvement.py that  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix the failing test in tests/test_github_improvement.py::Te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
+2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-15 | add_test | Add a unit test in tests/test_retry.py that verifies retry_w | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-15 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py::_ | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
