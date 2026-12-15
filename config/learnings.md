@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix `run_issue_scouting_cycle` to catch exceptions from `ide | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
-2026-12-15 | add_test | Add a unit test in tests/test_community_improvement.py that  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-15 | add_test | Create tests/test_prompts.py with unit tests for all 13 publ | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_test | Create tests/test_knowledge_base.py with unit tests for src/ | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-15 | add_test | Add a unit test in tests/test_retry.py that verifies retry_w | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py::_ | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 7 t
+2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
