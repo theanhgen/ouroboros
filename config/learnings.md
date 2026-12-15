@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `src/ouroboros/knowledge_base.py` coverin | duplicate | cooldown: src/ouroboros/knowledge_base.py::get_summary was already cha
-2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Cannot validate change: fewer tests ran: 1637 before, 1594 after
 2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-14 | fix_bug | Add comprehensive error handling to `run_issue_scouting_cycl | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 3 t
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix subprocess.TimeoutExpired handling in src/ouroboros/back | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | add_test | Add unit tests for `classify_failure` and `failure_hint` in  | reverted | Test regression detected: 0 failures before, 8 after
+2026-12-15 | fix_bug | Fix empty LLM reply handling in src/ouroboros/retry.py to tr | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-15 | fix_bug | Fix worktree not being reset when codex agent times out in _ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
