@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Create tests/test_holographic.py with comprehensive unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-14 | add_test | Add unit tests for `trim_list` in `src/ouroboros/storage_hel | failed | reviewer rejected
-2026-12-14 | add_feature | Add a failure taxonomy classification function to src/ourobo | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Too many lines changed: 327 > 200
+2026-12-15 | investigation_needed | Check if tests/test_github_improvement.py exists and has the | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
+2026-12-15 | fix_bug | Make CLI backend timeouts retryable by setting retryable=Tru | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
