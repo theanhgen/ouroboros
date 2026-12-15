@@ -1,6 +1,3 @@
-2026-12-15 | add_feature | Add a failure classification function `classify_failure(exc: | failed | reviewer rejected
-2026-12-15 | fix_bug | Fix the failing test in tests/test_github_improvement.py::Te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | Refusing to overwrite tests/test_community_improvement.py: it exists but the cha
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Refusing to overwrite tests/test_issue_scouting.py: it exists but the change was
 2026-12-15 | fix_bug | Add confidence validation to `apply_github_fix` in src/ourob | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Refusing to overwrite tests/test_issue_scouting.py: it exists but the change was
@@ -98,3 +95,6 @@
 2026-12-16 | fix_test | Fix the failing test `tests/test_github_improvement.py::Test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-16 | add_test | Add unit tests for RunnerOutcome.cluster_failures_by_root_ca | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | duplicate | cooldown: tests/test_retry_classification.py failed 3 times in the las
+2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
