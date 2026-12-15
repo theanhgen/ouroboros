@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Create tests/test_llm.py with focused unit tests for src/our | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all pub | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-15 | add_test | Create tests/test_policies.py with focused unit tests for sr | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Too many lines changed: 327 > 200
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_memory.py with unit tests for the memory m | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Add unit tests for the `github_improvement.py` module's `get | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-15 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | add_test | Add unit tests for knowledge_base.py covering the entry_fing | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
