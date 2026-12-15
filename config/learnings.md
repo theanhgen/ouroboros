@@ -1,6 +1,3 @@
-2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-14 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | reverted | Cannot validate change: fewer tests ran: 1637 before, 0 after
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_codebase.py with focused unit tests for sr | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix double retry budget in identify_improvements fallback. W | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a new test file tests/test_retry_classification.py with  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-15 | add_test | Add unit tests for `make_backend_client` in tests/test_backe | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
