@@ -1,6 +1,4 @@
 2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-14 | add_test | Add unit tests for `parse_codex_output` in `src/ouroboros/ba | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
-2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-14 | add_test | Add unit tests for `run_scheduled_self_improvement` in `src/ | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +96,5 @@
 2026-12-15 | fix_bug | Fix CLIBackendError retryable flag for timeout in _run_claud | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Make agent_generate_changes respect CLIBackendError.retryabl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-15 | fix_bug | Fix `load_kb` in src/ouroboros/knowledge_base.py to not re-i | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
+2026-12-15 | fix_bug | Make CLIBackendError for timeouts retryable by setting retry | reverted | Deleted tests: the change removes 1 existing test(s): test_timeout_is_not_retrya
