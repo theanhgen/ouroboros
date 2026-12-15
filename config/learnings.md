@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Add a new test file tests/test_metrics.py with focused unit  | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-15 | fix_bug | Add exception handling in src/ouroboros/improvement_runner.p | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | add_test | Add unit tests for `get_codebase_summary` in src/ouroboros/c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Add a test case for singular '1 fail' pytest output in tests | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | add_feature | Add a function `last_improvement_result(repo_root) -> Option | duplicate | cooldown: tests/test_evaluation.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Create tests/test_prompts.py with comprehensive unit tests f | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | add_test | Create tests/test_prompts.py with unit tests for all prompt  | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Add unit tests for knowledge_base.py's get_summary function  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-15 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
