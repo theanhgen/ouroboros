@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | failed | Refusing to overwrite tests/test_test_runner.py: it exists but the change was ma
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | fix_bug | Fix the failing test `tests/test_github_improvement.py::Test | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
@@ -98,3 +96,5 @@
 2026-12-15 | refactor | Extract the shared JSON load/save/atomic-write pattern into  | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
+2026-12-15 | add_feature | Add a generic `append_json_list(repo_root, filename, item, k | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-15 | add_test | Add a unit test in tests/test_improvement_runner.py that ver | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
