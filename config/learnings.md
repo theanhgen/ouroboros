@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-15 | fix_bug | Wrap the main logic in run_issue_scouting_cycle with a try/e | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | add_feature | Add a `classify_retry_reason(exc: BaseException) -> str` fun | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-15 | fix_bug | Fix CLIBackendError retryable flag for timeout in _run_claud | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Make agent_generate_changes respect CLIBackendError.retryabl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Add a test in tests/test_issue_scouting.py that verifies run | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 7 t
 2026-12-15 | add_test | Add unit tests in tests/test_test_runner.py for the _extract | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
+2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIClient | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | improve_docs | Add module docstrings to all 22 source files in src/ouroboro | failed | out of scope: targets forbidden file(s): src/ouroboros/config.py, src/ouro
