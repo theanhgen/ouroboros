@@ -1,6 +1,3 @@
-2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-14 | fix_bug | Make parse_edit_blocks in src/ouroboros/llm.py case-insensit | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 4 times in th
 2026-12-14 | add_test | Create tests/test_holographic.py with comprehensive unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-14 | add_test | Add unit tests for `trim_list` in `src/ouroboros/storage_hel | failed | reviewer rejected
 2026-12-14 | add_feature | Add a failure taxonomy classification function to src/ourobo | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_llm.py with focused unit tests for src/our | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all pub | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | add_test | Create tests/test_policies.py with focused unit tests for sr | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Too many lines changed: 327 > 200
