@@ -1,21 +1,26 @@
 import json
-import os
-import shutil
-import tempfile
 import time
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
+
+import pytest
+
 from ouroboros.metrics import (
     load_metrics,
     save_metrics,
     record_snapshot,
     get_summary,
+    _metrics_path,
+    _quarantine_corrupt,
+    _append_snapshot,
 )
 
+
 class TestMetrics:
-    def setup_method(self):
-        self.tmp_dir = Path(tempfile.mkdtemp())
+    @pytest.fixture(autouse=True)
+    def setup(self, tmp_path):
+        self.tmp_dir = tmp_path
         self.config_dir = self.tmp_dir / "config"
         self.config_dir.mkdir()
         self.src_dir = self.tmp_dir / "src"
@@ -23,13 +28,10 @@ class TestMetrics:
         self.test_dir = self.tmp_dir / "tests"
         self.test_dir.mkdir()
 
-    def teardown_method(self):
-        shutil.rmtree(self.tmp_dir)
-
     def test_load_save_metrics(self):
         snapshots = [{"timestamp": 123, "src_lines": 100}]
         save_metrics(self.tmp_dir, snapshots)
-        
+
         loaded = load_metrics(self.tmp_dir)
         assert len(loaded) == 1
         assert loaded[0]["src_lines"] == 100
@@ -48,7 +50,7 @@ class TestMetrics:
         # Create 205 snapshots
         snapshots = [{"timestamp": i, "src_lines": i} for i in range(205)]
         save_metrics(self.tmp_dir, snapshots)
-        
+
         loaded = load_metrics(self.tmp_dir)
         assert len(loaded) == 200
         assert loaded[0]["timestamp"] == 5  # Should have dropped the first 5
@@ -79,13 +81,13 @@ class TestMetrics:
             MagicMock(timestamp=time.time() - 200, outcome="failed"),
         ]
         mock_load_history.return_value = mock_history
-        
+
         # Setup some dummy source files
         (self.src_dir / "main.py").write_text("line1\nline2\nline3")
         (self.test_dir / "test_main.py").write_text("test1\ntest2")
-        
+
         snapshot = record_snapshot(self.tmp_dir)
-        
+
         assert snapshot["src_lines"] == 3
         assert snapshot["test_lines"] == 2
         assert snapshot["total_improvements"] == 2
@@ -308,7 +310,7 @@ class TestMetrics:
     def test_get_summary(self):
         snapshots = [
             {
-                "timestamp": time.time() - 10 * 86400, # 10 days ago
+                "timestamp": time.time() - 10 * 86400,  # 10 days ago
                 "src_lines": 100,
                 "test_lines": 50,
                 "total_improvements": 10,
@@ -327,10 +329,60 @@ class TestMetrics:
             }
         ]
         save_metrics(self.tmp_dir, snapshots)
-        
+
         summary = get_summary(self.tmp_dir)
         assert "Source: 110 LOC" in summary
         assert "Tests: 60 LOC" in summary
         assert "Success rate (30d): 58.3%" in summary
         assert "7d trend: src +10 LOC, tests +10 LOC, rate +8.3%" in summary
+
+
+class TestPrivateHelpers:
+    """Tests for internal helpers in metrics.py."""
+
+    @pytest.fixture(autouse=True)
+    def setup(self, tmp_path):
+        self.tmp_dir = tmp_path
+        self.config_dir = self.tmp_dir / "config"
+        self.config_dir.mkdir()
+
+    def test_metrics_path_returns_config_dir(self):
+        path = _metrics_path(self.tmp_dir)
+        assert path == self.config_dir / "metrics.json"
+
+    def test_quarantine_corrupt_creates_unique_name(self):
+        # First corrupt file
+        path = self.config_dir / "metrics.json"
+        path.write_text("corrupt-content-1", encoding="utf-8")
+        _quarantine_corrupt(path)
+        quarantined_1 = list(self.config_dir.glob("metrics.json.corrupt-*"))
+        assert len(quarantined_1) == 1
+        assert quarantined_1[0].read_text(encoding="utf-8") == "corrupt-content-1"
+        assert not path.exists()
+
+        # Second corrupt file - create a new one since the first was moved
+        path.write_text("corrupt-content-2", encoding="utf-8")
+        _quarantine_corrupt(path)
+        quarantined = list(self.config_dir.glob("metrics.json.corrupt-*"))
+        assert len(quarantined) == 2
+        contents = sorted(p.read_text(encoding="utf-8") for p in quarantined)
+        assert contents == ["corrupt-content-1", "corrupt-content-2"]
+        assert not path.exists()
+
+    def test_append_snapshot_bounded(self):
+        # Persist 200 existing snapshots first
+        existing = [{"timestamp": i, "src_lines": i} for i in range(200)]
+        save_metrics(self.tmp_dir, existing)
+
+        # Append one more via the internal helper
+        new_snapshot = {"timestamp": 999, "src_lines": 999}
+        _append_snapshot(self.tmp_dir, new_snapshot)
+
+        loaded = load_metrics(self.tmp_dir)
+        assert len(loaded) == 200
+        # Oldest (timestamp 0) should be dropped, newest (999) should be present
+        timestamps = [s["timestamp"] for s in loaded]
+        assert 0 not in timestamps
+        assert 999 in timestamps
+        assert timestamps[0] == 1  # The new oldest
 
