@@ -1,6 +1,3 @@
-2026-12-14 | fix_bug | Fix `load_kb` in `src/ouroboros/knowledge_base.py` to proper | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
-2026-12-14 | add_test | Add focused unit tests for `run_issue_scouting_cycle` in `sr | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-14 | add_test | Add unit tests for `src/ouroboros/llm.py` functions `parse_j | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Add unit tests for parse_codex_output in tests/test_backends | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-14 | fix_bug | Fix load_kb in src/ouroboros/knowledge_base.py to properly h | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
 2026-12-15 | add_test | Create tests/test_moltbook.py with focused unit tests for sr | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix `CLIClient._invoke()` to wrap `subprocess.TimeoutExpired | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | add_test | Add a new test file tests/test_metrics.py with focused unit  | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/improvement_runner.p | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | add_test | Add unit tests for `get_codebase_summary` in src/ouroboros/c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
