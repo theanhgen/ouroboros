@@ -1,6 +1,3 @@
-2026-12-14 | add_test | Add unit tests for `run_issue_scouting_cycle` in `src/ourobo | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
-2026-12-14 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-14 | add_test | Create tests/test_improvement_runner.py with focused unit te | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-14 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-14 | fix_bug | Fix empty LLM responses not triggering retries in src/ourobo | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-14 | add_test | Add unit tests for the `MemoryStore` class in `src/ouroboros | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-15 | add_feature | Add a failure classification function `classify_failure(exc: | failed | Unparseable: tests/test_retry_classification.py (line 73: closing parenthesis ')
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-15 | fix_bug | Fix CLIBackendError timeouts to be retryable by setting retr | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
