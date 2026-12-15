@@ -1,5 +1,3 @@
-2026-12-14 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-14 | fix_bug | Fix brittle pytest output parsing in `src/ouroboros/test_run | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | fix_bug | Add error handling to `run_issue_scouting_cycle` in src/ouro | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-14 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
@@ -97,4 +95,6 @@
 2026-12-15 | add_feature | Add a failure classification function `classify_failure(exc: | failed | reviewer rejected
 2026-12-15 | fix_bug | Fix the failing test in tests/test_github_improvement.py::Te | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | Refusing to overwrite tests/test_community_improvement.py: it exists but the cha
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Refusing to overwrite tests/test_issue_scouting.py: it exists but the change was
+2026-12-15 | fix_bug | Add confidence validation to `apply_github_fix` in src/ourob | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Refusing to overwrite tests/test_issue_scouting.py: it exists but the change was
