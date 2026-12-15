@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix worktree not being reset when codex agent times out in _ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +96,5 @@
 2026-12-15 | add_test | Create tests/test_knowledge_base.py with unit tests for the  | failed | Too many lines changed: 445 > 200
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-15 | add_test | Add unit tests for the `test_failure_triage` method in `src/ | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-15 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | failed | reviewer rejected
