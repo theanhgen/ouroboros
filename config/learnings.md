@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | Too many lines changed: 327 > 200
-2026-12-15 | investigation_needed | Check if tests/test_github_improvement.py exists and has the | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-15 | fix_bug | Make CLI backend timeouts retryable by setting retryable=Tru | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-15 | add_feature | Add a failure classification function `classify_failure(exc: | failed | Unparseable: tests/test_retry_classification.py (line 73: closing parenthesis ')
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Add unit tests for knowledge_base.py covering the entry_fing | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-15 | add_test | Add a unit test in tests/test_backends.py for the agy backen | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_test | Fix the failing test in tests/test_github_improvement.py::Te | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | add_test | Add a unit test in tests/test_issue_scouting.py that verifie | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
+2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
