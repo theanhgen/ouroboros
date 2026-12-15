@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
-2026-12-15 | fix_bug | Fix `load_kb` in src/ouroboros/knowledge_base.py to not re-i | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
-2026-12-15 | fix_bug | Make CLIBackendError for timeouts retryable by setting retry | reverted | Deleted tests: the change removes 1 existing test(s): test_timeout_is_not_retrya
 2026-12-15 | add_test | Create tests/test_holographic.py with comprehensive unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
@@ -98,3 +95,6 @@
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a test in tests/test_retry.py to verify that CLIBackendE | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Add a unit test in tests/test_llm.py for the fit_messages_to | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-15 | fix_bug | Wrap all function calls in run_issue_scouting_cycle (load_hi | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
