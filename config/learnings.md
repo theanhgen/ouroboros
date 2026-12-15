@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Fix CLIBackendError timeouts to be retryable by setting retr | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +96,5 @@
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix race condition in metrics.py _append_snapshot where load | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | refactor | Extract the shared JSON load/save/atomic-write pattern into  | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
