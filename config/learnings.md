@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-15 | fix_bug | Fix brittle pytest output parsing regex in src/ouroboros/tes | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-15 | add_feature | Add a failure classification function `classify_failure(exc: | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-15 | add_test | Add unit tests for the `test_failure_triage` method in `src/ | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | failed | reviewer rejected
+2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | fix_test | Fix the failing test `tests/test_github_improvement.py::Test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
