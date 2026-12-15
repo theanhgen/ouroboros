@@ -1,4 +1,3 @@
-2026-12-15 | add_test | Create tests/test_prompts.py with comprehensive unit tests f | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix load_openai_key in src/ouroboros/llm.py to fall back to  | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-15 | fix_bug | Fix load_kb in src/ouroboros/knowledge_base.py to not re-imp | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
@@ -98,3 +97,4 @@
 2026-12-15 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-15 | fix_bug | Fix `is_retryable` and `is_daily_quota_exhausted` in src/our | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Create tests/test_metrics.py with unit tests for the metrics | success | tests: 1643 -> 1646
+2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
