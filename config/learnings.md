@@ -1,6 +1,3 @@
-2026-12-15 | add_feature | Add a `classify_retry_reason(exc: BaseException) -> str` fun | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-15 | fix_bug | Fix CLIBackendError retryable flag for timeout in _run_claud | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | fix_bug | Make agent_generate_changes respect CLIBackendError.retryabl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-15 | fix_bug | Fix `load_kb` in src/ouroboros/knowledge_base.py to not re-i | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb failed 3 times in t
 2026-12-15 | fix_bug | Make CLIBackendError for timeouts retryable by setting retry | reverted | Deleted tests: the change removes 1 existing test(s): test_timeout_is_not_retrya
@@ -98,3 +95,6 @@
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIClient | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | improve_docs | Add module docstrings to all 22 source files in src/ouroboro | failed | out of scope: targets forbidden file(s): src/ouroboros/config.py, src/ouro
+2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
+2026-12-15 | add_test | Add a test in tests/test_retry.py to verify that CLIBackendE | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-15 | add_test | Add a unit test in tests/test_llm.py for the fit_messages_to | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
