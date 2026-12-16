@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix the is_retryable() function in src/ouroboros/retry.py to | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-16 | fix_bug | Read the failing test to understand what behavior is expecte | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-16 | fix_bug | Fix missing required arguments in run_tests() call in issue_ | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-16 | fix_test | Fix test_generate_codebase_questions_for_repo_with_source_fi | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Add focused unit tests for the holographic.py module (197 li | duplicate | cooldown: tests/test_holographic.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
+2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | add_test | Create tests/test_improvement_runner.py with focused unit te | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
