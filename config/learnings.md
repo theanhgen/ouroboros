@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | refactor | Extract the shared JSON load/save/atomic-write pattern into  | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the token estimation in src/ouroboros/llm.py::estimate_t | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-16 | fix_bug | Fix the token estimation in src/ouroboros/llm.py::estimate_t | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
