@@ -1,4 +1,3 @@
-2026-12-15 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Add unit tests for knowledge_base.py covering the entry_fing | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
@@ -98,3 +97,4 @@
 2026-12-16 | add_test | Add unit tests for `parse_codex_output` in `tests/test_backe | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to correctly ha | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix resource leak in OuroborosStorage.__init__: the sqlite3  | reverted | Test regression detected: 0 failures before, 3 after
