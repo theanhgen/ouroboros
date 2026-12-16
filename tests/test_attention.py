@@ -1,11 +1,13 @@
 """Tests for incident posts, verification challenges and thread replies."""
 
+import inspect
 import json
 from types import SimpleNamespace
 from unittest import mock
 
 import pytest
 
+from openai.resources.chat.completions import Completions
 from ouroboros import attention, moltbook
 
 
@@ -24,7 +26,16 @@ def _client(*contents: str):
     client._ouroboros_overflow = None
     client._ouroboros_fallback_models = []
     client._ouroboros_reasoning_effort = ""
-    client.chat.completions.create.side_effect = [_response(c) for c in contents]
+    replies = iter([_response(c) for c in contents])
+
+    def create(**kwargs):
+        # Bind against the real SDK signature: a MagicMock takes any keyword,
+        # so #533's best= passed every test and failed every live post with
+        # "Completions.create() got an unexpected keyword argument 'best'".
+        inspect.signature(Completions.create).bind(None, **kwargs)
+        return next(replies)
+
+    client.chat.completions.create.side_effect = create
     return client
 
 
