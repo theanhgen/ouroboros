@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-16 | fix_bug | Fix the token estimation in src/ouroboros/llm.py::estimate_t | reverted | Test regression detected: 0 failures before, 3 after
-2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the token estimation in src/ouroboros/llm.py::estimate_t | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-16 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` to h | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-16 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py to  | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-16 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-16 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` to raise a r | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
