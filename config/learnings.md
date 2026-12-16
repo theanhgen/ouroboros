@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_llm_token_budget.py with unit tests for th | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-16 | fix_bug | Fix the failure classification in src/ouroboros/retry.py to  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | add_test | Add unit tests for issue_scouting.py module's run_issue_scou | duplicate | cooldown: tests/test_issue_scouting.py failed 13 times in the last 7 d
 2026-12-16 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | failed | Too many lines changed: 272 > 200
 2026-12-16 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-16 | add_test | Add focused unit tests for storage_helper.py's core JSON fil | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix MemoryStore.index_code to rebuild HRR banks after deleti | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix `truncate_to_tokens` in src/ouroboros/llm.py to handle t | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
 2026-12-16 | refactor | Replace subprocess-based git operations in moltbook.py's _au | failed | reviewer rejected
+2026-12-16 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py to handle th | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | failed | reviewer rejected
