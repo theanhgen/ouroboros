@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-16 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
-2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to skip  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the coverage extraction regex in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_config.py with focused unit tests for the  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to handle | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-17 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
