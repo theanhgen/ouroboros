@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix empty LLM reply handling in src/ouroboros/retry.py to tr | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-15 | fix_bug | Fix CLIBackendError for timeouts to be retryable by setting  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | failed | generation failed: EditMismatch: src/ouroboros/test_runner.py: SEARCH block not
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_holographic.py with unit tests for the cor | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-16 | add_test | Create tests/test_issue_scouting.py with unit tests for the  | duplicate | cooldown: tests/test_issue_scouting.py failed 13 times in the last 7 d
 2026-12-16 | add_test | Create tests/test_llm_token_budget.py with unit tests for th | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-16 | fix_bug | Fix the failure classification in src/ouroboros/retry.py to  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | add_test | Add unit tests for issue_scouting.py module's run_issue_scou | duplicate | cooldown: tests/test_issue_scouting.py failed 13 times in the last 7 d
+2026-12-16 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | failed | Too many lines changed: 272 > 200
