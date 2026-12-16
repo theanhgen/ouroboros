@@ -1,6 +1,3 @@
-2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
-2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIClient | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | improve_docs | Add module docstrings to all 22 source files in src/ouroboro | failed | out of scope: targets forbidden file(s): src/ouroboros/config.py, src/ouro
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a test in tests/test_retry.py to verify that CLIBackendE | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 4 t
 2026-12-16 | add_test | Add unit tests for knowledge_base.py's core functions (load_ | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | success | tests: 1647 -> 1647
+2026-12-16 | fix_bug | Fix the is_retryable() function in src/ouroboros/retry.py to | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | fix_bug | Read the failing test to understand what behavior is expecte | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
