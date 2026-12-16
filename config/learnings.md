@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-15 | add_test | Create tests/test_knowledge_base.py with unit tests for the  | failed | Too many lines changed: 445 > 200
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-15 | add_test | Add unit tests for the `test_failure_triage` method in `src/ | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat `urlli | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
+2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat `urlli | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | add_test | Add unit tests for src/ouroboros/holographic.py covering enc | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-16 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to ski | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
