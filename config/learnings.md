@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix the failing test in tests/test_github_improvement.py::Te | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
-2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-15 | add_test | Add a unit test in tests/test_retry.py that verifies retry_w | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py::_ | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | failed | Too many lines changed: 409 > 200
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | failed | Too many lines changed: 218 > 200
+2026-12-16 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-16 | add_test | Add a test for `parse_codex_output` in `src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
