@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | add_test | Add unit tests for knowledge_base.py covering the entry_fing | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-15 | add_test | Add a unit test in tests/test_backends.py for the agy backen | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_test | Fix the failing test in tests/test_github_improvement.py::Te | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to correctly ha | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix resource leak in OuroborosStorage.__init__: the sqlite3  | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-16 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
+2026-12-16 | fix_bug | Add error handling in run_issue_scouting_cycle for run_tests | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 4 t
+2026-12-16 | fix_bug | Fix _run_codex_with_fallbacks in src/ouroboros/backends.py t | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
