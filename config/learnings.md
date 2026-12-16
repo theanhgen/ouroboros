@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix CLI backend client to retry on empty replies by adding a | success | tests: 1646 -> 1647
-2026-12-16 | fix_bug | Fix agent_generate_changes to always reset the working tree  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-16 | fix_test | Fix test_generate_codebase_questions_for_repo_with_source_fi | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 4 t
 2026-12-16 | add_test | Add unit tests for knowledge_base.py's core functions (load_ | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | success | tests: 1647 -> 1647
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-16 | fix_bug | Fix `index_code` in `src/ouroboros/memory.py` to properly re | failed | reviewer rejected
+2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py by repla | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-16 | add_feature | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
