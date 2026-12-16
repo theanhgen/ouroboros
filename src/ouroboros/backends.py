@@ -452,23 +452,44 @@ class CLIClient:
 
     def _invoke(self, system: str, user: str, want_json: bool) -> Tuple[str, Optional[Dict[str, int]]]:
         prompt = _messages_to_prompt(system, user, want_json)
-        try:
-            if self.backend == "claude":
-                text, usage = _run_claude(self.binary, prompt, model=self.model, timeout=self.timeout)
-            elif self.backend == "codex":
-                text, usage = _run_codex(self.binary, prompt, model=self.model, timeout=self.timeout)
-            elif self.backend == "agy":
-                text, usage = _run_agy(self.binary, prompt, model=self.model, timeout=self.timeout)
-            else:
-                raise RuntimeError(f"Unsupported CLI backend: {self.backend}")
-        except subprocess.TimeoutExpired as exc:
-            raise CLIBackendError(f"{self.backend} timed out after {self.timeout}s") from exc
-        # An empty reply is never a usable completion. Returning it sent every
-        # caller that parses JSON to json.loads("") and a report of "Expecting
-        # value: line 1 column 1 (char 0)" in place of what the backend did.
-        if not text.strip():
-            raise CLIBackendError(f"{self.backend} exited 0 but printed nothing", retryable=True)
-        return text, usage
+        max_attempts = 3
+        last_exc: Optional[CLIBackendError] = None
+        
+        for attempt in range(1, max_attempts + 1):
+            try:
+                if self.backend == "claude":
+                    text, usage = _run_claude(self.binary, prompt, model=self.model, timeout=self.timeout)
+                elif self.backend == "codex":
+                    text, usage = _run_codex(self.binary, prompt, model=self.model, timeout=self.timeout)
+                elif self.backend == "agy":
+                    text, usage = _run_agy(self.binary, prompt, model=self.model, timeout=self.timeout)
+                else:
+                    raise RuntimeError(f"Unsupported CLI backend: {self.backend}")
+            except subprocess.TimeoutExpired as exc:
+                raise CLIBackendError(f"{self.backend} timed out after {self.timeout}s") from exc
+            except CLIBackendError as exc:
+                last_exc = exc
+                if not exc.retryable or attempt == max_attempts:
+                    raise
+                # Linear backoff: 1s, 2s
+                time.sleep(attempt)
+                continue
+            
+            # An empty reply is never a usable completion. Returning it sent every
+            # caller that parses JSON to json.loads("") and a report of "Expecting
+            # value: line 1 column 1 (char 0)" in place of what the backend did.
+            if not text.strip():
+                last_exc = CLIBackendError(f"{self.backend} exited 0 but printed nothing", retryable=True)
+                if attempt == max_attempts:
+                    raise last_exc
+                # Linear backoff: 1s, 2s
+                time.sleep(attempt)
+                continue
+            
+            return text, usage
+        
+        # Should not reach here, but just in case
+        raise last_exc or CLIBackendError(f"{self.backend} failed after {max_attempts} attempts")
 
 
 def make_backend_client(
