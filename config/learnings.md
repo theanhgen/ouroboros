@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix the `trim_json_list` function in src/ouroboros/storage_h | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
-2026-12-15 | add_test | Create tests/test_issue_scouting.py with unit tests for run_ | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-16 | fix_bug | Looking at the test coverage extraction tests to understand  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-16 | fix_bug | Fix `_extract_coverage_from_output` in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_test | Fix test_load_program_section in tests/test_prompts.py to pr | failed | reviewer rejected
+2026-12-16 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-16 | fix_bug | Fix summarize_history in src/ouroboros/evaluation.py to retu | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
