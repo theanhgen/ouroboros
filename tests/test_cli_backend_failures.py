@@ -208,3 +208,25 @@ def test_identify_reports_why_the_fallback_call_failed(monkeypatch):
     assert result is None
     assert "agy exited 1: boom" in err
     assert "Expecting value" not in err
+
+
+def test_cli_client_retries_on_empty_reply(monkeypatch):
+    """CLIClient._invoke should retry up to 3 times on empty reply."""
+    monkeypatch.setattr(backends, "resolve_binary", lambda name: "/usr/bin/" + name)
+    monkeypatch.setattr(retry.time, "sleep", lambda _d: None)  # speed up test
+    
+    attempts = []
+    
+    def flaky_agy(binary, prompt, *, model=None, timeout=600):
+        attempts.append(1)
+        if len(attempts) < 3:
+            return "", None  # empty stdout
+        return "success", None
+    
+    monkeypatch.setattr(backends, "_run_agy", flaky_agy)
+    
+    client = backends.CLIClient("agy")
+    text, usage = client._invoke("system", "user", False)
+    
+    assert text == "success"
+    assert len(attempts) == 3
