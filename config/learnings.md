@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | failed | Too many lines changed: 409 > 200
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | failed | Too many lines changed: 218 > 200
 2026-12-16 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-16 | add_test | Add a test for `parse_codex_output` in `src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix CLI backend empty stdout handling in src/ouroboros/backe | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-16 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-16 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
+2026-12-16 | add_test | Create tests/test_moltbook.py with focused unit tests for th | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
+2026-12-16 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
