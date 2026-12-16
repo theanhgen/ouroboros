@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add unit tests for holographic.py encoding functions in test | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | add_test | Create tests/test_codebase.py with unit tests for the codeba | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-16 | add_test | Create tests/test_policies.py with comprehensive unit tests  | duplicate | cooldown: tests/test_policies.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-16 | fix_bug | Fix the `is_retryable` function in src/ouroboros/retry.py to | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
