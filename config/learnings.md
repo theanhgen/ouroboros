@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Add unit tests for the `content_overlap` and `item_coverage` | duplicate | cooldown: src/ouroboros/backlog.py::content_overlap was already change
-2026-12-16 | add_test | Create tests/test_holographic.py with unit tests for the cor | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-16 | add_test | Create tests/test_issue_scouting.py with unit tests for the  | duplicate | cooldown: tests/test_issue_scouting.py failed 13 times in the last 7 d
 2026-12-16 | add_test | Create tests/test_llm_token_budget.py with unit tests for th | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-16 | fix_bug | Fix the failure classification in src/ouroboros/retry.py to  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Add unit tests for issue_scouting.py module's run_issue_scou | duplicate | cooldown: tests/test_issue_scouting.py failed 13 times in the last 7 d
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-16 | add_test | Add comprehensive unit tests for the holographic.py module c | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-16 | add_test | Add a unit test for `_find_open_followup` in tests/test_impr | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-16 | fix_bug | Fix MemoryStore.index_code to rebuild HRR banks after deleti | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix `truncate_to_tokens` in src/ouroboros/llm.py to handle t | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
+2026-12-16 | refactor | Replace subprocess-based git operations in moltbook.py's _au | failed | reviewer rejected
