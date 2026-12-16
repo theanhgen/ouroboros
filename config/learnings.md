@@ -1,4 +1,3 @@
-2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add property-based tests for holographic HRR functions in te | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | add_test | Add tests for the `is_daily_quota_exhausted` function in src | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-15 | fix_bug | Fix _auto_git_push in src/ouroboros/moltbook.py to use `git  | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
@@ -98,3 +97,4 @@
 2026-12-16 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-16 | fix_bug | Fix CLI backend client to retry on empty replies by adding a | success | tests: 1646 -> 1647
