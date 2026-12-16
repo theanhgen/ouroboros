@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 4 t
-2026-12-16 | add_test | Add unit tests for knowledge_base.py's core functions (load_ | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
-2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | success | tests: 1647 -> 1647
 2026-12-16 | fix_bug | Fix the is_retryable() function in src/ouroboros/retry.py to | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Read the failing test to understand what behavior is expecte | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py by repla | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | add_feature | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | add_test | Add focused unit tests for the holographic.py module (197 li | duplicate | cooldown: tests/test_holographic.py failed 4 times in the last 7 days
+2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
