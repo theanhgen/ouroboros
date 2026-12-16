@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-16 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | duplicate | cooldown: tests/test_retry_classification.py failed 3 times in the las
-2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-16 | add_test | Add unit tests for the `content_overlap` and `item_coverage` | duplicate | cooldown: src/ouroboros/backlog.py::content_overlap was already change
 2026-12-16 | add_test | Create tests/test_holographic.py with unit tests for the cor | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-16 | add_test | Create tests/test_issue_scouting.py with unit tests for the  | duplicate | cooldown: tests/test_issue_scouting.py failed 13 times in the last 7 d
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-16 | fix_bug | Fix `summarize_history` in src/ouroboros/evaluation.py to re | duplicate | cooldown: src/ouroboros/evaluation.py::summarize_history failed 3 time
 2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
+2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-16 | add_test | Add comprehensive unit tests for the holographic.py module c | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-16 | add_test | Add a unit test for `_find_open_followup` in tests/test_impr | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
