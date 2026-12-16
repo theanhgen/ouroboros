@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix the `parse_codex_output` function in src/ouroboros/backe | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
-2026-12-16 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-16 | fix_bug | Fix CLI backend client to retry on empty replies by adding a | success | tests: 1646 -> 1647
 2026-12-16 | fix_bug | Fix agent_generate_changes to always reset the working tree  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-16 | add_test | Add focused unit tests for the `_extract_coverage_from_outpu | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to rais | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
