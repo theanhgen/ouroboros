@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Fix the `apply_github_fix` function in src/ouroboros/github_ | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-15 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-15 | fix_bug | Fix the `trim_json_list` function in src/ouroboros/storage_h | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with unit tests for run_ | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-16 | fix_bug | Fix three bugs in src/ouroboros/backends.py CLI backend func | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the coverage extraction regex in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Looking at the test coverage extraction tests to understand  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-16 | fix_bug | Fix `_extract_coverage_from_output` in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | fix_test | Fix test_load_program_section in tests/test_prompts.py to pr | failed | reviewer rejected
