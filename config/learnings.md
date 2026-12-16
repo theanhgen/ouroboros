@@ -1,5 +1,3 @@
-2026-12-16 | add_test | Add unit tests for RunnerOutcome.cluster_failures_by_root_ca | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-16 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | duplicate | cooldown: tests/test_retry_classification.py failed 3 times in the las
 2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +96,5 @@
 2026-12-16 | fix_bug | Fix missing `on_error` parameter in two LLM calls in `_step_ | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-16 | improve_docs | Add comprehensive docstrings to src/ouroboros/storage_helper | duplicate | already completed: Add comprehensive docstrings to storage_helper.py's
 2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-16 | fix_bug | Fix `summarize_history` in src/ouroboros/evaluation.py to re | duplicate | cooldown: src/ouroboros/evaluation.py::summarize_history failed 3 time
+2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
