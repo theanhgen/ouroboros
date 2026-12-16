@@ -1,5 +1,3 @@
-2026-12-15 | fix_bug | Add exception handling in src/ouroboros/issue_scouting.py::r | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 7 t
-2026-12-15 | add_test | Create tests/test_holographic.py with unit tests for all fun | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-15 | fix_bug | Fix missing required arguments in validate_improvement call  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-15 | add_test | Create tests/test_memory.py with unit tests for the memory m | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-15 | add_test | Add unit tests for the `github_improvement.py` module's `get | duplicate | cooldown: tests/test_github_improvement.py failed 4 times in the last 
@@ -98,3 +96,5 @@
 2026-12-16 | fix_bug | Add an `idempotent` parameter to `is_retryable()` in src/our | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-16 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-16 | add_test | Add unit tests for the `is_retryable()` function in src/ouro | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | reverted | Test regression detected: 0 failures before, 1 after
