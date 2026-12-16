@@ -1,6 +1,3 @@
-2026-12-15 | fix_bug | Fix _auto_git_push in src/ouroboros/moltbook.py to use `git  | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | add_test | Add a test in tests/test_issue_scouting.py that verifies run | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 7 t
-2026-12-15 | add_test | Add unit tests in tests/test_test_runner.py for the _extract | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-15 | add_feature | Add a `classify_failure(exc: BaseException) -> str` function | failed | reviewer rejected
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIClient | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix CLI backend client to retry on empty replies by adding a | success | tests: 1646 -> 1647
 2026-12-16 | fix_bug | Fix agent_generate_changes to always reset the working tree  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_test | Fix test_generate_codebase_questions_for_repo_with_source_fi | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 4 t
+2026-12-16 | add_test | Add unit tests for knowledge_base.py's core functions (load_ | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
+2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | success | tests: 1647 -> 1647
