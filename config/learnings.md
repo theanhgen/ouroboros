@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Add a unit test in tests/test_issue_scouting.py that verifie | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
-2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
 2026-12-15 | fix_bug | Fix race condition in metrics.py _append_snapshot where load | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | fix_bug | Fix CLIClient._invoke() in src/ouroboros/backends.py to trea | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 7 times in the last 7 da
 2026-12-16 | fix_bug | Fix is_retryable() in src/ouroboros/retry.py to correctly ha | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | failed | Refusing to overwrite tests/test_backends.py: it exists but the change was made 
+2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to stop  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
