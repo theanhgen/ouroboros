@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Add unit tests for the `is_retryable()` function in src/ouro | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-16 | add_test | Add unit tests for `parse_codex_output` in `tests/test_backe | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to correctly ha | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix resource leak in OuroborosStorage.__init__: the sqlite3  | reverted | Test regression detected: 0 failures before, 3 after
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-16 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-16 | add_feature | Add a failure taxonomy to src/ouroboros/retry.py that classi | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py to corre | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
+2026-12-16 | fix_bug | Add a failure taxonomy to src/ouroboros/retry.py that classi | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
