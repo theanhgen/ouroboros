@@ -1,5 +1,3 @@
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to retry  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat `urlli | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-16 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +96,5 @@
 2026-12-16 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
 2026-12-16 | add_test | Create tests/test_llm.py with focused unit tests for the llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_config.py with focused unit tests for the  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-17 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to handle | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-17 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
