@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | failed | Too many lines changed: 272 > 200
-2026-12-16 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
-2026-12-16 | add_test | Add focused unit tests for storage_helper.py's core JSON fil | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-16 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | failed | Too many lines changed: 409 > 200
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | improve_docs | Add comprehensive docstrings to storage_helper.py's public f | failed | Too many lines changed: 218 > 200
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py to handle th | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | failed | reviewer rejected
+2026-12-16 | fix_bug | Fix CLI backend empty stdout handling in src/ouroboros/backe | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-16 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-16 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
