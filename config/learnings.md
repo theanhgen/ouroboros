@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
-2026-12-15 | fix_bug | Fix `is_retryable` and `is_daily_quota_exhausted` in src/our | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
-2026-12-15 | add_test | Create tests/test_metrics.py with unit tests for the metrics | success | tests: 1643 -> 1646
 2026-12-15 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-15 | add_test | Create tests/test_llm_utils.py with unit tests for the token | failed | Refusing to overwrite src/ouroboros/llm.py: it exists but the change was made wi
 2026-12-15 | fix_bug | Fix get_codebase_summary() in src/ouroboros/codebase.py to i | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix the coverage extraction regex in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to retry  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat `urlli | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-16 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-16 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
+2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
