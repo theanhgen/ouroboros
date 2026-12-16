@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | failed | reviewer rejected
-2026-12-15 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-16 | fix_test | Fix the failing test `tests/test_github_improvement.py::Test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-16 | add_test | Add unit tests for RunnerOutcome.cluster_failures_by_root_ca | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_test_runner_triage.py with unit tests for  | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix the coverage extraction regex in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Implement failure taxonomy in src/ouroboros/retry.py to dist | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Add unit tests for src/ouroboros/codebase.py module (246 lin | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-16 | fix_bug | Fix missing `on_error` parameter in two LLM calls in `_step_ | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
+2026-12-16 | improve_docs | Add comprehensive docstrings to src/ouroboros/storage_helper | duplicate | already completed: Add comprehensive docstrings to storage_helper.py's
+2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
