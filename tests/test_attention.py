@@ -1,11 +1,13 @@
 """Tests for incident posts, verification challenges and thread replies."""
 
+import inspect
 import json
 from types import SimpleNamespace
 from unittest import mock
 
 import pytest
 
+from openai.resources.chat.completions import Completions
 from ouroboros import attention, moltbook
 
 
@@ -24,7 +26,16 @@ def _client(*contents: str):
     client._ouroboros_overflow = None
     client._ouroboros_fallback_models = []
     client._ouroboros_reasoning_effort = ""
-    client.chat.completions.create.side_effect = [_response(c) for c in contents]
+    replies = iter([_response(c) for c in contents])
+
+    def create(**kwargs):
+        # Bind against the real SDK signature: a MagicMock takes any keyword,
+        # so #533's best= passed every test and failed every live post with
+        # "Completions.create() got an unexpected keyword argument 'best'".
+        inspect.signature(Completions.create).bind(None, **kwargs)
+        return next(replies)
+
+    client.chat.completions.create.side_effect = create
     return client
 
 
@@ -436,25 +447,6 @@ def test_generation_retries_once_with_the_reason():
     assert post == GOOD_POST
     second_prompt = client.chat.completions.create.call_args_list[1].kwargs["messages"][1]["content"]
     assert "refused" in second_prompt
-
-
-def test_generation_passes_best_parameter_to_llm_call():
-    """Test that generate_incident_post passes the best parameter to the LLM call."""
-    best = [{"title": "Best post ever", "up": 42}]
-    client = _client(json.dumps(GOOD_POST))
-    
-    # Mock _ask to capture its arguments
-    with mock.patch.object(attention, "_ask", wraps=attention._ask) as mock_ask:
-        mock_ask.return_value = json.dumps(GOOD_POST)
-        post = attention.generate_incident_post(client, "m", SOURCE, "", [], best)
-    
-    assert post == GOOD_POST
-    # Verify _ask was called with the best parameter
-    call_kwargs = mock_ask.call_args
-    assert call_kwargs is not None
-    # The best parameter should be passed as a keyword argument
-    assert "best" in call_kwargs.kwargs, "best parameter should be passed to _ask"
-    assert call_kwargs.kwargs["best"] == best
 
 
 def test_generation_gives_up_after_two_bad_drafts():

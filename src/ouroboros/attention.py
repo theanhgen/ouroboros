@@ -103,14 +103,13 @@ def _find_verification(response: Any) -> Optional[Dict[str, Any]]:
     return None
 
 
-def _ask(client: Any, model: str, system: str, user: str, max_tokens: int, best: Optional[List[Dict[str, Any]]] = None) -> Optional[str]:
+def _ask(client: Any, model: str, system: str, user: str, max_tokens: int) -> Optional[str]:
     from . import llm
 
     resp = llm.create_completion(
         client,
         model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        best=best,
         **llm._completion_token_kwargs(model, max_tokens),
     )
     return resp.choices[0].message.content
@@ -451,7 +450,7 @@ def generate_incident_post(
     for _ in range(2):
         prompt = user if problem is None else f"{user}\n\nYour last draft was refused: {problem}."
         try:
-            post = _parse_json_object(_ask(client, model, _POST_PROMPT, prompt, 6000, best=best))
+            post = _parse_json_object(_ask(client, model, _POST_PROMPT, prompt, 6000))
         except Exception:
             log.warning("[post] generation failed", exc_info=True)
             return None
