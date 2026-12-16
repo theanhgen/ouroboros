@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Add an `idempotent` parameter to `is_retryable()` in src/our | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
-2026-12-16 | fix_bug | Fix pytest output parsing regex in src/ouroboros/test_runner | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-16 | add_test | Add unit tests for the `is_retryable()` function in src/ouro | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-16 | add_test | Add unit tests for `parse_codex_output` in `tests/test_backe | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
+2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-16 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-16 | add_feature | Add a failure taxonomy to src/ouroboros/retry.py that classi | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
