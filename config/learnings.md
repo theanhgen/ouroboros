@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to correctly ha | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
-2026-12-16 | fix_bug | Fix resource leak in OuroborosStorage.__init__: the sqlite3  | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-16 | fix_bug | Fix `parse_codex_output` in src/ouroboros/backends.py to han | duplicate | cooldown: src/ouroboros/backends.py::parse_codex_output was already ch
 2026-12-16 | fix_bug | Add error handling in run_issue_scouting_cycle for run_tests | duplicate | cooldown: src/ouroboros/issue_scouting.py::IssueScoutResult failed 4 t
 2026-12-16 | fix_bug | Fix _run_codex_with_fallbacks in src/ouroboros/backends.py t | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py to corre | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-16 | fix_bug | Add a failure taxonomy to src/ouroboros/retry.py that classi | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-16 | add_test | Add unit tests for the holographic.py module (197 lines) in  | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-16 | fix_bug | Fix `validate_improvement` in src/ouroboros/improvement.py t | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
+2026-12-16 | add_feature | Implement a failure taxonomy in src/ouroboros/retry.py to cl | duplicate | cooldown: tests/test_failure_taxonomy.py failed 3 times in the last 7 
