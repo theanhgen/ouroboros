@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | failed | Refusing to overwrite tests/test_backends.py: it exists but the change was made 
-2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to stop  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-16 | fix_bug | Fix the pytest output parsing regex in src/ouroboros/test_ru | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the token estimation in src/ouroboros/llm.py::estimate_t | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-16 | fix_bug | Fix parse_codex_output in src/ouroboros/backends.py to handl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-16 | add_test | Create tests/test_improvement_runner.py with focused unit te | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix CodeASTVisitor._visit_func in src/ouroboros/memory.py to | failed | reviewer rejected
+2026-12-16 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py to  | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
