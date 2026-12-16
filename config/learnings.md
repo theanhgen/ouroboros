@@ -1,6 +1,3 @@
-2026-12-15 | add_test | Add a test in tests/test_retry.py to verify that CLIBackendE | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-15 | add_test | Add a unit test in tests/test_llm.py for the fit_messages_to | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-15 | fix_bug | Wrap all function calls in run_issue_scouting_cycle (load_hi | duplicate | task type 'fix_bug' made no test progress in its last 2 attempts
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Add a test in tests/test_backends.py that verifies CLIBacken | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-15 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 14 times in the last 7 d
@@ -98,3 +95,6 @@
 2026-12-16 | fix_bug | Read the failing test to understand what behavior is expecte | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-16 | fix_bug | Fix missing required arguments in run_tests() call in issue_ | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
 2026-12-16 | fix_test | Fix test_generate_codebase_questions_for_repo_with_source_fi | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
+2026-12-16 | fix_bug | Fix `run_issue_scouting_cycle` in `src/ouroboros/issue_scout | duplicate | cooldown: src/ouroboros/issue_scouting.py::run_issue_scouting_cycle fa
