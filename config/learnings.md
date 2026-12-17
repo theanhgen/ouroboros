@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-16 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to rais | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-16 | fix_bug | Fix `index_code` in `src/ouroboros/memory.py` to properly re | failed | reviewer rejected
 2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py by repla | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | add_test | Add a unit test in tests/test_github_improvement.py for appl | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | fix_test | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py to | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-17 | add_test | Add unit tests for the `codebase.py` module in `tests/test_c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
