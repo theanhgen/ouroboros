@@ -100,3 +100,73 @@ class TestFailuresAreNotRejections:
         )
         assert "not a rejection" in failure
         assert "not a rejection" not in verdict
+
+RETIRED_404 = (
+    "NotFoundError: Error code: 404 - {'error': {'message': "
+    "'This model is unavailable for free. The paid version is available now - "
+    "use this slug instead: meta/muse-ember-1.1', 'code': 404}}"
+)
+
+class _RecordingClient:
+    """Records every create() call (kwargs) and replays scripted texts/exceptions."""
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+        self.chat = self
+
+    @property
+    def completions(self):
+        return self
+
+    def create(self, **kw):
+        self.calls.append(kw)
+        if not self.responses:
+            raise RuntimeError("no more scripted responses")
+        item = self.responses.pop(0)
+        if isinstance(item, BaseException):
+            raise item
+        msg = type("M", (), {"content": item})()
+        choice = type("C", (), {"message": msg})()
+        return type("R", (), {"choices": [choice], "usage": None})()
+
+class TestModelRetirementRedirect:
+    def test_retired_model_is_retried_with_suggested_slug(self, monkeypatch):
+        monkeypatch.setattr(llm, "_review_slug_redirects", {})
+        client = _RecordingClient(
+            [RuntimeError(RETIRED_404), '{"approved": true, "feedback": ""}']
+        )
+        ok, feedback, _ = llm.review_code_changes(client, TASK, CHANGES, model="m")
+        assert ok is True
+        assert feedback == ""
+        assert len(client.calls) == 2
+        assert client.calls[1]["model"] == "meta/muse-ember-1.1"
+
+    def test_second_call_goes_straight_to_redirect(self, monkeypatch):
+        monkeypatch.setattr(llm, "_review_slug_redirects", {})
+        client = _RecordingClient(
+            [
+                RuntimeError(RETIRED_404),
+                '{"approved": true, "feedback": ""}',
+                '{"approved": true, "feedback": ""}',
+            ]
+        )
+        ok1, _, _ = llm.review_code_changes(client, TASK, CHANGES, model="m")
+        assert ok1 is True
+        assert len(client.calls) == 2
+        assert client.calls[1]["model"] == "meta/muse-ember-1.1"
+
+        ok2, _, _ = llm.review_code_changes(client, TASK, CHANGES, model="m")
+        assert ok2 is True
+        assert len(client.calls) == 3
+        assert client.calls[2]["model"] == "meta/muse-ember-1.1"
+
+    def test_404_without_slug_hint_fails_closed_after_one_call(self, monkeypatch):
+        monkeypatch.setattr(llm, "_review_slug_redirects", {})
+        client = _RecordingClient(
+            [RuntimeError("NotFoundError: Error code: 404 - model retired, no hint")]
+        )
+        ok, feedback, _ = llm.review_code_changes(client, TASK, CHANGES, model="m")
+        assert ok is False
+        assert "not a rejection" in feedback
+        assert len(client.calls) == 1
