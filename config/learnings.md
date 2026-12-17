@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py to  | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-16 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` to raise a r | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py to  | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Extract the retryable-error predicate from CLIClient._invoke | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 4 times in
 2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
