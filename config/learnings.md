@@ -1,6 +1,3 @@
-2026-12-17 | add_test | Add unit tests for the `bluesky.py` module to cover the `spl | failed | reviewer rejected
-2026-12-17 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
-2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
 2026-12-17 | add_test | Add focused unit tests for test_runner.py's _extract_coverag | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-17 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-17 | add_test | Add focused unit tests for the issue_scouting module in test | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
+2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 22 times in the la
+2026-12-17 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
