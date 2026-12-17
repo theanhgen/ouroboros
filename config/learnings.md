@@ -1,4 +1,3 @@
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-16 | fix_bug | Fix `split_thread` in `src/ouroboros/bluesky.py` to ensure a | failed | reviewer rejected
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to treat  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -97,4 +96,5 @@
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
 2026-12-17 | refactor | Make coverage extraction in test_runner.py more robust by an | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
