@@ -1,4 +1,3 @@
-2026-12-16 | fix_bug | Fix summarize_history in src/ouroboros/evaluation.py to retu | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-16 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat `urlli | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
@@ -98,3 +97,4 @@
 2026-12-17 | add_test | Add focused unit tests for test_runner.py's _extract_coverag | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-17 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-17 | fix_bug | Fix split_thread in src/ouroboros/bluesky.py to handle title | failed | reviewer rejected
+2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
