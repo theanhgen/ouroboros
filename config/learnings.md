@@ -1,6 +1,3 @@
-2026-12-17 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-17 | fix_bug | Fix the failing test `test_apply_github_fix_fails_on_low_con | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `check_pr_outcomes` in `src/ouroboros/evaluation.py` to  | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | fix_test | Fix the test `test_validate_import_policy_calls_the_same_saf | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +95,6 @@
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` so that when | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-17 | fix_bug | Emit a token-aware empty-reply message from `_create_complet | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
+2026-12-17 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
