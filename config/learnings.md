@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | failed | reviewer rejected
-2026-12-16 | fix_bug | Fix CLI backend empty stdout handling in src/ouroboros/backe | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-16 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-16 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
@@ -98,3 +95,6 @@
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 8 times in the las
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | fix_bug | Fix `cmd_config_modify` in `src/ouroboros/cli.py` to validat | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix the token budget trimming loop in `fit_messages_to_budge | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-17 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
+2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
