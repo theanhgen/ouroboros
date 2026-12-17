@@ -1,5 +1,3 @@
-2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-17 | add_feature | Add a failure classification function `classify_failure(exc) | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-17 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-17 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | success | tests: 1646 -> 1649
