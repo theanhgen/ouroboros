@@ -1,6 +1,3 @@
-2026-12-16 | improve_docs | Add comprehensive docstrings to src/ouroboros/storage_helper | duplicate | already completed: Add comprehensive docstrings to storage_helper.py's
-2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
-2026-12-16 | fix_bug | Fix `summarize_history` in src/ouroboros/evaluation.py to re | duplicate | cooldown: src/ouroboros/evaluation.py::summarize_history failed 3 time
 2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | failed | reviewer rejected
 2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-16 | add_test | Add comprehensive unit tests for the holographic.py module c | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py failed 4 times in the last 7 days
+2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
+2026-12-17 | fix_bug | Fix `split_thread` in `src/ouroboros/bluesky.py` to ensure a | failed | reviewer rejected
