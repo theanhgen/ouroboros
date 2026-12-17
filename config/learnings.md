@@ -1,4 +1,3 @@
-2026-12-17 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | duplicate | cooldown: src/ouroboros/system.py::get_system_stats failed 3 times in 
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `encode_fact` in `src/ouroboros/holographic.py` to handl | duplicate | cooldown: src/ouroboros/holographic.py::encode_fact failed 4 times in 
 2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
@@ -98,3 +97,4 @@
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to handl | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to log a | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix two issues in src/ouroboros/holographic.py: (1) In `enco | failed | reviewer rejected
