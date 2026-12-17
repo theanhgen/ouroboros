@@ -1,5 +1,3 @@
-2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
-2026-12-16 | fix_bug | Fix `index_code` in `src/ouroboros/memory.py` to properly re | failed | reviewer rejected
 2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py by repla | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | add_feature | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-17 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py to | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Add unit tests for the `codebase.py` module in `tests/test_c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
