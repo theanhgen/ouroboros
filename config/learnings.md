@@ -1,4 +1,3 @@
-2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | add_test | Add unit tests for the `bluesky.py` module to cover the `spl | failed | reviewer rejected
 2026-12-17 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
@@ -97,4 +96,5 @@
 2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to log a | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix two issues in src/ouroboros/holographic.py: (1) In `enco | failed | reviewer rejected
 2026-12-17 | add_test | Add focused unit tests for the issue_scouting module in test | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
