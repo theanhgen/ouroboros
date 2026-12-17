@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Add a failure taxonomy to src/ouroboros/retry.py that classi | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-16 | add_test | Add unit tests for the holographic.py module (197 lines) in  | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-16 | fix_bug | Fix `validate_improvement` in src/ouroboros/improvement.py t | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-16 | add_feature | Implement a failure taxonomy in src/ouroboros/retry.py to cl | duplicate | cooldown: tests/test_failure_taxonomy.py failed 3 times in the last 7 
 2026-12-16 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-16 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py to  | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | refactor | Refactor `cluster_failures_by_root_cause` and `test_failure_ | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
+2026-12-17 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py failed 3 times in the last 7 days
+2026-12-17 | add_feature | Add a FailureType enum and classify_failure() function to sr | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
