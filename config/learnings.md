@@ -1,4 +1,3 @@
-2026-12-16 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-16 | fix_bug | Fix three bugs in src/ouroboros/backends.py CLI backend func | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the coverage extraction regex in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | fix_bug | Looking at the test coverage extraction tests to understand  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `encode_fact` in `src/ouroboros/holographic.py` to handl | duplicate | cooldown: src/ouroboros/holographic.py::encode_fact failed 4 times in 
 2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
+2026-12-17 | add_test | Add unit tests for the `bluesky.py` module to cover the `spl | failed | reviewer rejected
