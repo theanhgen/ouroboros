@@ -1,4 +1,3 @@
-2026-12-17 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +97,4 @@
 2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` to distingui | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Add unit tests for the failure taxonomy in src/ouroboros/ret | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-17 | refactor | Replace duplicated `load_json_file` and `write_json_file` im | failed | out of scope: targets 5 files, cap is 3
