@@ -1,5 +1,3 @@
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-17 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | refactor | Refactor src/ouroboros/metrics.py to use storage_helper.py's | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | failed | reviewer rejected
