@@ -1,5 +1,3 @@
-2026-12-17 | fix_bug | Fix split_thread in src/ouroboros/bluesky.py to handle title | failed | reviewer rejected
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix CodeASTVisitor._visit_func in src/ouroboros/memory.py to | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Add missing test file tests/test_github_improvement.py that  | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
@@ -98,3 +96,5 @@
 2026-12-17 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-17 | add_test | Add unit tests for the retry logic in src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 16 times i
+2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
+2026-12-17 | improve_docs | Modify get_codebase_summary in src/ouroboros/codebase.py to  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
