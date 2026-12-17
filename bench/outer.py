@@ -43,7 +43,8 @@ import habits  # noqa: E402
 import run as bench_run  # noqa: E402
 
 OPENROUTER = "https://openrouter.ai/api/v1"
-EDITOR_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+EDITOR_BASE_URL = os.environ.get("BENCH_EDITOR_BASE_URL") or os.environ.get("BENCH_LLM_BASE_URL") or OPENROUTER
+EDITOR_MODEL = os.environ.get("BENCH_EDITOR_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b:free"
 PROGRAM_REL = "src/ouroboros/program.md"
 EXPERIMENTS = common.BENCH / "experiments.tsv"
 EXP_FIELDS = ("exp_id", "date", "step", "base_sha", "cand_sha", "branch", "editor_model", "habit",
@@ -311,8 +312,9 @@ class Budget:
 class Editor:
     def __init__(self, model: str, budget: Budget):
         from openai import OpenAI
-        self.client = OpenAI(base_url=OPENROUTER, api_key=os.environ["BENCH_LLM_API_KEY"],
-                             max_retries=0)
+        base_url = os.environ.get("BENCH_EDITOR_BASE_URL") or os.environ.get("BENCH_LLM_BASE_URL") or EDITOR_BASE_URL
+        api_key = os.environ.get("BENCH_EDITOR_API_KEY") or os.environ["BENCH_LLM_API_KEY"]
+        self.client = OpenAI(base_url=base_url, api_key=api_key, max_retries=0)
         self.model, self.budget = model, budget
 
     def ask(self, system: str, user: str) -> str:

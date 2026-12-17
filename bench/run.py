@@ -220,6 +220,18 @@ def bench_agent_json(home: Path) -> dict:
     # silently switch to a different model and score that instead.
     cfg["llm_overflow_base_url"] = ""
     cfg["llm_overflow_model"] = ""
+    # Optional env overrides let the local bench runner target local OmniRoute
+    # directly with deterministic pinned models (no tailnet hop, no shared
+    # OpenRouter daily cap). model_cfg_hash() hashes the overridden config so
+    # runs on different models never mix.
+    if os.environ.get("BENCH_LLM_BASE_URL"):
+        cfg["llm_base_url"] = os.environ["BENCH_LLM_BASE_URL"]
+        cfg["llm_fallback_models"] = []
+        cfg["llm_reasoning_effort"] = ""
+    if os.environ.get("BENCH_IMPROVEMENT_MODEL"):
+        cfg["improvement_model"] = os.environ["BENCH_IMPROVEMENT_MODEL"]
+    if os.environ.get("BENCH_REVIEWER_MODEL"):
+        cfg["reviewer_model"] = os.environ["BENCH_REVIEWER_MODEL"]
     target = home / ".config" / "moltbook" / "agent.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(cfg, indent=2))
