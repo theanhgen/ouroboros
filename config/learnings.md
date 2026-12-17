@@ -1,5 +1,3 @@
-2026-12-17 | fix_bug | Fix `cmd_config_modify` in `src/ouroboros/cli.py` to validat | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix the token budget trimming loop in `fit_messages_to_budge | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | fix_bug | Fix the failing test `test_apply_github_fix_fails_on_low_con | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +96,5 @@
 2026-12-17 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Refactor CLIClient._invoke in src/ouroboros/backends.py to u | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 19 times i
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-17 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
