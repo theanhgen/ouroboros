@@ -1,5 +1,3 @@
-2026-12-16 | add_test | Add focused unit tests for the holographic.py module (197 li | duplicate | cooldown: tests/test_holographic.py failed 4 times in the last 7 days
-2026-12-16 | add_test | Create tests/test_config_schema.py with focused unit tests f | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Create tests/test_improvement_runner.py with focused unit te | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
@@ -98,3 +96,5 @@
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | fix_bug | Fix `_next_due_ts` in `src/ouroboros/improvement_runner.py`  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-17 | add_test | Add unit tests for the `improvement_runner.py` module's `_ne | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-17 | add_test | Add a unit test in tests/test_backlog.py for the `organize_b | failed | reviewer rejected
