@@ -1,4 +1,3 @@
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | fix_bug | Fix `split_thread` in `src/ouroboros/bluesky.py` to ensure a | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-17 | refactor | Refactor src/ouroboros/metrics.py to use the shared storage_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | add_test | Create tests/test_moltbook.py with focused unit tests for th | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
 2026-12-17 | refactor | Refactor backlog.py to use storage_helper.py's load_json_fil | failed | generation failed: TypeError: 'NoneType' object is not subscriptable
+2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
