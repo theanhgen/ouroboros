@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Implement failure taxonomy in src/ouroboros/retry.py to dist | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | add_test | Add unit tests for src/ouroboros/codebase.py module (246 lin | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-16 | fix_bug | Fix missing `on_error` parameter in two LLM calls in `_step_ | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-16 | improve_docs | Add comprehensive docstrings to src/ouroboros/storage_helper | duplicate | already completed: Add comprehensive docstrings to storage_helper.py's
 2026-12-16 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-16 | fix_bug | Fix `summarize_history` in src/ouroboros/evaluation.py to re | duplicate | cooldown: src/ouroboros/evaluation.py::summarize_history failed 3 time
@@ -98,3 +95,6 @@
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 7 times in the las
 2026-12-17 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
+2026-12-17 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py failed 4 times in the last 7 days
