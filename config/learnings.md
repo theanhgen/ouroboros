@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_config.py with focused unit tests for the  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-17 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to handle | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-17 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | failed | generation failed: EditMismatch: </setting_file>: not one of the files provided
+2026-12-17 | fix_bug | Fix retry_with_backoff in src/ouroboros/retry.py to properly | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-17 | fix_bug | Implement the failure taxonomy in src/ouroboros/retry.py to  | failed | reviewer rejected
