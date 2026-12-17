@@ -3,6 +3,7 @@
 import json
 import logging
 import os
+import re
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 from openai import OpenAI
@@ -891,6 +892,20 @@ def _parses_as_review(content: str) -> bool:
     return isinstance(data, dict) and "approved" in data
 
 
+_review_slug_redirects: Dict[str, str] = {}
+
+def _suggested_slug(error_text: str) -> Optional[str]:
+    """Return the slug named after 'use this slug instead:' in a 404 error text.
+
+    Only consulted when the text reports a 404; gateway retirements surface as
+    a 404 that names the slug to move to. Returns None when there is no such
+    hint, so the caller keeps failing closed.
+    """
+    if "404" not in error_text:
+        return None
+    match = re.search(r"use this slug instead:\s*([A-Za-z0-9_.:/-]+)", error_text)
+    return match.group(1) if match else None
+
 def review_code_changes(
     client: Any,
     task: dict,
@@ -908,6 +923,9 @@ def review_code_changes(
         "Name any concrete correctness/security/data-loss defect this change introduces. "
         "If you can name none, approve it."
     )
+    # A gateway may retire the reviewer model and name a replacement slug;
+    # cache that so later reviews go straight to the live model.
+    model = _review_slug_redirects.get(model, model)
     # Fail-closed is right here -- an unreadable review must not merge code.
     # But the REASON has to survive: 5 of 18 historical rejections were this
     # branch, logged as though the reviewer had judged the change and objected.
@@ -915,6 +933,21 @@ def review_code_changes(
     content, usage = chat_completion(
         client, system, user, model, max_tokens=8000, on_error=call_errors.append
     )
+    if call_errors:
+        suggested = _suggested_slug(call_errors[0])
+        if suggested and suggested != model:
+            log.warning(
+                "reviewer model %s retired by the gateway; retrying with %s",
+                model,
+                suggested,
+            )
+            _review_slug_redirects[model] = suggested
+            model = suggested
+            call_errors.clear()
+            content, usage = chat_completion(
+                client, system, user, model, max_tokens=8000,
+                on_error=call_errors.append,
+            )
     if call_errors:
         log.warning("review_code_changes: the review call failed: %s", call_errors[0])
         return False, f"Review call failed (not a rejection): {call_errors[0]}", usage
