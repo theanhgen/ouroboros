@@ -1,5 +1,3 @@
-2026-12-17 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 8 times in the las
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | fix_bug | Fix `cmd_config_modify` in `src/ouroboros/cli.py` to validat | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix the token budget trimming loop in `fit_messages_to_budge | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-17 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
+2026-12-17 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
+2026-12-17 | refactor | Refactor CLIClient._invoke in src/ouroboros/backends.py to u | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 19 times i
