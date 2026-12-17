@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_memory.py with focused unit tests for the  | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
-2026-12-16 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-16 | add_test | Create tests/test_improvement_runner.py with focused unit te | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-16 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-16 | add_test | Create tests/test_policies.py with focused unit tests for th | duplicate | cooldown: tests/test_policies.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | add_test | Add unit tests for the `improvement_runner.py` module's `_ne | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-17 | add_test | Add a unit test in tests/test_backlog.py for the `organize_b | failed | reviewer rejected
+2026-12-17 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-17 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
