@@ -1,6 +1,3 @@
-2026-12-17 | fix_bug | Fix `check_pr_outcomes` in `src/ouroboros/evaluation.py` to  | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-17 | fix_test | Fix the test `test_validate_import_policy_calls_the_same_saf | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | add_feature | Add a failure classification function `classify_failure(exc) | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` so that when | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Emit a token-aware empty-reply message from `_create_complet | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-17 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-17 | fix_bug | Today a single over-long model reply kills the whole improve | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
+2026-12-17 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
