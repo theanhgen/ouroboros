@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_prompts.py with unit tests for the prompts | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
-2026-12-16 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | failed | reviewer rejected
 2026-12-16 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-16 | fix_bug | Fix three bugs in src/ouroboros/backends.py CLI backend func | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix the coverage extraction regex in src/ouroboros/test_runn | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | duplicate | cooldown: src/ouroboros/system.py::get_system_stats failed 3 times in 
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | fix_bug | Fix `encode_fact` in `src/ouroboros/holographic.py` to handl | duplicate | cooldown: src/ouroboros/holographic.py::encode_fact failed 4 times in 
+2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
