@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
-2026-12-16 | add_test | Add comprehensive unit tests for the holographic.py module c | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-16 | add_test | Add a unit test for `_find_open_followup` in tests/test_impr | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-16 | fix_bug | Fix MemoryStore.index_code to rebuild HRR banks after deleti | duplicate | cooldown: tests/test_memory.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Fix `truncate_to_tokens` in src/ouroboros/llm.py to handle t | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
 2026-12-16 | refactor | Replace subprocess-based git operations in moltbook.py's _au | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | fix_bug | Fix `split_thread` in `src/ouroboros/bluesky.py` to ensure a | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
+2026-12-17 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
