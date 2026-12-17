@@ -1,5 +1,3 @@
-2026-12-16 | fix_bug | Fix brittle pytest output parsing in test_runner.py by repla | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | add_feature | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-16 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | add_test | Add focused unit tests for the holographic.py module (197 li | duplicate | cooldown: tests/test_holographic.py failed 4 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
