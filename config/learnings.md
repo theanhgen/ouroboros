@@ -1,4 +1,3 @@
-2026-12-16 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
 2026-12-16 | add_test | Create tests/test_llm.py with focused unit tests for the llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_config.py with focused unit tests for the  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | failed | reviewer rejected
