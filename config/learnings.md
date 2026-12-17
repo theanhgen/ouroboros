@@ -1,6 +1,3 @@
-2026-12-16 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-16 | fix_bug | Fix `split_thread` in `src/ouroboros/bluesky.py` to ensure a | failed | reviewer rejected
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to treat  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-16 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-16 | fix_bug | Fix `get_system_stats` in `src/ouroboros/system.py` to corre | failed | reviewer rejected
 2026-12-16 | add_test | Create tests/test_llm.py with focused unit tests for the llm | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-17 | refactor | Make coverage extraction in test_runner.py more robust by an | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
+2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
