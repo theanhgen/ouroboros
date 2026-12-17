@@ -1,6 +1,3 @@
-2026-12-16 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-16 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py to proper | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-16 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` to raise a r | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-16 | add_test | Add focused unit tests for the `_extract_coverage_from_outpu | duplicate | cooldown: tests/test_test_runner.py failed 4 times in the last 7 days
 2026-12-16 | add_test | Create tests/test_codebase.py with focused unit tests for th | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-17 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
+2026-12-17 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py failed 3 times in the last 7 days
+2026-12-17 | fix_bug | Fix `_parse_pytest_output` in `src/ouroboros/test_runner.py` | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
+2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
