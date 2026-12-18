@@ -1,7 +1,4 @@
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
-2026-12-18 | add_test | Create tests/test_config_schema.py with focused unit tests c | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
-2026-12-18 | fix_bug | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
 2026-12-18 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | reverted | New test errors detected: 0 errors before, 26 after
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper in src/ourobor | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Extend tests/test_bluesky.py with the first direct unit test | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | add_test | Extend the existing tests/test_bluesky.py (read it first; it | failed | generation failed: EditMismatch: tests/test_bluesky.py: SEARCH block not found:
 2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | reverted | Test regression detected: 0 failures before, 30 after
+2026-12-18 | fix_bug | Fix the temp-log-file leak in `_run_agy` (src/ouroboros/back | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
+2026-12-18 | fix_bug | In `review_code_changes` (src/ouroboros/llm.py), the reviewe | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
+2026-12-18 | investigation_needed | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
