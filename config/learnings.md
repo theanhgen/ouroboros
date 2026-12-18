@@ -1,4 +1,3 @@
-2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
 2026-12-18 | fix_bug | Add unit tests for review_code_changes model-retirement redi | duplicate | cooldown: tests/test_review_attribution.py was already changed success
 2026-12-18 | add_test | Add unit tests for src/ouroboros/memory.py MemoryStore class | success | tests: 1649 -> 1653
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in a new  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
@@ -98,3 +97,4 @@
 2026-12-18 | add_test | Add unit tests for the pure HRR math functions in src/ourobo | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-18 | fix_bug | In src/ouroboros/attention.py::pick_focus, a focus whose key | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
 2026-12-18 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-19 | fix_bug | Move the `if cfg.dry_run:` early return in src/ouroboros/att | success | tests: 1671 -> 1672
