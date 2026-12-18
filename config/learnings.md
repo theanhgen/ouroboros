@@ -1,4 +1,3 @@
-2026-12-17 | refactor | Refactor `cluster_failures_by_root_cause` and `test_failure_ | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py failed 3 times in the last 7 days
 2026-12-17 | add_feature | Add a FailureType enum and classify_failure() function to sr | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -98,3 +97,4 @@
 2026-12-18 | add_test | Create tests/test_config_schema.py with focused unit tests c | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-18 | fix_bug | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
+2026-12-18 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | reverted | New test errors detected: 0 errors before, 26 after
