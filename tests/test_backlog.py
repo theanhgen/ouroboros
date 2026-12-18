@@ -15,6 +15,7 @@ from ouroboros.backlog import (
     load_backlog,
     save_backlog,
     add_item,
+    filter_backlog_items,
     get_pending,
     format_backlog_for_llm,
     format_priority_report,
@@ -332,6 +333,137 @@ class TestBacklog:
 
         # Guard against false positive for mismatched inputs
         assert item_coverage('abc', 'def') != 1.0
+
+    def test_filter_backlog_items_pending_preserves_append_order(self):
+        add_item(self.tmp_dir, "feat", "alpha one implement auth", priority=1)
+        add_item(self.tmp_dir, "feat", "beta two fix login redirect", priority=10)
+        add_item(self.tmp_dir, "feat", "gamma three update docs", priority=5)
+
+        results = filter_backlog_items(self.tmp_dir, status_filter="pending")
+        assert [r["description"] for r in results] == [
+            "alpha one implement auth",
+            "beta two fix login redirect",
+            "gamma three update docs",
+        ]
+        assert [r["priority"] for r in results] == [1, 10, 5]
+
+    def test_filter_backlog_items_priority_exact_equality(self):
+        add_item(self.tmp_dir, "feat", "nine one security review", priority=9)
+        add_item(self.tmp_dir, "fix", "eight two fix login redirect loop", priority=8)
+
+        results = filter_backlog_items(
+            self.tmp_dir, status_filter="pending", priority_filter=8
+        )
+        assert len(results) == 1
+        assert results[0]["priority"] == 8
+        assert results[0]["description"] == "eight two fix login redirect loop"
+
+    def test_filter_backlog_items_source_filter_exact(self):
+        save_backlog(self.tmp_dir, [
+            {"id": "s1", "task_type": "feat", "description": "source alpha task", "priority": 5,
+             "status": "pending", "source": "cli", "created_at": 1.0, "attempts": 0},
+            {"id": "s2", "task_type": "fix", "description": "source beta task", "priority": 5,
+             "status": "pending", "source": "web", "created_at": 2.0, "attempts": 0},
+        ])
+        results = filter_backlog_items(self.tmp_dir, status_filter="pending", source_filter="cli")
+        assert len(results) == 1
+        assert results[0]["source"] == "cli"
+        assert filter_backlog_items(self.tmp_dir, status_filter="pending", source_filter="gui") == []
+
+    def test_filter_backlog_items_multiple_filters_and(self):
+        add_item(self.tmp_dir, "feat", "and one pending high", priority=8)
+        add_item(self.tmp_dir, "fix", "and two pending low", priority=3)
+        done = add_item(self.tmp_dir, "docs", "and three done high", priority=8)
+        mark_done(self.tmp_dir, done["id"])
+
+        results = filter_backlog_items(self.tmp_dir, status_filter="pending", priority_filter=8)
+        assert len(results) == 1
+        assert results[0]["description"] == "and one pending high"
+
+        results = filter_backlog_items(self.tmp_dir, status_filter="done", priority_filter=8)
+        assert len(results) == 1
+        assert results[0]["id"] == done["id"]
+
+    def test_filter_backlog_items_limit(self):
+        add_item(self.tmp_dir, "feat", "limit one first", priority=1)
+        add_item(self.tmp_dir, "feat", "limit two second", priority=2)
+        add_item(self.tmp_dir, "feat", "limit three third", priority=3)
+
+        assert filter_backlog_items(self.tmp_dir, status_filter="pending", limit=0) == []
+        assert len(filter_backlog_items(self.tmp_dir, status_filter="pending", limit=None)) == 3
+        assert len(filter_backlog_items(self.tmp_dir, status_filter="pending", limit=-1)) == 3
+        limited = filter_backlog_items(self.tmp_dir, status_filter="pending", limit=2)
+        assert len(limited) == 2
+        assert [r["description"] for r in limited] == ["limit one first", "limit two second"]
+
+    def test_filter_backlog_items_no_backlog_file_returns_empty(self):
+        assert filter_backlog_items(self.tmp_dir, status_filter="pending") == []
+        assert filter_backlog_items(self.tmp_dir, status_filter="pending", priority_filter=8) == []
+        assert filter_backlog_items(self.tmp_dir, status_filter="done") == []
+        assert filter_backlog_items(self.tmp_dir, source_filter="cli") == []
+        assert filter_backlog_items(self.tmp_dir, limit=5) == []
+
+    def test_filter_backlog_items_status_variants(self):
+        pending_item = add_item(self.tmp_dir, "feat", "variant pending task", priority=4)
+        done_item = add_item(self.tmp_dir, "fix", "variant done task", priority=6)
+        mark_done(self.tmp_dir, done_item["id"])
+        failed_item = add_item(self.tmp_dir, "docs", "variant failed task", priority=7)
+        mark_failed(self.tmp_dir, failed_item["id"])
+        abandoned_item = add_item(self.tmp_dir, "refactor", "variant abandoned task", priority=2)
+        for _ in range(3):
+            mark_failed(self.tmp_dir, abandoned_item["id"])
+
+        pending = filter_backlog_items(self.tmp_dir, status_filter="pending")
+        assert {r["id"] for r in pending} == {pending_item["id"], failed_item["id"]}
+
+        done = filter_backlog_items(self.tmp_dir, status_filter="done")
+        assert len(done) == 1 and done[0]["id"] == done_item["id"]
+
+        abandoned = filter_backlog_items(self.tmp_dir, status_filter="abandoned")
+        assert len(abandoned) == 1 and abandoned[0]["id"] == abandoned_item["id"]
+
+    def test_format_priority_report_contents(self):
+        add_item(self.tmp_dir, "feat", "report one auth", priority=9)
+        add_item(self.tmp_dir, "fix", "report two login", priority=8)
+        done = add_item(self.tmp_dir, "docs", "report three docs", priority=5)
+        mark_done(self.tmp_dir, done["id"])
+        low = add_item(self.tmp_dir, "refactor", "report four payment", priority=3)
+        mark_failed(self.tmp_dir, low["id"])
+        abandoned = add_item(self.tmp_dir, "test", "report five deprecated", priority=2)
+        for _ in range(3):
+            mark_failed(self.tmp_dir, abandoned["id"])
+
+        report = format_priority_report(self.tmp_dir)
+        assert "=== PRIORITY REPORT ===" in report
+        assert "PRIORITY DISTRIBUTION:" in report
+        assert "STATUS DISTRIBUTION:" in report
+        assert "SUMMARY STATISTICS:" in report
+        assert "Total items: 5" in report
+        assert "Pending items: 3" in report
+        assert "Average priority: 5.4" in report
+        for p in range(1, 11):
+            assert f"P{p}:" in report
+
+    def test_format_priority_report_empty_backlog(self):
+        report = format_priority_report(self.tmp_dir)
+        assert "Total items: 0" in report
+        assert "Pending items: 0" in report
+        assert "Average priority: 0.0" in report
+
+    def test_format_priority_report_source_distribution_conditional(self):
+        add_item(self.tmp_dir, "feat", "src single one", priority=4)
+        add_item(self.tmp_dir, "fix", "src single two", priority=7)
+        report = format_priority_report(self.tmp_dir)
+        assert "SOURCE DISTRIBUTION:" not in report
+
+        save_backlog(self.tmp_dir, [
+            {"id": "x1", "task_type": "feat", "description": "src multi a", "priority": 4,
+             "status": "pending", "source": "cli", "created_at": 1.0, "attempts": 0},
+            {"id": "x2", "task_type": "fix", "description": "src multi b", "priority": 7,
+             "status": "pending", "source": "web", "created_at": 2.0, "attempts": 0},
+        ])
+        report = format_priority_report(self.tmp_dir)
+        assert "SOURCE DISTRIBUTION:" in report
 
 # -- centralised JSON IO -----
 
