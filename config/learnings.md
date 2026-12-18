@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 22 times in the la
 2026-12-17 | add_test | Create tests/test_metrics.py with focused unit tests for the | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/mo | reverted | Test regression detected: 0 failures before, 19 after
 2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/ll | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering get_re | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-18 | add_test | Add unit tests for src/ouroboros/config_schema.py in a new t | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
