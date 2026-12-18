@@ -539,14 +539,14 @@ def step_post(
     if post is None:
         return "no_valid_draft"
 
+    if cfg.dry_run:
+        log.info("[post] [dry-run] Would post: %s\n%s", post["title"], post["content"])
+        return "dry_run"
+
     # Marked used before posting: a focus whose post failed verification must
     # not be retried into a second failure on the next cycle.
     state.setdefault("used_focus_keys", []).append(focus["key"])
     state["used_focus_keys"] = state["used_focus_keys"][-MAX_USED_FOCUS:]
-
-    if cfg.dry_run:
-        log.info("[post] [dry-run] Would post: %s\n%s", post["title"], post["content"])
-        return "dry_run"
 
     try:
         result = moltbook.create_post(
