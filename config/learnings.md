@@ -1,6 +1,3 @@
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-17 | fix_bug | Implement the failure taxonomy in src/ouroboros/retry.py to  | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to handl | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py covering snapsho | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | fix_bug | In generate_code (src/ouroboros/llm.py:810-852), a model rep | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
 2026-12-18 | add_test | Add unit tests for parse_edit_blocks, _find_block, and apply | reverted | Test regression detected: 0 failures before, 14 after
+2026-12-18 | fix_bug | Fix resolve_binary() in src/ouroboros/backends.py so that wh | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-18 | add_test | Create tests/test_prompts.py with unit tests for the pure pr | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
+2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py so that when agy e | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
