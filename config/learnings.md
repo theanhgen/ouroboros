@@ -1,6 +1,3 @@
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | refactor | Refactor `cluster_failures_by_root_cause` and `test_failure_ | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | add_test | Create tests/test_holographic.py with unit tests for the hol | duplicate | cooldown: tests/test_holographic.py failed 3 times in the last 7 days
 2026-12-17 | add_feature | Add a FailureType enum and classify_failure() function to sr | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
@@ -97,4 +94,7 @@
 2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | success | tests: 1646 -> 1649
 2026-12-18 | fix_bug | In src/ouroboros/llm.py, `_create_completion_once` (the code | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-18 | add_test | Add tests/test_retry.py covering src/ouroboros/retry.py: (1) | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
+2026-12-18 | add_test | Create tests/test_config_schema.py with focused unit tests c | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
+2026-12-18 | fix_bug | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
