@@ -1,4 +1,3 @@
-2026-12-17 | add_test | Add focused unit tests for the issue_scouting module in test | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 22 times in the la
@@ -98,3 +97,4 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/llm.py pure functions parse | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/mo | reverted | Test regression detected: 0 failures before, 19 after
+2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/ll | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
