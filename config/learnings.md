@@ -1,5 +1,3 @@
-2026-12-17 | add_test | Create tests/test_moltbook.py with focused unit tests for th | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
-2026-12-17 | refactor | Refactor backlog.py to use storage_helper.py's load_json_fil | failed | generation failed: TypeError: 'NoneType' object is not subscriptable
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | refactor | Refactor src/ouroboros/metrics.py to use storage_helper.py's | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +96,5 @@
 2026-12-18 | improve_docs | Update the package docstring of src/ouroboros/retry.py to do | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-18 | fix_bug | Fix temp log file leak in _run_agy (src/ouroboros/backends.p | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | In `parse_edit_blocks` (src/ouroboros/llm.py), the `elif` br | success | tests: 1658 -> 1661
+2026-12-18 | fix_bug | Fix temp log file leak in `_run_agy` in src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
+2026-12-18 | fix_test | Fix tests/test_knowledge_base.py::TestKnowledgeBase::test_ap | failed | Refusing to overwrite tests/test_knowledge_base.py: it exists but the change was
