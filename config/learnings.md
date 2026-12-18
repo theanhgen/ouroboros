@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-17 | fix_bug | Implement a failure taxonomy in src/ouroboros/retry.py that  | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-17 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-17 | add_test | Add unit tests for the retry logic in src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 16 times i
 2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-17 | improve_docs | Modify get_codebase_summary in src/ouroboros/codebase.py to  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add unit tests for src/ouroboros/config_schema.py in a new t | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
 2026-12-18 | fix_bug | Improve `generate_code` and `apply_edit_blocks` in `src/ouro | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-18 | add_test | Create tests/test_issue_scouting.py with unit tests for src/ | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-18 | add_test | Add unit tests for src/ouroboros/storage_helper.py pure help | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-18 | fix_test | Fix tests/test_self_modify.py::test_modify_runner_config_red | failed | reviewer rejected
