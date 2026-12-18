@@ -1,6 +1,3 @@
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
-2026-12-17 | add_test | Add unit tests for the holographic module (src/ouroboros/hol | duplicate | cooldown: tests/test_holographic.py failed 3 times in the last 7 days
-2026-12-17 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py to  | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Extract the retryable-error predicate from CLIClient._invoke | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 4 times in
 2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +95,6 @@
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper in src/ourobor | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py functions | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
+2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py: extract_code_m | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-18 | add_test | Add tests/test_storage_helper.py covering the untested helpe | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-18 | add_test | Add tests/test_issue_scouting.py covering run_issue_scouting | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
