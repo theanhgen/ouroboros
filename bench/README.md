@@ -29,6 +29,8 @@ export BENCH_LLM_API_KEY="$(bw get item 'OmniRoute / openrouter' | jq -r .notes 
 .venv/bin/python bench/run.py --mode cycle --split dev --note "what changed"
 
 # 4. The outer loop (PLAN.md, Phase 2): one step per invocation, same key and cap.
+.venv/bin/python bench/outer.py --auto               # whatever is due: heldout, confirm, or a new screen
+.venv/bin/python bench/outer.py --report             # is it improving? (no requests)
 .venv/bin/python bench/outer.py                      # calibrate main, or screen one program.md edit
 .venv/bin/python bench/outer.py --confirm <exp-id>   # one paired replicate, ~270 requests
 .venv/bin/python bench/outer.py --heldout <exp-id> --open-pr
@@ -71,3 +73,29 @@ decided, so the tasks that picked an edit never also judge it.
 
 `experiments.tsv` gets one row per outer-loop step: the habit targeted, the hypothesis,
 screen or paired-confirm numbers (wins, losses, McNemar p), and the decision.
+
+### The recursion: the editor's instructions are scored too
+
+The editor that writes program.md edits follows instructions of its own, seeded from
+`bench/editor.md`. Once an editor has produced 4 screens, the same model rewrites those
+instructions from the edits they led to and how each scored. The rewrite is tried on
+alternate screens against the incumbent and adopted only if its edits beat main's smoke
+mean by more (exact permutation test over 4 screens each, p <= 0.1). Editor versions live
+in `bench/results/editors/`, and `bench/results/outer-state.json` names the incumbent. The
+prompt that rewrites editors is fixed: the recursion stops there, by design.
+
+Other rules:
+- **One keep test, at the end.** A keep is decided only after all 3 confirm replicates,
+  because testing after each one inflates false keeps. A hopeless edit is still discarded
+  early.
+- **Heldout needs more wins than losses.** A tie doesn't count as carrying over.
+- **A pinned base.** main's side of every comparison runs at one pinned commit. The pin is
+  held while an experiment is in flight and for 7 days, because the agent merges most days
+  and each new agent tree costs about 200 requests of fresh main runs.
+
+`outer.py --report` answers "is it improving?":
+- main's score per run over time;
+- each editor's mean smoke delta, plus its trials;
+- how the program.md experiments ended.
+
+A flat line there means the loop is not improving anything.
