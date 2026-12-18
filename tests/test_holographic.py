@@ -229,3 +229,20 @@ def test_snr_estimate_rejects_non_positive_dim(dim):
     with pytest.raises(ValueError, match="dim must be positive"):
         snr_estimate(dim, 0)
 
+def test_snr_estimate_returns_positive_finite_decreasing_with_n_items():
+    snrs = [snr_estimate(1024, n) for n in [1, 2, 4, 8]]
+    for snr in snrs:
+        assert np.isfinite(snr)
+        assert snr > 0
+    for earlier, later in zip(snrs, snrs[1:]):
+        assert later < earlier
+
+@pytest.mark.parametrize("dim,n_items", [(3, 2), (1, 1), (5, 3)])
+def test_snr_estimate_rejects_dim_less_than_two_n_items(dim, n_items):
+    with pytest.raises(ValueError, match="must be >= 2 \\* n_items"):
+        snr_estimate(dim, n_items)
+
+def test_snr_estimate_rejects_zero_dim():
+    with pytest.raises(ValueError, match="dim must be positive"):
+        snr_estimate(0, 1)
+
