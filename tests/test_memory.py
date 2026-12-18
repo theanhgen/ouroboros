@@ -1531,3 +1531,58 @@ def test_retrieved_context_drops_repeats_and_the_doubled_tag():
     ctx = im.retrieve_relevant_context("Fix div")
     assert "[failure] [failure]" not in ctx
     assert ctx.count("Fix div") == 1 and "Fix mul" in ctx
+
+def test_list_facts_respects_category_and_limit(temp_store):
+    for i in range(3):
+        temp_store.add_fact(f"alpha fact {i}", category="alpha")
+    for i in range(5):
+        temp_store.add_fact(f"beta fact {i}", category="beta")
+
+    alpha = temp_store.list_facts(category="alpha")
+    assert len(alpha) == 3
+    assert all(f["category"] == "alpha" for f in alpha)
+
+    limited = temp_store.list_facts(category="beta", limit=2)
+    assert len(limited) == 2
+    assert all(f["category"] == "beta" for f in limited)
+
+    total_limited = temp_store.list_facts(limit=4)
+    assert len(total_limited) == 4
+
+def test_search_facts_respects_min_trust(temp_store):
+    low_id = temp_store.add_fact("low trust fact", category="science")
+    high_id = temp_store.add_fact("high trust fact", category="science")
+    temp_store.update_fact(low_id, trust_delta=-0.4)
+    temp_store.update_fact(high_id, trust_delta=0.4)
+
+    visible = temp_store.search_facts("fact", category="science", min_trust=0.8)
+    visible_ids = {r["fact_id"] for r in visible}
+    assert high_id in visible_ids
+    assert low_id not in visible_ids
+
+def test_update_fact_trust_delta_changes_search_visibility(temp_store):
+    fact_id = temp_store.add_fact("hidden gem", category="archive")
+
+    before = temp_store.search_facts("gem", category="archive", min_trust=0.9)
+    assert before == []
+
+    temp_store.update_fact(fact_id, trust_delta=0.5)
+
+    after = temp_store.search_facts("gem", category="archive", min_trust=0.9)
+    assert len(after) == 1
+    assert after[0]["fact_id"] == fact_id
+
+def test_index_code_then_search_finds_code_content(temp_store):
+    code = textwrap.dedent('''
+        def calculate_total(price, tax_rate):
+            """Calculate total with tax."""
+            return price * (1 + tax_rate)
+    ''').strip()
+
+    fact_ids = temp_store.index_code("src/billing.py", code)
+    assert len(fact_ids) > 0
+
+    results = temp_store.search_facts("calculate_total", category="code")
+    assert len(results) >= 1
+    assert any("calculate_total" in r["content"] for r in results)
+    assert any("src/billing.py" in r["tags"] for r in results)
