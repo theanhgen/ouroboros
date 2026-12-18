@@ -1,6 +1,3 @@
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-17 | fix_bug | Fix the `apply_github_fix` function in `src/ouroboros/github | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | failed | generation failed: EditMismatch: </setting_file>: not one of the files provided
 2026-12-17 | fix_bug | Fix retry_with_backoff in src/ouroboros/retry.py to properly | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add a new tests/test_llm.py with unit tests for the pure, de | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | success | tests: 1653 -> 1658
+2026-12-18 | add_test | Add unit tests for src/ouroboros/retry.py functions is_retry | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-18 | add_test | Add unit tests for src/ouroboros/community_improvement.py co | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-18 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
