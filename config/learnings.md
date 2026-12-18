@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering extrac | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-18 | add_test | Create tests/test_prompts.py covering src/ouroboros/prompts. | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
-2026-12-18 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | fix_test | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-18 | fix_bug | Fix review_code_changes in src/ouroboros/llm.py so that when | duplicate | cooldown: src/ouroboros/llm.py::_suggested_slug was already changed su
 2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py where subprocess.P | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-18 | add_test | Create tests/test_codebase.py with unit tests for the pure h | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Extend the existing tests/test_backlog.py (read it first; ne | success | tests: 1661 -> 1671
+2026-12-18 | add_test | Add unit tests for the pure helpers in src/ouroboros/metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-18 | add_test | Add unit tests for the pure helper modules src/ouroboros/lif | duplicate | cooldown: tests/test_lifecycle.py was already changed successfully in 
+2026-12-18 | add_test | Create tests/test_config_schema.py with deterministic unit t | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
