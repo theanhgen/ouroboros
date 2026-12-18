@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add tests/test_community_improvement.py covering step_commun | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-18 | add_test | Add unit tests for `truncate_to_tokens` in `src/ouroboros/ll | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
 2026-12-18 | fix_bug | Fix `solve_challenge` in src/ouroboros/attention.py: when th | duplicate | cooldown: src/ouroboros/attention.py::solve_challenge was already chan
 2026-12-18 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` so i | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
@@ -98,3 +97,4 @@
 2026-12-18 | fix_bug | In src/ouroboros/llm.py, the completion path (`create_comple | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-18 | fix_bug | ... | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-18 | add_test | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-18 | fix_test | The backlog references a failing test tests/test_github_impr | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
