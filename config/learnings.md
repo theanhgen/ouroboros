@@ -1,5 +1,3 @@
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-17 | fix_bug | Fix `_next_due_ts` in `src/ouroboros/improvement_runner.py`  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | add_test | Add unit tests for the `improvement_runner.py` module's `_ne | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-17 | add_test | Add a unit test in tests/test_backlog.py for the `organize_b | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | reverted | Deleted tests: the change removes 4 existing test(s): test_bind_unbind, test_bun
 2026-12-18 | fix_bug | Fix _notify() in src/ouroboros/moltbook.py so Telegram notif | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | duplicate | cooldown: src/ouroboros/backlog.py::_content_words failed 3 times in t
+2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-18 | add_test | Add unit tests for extract_failure_location, _parse_location | reverted | Test regression detected: 0 failures before, 8 after
