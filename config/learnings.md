@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to handl | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to log a | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix two issues in src/ouroboros/holographic.py: (1) In `enco | failed | reviewer rejected
 2026-12-17 | add_test | Add focused unit tests for the issue_scouting module in test | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | Fix resolve_binary() in src/ouroboros/backends.py so that wh | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Create tests/test_prompts.py with unit tests for the pure pr | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
 2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py so that when agy e | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-18 | add_test | Add unit tests for src/ouroboros/improvement_runner.py sched | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-18 | add_test | Add direct unit tests for the pure parsing function _top_idl | duplicate | cooldown: src/ouroboros/system.py::get_system_stats failed 3 times in 
+2026-12-18 | add_test | Add unit tests for src/ouroboros/llm.py pure functions parse | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
