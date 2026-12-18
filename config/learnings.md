@@ -1,4 +1,3 @@
-2026-12-17 | fix_bug | Fix retry_with_backoff in src/ouroboros/retry.py to properly | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | fix_bug | Implement the failure taxonomy in src/ouroboros/retry.py to  | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +97,4 @@
 2026-12-18 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py covering snapsho | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | fix_bug | In generate_code (src/ouroboros/llm.py:810-852), a model rep | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
+2026-12-18 | add_test | Add unit tests for parse_edit_blocks, _find_block, and apply | reverted | Test regression detected: 0 failures before, 14 after
