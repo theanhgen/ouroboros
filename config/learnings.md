@@ -1,6 +1,3 @@
-2026-12-17 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-17 | fix_bug | Today a single over-long model reply kills the whole improve | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
-2026-12-17 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-17 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | Raise the reviewer's completion cap in `review_code_changes` | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | Raise the reviewer's completion cap in `review_code_changes` | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | Fix `_normalize_file_path` in src/ouroboros/test_runner.py:  | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
+2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py pure persistence | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-18 | add_test | Retry of the mechanically-failed 'test_runner triage helpers | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
+2026-12-18 | add_test | Create a NEW file tests/test_storage_helper.py with determin | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
