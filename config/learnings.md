@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add tests/test_retry.py covering src/ouroboros/retry.py: (1) | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
 2026-12-18 | add_test | Create tests/test_config_schema.py with focused unit tests c | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-18 | fix_bug | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +97,4 @@
 2026-12-18 | fix_bug | Fix retry gap: `bluesky.py`'s `_xrpc` calls `moltbook._urlop | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 22 times i
 2026-12-18 | add_test | Extend tests/test_bluesky.py with the first direct unit test | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | add_test | Extend the existing tests/test_bluesky.py (read it first; it | failed | generation failed: EditMismatch: tests/test_bluesky.py: SEARCH block not found:
+2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | reverted | Test regression detected: 0 failures before, 30 after
