@@ -1,6 +1,3 @@
-2026-12-17 | fix_test | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py to | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
-2026-12-17 | add_test | Add unit tests for the `codebase.py` module in `tests/test_c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py where subprocess.P | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add unit tests for CLIClient._invoke's retry contract in src | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add tests/test_community_improvement.py covering step_commun | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-18 | add_test | Add unit tests for `truncate_to_tokens` in `src/ouroboros/ll | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
+2026-12-18 | fix_bug | Fix `solve_challenge` in src/ouroboros/attention.py: when th | duplicate | cooldown: src/ouroboros/attention.py::solve_challenge was already chan
+2026-12-18 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` so i | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
