@@ -1,5 +1,3 @@
-2026-12-17 | fix_bug | Fix `encode_text` in `src/ouroboros/holographic.py` to log a | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix two issues in src/ouroboros/holographic.py: (1) In `enco | failed | reviewer rejected
 2026-12-17 | add_test | Add focused unit tests for the issue_scouting module in test | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
@@ -98,3 +96,5 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/improvement_runner.py sched | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-18 | add_test | Add direct unit tests for the pure parsing function _top_idl | duplicate | cooldown: src/ouroboros/system.py::get_system_stats failed 3 times in 
 2026-12-18 | add_test | Add unit tests for src/ouroboros/llm.py pure functions parse | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
+2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/mo | reverted | Test regression detected: 0 failures before, 19 after
