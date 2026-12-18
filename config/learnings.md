@@ -1,4 +1,3 @@
-2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `record_snapshot` in `src/ouroboros/metrics.py` to handl | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-18 | add_test | Add unit tests for `truncate_to_tokens` in `src/ouroboros/ll | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
 2026-12-18 | fix_bug | Fix `solve_challenge` in src/ouroboros/attention.py: when th | duplicate | cooldown: src/ouroboros/attention.py::solve_challenge was already chan
 2026-12-18 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` so i | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
+2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
