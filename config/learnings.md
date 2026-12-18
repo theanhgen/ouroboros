@@ -1,5 +1,3 @@
-2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
-2026-12-18 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | reverted | New test errors detected: 0 errors before, 26 after
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper in src/ourobor | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py functions | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
@@ -98,3 +96,5 @@
 2026-12-18 | fix_bug | Fix the temp-log-file leak in `_run_agy` (src/ouroboros/back | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-18 | fix_bug | In `review_code_changes` (src/ouroboros/llm.py), the reviewe | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
 2026-12-18 | investigation_needed | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-18 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-18 | fix_bug | In `src/ouroboros/improvement.py::validate_improvement` the  | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
