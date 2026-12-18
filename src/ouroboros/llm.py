@@ -687,7 +687,8 @@ def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
             for prefix in ("###", "##", "#", "File:", "file:", "Path:", "path:"):
                 if candidate.startswith(prefix):
                     candidate = candidate[len(prefix):].strip().strip("`").strip()
-            path = candidate
+            if candidate and not any(ch.isspace() for ch in candidate):
+                path = candidate
         i += 1
     return blocks
 
