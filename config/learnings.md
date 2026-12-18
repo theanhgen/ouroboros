@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Extract the retryable-error predicate from CLIClient._invoke | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 4 times in
-2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to correctly  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable failed 3 times in the l
 2026-12-17 | fix_bug | Fix `test_failure_triage` in `src/ouroboros/test_runner.py`  | duplicate | cooldown: src/ouroboros/test_runner.py::test_failure_triage failed 3 t
 2026-12-17 | add_test | Create tests/test_holographic.py with focused unit tests for | duplicate | cooldown: tests/test_holographic.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py: extract_code_m | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add tests/test_storage_helper.py covering the untested helpe | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add tests/test_issue_scouting.py covering run_issue_scouting | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-18 | fix_bug | In src/ouroboros/llm.py, `parse_edit_blocks` silently drops  | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
+2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering extrac | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-18 | add_test | Create tests/test_prompts.py covering src/ouroboros/prompts. | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
