@@ -1,6 +1,3 @@
-2026-12-17 | add_test | Add unit tests for the retry logic in src/ouroboros/retry.py | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 16 times i
-2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
-2026-12-17 | improve_docs | Modify get_codebase_summary in src/ouroboros/codebase.py to  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | fix_bug | Fix `is_retryable` in `src/ouroboros/retry.py` to properly c | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Extract the common `load_json_file` and `write_json_file` lo | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` to distingui | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with unit tests for src/ | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for src/ouroboros/storage_helper.py pure help | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-18 | fix_test | Fix tests/test_self_modify.py::test_modify_runner_config_red | failed | reviewer rejected
+2026-12-18 | add_test | Add unit tests for src/ouroboros/community_improvement.py, a | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
+2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-18 | add_test | Add a compact, deterministic unit test file tests/test_llm_b | reverted | Test regression detected: 0 failures before, 9 after
