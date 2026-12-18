@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Refactor CLIClient._invoke in src/ouroboros/backends.py to u | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 19 times i
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-17 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` so that when | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Emit a token-aware empty-reply message from `_create_complet | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | In chat_completion (src/ouroboros/llm.py), when the model re | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | fix_bug | In `chat_completion` (src/ouroboros/llm.py, ~line 513), a tr | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
+2026-12-18 | fix_bug | In `chat_completion` (src/ouroboros/llm.py ~line 513), when  | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
+2026-12-18 | fix_bug | In `parse_claude_output` (src/ouroboros/backends.py), a CLI  | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
+2026-12-18 | fix_bug | Fix `review_code_changes` in src/ouroboros/llm.py so it surv | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
