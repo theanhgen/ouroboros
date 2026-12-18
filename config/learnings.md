@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Extract the common `load_json_file` and `write_json_file` lo | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
-2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` to distingui | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-17 | add_test | Add unit tests for the failure taxonomy in src/ouroboros/ret | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | refactor | Replace duplicated `load_json_file` and `write_json_file` im | failed | out of scope: targets 5 files, cap is 3
 2026-12-17 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add a compact, deterministic unit test file tests/test_llm_b | reverted | Test regression detected: 0 failures before, 9 after
 2026-12-18 | fix_bug | Fix temp log file leak in _run_agy in src/ouroboros/backends | failed | planning call failed: APITimeoutError: Request timed out.
+2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-18 | add_test | Add unit tests for src/ouroboros/lifecycle.py covering is_sh | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
+2026-12-18 | fix_bug | In _run_agy (src/ouroboros/backends.py, ~line 327), the temp | failed | reviewer rejected
