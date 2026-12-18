@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
-2026-12-17 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
-2026-12-17 | refactor | Refactor src/ouroboros/metrics.py to use storage_helper.py's | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-17 | add_test | Add unit tests for the `_extract_coverage_from_output` funct | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | In `parse_edit_blocks` (src/ouroboros/llm.py), the `elif` br | success | tests: 1658 -> 1661
 2026-12-18 | fix_bug | Fix temp log file leak in `_run_agy` in src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-18 | fix_test | Fix tests/test_knowledge_base.py::TestKnowledgeBase::test_ap | failed | Refusing to overwrite tests/test_knowledge_base.py: it exists but the change was
+2026-12-18 | fix_bug | Fix temporary log file leak in `_run_agy` (src/ouroboros/bac | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-18 | fix_bug | In `parse_edit_blocks` (src/ouroboros/llm.py), a SEARCH/REPL | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
+2026-12-18 | fix_bug | Fix brittle pytest output parsing in _parse_pytest_output: t | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
