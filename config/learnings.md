@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add tests/test_storage_helper.py covering the untested helpe | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add tests/test_issue_scouting.py covering run_issue_scouting | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | fix_bug | In src/ouroboros/llm.py, `parse_edit_blocks` silently drops  | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering extrac | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-18 | add_test | Create the NEW file tests/test_llm_sizing_helpers.py with de | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens failed 8 times in the 
 2026-12-18 | add_test | Add unit tests for `_fts5_match_query(text, *, match_all=Tru | failed | Unparseable: src/ouroboros/memory.py (line 1: invalid syntax)
 2026-12-18 | add_feature | Add a backlog page to the operator wiki so the pending impro | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 5 after
