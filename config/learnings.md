@@ -1,5 +1,3 @@
-2026-12-18 | add_test | Add unit tests for `truncate_to_tokens` in `src/ouroboros/ll | duplicate | cooldown: src/ouroboros/llm.py::truncate_to_tokens failed 3 times in t
-2026-12-18 | fix_bug | Fix `solve_challenge` in src/ouroboros/attention.py: when th | duplicate | cooldown: src/ouroboros/attention.py::solve_challenge was already chan
 2026-12-18 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` so i | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
 2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | reverted | Deleted tests: the change removes 4 existing test(s): test_bind_unbind, test_bun
@@ -98,3 +96,5 @@
 2026-12-18 | fix_bug | ... | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-18 | add_test | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-18 | fix_test | The backlog references a failing test tests/test_github_impr | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-18 | add_test | Add unit tests for src/ouroboros/prompts.py which currently  | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
+2026-12-18 | fix_bug | In src/ouroboros/moltbook.py::run_loop, `_comment_codebase_c | reverted | Test regression detected: 0 failures before, 1 after
