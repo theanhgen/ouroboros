@@ -1,5 +1,3 @@
-2026-12-17 | refactor | Replace the linear backoff in CLIClient._invoke (src/ourobor | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | fix_bug | Fix `_next_due_ts` in `src/ouroboros/improvement_runner.py`  | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +96,5 @@
 2026-12-18 | fix_bug | Fix `_create_completion_once` in `src/ouroboros/llm.py` so i | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
 2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | reverted | Deleted tests: the change removes 4 existing test(s): test_bind_unbind, test_bun
+2026-12-18 | fix_bug | Fix _notify() in src/ouroboros/moltbook.py so Telegram notif | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
+2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | duplicate | cooldown: src/ouroboros/backlog.py::_content_words failed 3 times in t
