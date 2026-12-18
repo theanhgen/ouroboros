@@ -1,6 +1,3 @@
-2026-12-18 | refactor | Remove the redundant `_content_words` wrapper in src/ourobor | failed | generation failed: EditMismatch: src/ouroboros/backlog.py: SEARCH block not fou
-2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py functions | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py: extract_code_m | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add tests/test_storage_helper.py covering the untested helpe | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add tests/test_issue_scouting.py covering run_issue_scouting | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-18 | investigation_needed | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-18 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-18 | fix_bug | In `src/ouroboros/improvement.py::validate_improvement` the  | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
+2026-12-18 | add_test | Create tests/test_issue_scouting.py with three unit tests fo | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-18 | add_test | Create the NEW file tests/test_llm_sizing_helpers.py with de | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens failed 8 times in the 
+2026-12-18 | add_test | Add unit tests for `_fts5_match_query(text, *, match_all=Tru | failed | Unparseable: src/ouroboros/memory.py (line 1: invalid syntax)
