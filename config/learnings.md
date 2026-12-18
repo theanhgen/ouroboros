@@ -1,4 +1,3 @@
-2026-12-17 | add_test | Add a unit test in tests/test_github_improvement.py for appl | duplicate | cooldown: tests/test_github_improvement.py failed 5 times in the last 
 2026-12-17 | fix_test | Fix `test_apply_github_fix_fails_on_low_confidence` in `test | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix pytest output parsing in src/ouroboros/test_runner.py to | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Add unit tests for the `codebase.py` module in `tests/test_c | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-18 | fix_bug | Fix review_code_changes in src/ouroboros/llm.py so that when | duplicate | cooldown: src/ouroboros/llm.py::_suggested_slug was already changed su
 2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py where subprocess.P | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add unit tests for CLIClient._invoke's retry contract in src | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-18 | add_test | Add tests/test_community_improvement.py covering step_commun | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
