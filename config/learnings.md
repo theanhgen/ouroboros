@@ -1,5 +1,3 @@
-2026-12-17 | add_test | Add unit tests for the `improvement_runner.py` module's `_ne | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
-2026-12-17 | add_test | Add a unit test in tests/test_backlog.py for the `organize_b | failed | reviewer rejected
 2026-12-17 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | add_test | Create tests/test_community_improvement.py with focused unit | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
@@ -98,3 +96,5 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for extract_failure_location, _parse_location | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
+2026-12-18 | fix_bug | Add unit tests for review_code_changes model-retirement redi | duplicate | cooldown: tests/test_review_attribution.py was already changed success
+2026-12-18 | add_test | Add unit tests for src/ouroboros/memory.py MemoryStore class | success | tests: 1649 -> 1653
