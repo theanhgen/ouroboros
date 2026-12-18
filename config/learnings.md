@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
-2026-12-17 | add_test | Create tests/test_knowledge_base.py with focused unit tests  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-17 | refactor | Refactor CLIClient._invoke in src/ouroboros/backends.py to u | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 19 times i
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | add_test | Create tests/test_storage_helper.py with focused unit tests  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | Fix brittle pytest output parsing in _parse_pytest_output: t | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | failed | generation failed: EditMismatch: tests/test_test_runner_helpers.py: empty SEARC
 2026-12-18 | add_test | Add unit tests for the pure prompt-sizing and JSON helpers i | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-18 | fix_bug | In chat_completion (src/ouroboros/llm.py), when the model re | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
+2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-18 | fix_bug | In `chat_completion` (src/ouroboros/llm.py, ~line 513), a tr | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
