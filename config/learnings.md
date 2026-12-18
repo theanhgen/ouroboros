@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
-2026-12-17 | refactor | Make coverage extraction in test_runner.py more robust by an | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
 2026-12-17 | fix_bug | Fix `_extract_coverage_from_output` in `src/ouroboros/test_r | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | ... | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-18 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering get_fu | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-18 | fix_bug | Fix a race condition in _run_agy's quota polling in src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
