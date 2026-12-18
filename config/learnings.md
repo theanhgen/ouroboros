@@ -1,4 +1,3 @@
-2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
 2026-12-17 | refactor | Replace the custom retry loop in CLIClient._invoke (src/ouro | failed | reviewer rejected
 2026-12-17 | refactor | Make coverage extraction in test_runner.py more robust by an | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in a new  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-18 | fix_bug | ... | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-18 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
