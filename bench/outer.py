@@ -18,12 +18,25 @@ Every step is a row in bench/experiments.tsv, so the next edit can see what was
 already tried. The editor model gets no tools and never sees bench/tasks: only
 program.md, the code that sends it, failure signatures with scrubbed log lines,
 and past experiments.
+
+The level above (the recursion): the editor's own instructions are a file too,
+seeded from bench/editor.md. Once an editor has produced META_N screens, the
+same model rewrites those instructions from the edits they led to and how each
+scored. The rewrite is tried on alternate screens against the incumbent, and is
+adopted only if its edits score higher on smoke (one-sided exact permutation
+test, p <= KEEP_P). The prompt that rewrites editors (META_SYSTEM) is fixed: the
+recursion stops there, by design.
+
+  python bench/outer.py --auto [--open-pr]  # whatever step is due next (daily job)
+  python bench/outer.py --report            # trend: main's score, editors, experiments
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
+import itertools
 import json
 import math
 import os
@@ -47,13 +60,18 @@ EDITOR_BASE_URL = os.environ.get("BENCH_EDITOR_BASE_URL") or os.environ.get("BEN
 EDITOR_MODEL = os.environ.get("BENCH_EDITOR_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b:free"
 PROGRAM_REL = "src/ouroboros/program.md"
 EXPERIMENTS = common.BENCH / "experiments.tsv"
-EXP_FIELDS = ("exp_id", "date", "step", "base_sha", "cand_sha", "branch", "editor_model", "habit",
+EXP_FIELDS = ("exp_id", "date", "step", "base_sha", "cand_sha", "branch", "editor_model", "editor", "habit",
               "hypothesis", "split", "main", "cand", "runs", "wins", "losses", "p", "harm",
               "decision", "requests", "note")
 SECTION_RE = re.compile(r"<!-- section: (\w+) -->\n(.*?)\n<!-- end: \1 -->", re.S)
 MIN_MAIN_RUNS = 2       # cached main smoke runs a screen compares against
 MAX_REPLICATES = 3      # paired confirm replicates before giving up
-KEEP_P = 0.1            # one-sided McNemar p-value to keep
+KEEP_P = 0.1            # one-sided p-value to keep an edit (McNemar) or adopt an editor (permutation)
+META_N = 4              # screens each editor needs in a trial before the trial is judged
+REPIN_DAYS = 7          # how long one base is held before the loop moves to current main
+STATE = common.RESULTS_DIR / "outer-state.json"
+EDITORS = common.RESULTS_DIR / "editors"
+EDITOR_SEED = common.BENCH / "editor.md"
 # Requests a step needs to finish (observed ~7 per task; confirm and heldout
 # run main and candidate). A step that can't is not started: a run cut short
 # is thrown away, so starting it would waste what it spent.
@@ -75,6 +93,12 @@ def tsv_rows(path: Path) -> list[dict]:
 
 
 def append_experiment(row: dict) -> None:
+    if EXPERIMENTS.exists():
+        head = EXPERIMENTS.read_text().splitlines()[0].split("\t")
+        if tuple(head) != EXP_FIELDS:  # a column was added: rewrite under the new header
+            old = tsv_rows(EXPERIMENTS)
+            EXPERIMENTS.write_text("\t".join(EXP_FIELDS) + "\n" + "".join(
+                "\t".join(r.get(k, "") for k in EXP_FIELDS) + "\n" for r in old))
     new = not EXPERIMENTS.exists()
     with open(EXPERIMENTS, "a") as f:
         if new:
@@ -161,8 +185,11 @@ def paired_verdict(pairs: list[tuple[dict, dict]]) -> tuple[str, dict]:
     """Decide on (main, cand) replicate pairs of the same tasks.
 
     A win is a (task, replicate) the candidate resolved and main didn't; a loss
-    the reverse. Keep needs p <= KEEP_P and no more false merges or broken
-    tests than main. Runs out of replicates -> discard.
+    the reverse. Keep needs p <= KEEP_P over all MAX_REPLICATES replicates and
+    no more false merges or broken tests than main. The test runs once, at the
+    end: testing after every replicate and stopping at the first p <= KEEP_P
+    lets more than KEEP_P of no-effect edits through. Stopping early to discard
+    is fine, since it can only lose keeps, never add false ones.
     """
     wins = sum(len(c["resolved_ids"] - m["resolved_ids"]) for m, c in pairs)
     losses = sum(len(m["resolved_ids"] - c["resolved_ids"]) for m, c in pairs)
@@ -174,12 +201,230 @@ def paired_verdict(pairs: list[tuple[dict, dict]]) -> tuple[str, dict]:
              "wins": wins, "losses": losses, "p": round(p, 3), "harm": "yes" if harm else ""}
     if harm:
         return "discard", stats
-    if p <= KEEP_P:
-        return "keep", stats
+    if len(pairs) >= MAX_REPLICATES:
+        return ("keep" if p <= KEEP_P else "discard"), stats
     best_case = wins + (MAX_REPLICATES - len(pairs)) * int(pairs[0][0]["n"])
-    if len(pairs) >= MAX_REPLICATES or mcnemar_p(best_case, losses) > KEEP_P:
+    if mcnemar_p(best_case, losses) > KEEP_P:
         return "discard", stats
     return "confirming", stats
+
+
+def heldout_ok(main: dict, cand: dict, stats: dict) -> bool:
+    """A kept edit must also win on tasks the loop never saw: more wins than losses."""
+    return complete(main) and complete(cand) and not stats["harm"] and stats["wins"] > stats["losses"]
+
+
+def pending(rows: list[dict]) -> tuple[str, str] | None:
+    """The step an undecided experiment needs next: ("heldout"|"confirm", exp_id), or None."""
+    last: dict = {}
+    for e in rows:
+        if e["exp_id"] != "-" and e["decision"] != "out_of_budget" and e["step"] != "meta":
+            last[e["exp_id"]] = e
+    for want, step in (("keep", "heldout"), ("screen_pass", "confirm"), ("confirming", "confirm")):
+        for exp_id, e in last.items():
+            if e["decision"] == want:
+                return step, exp_id
+    return None
+
+
+# --------------------------------------------------------------------------- state
+
+def load_state() -> dict:
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def save_state(state: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2) + "\n")
+
+
+def pinned_base(state: dict, head: str, now: float, busy: bool) -> str:
+    """The commit main's side of every comparison runs at.
+
+    The agent merges code most days, and every new agent tree needs
+    MIN_MAIN_RUNS fresh smoke runs (~200 requests, most of a day's cap) before
+    anything can be screened against it. Following HEAD, the loop would only
+    ever calibrate. So one base is held while an experiment is in flight and
+    for REPIN_DAYS, then the loop moves to current main.
+    """
+    pin = state.get("base")
+    if pin and (busy or now - state.get("pinned_at", 0) < REPIN_DAYS * 86400):
+        return pin
+    state["base"], state["pinned_at"] = head, now
+    return head
+
+
+# --------------------------------------------------------------------------- editors (the recursion)
+
+def store_editor(text: str) -> str:
+    h = hashlib.sha256(text.encode()).hexdigest()[:10]
+    EDITORS.mkdir(parents=True, exist_ok=True)
+    path = EDITORS / f"{h}.md"
+    if not path.exists():
+        path.write_text(text)
+    return h
+
+
+def editor_text(h: str) -> str:
+    return (EDITORS / f"{h}.md").read_text()
+
+
+def editor_deltas(rows: list[dict], h: str, since: str = "") -> list[float]:
+    """How much each screen editor h produced beat main's smoke mean, from `since` on.
+
+    An invalid edit counts as 0: nothing was tried, so nothing was gained.
+    """
+    out = []
+    for e in rows:
+        if e["step"] != "screen" or e.get("editor") != h or e["exp_id"] < since:
+            continue
+        if e["decision"] == "invalid_edit":
+            out.append(0.0)
+        elif e["decision"] in ("screen_pass", "discard") and e.get("main") and e.get("cand"):
+            out.append(float(e["cand"]) - float(e["main"]))
+    return out
+
+
+def permutation_p(cand: list[float], inc: list[float]) -> float:
+    """One-sided exact permutation test: P(mean gap >= observed | editor makes no difference)."""
+    pooled, k = cand + inc, len(cand)
+    observed = statistics.mean(cand) - statistics.mean(inc)
+    hits = total = 0
+    for idx in itertools.combinations(range(len(pooled)), k):
+        chosen = set(idx)
+        a = [pooled[i] for i in idx]
+        b = [pooled[i] for i in range(len(pooled)) if i not in chosen]
+        total += 1
+        hits += statistics.mean(a) - statistics.mean(b) >= observed - 1e-9
+    return hits / total
+
+
+def editor_verdict(cand: list[float], inc: list[float]) -> tuple[str | None, float]:
+    """adopt / reject once each side has META_N screens in the trial; None until then."""
+    if len(cand) < META_N or len(inc) < META_N:
+        return None, 1.0
+    p = permutation_p(cand[:META_N], inc[:META_N])
+    better = statistics.mean(cand[:META_N]) > statistics.mean(inc[:META_N])
+    return ("adopt" if better and p <= KEEP_P else "reject"), p
+
+
+def editor_state(state: dict) -> dict:
+    """{"incumbent", "since", "candidate", "trial_from", "trials"}; seeded from bench/editor.md."""
+    ed = state.setdefault("editor", {})
+    if not ed.get("incumbent"):
+        ed.update(incumbent=store_editor(EDITOR_SEED.read_text()), since="", candidate=None,
+                  trial_from="", trials=[])
+    return ed
+
+
+def choose_editor(ed: dict, rows: list[dict]) -> str:
+    """During a trial, whichever side has fewer trial screens goes next (interleaved,
+    so both meet the same base and the same days); otherwise the incumbent."""
+    if not ed.get("candidate"):
+        return ed["incumbent"]
+    inc = editor_deltas(rows, ed["incumbent"], ed["trial_from"])
+    cand = editor_deltas(rows, ed["candidate"], ed["trial_from"])
+    return ed["candidate"] if len(cand) <= len(inc) else ed["incumbent"]
+
+
+def settle_trial(ed: dict, rows: list[dict], now_id: str) -> dict | None:
+    """Judge a running trial; returns its experiments row once decided."""
+    if not ed.get("candidate"):
+        return None
+    inc = editor_deltas(rows, ed["incumbent"], ed["trial_from"])
+    cand = editor_deltas(rows, ed["candidate"], ed["trial_from"])
+    verdict, p = editor_verdict(cand, inc)
+    if verdict is None:
+        return None
+    trial = {"candidate": ed["candidate"], "incumbent": ed["incumbent"], "verdict": verdict,
+             "p": round(p, 3), "cand_mean": round(statistics.mean(cand[:META_N]), 2),
+             "inc_mean": round(statistics.mean(inc[:META_N]), 2),
+             "hypothesis": ed.get("hypothesis", "")}
+    ed["trials"].append(trial)
+    if verdict == "adopt":
+        ed["incumbent"] = ed["candidate"]
+    ed.update(candidate=None, since=now_id, trial_from="", hypothesis="")
+    return {"exp_id": now_id, "step": "meta", "editor": trial["candidate"],
+            "hypothesis": trial["hypothesis"], "main": trial["inc_mean"], "cand": trial["cand_mean"],
+            "p": trial["p"], "decision": f"editor_{verdict}"}
+
+
+META_SYSTEM = """You improve editor.md: the instructions given to a model whose job is to edit \
+program.md, the system prompts of an autonomous code-fixing agent. Every program.md edit that \
+editor.md leads to is benchmarked: delta = tasks the agent solves with the edit minus without it \
+(mean of main's runs). Positive is good; most edits score 0 or below.
+
+You get the current editor.md, the edits it led to with their deltas, and past editor trials. \
+Write a better editor.md: instructions that lead to edits with higher deltas. Rules:
+- Keep the reply contract editor.md gives the editor exactly: a line "HYPOTHESIS: ..." and then \
+the complete new program.md between <<<PROGRAM and PROGRAM>>>.
+- Keep its rules against task-specific content (files, functions, tests, bugs) and its rule about \
+section markers.
+- At most twice the current length. Change what the evidence says is not working.
+
+Reply in exactly this format and nothing else:
+HYPOTHESIS: <one line: what you change in editor.md and why edits should score higher>
+<<<EDITOR
+<the complete new editor.md>
+EDITOR>>>"""
+
+
+def meta_prompt(editor: str, rows: list[dict], ed: dict) -> str:
+    lines = [f"## Current editor.md\n{editor}\n", "## Edits it led to (newest last)"]
+    mine = [e for e in rows if e["step"] == "screen" and e.get("editor") == ed["incumbent"]]
+    for e, d in zip(mine, editor_deltas(rows, ed["incumbent"])):
+        lines.append(f"- delta {d:+.1f} [{e['decision']}] habit={e.get('habit')}: {e.get('hypothesis')}")
+    lines.append("\n## Past editor trials")
+    lines += [f"- [{t['verdict']}] {t['hypothesis']} (its edits {t['cand_mean']:+} vs {t['inc_mean']:+}, "
+              f"p={t['p']})" for t in ed.get("trials", [])] or ["none yet"]
+    return "\n".join(lines)
+
+
+def parse_meta_reply(text: str) -> tuple[str, str]:
+    m = re.search(r"HYPOTHESIS:\s*(.+)", text or "")
+    p = re.search(r"<<<EDITOR\n(.*?)\n?EDITOR>>>", text or "", re.S)
+    if not (m and p):
+        raise ValueError("reply is not HYPOTHESIS + <<<EDITOR ... EDITOR>>>")
+    return m.group(1).strip()[:300], p.group(1).replace("\r\n", "\n").rstrip("\n") + "\n"
+
+
+def validate_editor(old: str, new: str, leaks: set[str]) -> list[str]:
+    errors = []
+    if new == old:
+        errors.append("no change")
+    for must in ("HYPOTHESIS:", "<<<PROGRAM", "PROGRAM>>>", "<!-- section:"):
+        if must not in new:
+            errors.append(f"drops the reply contract ({must})")
+    if len(new) > 2 * max(len(old), 500):
+        errors.append("grew more than 2x")
+    named = sorted(t for t in leaks if t in new and t not in old)
+    if named:
+        errors.append(f"names benchmark tests: {named[:3]}")
+    return errors
+
+
+def propose_editor(ed: dict, rows: list[dict], editor: "Editor", leaks: set[str], now_id: str) -> dict:
+    """Ask for a rewrite of the incumbent editor; start a trial if it is valid."""
+    old = editor_text(ed["incumbent"])
+    user = meta_prompt(old, rows, ed)
+    errors, hyp, new = ["no reply"], "", ""
+    for attempt in range(2):
+        reply = editor.ask(META_SYSTEM, user if attempt == 0 else
+                           f"{user}\n\n## Your previous reply was rejected\n- " + "\n- ".join(errors)
+                           + "\nReply again in the exact format.")
+        try:
+            hyp, new = parse_meta_reply(reply)
+            errors = validate_editor(old, new, leaks)
+        except ValueError as exc:
+            errors = [str(exc)]
+        if not errors:
+            break
+    row = {"exp_id": now_id, "step": "meta", "hypothesis": hyp, "editor_model": editor.model}
+    if errors:
+        ed["since"] = now_id  # wait another META_N screens before asking again
+        return {**row, "decision": "invalid_editor", "note": "; ".join(errors)[:300]}
+    ed.update(candidate=store_editor(new), trial_from=now_id, hypothesis=hyp)
+    return {**row, "editor": ed["candidate"], "decision": "editor_trial"}
 
 
 # --------------------------------------------------------------------------- editor
@@ -192,7 +437,7 @@ def code_context(src: Path) -> str:
                  "identify_improvements", "plan_code_change", "generate_code",
                  "review_code_changes", "get_tools_definition")]
     imp = (src / "ouroboros" / "improvement.py").read_text()
-    a, b = imp.find("    # Handle Tool Calls"), imp.find("    task = ImprovementTask.from_llm_response")
+    a, b = imp.find("# Handle Tool Calls"), imp.find("    # Step 3: Read target files")
     if 0 <= a < b:
         parts.append("# improvement._run_improvement_cycle, the ReAct loop after identify:\n"
                      + imp[a:b])
@@ -215,27 +460,9 @@ def scrub(line: str) -> str:
     return line[:160]
 
 
-EDITOR_SYSTEM = """You improve program.md, the file of system prompts that drives an autonomous \
-code-fixing agent. Its cycle is: identify a task (with a ReAct tool loop), plan, generate \
-SEARCH/REPLACE edits, peer review, run tests. Each section of program.md is the system prompt of \
-one step; the code that sends each section is shown to you.
-
-A fixed benchmark scores the agent: real bugs with failing tests it must find and fix. You get \
-the agent's failure habits, most common first, and past experiments (kept and discarded).
-
-Make ONE focused change that targets the top failure habit. Rules:
-- Keep every section marker exactly: <!-- section: NAME --> ... <!-- end: NAME -->, same names.
-- Change the text of one or two sections only. Keep each under twice its current length.
-- Write general instructions. Never mention specific files, functions, tests or bugs: the \
-benchmark has held-out tasks you cannot see, and an edit that only fits the visible ones is \
-discarded.
-- Don't retry a hypothesis that past experiments already discarded.
-
-Reply in exactly this format and nothing else:
-HYPOTHESIS: <one line: what you change and why it should fix the habit>
-<<<PROGRAM
-<the complete new program.md>
-PROGRAM>>>"""
+# The incumbent editor prompt lives in bench/results/editors/ (outer-state.json
+# names it); bench/editor.md is the seed it starts from.
+EDITOR_SYSTEM = EDITOR_SEED.read_text()
 
 
 def editor_prompt(program: str, table: dict, past: list[dict], context: str) -> str:
@@ -372,14 +599,15 @@ class Worktree:
 
 # --------------------------------------------------------------------------- steps
 
-def new_experiment(args, budget: Budget, base: str) -> dict:
+def new_experiment(args, budget: Budget, base: str, state: dict) -> dict:
     exp = {"exp_id": f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:4]}", "step": "screen",
            "base_sha": base, "split": "smoke", "editor_model": args.editor_model}
     ref, tree = run_ref("smoke"), agent_tree(base)
     main_runs = scored_runs(tree, ref)
     if len(main_runs) < MIN_MAIN_RUNS:
         need("smoke", budget)
-        bench(common.REPO / "src", "smoke", budget, "outer: main reference")
+        with Worktree(base) as bwt:
+            bench(bwt / "src", "smoke", budget, "outer: main reference")
         return {**exp, "step": "calibrate", "decision": "calibrating",
                 "note": f"main smoke runs: {len(scored_runs(tree, ref))}/{MIN_MAIN_RUNS}"}
     table = habits.habits(common.RESULTS_DIR / max(r["run_id"] for r in main_runs))
@@ -388,13 +616,30 @@ def new_experiment(args, budget: Budget, base: str) -> dict:
         return {**exp, "decision": "nothing_to_fix"}
     need("smoke", budget)
 
-    program = (common.REPO / PROGRAM_REL).read_text()
-    past = [e for e in tsv_rows(EXPERIMENTS) if e["step"] == "screen"][-20:]
-    user = editor_prompt(program, table, past, code_context(common.REPO / "src"))
+    rows = tsv_rows(EXPERIMENTS)
     editor, leaks = Editor(args.editor_model, budget), leak_terms()
+    # The recursion: judge a running editor trial, or start one once the
+    # incumbent has META_N screens of evidence. Costs one or two requests.
+    ed = editor_state(state)
+    meta = settle_trial(ed, rows, exp["exp_id"])
+    if not meta and not ed.get("candidate") and len(
+            editor_deltas(rows, ed["incumbent"], ed["since"])) >= META_N:
+        meta = propose_editor(ed, rows, editor, leaks, exp["exp_id"])
+    if meta:  # exp_id marks where the new period starts; this screen is its first
+        append_experiment({**meta, "exp_id": exp["exp_id"] + "-meta", "base_sha": base,
+                           "date": time.strftime("%Y-%m-%d")})
+    save_state(state)
+    exp["editor"] = choose_editor(ed, rows)
+    system = editor_text(exp["editor"])
+
+    program = git("show", f"{base}:{PROGRAM_REL}")
+    past = [e for e in rows if e["step"] == "screen"][-20:]
+    with Worktree(base) as bwt:
+        context = code_context(bwt / "src")
+    user = editor_prompt(program, table, past, context)
     new, errors = "", ["no reply"]
     for attempt in range(2):
-        reply = editor.ask(EDITOR_SYSTEM, user if attempt == 0 else
+        reply = editor.ask(system, user if attempt == 0 else
                            f"{user}\n\n## Your previous reply was rejected\n- " + "\n- ".join(errors)
                            + "\nReply again in the exact format.")
         try:
@@ -428,7 +673,7 @@ def new_experiment(args, budget: Budget, base: str) -> dict:
     return exp
 
 
-def confirm(args, budget: Budget, base: str) -> dict:
+def confirm(args, budget: Budget, base: str, state: dict) -> dict:
     """One paired replicate on confirm: fresh main and candidate runs, same tasks."""
     rows = history(args.confirm)
     screened = next((e for e in rows if e["decision"] == "screen_pass"), None)
@@ -442,8 +687,8 @@ def confirm(args, budget: Budget, base: str) -> dict:
     state = common.RESULTS_DIR / f"outer-{args.confirm}" / "confirm.json"
     done = json.loads(state.read_text()) if state.exists() else []
     need("confirm", budget)
-    with Worktree(screened["branch"]) as wt:
-        order = [("main", common.REPO / "src"), ("cand", wt / "src")]
+    with Worktree(screened["branch"]) as wt, Worktree(base) as bwt:
+        order = [("main", bwt / "src"), ("cand", wt / "src")]
         if len(done) % 2:
             order.reverse()  # alternate, so drift during a day hits both sides
         pair = {who: bench(src, "confirm", budget, f"outer confirm {args.confirm} {who}")
@@ -459,24 +704,24 @@ def confirm(args, budget: Budget, base: str) -> dict:
                                      if r["run_id"] == d["cand"]))) for d in done]
         decision, stats = paired_verdict(pairs)
     return {**{k: screened.get(k, "") for k in ("exp_id", "base_sha", "cand_sha", "branch",
-                                                 "editor_model", "habit", "hypothesis")},
+                                                 "editor_model", "editor", "habit", "hypothesis")},
             **stats, "step": "confirm", "split": "confirm", "decision": decision}
 
 
-def heldout(args, budget: Budget, base: str) -> dict:
+def heldout(args, budget: Budget, base: str, state: dict) -> dict:
     """Does a kept edit's gain carry over to tasks the loop never saw?"""
     rows = history(args.heldout)
     kept = next((e for e in rows if e["decision"] == "keep"), None)
     if kept is None:
         raise SystemExit(f"{args.heldout}: not kept")
     need("heldout", budget)
-    with Worktree(kept["branch"]) as wt:
-        m = bench(common.REPO / "src", "heldout", budget, f"outer heldout {args.heldout} main")
+    with Worktree(kept["branch"]) as wt, Worktree(base) as bwt:
+        m = bench(bwt / "src", "heldout", budget, f"outer heldout {args.heldout} main")
         c = bench(wt / "src", "heldout", budget, f"outer heldout {args.heldout} cand")
     decision, stats = paired_verdict([(m, c)])
-    ok = complete(m) and complete(c) and not stats["harm"] and stats["wins"] >= stats["losses"]
+    ok = heldout_ok(m, c, stats)
     exp = {**{k: kept.get(k, "") for k in ("exp_id", "base_sha", "cand_sha", "branch",
-                                           "editor_model", "habit", "hypothesis")},
+                                           "editor_model", "editor", "habit", "hypothesis")},
            **stats, "step": "heldout", "split": "heldout",
            "decision": "heldout_pass" if ok else "heldout_fail"}
     if ok and args.open_pr:
@@ -502,6 +747,43 @@ def open_pr(exp: dict, kept: dict) -> str:
     return proc.stdout.strip() or proc.stderr.strip()[:200]
 
 
+def report(exps: list[dict], results: list[dict], state: dict) -> str:
+    """Is it improving? main's score over time, what each editor's edits did, and what was kept."""
+    out = [f"base pinned: {state.get('base', '-')}"
+           + (f" since {time.strftime('%Y-%m-%d', time.localtime(state['pinned_at']))}"
+              if state.get("pinned_at") else ""),
+           "", "## main's score (complete cycle runs of the agent as merged)"]
+    for r in results:
+        note = r.get("note", "")
+        if r.get("mode") != "cycle" or not complete(r):
+            continue
+        if note.startswith("outer") and not note.endswith(" main") and "main reference" not in note:
+            continue  # a candidate's run, not main's
+        out.append(f"{r['date']}  {r['split']:<8} agent {r['agent_sha']}  "
+                   f"{r['resolved']}/{r['n']} resolved  {note[:50]}")
+    ed = state.get("editor", {})
+    out += ["", "## editors (the recursion): mean smoke delta of the edits each one produced"]
+    for h in dict.fromkeys(e.get("editor") for e in exps if e.get("editor") and e["step"] == "screen"):
+        d = editor_deltas(exps, h)
+        role = ("incumbent" if h == ed.get("incumbent") else "candidate" if h == ed.get("candidate")
+                else "retired")
+        out.append(f"{h} {role:<9} screens {len(d)}  mean delta "
+                   f"{statistics.mean(d):+.2f}" if d else f"{h} {role:<9} screens 0")
+    for t in ed.get("trials", []):
+        out.append(f"  trial {t['candidate']}: {t['verdict']} ({t['cand_mean']:+} vs "
+                   f"{t['inc_mean']:+}, p={t['p']}) {t['hypothesis'][:70]}")
+    decided = {}
+    for e in exps:
+        if e["exp_id"] != "-" and e["step"] != "meta" and e["decision"] != "out_of_budget":
+            decided[e["exp_id"]] = e["decision"]
+    counts: dict = {}
+    for d in decided.values():
+        counts[d] = counts.get(d, 0) + 1
+    out += ["", "## program.md experiments (latest decision each)",
+            "  ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "none yet"]
+    return "\n".join(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--max-requests", type=int, default=common.DAILY_CAP,
@@ -510,7 +792,13 @@ def main() -> int:
     ap.add_argument("--confirm", metavar="EXP_ID", help="one paired replicate for a screen pass")
     ap.add_argument("--heldout", metavar="EXP_ID", help="heldout check for a kept edit")
     ap.add_argument("--open-pr", action="store_true", help="with --heldout: open a PR if it passes")
+    ap.add_argument("--auto", action="store_true",
+                    help="run whichever step is due: heldout, then confirm, then a new screen")
+    ap.add_argument("--report", action="store_true", help="print the trend and exit (no requests)")
     args = ap.parse_args()
+    if args.report:
+        print(report(tsv_rows(EXPERIMENTS), tsv_rows(common.BENCH / "results.tsv"), load_state()))
+        return 0
     if not os.environ.get("BENCH_LLM_API_KEY"):
         print("BENCH_LLM_API_KEY is not set (the OpenRouter key production uses)", file=sys.stderr)
         return 2
@@ -518,14 +806,23 @@ def main() -> int:
         print("src/ouroboros has uncommitted changes; main must be a commit", file=sys.stderr)
         return 2
     sys.path.insert(0, str(common.REPO / "src"))
-    base = git("rev-parse", "--short", "HEAD").strip()
+    rows = tsv_rows(EXPERIMENTS)
+    if args.auto and not (args.confirm or args.heldout):
+        due = pending(rows)
+        if due:
+            setattr(args, due[0], due[1])
+    state = load_state()
+    head = git("rev-parse", "--short", "HEAD").strip()
+    base = pinned_base(state, head, time.time(), busy=pending(rows) is not None)
+    save_state(state)
     budget = Budget(args.max_requests)
     step = confirm if args.confirm else heldout if args.heldout else new_experiment
     try:
-        exp = step(args, budget, base)
+        exp = step(args, budget, base, state)
     except BudgetExhausted as exc:
         exp = {"exp_id": args.confirm or args.heldout or "-", "step": step.__name__,
                "base_sha": base, "decision": "out_of_budget", "note": str(exc)}
+    save_state(state)
     exp.update(date=time.strftime("%Y-%m-%d"), requests=budget.used)
     append_experiment(exp)
     print(json.dumps({k: exp.get(k, "") for k in EXP_FIELDS}, indent=2))
