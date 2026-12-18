@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
-2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | reverted | Deleted tests: the change removes 4 existing test(s): test_bind_unbind, test_bun
-2026-12-18 | fix_bug | Fix _notify() in src/ouroboros/moltbook.py so Telegram notif | duplicate | cooldown: tests/test_moltbook.py was already changed successfully in t
 2026-12-18 | refactor | Remove the redundant `_content_words` wrapper function in `s | duplicate | cooldown: src/ouroboros/backlog.py::_content_words failed 3 times in t
 2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for extract_failure_location, _parse_location | reverted | Test regression detected: 0 failures before, 8 after
@@ -98,3 +95,6 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/prompts.py which currently  | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
 2026-12-18 | fix_bug | In src/ouroboros/moltbook.py::run_loop, `_comment_codebase_c | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-18 | fix_bug | In src/ouroboros/attention.py::step_post, the dry-run path p | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
+2026-12-18 | fix_bug | In src/ouroboros/backends.py, move the `except subprocess.Ti | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-18 | fix_bug | In src/ouroboros/attention.py::step_post, a dry run permanen | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-18 | fix_bug | In src/ouroboros/test_runner.py::_parse_pytest_output (the b | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
