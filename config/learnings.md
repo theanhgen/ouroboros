@@ -1,5 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-17 | fix_bug | Fix `_create_line_range` in `src/ouroboros/test_runner.py` t | failed | generation failed: EditMismatch: </setting_file>: not one of the files provided
 2026-12-17 | fix_bug | Fix retry_with_backoff in src/ouroboros/retry.py to properly | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::IssueResolutionResult f
 2026-12-17 | fix_bug | Implement the failure taxonomy in src/ouroboros/retry.py to  | failed | reviewer rejected
@@ -98,3 +96,5 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/retry.py functions is_retry | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/community_improvement.py co | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-18 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py covering snapsho | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-18 | fix_bug | In generate_code (src/ouroboros/llm.py:810-852), a model rep | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
