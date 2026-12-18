@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/memory.py MemoryStore class | success | tests: 1649 -> 1653
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in a new  | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-18 | fix_bug | ... | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-18 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | fix_bug | Move the `if cfg.dry_run:` early return in src/ouroboros/att | success | tests: 1671 -> 1672
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | failed | generation failed: EditMismatch: src/ouroboros/issue_scouting.py: empty SEARCH 
+2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 6 after
