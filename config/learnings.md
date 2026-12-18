@@ -1,5 +1,3 @@
-2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
-2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-17 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-17 | fix_bug | In src/ouroboros/llm.py, review_code_changes kills every cyc | success | tests: 1646 -> 1649
 2026-12-18 | fix_bug | In src/ouroboros/llm.py, `_create_completion_once` (the code | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
@@ -98,3 +96,5 @@
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py pure persistence | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | add_test | Retry of the mechanically-failed 'test_runner triage helpers | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
 2026-12-18 | add_test | Create a NEW file tests/test_storage_helper.py with determin | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
+2026-12-18 | fix_bug | In `_Completions.create` (src/ouroboros/backends.py) the CLI | duplicate | cooldown: src/ouroboros/backends.py::CLIClient failed 29 times in the 
+2026-12-18 | fix_bug | placeholder | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
