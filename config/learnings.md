@@ -1,6 +1,3 @@
-2026-12-17 | refactor | Replace the custom linear-backoff retry loop in CLIClient._i | failed | reviewer rejected
-2026-12-17 | fix_bug | Fix `chat_completion` in `src/ouroboros/llm.py` so that when | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
-2026-12-17 | fix_bug | Emit a token-aware empty-reply message from `_create_complet | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-17 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-17 | fix_bug | Today a single over-long model reply kills the whole improve | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-17 | add_test | Create tests/test_improvement_runner.py with unit tests for  | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
@@ -98,3 +95,6 @@
 2026-12-18 | fix_bug | In `chat_completion` (src/ouroboros/llm.py ~line 513), when  | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | In `parse_claude_output` (src/ouroboros/backends.py), a CLI  | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
 2026-12-18 | fix_bug | Fix `review_code_changes` in src/ouroboros/llm.py so it surv | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
+2026-12-18 | fix_bug | Raise the reviewer's completion cap in `review_code_changes` | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
+2026-12-18 | fix_bug | Raise the reviewer's completion cap in `review_code_changes` | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
+2026-12-18 | fix_bug | Fix `_normalize_file_path` in src/ouroboros/test_runner.py:  | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
