@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Create tests/test_issue_scouting.py with unit tests for src/ | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-18 | add_test | Add unit tests for src/ouroboros/storage_helper.py pure help | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
-2026-12-18 | fix_test | Fix tests/test_self_modify.py::test_modify_runner_config_red | failed | reviewer rejected
 2026-12-18 | add_test | Add unit tests for src/ouroboros/community_improvement.py, a | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
 2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add a compact, deterministic unit test file tests/test_llm_b | reverted | Test regression detected: 0 failures before, 9 after
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | Fix `review_code_changes` in src/ouroboros/llm.py so a reply | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply failed 3 times in the
 2026-12-19 | add_test | Create tests/test_holographic.py with deterministic unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-19 | add_test | Add unit tests for `src/ouroboros/backends.py::_agy_quota_er | reverted | Cannot validate change: fewer tests ran: 1673 before, 0 after
+2026-12-19 | add_test | Add unit tests for `src/ouroboros/backends.py::_messages_to_ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::run_issu | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-19 | add_test | Add unit tests for src/ouroboros/storage_helper.py's pure he | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
