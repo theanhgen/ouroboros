@@ -660,9 +660,31 @@ def plan_code_change(
     # A truncated reply is now a failure, so leave real headroom: measured on
     # the Pi, north-mini-code at effort=high reasons ~3.5k tokens before the
     # plan text, and half the calls hit a 4000 cap.
+    truncated = False
+
+    def _on_error(msg: str) -> None:
+        nonlocal truncated
+        if msg.startswith("TruncatedResponse"):
+            truncated = True
+        if on_error is not None:
+            on_error(msg)
+
     content, usage = chat_completion(client, system, user, model, max_tokens=PLAN_MAX_TOKENS,
-                                     on_error=on_error)
-    return (content if content else None, usage)
+                                     on_error=_on_error)
+    if content:
+        return content, usage
+    if not truncated:
+        return None, usage
+    retry_user = (
+        f"{user}\n\n## Problem\n"
+        "The previous reply was cut off by the output token limit. "
+        "Reply with a much shorter plan: at most 300 words, only essential steps, no code excerpts."
+    )
+    retry_content, retry_usage = chat_completion(client, system, retry_user, model,
+                                                 max_tokens=PLAN_MAX_TOKENS, on_error=_on_error)
+    if retry_content:
+        return retry_content, retry_usage
+    return None, usage
 
 
 def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
