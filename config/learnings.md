@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | In src/ouroboros/llm.py, the completion path (`create_comple | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
-2026-12-18 | fix_bug | ... | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
-2026-12-18 | add_test | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-18 | fix_test | The backlog references a failing test tests/test_github_impr | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-18 | add_test | Add unit tests for src/ouroboros/prompts.py which currently  | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
 2026-12-18 | fix_bug | In src/ouroboros/moltbook.py::run_loop, `_comment_codebase_c | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add unit tests for src/ouroboros/retry.py pure functions bac | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add tests/test_metrics.py with deterministic unit tests cove | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-19 | fix_bug | Fix `src/ouroboros/self_modify.py::filter_untrusted_config_u | reverted | Test regression detected: 0 failures before, 19 after
+2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py pure functions  | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-19 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so it s | duplicate | cooldown: src/ouroboros/attention.py::generate_incident_post was alrea
+2026-12-19 | fix_bug | In `src/ouroboros/moltbook.py::_drain_knowledge_outbox` (and | success | tests: 1683 -> 1685
