@@ -1,5 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
-2026-12-18 | add_test | Add a new tests/test_llm.py with unit tests for the pure, de | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | success | tests: 1653 -> 1658
 2026-12-18 | add_test | Add unit tests for src/ouroboros/retry.py functions is_retry | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/community_improvement.py co | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
@@ -98,3 +96,5 @@
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, all three chat | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
 2026-12-19 | fix_bug | In src/ouroboros/test_runner.py, `_extract_coverage_from_out | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-19 | investigation_pending | Reading llm.py edit-application path before proposing | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-19 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a block whose SE | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-19 | add_test | Add unit tests for test_runner.py's pure helpers _normalize_ | reverted | New test errors detected: 0 errors before, 1 after
