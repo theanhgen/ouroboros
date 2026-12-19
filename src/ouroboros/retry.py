@@ -3,13 +3,30 @@
 The agent runs unattended on a Raspberry Pi, so a rate limit or a dropped
 connection should cost a short wait rather than a skipped cycle.
 
-Two things this module is careful about:
+Three user-facing entry points:
 
-* Only transient failures are retried. A 400 or a 401 fails identically on
-  every attempt, so retrying one delays the error and burns quota.
-* Retrying is only safe for idempotent work. Replaying a POST that the server
-  already committed but whose response was lost creates a duplicate, so
-  callers opt in per request rather than getting retries by default.
+* :func:`is_retryable` -- classify an exception as transient or terminal.
+  A spent daily quota (429 "per-day") and TLS failures are terminal; rate
+  limits, timeouts, connection errors, and selected 5xx/52x statuses are
+  transient.
+* :func:`backoff_delay` -- full-jitter delay for a 1-based attempt number,
+  capped at ``max_delay``.
+* :func:`retry_with_backoff` -- decorator that retries the wrapped callable
+  up to ``max_attempts`` times (default 4) on retryable exceptions.
+
+Default retry budget: ``max_attempts=4``, ``base_delay=1.0s``,
+``max_delay=30.0s``.
+
+Shutdown-cancellation contract: ``retry_with_backoff`` accepts an optional
+``cancelled`` callable and polls it before each wait and before each further
+attempt. When ``cancelled()`` returns True the retry stops immediately and
+the current exception propagates; callers must supply this so shutdown is not
+delayed by backoff.
+
+Retrying is only safe for idempotent work. Callers use
+:func:`is_idempotent_request` to decide whether to apply the decorator;
+:func:`is_daily_quota_exhausted` is consulted by :func:`is_retryable` so a
+spent quota is never retried.
 """
 
 import functools
