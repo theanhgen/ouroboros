@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | In generate_code (src/ouroboros/llm.py:810-852), a model rep | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
-2026-12-18 | add_test | Add unit tests for parse_edit_blocks, _find_block, and apply | reverted | Test regression detected: 0 failures before, 14 after
-2026-12-18 | fix_bug | Fix resolve_binary() in src/ouroboros/backends.py so that wh | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Create tests/test_prompts.py with unit tests for the pure pr | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
 2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py so that when agy e | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add unit tests for src/ouroboros/improvement_runner.py sched | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | In src/ouroboros/llm.py, `generate_code` calls `parse_edit_b | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/community_improvement.py's  | duplicate | cooldown: src/ouroboros/community_improvement.py::clear_community_impr
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, the model's reply is | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-19 | fix_bug | Add a confidence guard to apply_github_fix so it refuses to  | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
+2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-19 | fix_bug | Fix NameError in moltbook.py::run_loop: hoist `_comment_code | reverted | Test regression detected: 0 failures before, 1 after
