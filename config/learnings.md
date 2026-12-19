@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | failed | generation failed: EditMismatch: tests/test_test_runner_helpers.py: empty SEARC
 2026-12-18 | add_test | Add unit tests for the pure prompt-sizing and JSON helpers i | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | In chat_completion (src/ouroboros/llm.py), when the model re | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | Fix a dead-code/unreachable bug in backends.py::CLIClient._i | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-19 | add_test | Add deterministic unit tests for the pure, zero-coverage fun | reverted | Test regression detected: 0 failures before, 1 after
