@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | add_feature | Add a classify_error(exc) function to src/ouroboros/retry.py | duplicate | cooldown: tests/test_retry_classification.py failed 3 times in the las
 2026-12-19 | fix_bug | ... | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-19 | fix_test | Read src/ouroboros/github_improvement.py and tests/test_gith | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so it reads `stder | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1716 -> 1721
 2026-12-19 | fix_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-19 | refactor | Extract the repeated repository-root path resolution duplica | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
