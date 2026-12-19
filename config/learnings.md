@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | ... | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
-2026-12-18 | fix_bug | Fix publish() in src/ouroboros/attention.py so verification_ | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-18 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering get_fu | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-18 | fix_bug | Fix a race condition in _run_agy's quota polling in src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | failed | generation failed: EditMismatch: src/ouroboros/issue_scouting.py: empty SEARCH 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-19 | add_test | placeholder | success | tests: 1672 -> 1673
+2026-12-19 | add_feature | Add a failure taxonomy to src/ouroboros/retry.py: a new publ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-19 | fix_bug | Read src/ouroboros/backlog.py's filter_backlog_items and for | duplicate | cooldown: tests/test_backlog.py was already changed successfully in th
+2026-12-19 | investigation_needed | Read llm.py's edit-application path (_find_block, apply_edit | success | tests: 1673 -> 1673
