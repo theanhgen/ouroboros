@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py pure persistence | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-18 | add_test | Retry of the mechanically-failed 'test_runner triage helpers | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
-2026-12-18 | add_test | Create a NEW file tests/test_storage_helper.py with determin | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
 2026-12-18 | fix_bug | In `_Completions.create` (src/ouroboros/backends.py) the CLI | duplicate | cooldown: src/ouroboros/backends.py::CLIClient failed 29 times in the 
 2026-12-18 | fix_bug | placeholder | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-18 | fix_bug | Fix retry gap: `bluesky.py`'s `_xrpc` calls `moltbook._urlop | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 22 times i
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so that when cl | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | success | tests: 1673 -> 1677
 2026-12-19 | fix_test | ... | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-19 | fix_bug | Fix load_metrics in src/ouroboros/metrics.py to quarantine c | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
+2026-12-19 | fix_bug | Make src/ouroboros/llm.py::parse_edit_blocks resilient to LL | failed | Unparseable: tests/test_llm_parsing.py (line 12: unterminated triple-quoted stri
