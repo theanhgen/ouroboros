@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Create tests/test_issue_scouting.py with focused unit tests  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | fix_bug | In `chat_completion` (src/ouroboros/llm.py, ~line 513), a tr | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | In `chat_completion` (src/ouroboros/llm.py ~line 513), when  | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | In `parse_claude_output` (src/ouroboros/backends.py), a CLI  | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add deterministic unit tests for the pure, zero-coverage fun | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | fix_bug | Fix `generate_code` in src/ouroboros/llm.py so a reply with  | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
