@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | In src/ouroboros/test_runner.py::_parse_pytest_output (the b | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
-2026-12-18 | add_test | Add unit tests for the pure HRR math functions in src/ourobo | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-18 | fix_bug | In src/ouroboros/attention.py::pick_focus, a focus whose key | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
 2026-12-18 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | fix_bug | Move the `if cfg.dry_run:` early return in src/ouroboros/att | success | tests: 1671 -> 1672
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | failed | generation failed: EditMismatch: src/ouroboros/issue_scouting.py: empty SEARCH 
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, gate applied edits o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | duplicate | cooldown: tests/test_storage_helper_trim.py was already changed succes
 2026-12-19 | add_test | Add tests/test_prompts.py with unit tests for src/ouroboros/ | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
+2026-12-19 | fix_bug | In `src/ouroboros/community_improvement.py::_step_implement` | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
+2026-12-19 | fix_bug | Fix a posting path that is dead in the default configuration | duplicate | cooldown: src/ouroboros/moltbook.py::run_loop failed 5 times in the la
