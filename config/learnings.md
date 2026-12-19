@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add direct unit tests for the pure parsing function _top_idl | duplicate | cooldown: src/ouroboros/system.py::get_system_stats failed 3 times in 
 2026-12-18 | add_test | Add unit tests for src/ouroboros/llm.py pure functions parse | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/mo | reverted | Test regression detected: 0 failures before, 19 after
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py so a Cl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | fix_bug | Fix `validate_improvement` call in community_improvement.py: | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-19 | fix_bug | Fix `CLIClient._invoke` in src/ouroboros/backends.py so a fa | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 28 times in the la
+2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
