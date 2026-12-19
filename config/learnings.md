@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add unit tests for `src/ouroboros/backends.py::_messages_to_ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::run_issu | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-19 | add_test | Add unit tests for src/ouroboros/storage_helper.py's pure he | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-19 | fix_bug | Fix `validate_improvement` call in `community_improvement.py | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-19 | add_test | Add unit tests for src/ouroboros/lifecycle.py's three module | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
@@ -98,3 +96,5 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_c | success | tests: 1721 -> 1726
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/policies.py:: | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
