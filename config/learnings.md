@@ -1,4 +1,3 @@
-2026-12-18 | fix_bug | In `review_code_changes` (src/ouroboros/llm.py), the reviewe | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
 2026-12-18 | investigation_needed | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-18 | fix_bug | Fix `is_retryable` in src/ouroboros/retry.py to treat bare ` | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-18 | fix_bug | In `src/ouroboros/improvement.py::validate_improvement` the  | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add deterministic unit tests for backends.py pure helpers _m | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-19 | add_test | Add deterministic unit tests for holographic.py's pure math  | failed | reviewer rejected
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
+2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so it tolerate | failed | Unparseable: tests/test_llm_parse_fences.py (line 12: unterminated triple-quoted
