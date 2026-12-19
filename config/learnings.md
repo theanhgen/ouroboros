@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Create tests/test_holographic.py with deterministic unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-19 | add_test | Add unit tests for `src/ouroboros/backends.py::_agy_quota_er | reverted | Cannot validate change: fewer tests ran: 1673 before, 0 after
 2026-12-19 | add_test | Add unit tests for `src/ouroboros/backends.py::_messages_to_ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::run_issu | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py, | duplicate | cooldown: tests/test_lifecycle.py was already changed successfully in 
 2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_c | success | tests: 1721 -> 1726
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
