@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/memory.py's pure helper fun | failed | no code generated
-2026-12-19 | fix_bug | In src/ouroboros/llm.py, `generate_code` calls `parse_edit_b | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-19 | add_test | Add unit tests for src/ouroboros/community_improvement.py's  | duplicate | cooldown: src/ouroboros/community_improvement.py::clear_community_impr
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, the model's reply is | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | fix_bug | Add a confidence guard to apply_github_fix so it refuses to  | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 6 t
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py::_ | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-19 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
