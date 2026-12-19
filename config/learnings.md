@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Create tests/test_prompts.py with unit tests for the pure pr | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
-2026-12-18 | fix_bug | Fix _run_agy in src/ouroboros/backends.py so that when agy e | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-18 | add_test | Add unit tests for src/ouroboros/improvement_runner.py sched | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-18 | add_test | Add direct unit tests for the pure parsing function _top_idl | duplicate | cooldown: src/ouroboros/system.py::get_system_stats failed 3 times in 
 2026-12-18 | add_test | Add unit tests for src/ouroboros/llm.py pure functions parse | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | Add a confidence guard to apply_github_fix so it refuses to  | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Fix NameError in moltbook.py::run_loop: hoist `_comment_code | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-19 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py so a Cl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-19 | fix_bug | Fix `validate_improvement` call in community_improvement.py: | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
+2026-12-19 | fix_bug | Fix `CLIClient._invoke` in src/ouroboros/backends.py so a fa | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 28 times in the la
