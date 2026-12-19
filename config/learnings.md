@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Fix NameError in moltbook.py::run_loop: hoist `_comment_code | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py so a Cl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | fix_bug | Fix `validate_improvement` call in community_improvement.py: | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Fix src/ouroboros/llm.py::plan_code_change so a plan reply c | success | tests: 1709 -> 1712
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | success | tests: 1712 -> 1716
