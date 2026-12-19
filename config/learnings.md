@@ -1,4 +1,3 @@
-2026-12-18 | fix_bug | Fix `_normalize_file_path` in src/ouroboros/test_runner.py:  | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py pure persistence | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | add_test | Retry of the mechanically-failed 'test_runner triage helpers | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
 2026-12-18 | add_test | Create a NEW file tests/test_storage_helper.py with determin | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_json_list failed 3 tim
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | In src/ouroboros/backends.py, change parse_claude_output to  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so that when cl | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | success | tests: 1673 -> 1677
+2026-12-19 | fix_test | ... | reverted | New test errors detected: 0 errors before, 1 after
