@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | reverted | Test regression detected: 0 failures before, 30 after
 2026-12-18 | fix_bug | Fix the temp-log-file leak in `_run_agy` (src/ouroboros/back | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-18 | fix_bug | In `review_code_changes` (src/ouroboros/llm.py), the reviewe | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
 2026-12-18 | investigation_needed | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | Unparseable: tests/test_holographic_pure.py (line 79: invalid syntax)
 2026-12-19 | add_test | Add deterministic unit tests for storage_helper.py's pure he | failed | Unparseable: tests/test_storage_helpers.py (line 126: invalid syntax); Too many 
 2026-12-19 | add_test | Add deterministic unit tests for backends.py pure helpers _m | reverted | Test regression detected: 0 failures before, 7 after
+2026-12-19 | add_test | Add deterministic unit tests for holographic.py's pure math  | failed | reviewer rejected
