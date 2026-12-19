@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | In `parse_claude_output` (src/ouroboros/backends.py), a CLI  | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
-2026-12-18 | fix_bug | Fix `review_code_changes` in src/ouroboros/llm.py so it surv | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
-2026-12-18 | fix_bug | Raise the reviewer's completion cap in `review_code_changes` | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | Raise the reviewer's completion cap in `review_code_changes` | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-18 | fix_bug | Fix `_normalize_file_path` in src/ouroboros/test_runner.py:  | duplicate | cooldown: src/ouroboros/test_runner.py::FailureDetail failed 3 times i
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py pure persistence | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | fix_bug | Read github_improvement.py's analyze_issue/apply_github_fix  | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-19 | fix_bug | Fix src/ouroboros/backends.py::CLIClient._invoke so that an  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-19 | fix_bug | In src/ouroboros/backends.py, change parse_claude_output to  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so that when cl | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
