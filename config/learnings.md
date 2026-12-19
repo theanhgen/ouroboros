@@ -1,4 +1,3 @@
-2026-12-18 | fix_bug | Fix temp log file leak in _run_agy in src/ouroboros/backends | failed | planning call failed: APITimeoutError: Request timed out.
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | add_test | Add unit tests for src/ouroboros/lifecycle.py covering is_sh | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-18 | fix_bug | In _run_agy (src/ouroboros/backends.py, ~line 327), the temp | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | Fix `validate_improvement` call in `community_improvement.py | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-19 | add_test | Add unit tests for src/ouroboros/lifecycle.py's three module | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-19 | add_test | Add unit tests for src/ouroboros/test_runner.py's pure helpe | reverted | Test regression detected: 0 failures before, 4 after
