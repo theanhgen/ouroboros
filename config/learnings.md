@@ -1,4 +1,3 @@
-2026-12-18 | fix_bug | In `parse_edit_blocks` (src/ouroboros/llm.py), the `elif` br | success | tests: 1658 -> 1661
 2026-12-18 | fix_bug | Fix temp log file leak in `_run_agy` in src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-18 | fix_test | Fix tests/test_knowledge_base.py::TestKnowledgeBase::test_ap | failed | Refusing to overwrite tests/test_knowledge_base.py: it exists but the change was
 2026-12-18 | fix_bug | Fix temporary log file leak in `_run_agy` (src/ouroboros/bac | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-19 | add_test | Add unit tests for src/ouroboros/config_schema.py's pure val | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
+2026-12-19 | add_test | Add unit tests for src/ouroboros/memory.py's pure helper fun | reverted | Test regression detected: 0 failures before, 1 after
