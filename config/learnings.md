@@ -1,5 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/prompts.py which currently  | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
-2026-12-18 | fix_bug | In src/ouroboros/moltbook.py::run_loop, `_comment_codebase_c | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-18 | fix_bug | In src/ouroboros/attention.py::step_post, the dry-run path p | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
 2026-12-18 | fix_bug | In src/ouroboros/backends.py, move the `except subprocess.Ti | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-18 | fix_bug | In src/ouroboros/attention.py::step_post, a dry run permanen | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
@@ -98,3 +96,5 @@
 2026-12-19 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so it s | duplicate | cooldown: src/ouroboros/attention.py::generate_incident_post was alrea
 2026-12-19 | fix_bug | In `src/ouroboros/moltbook.py::_drain_knowledge_outbox` (and | success | tests: 1683 -> 1685
 2026-12-19 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_json_reply`  | failed | Unparseable: tests/test_llm_parse_json_fences.py (line 18: invalid syntax)
+2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-19 | add_test | Create tests/test_backends_quota_helpers.py (new file, no so | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
