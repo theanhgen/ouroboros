@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering get_fu | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-18 | fix_bug | Fix a race condition in _run_agy's quota polling in src/ouro | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
 2026-12-18 | add_test | Add a new tests/test_llm.py with unit tests for the pure, de | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Add unit tests for src/ouroboros/holographic.py HRR vector o | success | tests: 1653 -> 1658
@@ -98,3 +95,6 @@
 2026-12-19 | add_feature | Add a failure taxonomy to src/ouroboros/retry.py: a new publ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Read src/ouroboros/backlog.py's filter_backlog_items and for | duplicate | cooldown: tests/test_backlog.py was already changed successfully in th
 2026-12-19 | investigation_needed | Read llm.py's edit-application path (_find_block, apply_edit | success | tests: 1673 -> 1673
+2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, all three chat | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
+2026-12-19 | fix_bug | In src/ouroboros/test_runner.py, `_extract_coverage_from_out | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
+2026-12-19 | investigation_pending | Reading llm.py edit-application path before proposing | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
