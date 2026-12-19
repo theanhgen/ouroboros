@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for `_fts5_match_query(text, *, match_all=Tru | failed | Unparseable: src/ouroboros/memory.py (line 1: invalid syntax)
-2026-12-18 | add_feature | Add a backlog page to the operator wiki so the pending impro | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-18 | add_test | Create tests/test_codebase.py with unit tests for the pure h | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-18 | add_test | Extend the existing tests/test_backlog.py (read it first; ne | success | tests: 1661 -> 1671
 2026-12-18 | add_test | Add unit tests for the pure helpers in src/ouroboros/metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | In src/ouroboros/backends.py, harden `CLIClient._invoke`'s J | duplicate | cooldown: src/ouroboros/backends.py::CLIClient failed 30 times in the 
 2026-12-19 | add_test | Create tests/test_knowledge_base.py with deterministic unit  | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-19 | add_test | Add a small deterministic unit test file tests/test_storage_ | success | tests: 1677 -> 1683
+2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so that markdo | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, a reviewer rep | duplicate | cooldown: tests/test_review_attribution.py was already changed success
+2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` and `_find_blo | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
