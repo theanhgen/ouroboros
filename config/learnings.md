@@ -1,4 +1,3 @@
-2026-12-18 | add_test | Extend the existing tests/test_backlog.py (read it first; ne | success | tests: 1661 -> 1671
 2026-12-18 | add_test | Add unit tests for the pure helpers in src/ouroboros/metrics | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | add_test | Add unit tests for the pure helper modules src/ouroboros/lif | duplicate | cooldown: tests/test_lifecycle.py was already changed successfully in 
 2026-12-18 | add_test | Create tests/test_config_schema.py with deterministic unit t | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, a reviewer rep | duplicate | cooldown: tests/test_review_attribution.py was already changed success
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` and `_find_blo | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 14 after
+2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so it tolerate | failed | Refusing to overwrite tests/test_llm.py: it exists but the change was made witho
