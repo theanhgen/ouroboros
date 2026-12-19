@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | Fix temp log file leak in `_run_agy` in src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-18 | improve_docs | Update the package docstring of src/ouroboros/retry.py to do | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-18 | fix_bug | Fix temp log file leak in _run_agy (src/ouroboros/backends.p | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | In `parse_edit_blocks` (src/ouroboros/llm.py), the `elif` br | success | tests: 1658 -> 1661
 2026-12-18 | fix_bug | Fix temp log file leak in `_run_agy` in src/ouroboros/backen | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-18 | fix_test | Fix tests/test_knowledge_base.py::TestKnowledgeBase::test_ap | failed | Refusing to overwrite tests/test_knowledge_base.py: it exists but the change was
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | Fix NameError in attention.py::cross_post_bluesky: `bluesky` | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, a reply that contain | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-19 | add_test | Add unit tests for llm.py's pure text-processing helpers (_c | failed | Unparseable: tests/test_llm_text_helpers.py (line 144: invalid syntax)
+2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-19 | add_test | Add unit tests for src/ouroboros/config_schema.py's pure val | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
