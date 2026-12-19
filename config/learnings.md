@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, the model's reply is | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | fix_bug | Add a confidence guard to apply_github_fix so it refuses to  | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Fix NameError in moltbook.py::run_loop: hoist `_comment_code | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-19 | fix_bug | Fix src/ouroboros/llm.py::plan_code_change so a plan reply c | success | tests: 1709 -> 1712
