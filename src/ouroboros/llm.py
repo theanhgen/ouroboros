@@ -232,8 +232,21 @@ def _create_completion_once(client: Any, **kwargs: Any) -> Any:
 def parse_json_reply(content: Optional[str]) -> dict:
     """Parse a JSON object out of a model reply that may carry fences or prose."""
     text = content or ""
+    fence = "```"
+    start = text.find(fence)
+    if start != -1:
+        # Skip past the opening fence line (``` or ```json).
+        newline = text.find("\n", start)
+        after_open = newline if newline != -1 else start + len(fence)
+        close = text.find(fence, after_open)
+        if close != -1:
+            text = text[after_open:close]
+    text = text.strip()
     if "{" in text:
-        text = text[text.find("{"):text.rfind("}") + 1]
+        first = text.find("{")
+        last = text.rfind("}")
+        if last > first:
+            text = text[first:last + 1]
     data = json.loads(text)
     if not isinstance(data, dict):
         raise ValueError(f"expected a JSON object, got {type(data).__name__}")
