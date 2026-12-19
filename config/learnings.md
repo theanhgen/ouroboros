@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | Fix temporary log file leak in `_run_agy` (src/ouroboros/bac | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-18 | fix_bug | In `parse_edit_blocks` (src/ouroboros/llm.py), a SEARCH/REPL | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
-2026-12-18 | fix_bug | Fix brittle pytest output parsing in _parse_pytest_output: t | duplicate | cooldown: src/ouroboros/test_runner.py::cluster_failures_by_root_cause
 2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | failed | generation failed: EditMismatch: tests/test_test_runner_helpers.py: empty SEARC
 2026-12-18 | add_test | Add unit tests for the pure prompt-sizing and JSON helpers i | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | fix_bug | In chat_completion (src/ouroboros/llm.py), when the model re | duplicate | cooldown: tests/test_llm.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add unit tests for src/ouroboros/memory.py's pure helper fun | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | add_test | Add direct unit tests for retry.is_daily_quota_exhausted() i | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add unit tests for src/ouroboros/test_runner.py pure helpers | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-19 | fix_bug | Fix a dead-code/unreachable bug in backends.py::CLIClient._i | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
+2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
