@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for the pure helper modules src/ouroboros/lif | duplicate | cooldown: tests/test_lifecycle.py was already changed successfully in 
-2026-12-18 | add_test | Create tests/test_config_schema.py with deterministic unit t | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
-2026-12-18 | add_test | Add unit tests for the pure helper functions in src/ouroboro | duplicate | cooldown: src/ouroboros/storage_helper.py::trim_list failed 3 times in
 2026-12-18 | fix_bug | In src/ouroboros/llm.py, the completion path (`create_comple | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-18 | fix_bug | ... | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-18 | add_test | placeholder | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 14 after
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so it tolerate | failed | Refusing to overwrite tests/test_llm.py: it exists but the change was made witho
 2026-12-19 | fix_bug | Fix src/ouroboros/llm.py::parse_edit_blocks (and _find_block | failed | Unparseable: tests/test_llm_parse_fences.py (line 6: unterminated triple-quoted 
+2026-12-19 | add_test | Add unit tests for src/ouroboros/retry.py pure functions bac | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-19 | add_test | Add tests/test_metrics.py with deterministic unit tests cove | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-19 | fix_bug | Fix `src/ouroboros/self_modify.py::filter_untrusted_config_u | reverted | Test regression detected: 0 failures before, 19 after
