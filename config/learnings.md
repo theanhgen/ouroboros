@@ -1,5 +1,3 @@
-2026-12-19 | add_feature | Add a failure taxonomy to src/ouroboros/retry.py: a new publ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-19 | fix_bug | Read src/ouroboros/backlog.py's filter_backlog_items and for | duplicate | cooldown: tests/test_backlog.py was already changed successfully in th
 2026-12-19 | investigation_needed | Read llm.py's edit-application path (_find_block, apply_edit | success | tests: 1673 -> 1673
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, all three chat | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
 2026-12-19 | fix_bug | In src/ouroboros/test_runner.py, `_extract_coverage_from_out | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
@@ -98,3 +96,5 @@
 2026-12-19 | add_test | Add deterministic unit tests for three pure helper functions | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_n | success | tests: 1687 -> 1695
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | success | tests: 1695 -> 1700
+2026-12-19 | add_test | Add tests/test_llm_token_utils.py with deterministic unit te | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens failed 8 times in the 
+2026-12-19 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::trun | success | tests: 1700 -> 1704
