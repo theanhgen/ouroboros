@@ -1,5 +1,3 @@
-2026-12-18 | fix_bug | In `_Completions.create` (src/ouroboros/backends.py) the CLI | duplicate | cooldown: src/ouroboros/backends.py::CLIClient failed 29 times in the 
-2026-12-18 | fix_bug | placeholder | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-18 | fix_bug | Fix retry gap: `bluesky.py`'s `_xrpc` calls `moltbook._urlop | duplicate | cooldown: src/ouroboros/retry.py::retry_with_backoff failed 22 times i
 2026-12-18 | add_test | Extend tests/test_bluesky.py with the first direct unit test | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-18 | add_test | Extend the existing tests/test_bluesky.py (read it first; it | failed | generation failed: EditMismatch: tests/test_bluesky.py: SEARCH block not found:
@@ -98,3 +96,5 @@
 2026-12-19 | fix_bug | Fix load_metrics in src/ouroboros/metrics.py to quarantine c | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-19 | fix_bug | Make src/ouroboros/llm.py::parse_edit_blocks resilient to LL | failed | Unparseable: tests/test_llm_parsing.py (line 12: unterminated triple-quoted stri
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bundle was already changed suc
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | reverted | Test regression detected: 0 failures before, 5 after
