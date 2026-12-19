@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | In src/ouroboros/test_runner.py, `_extract_coverage_from_out | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-19 | investigation_pending | Reading llm.py edit-application path before proposing | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a block whose SE | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-19 | add_test | Add unit tests for test_runner.py's pure helpers _normalize_ | reverted | New test errors detected: 0 errors before, 1 after
@@ -98,3 +97,4 @@
 2026-12-19 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::trun | success | tests: 1700 -> 1704
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/github_improv | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_f | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
