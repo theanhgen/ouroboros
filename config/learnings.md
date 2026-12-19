@@ -1,6 +1,3 @@
-2026-12-18 | fix_bug | In `src/ouroboros/improvement.py::validate_improvement` the  | failed | out of scope: targets forbidden file(s): src/ouroboros/improvement.py
-2026-12-18 | add_test | Create tests/test_issue_scouting.py with three unit tests fo | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-18 | add_test | Create the NEW file tests/test_llm_sizing_helpers.py with de | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens failed 8 times in the 
 2026-12-18 | add_test | Add unit tests for `_fts5_match_query(text, *, match_all=Tru | failed | Unparseable: src/ouroboros/memory.py (line 1: invalid syntax)
 2026-12-18 | add_feature | Add a backlog page to the operator wiki so the pending impro | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-18 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 5 after
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so it tolerate | failed | Unparseable: tests/test_llm_parse_fences.py (line 12: unterminated triple-quoted
 2026-12-19 | fix_bug | Fix a real bug in `src/ouroboros/llm.py::parse_edit_blocks`: | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-19 | add_test | Add a small deterministic unit test file tests/test_storage_ | reverted | Test regression detected: 0 failures before, 6 after
+2026-12-19 | fix_bug | In src/ouroboros/backends.py, harden `CLIClient._invoke`'s J | duplicate | cooldown: src/ouroboros/backends.py::CLIClient failed 30 times in the 
+2026-12-19 | add_test | Create tests/test_knowledge_base.py with deterministic unit  | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-19 | add_test | Add a small deterministic unit test file tests/test_storage_ | success | tests: 1677 -> 1683
