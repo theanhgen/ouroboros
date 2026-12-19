@@ -1,5 +1,3 @@
-2026-12-19 | fix_bug | ... | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
-2026-12-19 | fix_test | Read src/ouroboros/github_improvement.py and tests/test_gith | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-19 | add_test | Add unit tests for test_runner.py's pure helpers _normalize_ | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-19 | add_test | Create tests/test_metrics.py with deterministic unit tests f | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-19 | fix_bug | Fix `review_code_changes` in src/ouroboros/llm.py so a reply | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply failed 3 times in the
@@ -98,3 +96,5 @@
 2026-12-19 | fix_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-19 | refactor | Extract the repeated repository-root path resolution duplica | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-19 | fix_test | Add deterministic unit tests for `src/ouroboros/storage_help | failed | Unparseable: src/ouroboros/storage_helper.py (line 73: invalid syntax)
+2026-12-19 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix to | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-19 | improve_docs | Add a concise module-level docstring to src/ouroboros/retry. | success | tests: 1721 -> 1721
