@@ -1,6 +1,3 @@
-2026-12-19 | fix_bug | Fix NameError in moltbook.py::run_loop: hoist `_comment_code | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-19 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py so a Cl | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-19 | fix_bug | Fix `validate_improvement` call in community_improvement.py: | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-19 | fix_bug | Fix `CLIClient._invoke` in src/ouroboros/backends.py so a fa | duplicate | cooldown: src/ouroboros/backends.py::_invoke failed 28 times in the la
 2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | add_feature | Add a classify_error(exc) function to src/ouroboros/retry.py | duplicate | cooldown: tests/test_retry_classification.py failed 3 times in the las
@@ -98,3 +95,6 @@
 2026-12-19 | fix_bug | Fix src/ouroboros/llm.py::plan_code_change so a plan reply c | success | tests: 1709 -> 1712
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | success | tests: 1712 -> 1716
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so it reads `stder | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1716 -> 1721
