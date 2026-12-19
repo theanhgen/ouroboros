@@ -792,6 +792,32 @@ def apply_edit_blocks(
             continue
         start, end, shift = found
         if shift:
+            # A shared indent shift is only safe to apply to the replacement
+            # when the replacement was written at the same (dedented)
+            # indentation level as the SEARCH block. If the replacement
+            # already carries content-level indentation -- or mixes levels --
+            # blindly prepending the shift would double-indent lines. Refuse
+            # the block rather than silently corrupt the file.
+            search_lines = search.splitlines()
+            replace_lines = replace.splitlines()
+            consistent = True
+            for j in range(min(len(search_lines), len(replace_lines))):
+                s_line = search_lines[j]
+                r_line = replace_lines[j]
+                if not s_line.strip() or not r_line.strip():
+                    continue
+                if len(s_line) - len(s_line.lstrip()) != len(r_line) - len(r_line.lstrip()):
+                    consistent = False
+                    break
+            if not consistent:
+                errors.append(
+                    f"{path}: SEARCH block uses a different indentation than "
+                    f"the file and the replacement is not at the same "
+                    f"indentation level as the SEARCH block; refusing to "
+                    f"apply it (would double-indent): "
+                    f"{search.strip().splitlines()[0][:80]!r}"
+                )
+                continue
             replace = "".join(
                 (shift + line) if line.strip() else line
                 for line in replace.splitlines(keepends=True)
@@ -970,6 +996,11 @@ def review_code_changes(
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
         if not call_errors and retry_content.strip():
             content = retry_content
+        elif call_errors:
+            # The retry call itself failed. Report the call failure rather
+            # than trying to parse the previous non-JSON reply as a verdict.
+            log.warning("review_code_changes: review retry call failed: %s", call_errors[0])
+            return False, f"Review call failed (not a rejection): {call_errors[0]}", usage
     if not content.strip():
         log.warning("review_code_changes: reviewer returned empty output")
         return False, "Reviewer returned no output (not a rejection).", usage
