@@ -238,6 +238,9 @@ class RunnerConfig:
     enable_engagement_tracking: bool = False
     engagement_check_interval_hours: int = 6
     enable_knowledge_base: bool = False
+    # Seconds to wait before retrying a failed outbox write. A persistently
+    # failing database must not hammer storage on every cycle.
+    knowledge_retry_delay: int = 300
     # Daily oddities digest
     enable_oddities_digest: bool = False
     oddities_digest_hour: int = 20  # send at ~8 PM
@@ -496,8 +499,8 @@ def load_state() -> Dict[str, Any]:
     # of a 169 KB state.json, rewritten every cycle.
     try:
         storage = _comment_storage()
-        _drain_comment_outbox(state, storage)
-        _drain_knowledge_outbox(state)
+        _drain_comment_outbox(state, RunnerConfig(), storage)
+        _drain_knowledge_outbox(state, RunnerConfig())
         legacy = state.get("comment_history") or []
         if storage.migration_done(_COMMENT_MIGRATION):
             legacy = []
@@ -818,8 +821,12 @@ def _record_knowledge(
             log.error("Could not persist the knowledge outbox", exc_info=True)
 
 
-def _drain_knowledge_outbox(state: Dict[str, Any]) -> None:
+def _drain_knowledge_outbox(state: Dict[str, Any], cfg: RunnerConfig) -> None:
     """Retry a knowledge batch whose write failed on an earlier cycle."""
+    now = int(time.time())
+    retry_after = state.get("outbox_retry_after") or 0
+    if retry_after and now < retry_after:
+        return  # still in backoff window
     queued = state.get("knowledge_outbox") or []
     if not queued:
         return
@@ -828,13 +835,19 @@ def _drain_knowledge_outbox(state: Dict[str, Any]) -> None:
     try:
         add_entries(queued)
     except Exception:
+        state["outbox_retry_after"] = now + int(cfg.knowledge_retry_delay)
         return  # still failing; keep it queued
     state["knowledge_outbox"] = []
+    state["outbox_retry_after"] = None
     log.info("Recovered %d queued knowledge entries", len(queued))
 
 
-def _drain_comment_outbox(state: Dict[str, Any], storage: Any) -> None:
+def _drain_comment_outbox(state: Dict[str, Any], cfg: RunnerConfig, storage: Any) -> None:
     """Retry comments whose database write failed on an earlier cycle."""
+    now = int(time.time())
+    retry_after = state.get("outbox_retry_after") or 0
+    if retry_after and now < retry_after:
+        return  # still in backoff window
     outbox = state.get("comment_outbox") or []
     if not outbox:
         return
@@ -845,6 +858,10 @@ def _drain_comment_outbox(state: Dict[str, Any], storage: Any) -> None:
         except Exception:
             remaining.append(entry)
     state["comment_outbox"] = remaining
+    if remaining:
+        state["outbox_retry_after"] = now + int(cfg.knowledge_retry_delay)
+    else:
+        state["outbox_retry_after"] = None
     if len(remaining) < len(outbox):
         log.info("Recovered %d queued comments into storage", len(outbox) - len(remaining))
 
