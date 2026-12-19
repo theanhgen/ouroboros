@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for src/ouroboros/community_improvement.py, a | duplicate | cooldown: tests/test_community_improvement.py was already changed succ
-2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
-2026-12-18 | add_test | Add a compact, deterministic unit test file tests/test_llm_b | reverted | Test regression detected: 0 failures before, 9 after
 2026-12-18 | fix_bug | Fix temp log file leak in _run_agy in src/ouroboros/backends | failed | planning call failed: APITimeoutError: Request timed out.
 2026-12-18 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-18 | add_test | Add unit tests for src/ouroboros/lifecycle.py covering is_sh | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
@@ -98,3 +95,6 @@
 2026-12-19 | add_test | Add unit tests for `src/ouroboros/backends.py::_messages_to_ | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::run_issu | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-19 | add_test | Add unit tests for src/ouroboros/storage_helper.py's pure he | duplicate | cooldown: tests/test_storage_helper.py failed 3 times in the last 7 da
+2026-12-19 | fix_bug | Fix `validate_improvement` call in `community_improvement.py | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
+2026-12-19 | add_test | Add unit tests for src/ouroboros/lifecycle.py's three module | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
+2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | reverted | New test errors detected: 0 errors before, 1 after
