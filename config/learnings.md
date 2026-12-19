@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/issue_scouting.py's pure he | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-19 | add_test | placeholder | success | tests: 1672 -> 1673
 2026-12-19 | add_feature | Add a failure taxonomy to src/ouroboros/retry.py: a new publ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Read src/ouroboros/backlog.py's filter_backlog_items and for | duplicate | cooldown: tests/test_backlog.py was already changed successfully in th
@@ -98,3 +97,4 @@
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_json_reply` so it tolerates | success | tests: 1685 -> 1687
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for three pure helper functions | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_n | success | tests: 1687 -> 1695
