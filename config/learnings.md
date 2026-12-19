@@ -1,6 +1,3 @@
-2026-12-18 | add_test | Add unit tests for pure helper functions in src/ouroboros/ll | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-18 | add_test | Add unit tests for src/ouroboros/codebase.py covering get_re | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-18 | add_test | Add unit tests for _messages_to_prompt in src/ouroboros/back | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-18 | add_test | Add unit tests for src/ouroboros/config_schema.py in a new t | duplicate | cooldown: src/ouroboros/config_schema.py::parse_value failed 3 times i
 2026-12-18 | fix_bug | Improve `generate_code` and `apply_edit_blocks` in `src/ouro | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-18 | add_test | Create tests/test_issue_scouting.py with unit tests for src/ | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-19 | add_feature | Add a classify_error(exc) function to src/ouroboros/retry.py | duplicate | cooldown: tests/test_retry_classification.py failed 3 times in the las
 2026-12-19 | fix_bug | ... | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-19 | fix_test | Read src/ouroboros/github_improvement.py and tests/test_gith | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-19 | add_test | Add unit tests for test_runner.py's pure helpers _normalize_ | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
+2026-12-19 | add_test | Create tests/test_metrics.py with deterministic unit tests f | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-19 | fix_bug | Fix `review_code_changes` in src/ouroboros/llm.py so a reply | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply failed 3 times in the
