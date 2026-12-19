@@ -1,5 +1,3 @@
-2026-12-19 | investigation_needed | Read llm.py's edit-application path (_find_block, apply_edit | success | tests: 1673 -> 1673
-2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, all three chat | duplicate | cooldown: src/ouroboros/llm.py::review_code_changes was already change
 2026-12-19 | fix_bug | In src/ouroboros/test_runner.py, `_extract_coverage_from_out | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-19 | investigation_pending | Reading llm.py edit-application path before proposing | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a block whose SE | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +96,5 @@
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | success | tests: 1695 -> 1700
 2026-12-19 | add_test | Add tests/test_llm_token_utils.py with deterministic unit te | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens failed 8 times in the 
 2026-12-19 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::trun | success | tests: 1700 -> 1704
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/github_improv | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_f | reverted | Test regression detected: 0 failures before, 2 after
