@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add a small deterministic unit test file tests/test_storage_ | success | tests: 1677 -> 1683
-2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so that markdo | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::review_code_changes, a reviewer rep | duplicate | cooldown: tests/test_review_attribution.py was already changed success
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` and `_find_blo | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 14 after
@@ -98,3 +96,5 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | success | tests: 1751 -> 1764
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | Unparseable: tests/test_test_runner_location.py (line 47: invalid syntax)
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | Unparseable: tests/test_test_runner_location.py (line 63: invalid syntax)
+2026-12-20 | fix_bug | Add confidence gating to apply_github_fix so it refuses low- | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | reverted | Test regression detected: 0 failures before, 4 after
