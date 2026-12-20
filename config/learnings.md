@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_c | success | tests: 1721 -> 1726
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/policies.py:: | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-20 | add_test | Create tests/test_github_improvement.py (a new file, the ONL | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-20 | fix_bug | Fix the attention.publish call in src/ouroboros/moltbook.py' | failed | no code generated
 2026-12-20 | investigation_needed | PROPOSE NOTHING YET -- verifying a candidate bug first | success | tests: 1777 -> 1777
+2026-12-20 | fix_bug | In src/ouroboros/moltbook.py's comment/reply publishing path | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-20 | add_test | Add deterministic unit tests for the failure-triage and root | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
+2026-12-20 | add_test | Read the apply_github_fix source to write a failing-reproduc | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
