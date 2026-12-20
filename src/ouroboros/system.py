@@ -1,4 +1,40 @@
-"""System-level awareness -- host metrics and service logs for the Raspberry Pi."""
+"""System health monitoring for the Ouroboros agent.
+
+This module gathers host-level metrics (CPU, RAM, disk, temperature, and load
+average) and recent systemd service logs so the Ouroboros agent can assess the
+health of the machine it runs on, primarily a Raspberry Pi.
+
+Metric gathering
+----------------
+Each metric is collected independently inside its own ``try`` block:
+
+* ``cpu_usage_pct`` -- ``subprocess`` call to ``top -bn1``; the aggregate
+  ``%Cpu(s)`` and any per-core ``%CpuN`` lines are parsed for the ``id``
+  field, and usage is computed as ``100 - mean(idle)``.
+* ``ram_usage_pct`` -- ``subprocess`` call to ``free -m``; the ``Mem:`` line
+  is parsed and usage is ``used / total * 100``.
+* ``disk_free_gb`` -- ``shutil.disk_usage("/")`` (which uses ``os.statvfs``
+  under the hood); free bytes are converted to gigabytes.
+* ``temperature_c`` -- ``subprocess`` call to ``vcgencmd measure_temp``
+  (Raspberry Pi specific); only attempted when ``/usr/bin/vcgencmd`` exists.
+* ``load_avg`` -- ``os.getloadavg()``.
+
+Graceful-degradation contract
+-----------------------------
+A missing, failing, or unparseable tool zeroes out *only* that metric and
+never raises. ``get_system_stats`` catches exceptions per metric and returns
+defaults (``0.0`` for CPU/RAM/disk, ``None`` for temperature, ``[]`` for
+load). ``get_service_logs`` returns a descriptive error string instead of
+propagating subprocess failures.
+
+Public API
+----------
+* ``SystemHealth`` -- dataclass holding the gathered metrics.
+* ``get_system_stats()`` -- collect all host metrics into a ``SystemHealth``.
+* ``get_service_logs(lines=50)`` -- return recent ``ouroboros.service``
+  ``journalctl`` output as a string.
+* ``get_system_summary()`` -- return a human-readable summary for LLM context.
+"""
 
 import logging
 import os
