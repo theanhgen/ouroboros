@@ -110,14 +110,18 @@ def resolve_binary(name: str) -> Optional[str]:
     Checks PATH first, then known install dirs that the systemd service PATH
     omits.
     """
-    # Prefer the user's installed binaries (the versions actually tested) over
-    # whatever is on PATH. The systemd service PATH can resolve a different,
-    # older binary (e.g. an /usr/local/bin codex) that behaves differently.
+    # PATH is the documented first choice: an explicit install there (e.g.
+    # /usr/local/bin/codex) wins over whatever sits in ~/.local/bin.
+    found = shutil.which(name)
+    if found:
+        return found
+    # The systemd service PATH omits the user-level install dirs, so fall
+    # back to those by absolute path.
     for d in _EXTRA_BIN_DIRS:
         cand = os.path.join(d, name)
         if os.path.isfile(cand) and os.access(cand, os.X_OK):
             return cand
-    return shutil.which(name)
+    return None
 
 
 def is_cli_backend(backend: Optional[str]) -> bool:
