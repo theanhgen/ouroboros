@@ -232,7 +232,48 @@ def test_a_fix_whose_test_already_passes_is_unproven(repo):
 
 def test_a_fix_without_a_test_is_unproven(repo):
     change = CodeChange("src/ouroboros/backlog.py", "a", "b", "fix")
-    assert "changed no test" in lessons.reproduction_failure([change], repo)
+    assert "did neither" in lessons.reproduction_failure([change], repo)
+
+
+def _named_outcome(failing):
+    from types import SimpleNamespace
+    return SimpleNamespace(failed=len(failing), errors=0, failure_details=[
+        SimpleNamespace(file=t.split("::")[0], test_name=t.split("::")[1]) for t in failing])
+
+
+def _source_only(repo, test_body):
+    """The fix applied, and a test file it did not touch already on disk."""
+    (repo / "src/ouroboros/calc.py").write_text(FIXED, encoding="utf-8")
+    (repo / "tests/test_calc.py").write_text(test_body, encoding="utf-8")
+    s = CodeChange("src/ouroboros/calc.py", BUGGY, FIXED, "fix")
+    s.existed_before = True
+    return [s]
+
+
+def test_a_source_only_fix_that_makes_a_failing_test_pass_is_proven(repo):
+    """Bench 2026-12-20: fixes for tests that were already failing were
+    reverted for adding no test of their own."""
+    changes = _source_only(repo, PROVING_TEST)
+    before, after = _named_outcome(["tests/test_calc.py::test_div_by_zero"]), _named_outcome([])
+    assert lessons.reproduction_failure(changes, repo, before=before, after=after) is None
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == FIXED
+
+
+def test_a_source_only_change_is_unproven_if_the_old_code_passes_that_test_too(repo):
+    """A test that failed before by chance (a flake) proves nothing."""
+    changes = _source_only(repo, NON_PROVING_TEST)
+    before, after = _named_outcome(["tests/test_calc.py::test_div"]), _named_outcome([])
+    reason = lessons.reproduction_failure(changes, repo, before=before, after=after)
+    assert reason.startswith("Unproven fix: the new tests already pass")
+    assert (repo / "src/ouroboros/calc.py").read_text(encoding="utf-8") == FIXED
+
+
+def test_a_source_only_change_that_fixes_no_failing_test_is_unproven(repo):
+    changes = _source_only(repo, PROVING_TEST)
+    same = _named_outcome(["tests/test_calc.py::test_div_by_zero"])
+    assert "did neither" in lessons.reproduction_failure(changes, repo, before=same, after=same)
+    assert "did neither" in lessons.reproduction_failure(
+        changes, repo, before=_named_outcome([]), after=_named_outcome([]))
 
 
 def test_a_fix_that_only_touches_tests_is_unproven(repo):
