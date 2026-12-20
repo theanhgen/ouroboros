@@ -1,6 +1,3 @@
-2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` and `_find_blo | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 14 after
-2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so it tolerate | failed | Refusing to overwrite tests/test_llm.py: it exists but the change was made witho
 2026-12-19 | fix_bug | Fix src/ouroboros/llm.py::parse_edit_blocks (and _find_block | failed | Unparseable: tests/test_llm_parse_fences.py (line 6: unterminated triple-quoted 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/retry.py pure functions bac | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add tests/test_metrics.py with deterministic unit tests cove | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +95,6 @@
 2026-12-20 | fix_bug | Add confidence gating to apply_github_fix so it refuses low- | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-20 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-20 | add_test | Create tests/test_issue_scouting_helpers.py with determinist | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
+2026-12-20 | fix_test | Add a pytest autouse fixture in tests/conftest.py that calls | failed | generation failed: EditMismatch: tests/conftest.py: SEARCH block not found: 'fr
