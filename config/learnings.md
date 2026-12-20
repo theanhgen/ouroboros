@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bundle was already changed suc
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | reverted | Test regression detected: 0 failures before, 5 after
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | Unparseable: tests/test_holographic_pure.py (line 79: invalid syntax)
 2026-12-19 | add_test | Add deterministic unit tests for storage_helper.py's pure he | failed | Unparseable: tests/test_storage_helpers.py (line 126: invalid syntax); Too many 
 2026-12-19 | add_test | Add deterministic unit tests for backends.py pure helpers _m | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-19 | add_test | Add deterministic unit tests for holographic.py's pure math  | failed | reviewer rejected
@@ -98,3 +95,6 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_i | success | tests: 1740 -> 1746
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::_cut_ | reverted | Test regression detected: 0 failures before, 9 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::_sugg | success | tests: 1746 -> 1751
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-20 | fix_test | Fix tests/test_state_persistence.py::test_state_path_basenam | reverted | Hollow fix_test: no test was failing
