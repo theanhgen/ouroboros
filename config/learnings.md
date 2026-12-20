@@ -1,5 +1,3 @@
-2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, a reply that contain | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
-2026-12-19 | add_test | Add unit tests for llm.py's pure text-processing helpers (_c | failed | Unparseable: tests/test_llm_text_helpers.py (line 144: invalid syntax)
 2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-19 | add_test | Add unit tests for src/ouroboros/config_schema.py's pure val | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
@@ -98,3 +96,5 @@
 2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, when the model's rep | failed | Unparseable: tests/test_llm_generate_code_retry.py (line 45: unterminated triple
 2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-20 | improve_docs | Add a module-level docstring to src/ouroboros/system.py expl | success | tests: 1726 -> 1726
+2026-12-20 | fix_bug | In `src/ouroboros/llm.py::generate_code`, the corrective-ret | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
