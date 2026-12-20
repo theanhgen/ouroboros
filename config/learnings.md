@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/memory.py's pure helper fun | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | add_test | Add direct unit tests for retry.is_daily_quota_exhausted() i | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add unit tests for src/ouroboros/test_runner.py pure helpers | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-19 | fix_bug | Fix a dead-code/unreachable bug in backends.py::CLIClient._i | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
@@ -98,3 +97,4 @@
 2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Add unit tests for src/ouroboros/state_persistence.py::_stat | success | tests: 1726 -> 1728
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-20 | fix_bug | Add a corrective retry to generate_code in src/ouroboros/llm | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
