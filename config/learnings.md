@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for storage_helper.py's pure he | failed | Unparseable: tests/test_storage_helpers.py (line 126: invalid syntax); Too many 
 2026-12-19 | add_test | Add deterministic unit tests for backends.py pure helpers _m | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-19 | add_test | Add deterministic unit tests for holographic.py's pure math  | failed | reviewer rejected
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-20 | fix_test | Fix tests/test_state_persistence.py::test_state_path_basenam | reverted | Hollow fix_test: no test was failing
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
