@@ -1,4 +1,3 @@
-2026-12-19 | fix_test | Add deterministic unit tests for `src/ouroboros/storage_help | failed | Unparseable: src/ouroboros/storage_helper.py (line 73: invalid syntax)
 2026-12-19 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix to | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | improve_docs | Add a concise module-level docstring to src/ouroboros/retry. | success | tests: 1721 -> 1721
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py, | duplicate | cooldown: tests/test_lifecycle.py was already changed successfully in 
@@ -98,3 +97,4 @@
 2026-12-20 | add_feature | Close the open follow-up 'Implement failure taxonomy in src/ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-20 | fix_bug | Retry as a smaller change: fix _pieces in src/ouroboros/blue | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
