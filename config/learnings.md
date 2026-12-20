@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add tests/test_prompts.py with unit tests for src/ouroboros/ | duplicate | cooldown: tests/test_prompts.py failed 4 times in the last 7 days
-2026-12-19 | fix_bug | In `src/ouroboros/community_improvement.py::_step_implement` | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-19 | fix_bug | Fix a posting path that is dead in the default configuration | duplicate | cooldown: src/ouroboros/moltbook.py::run_loop failed 5 times in the la
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_json_reply` so it tolerates | success | tests: 1685 -> 1687
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that a model  | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Much-smaller retry of the mechanically-failed add_test for s | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so a model reply | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-20 | add_test | Create tests/test_issue_scouting.py with deterministic unit  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-20 | improve_docs | Document that `apply_github_fix` in `src/ouroboros/github_im | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-20 | fix_bug | Fix `_find_block`/`parse_edit_blocks` in src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
