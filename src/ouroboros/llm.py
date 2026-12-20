@@ -799,6 +799,10 @@ def apply_edit_blocks(
 ) -> Tuple[Dict[str, str], List[str]]:
     """Apply blocks to files; return (new contents by path, errors).
 
+    A block whose path is absent from files (or present but empty/whitespace)
+    creates that file: its SEARCH text can match nothing, so its REPLACE text
+    is taken as the whole file's content.
+
     Any error means nothing should be applied: a partial edit set leaves the
     code in a state neither the plan nor the model intended.
     """
@@ -815,8 +819,14 @@ def apply_edit_blocks(
                 continue
             current[path] = replace
             continue
-        if content is None:
-            errors.append(f"{path}: not one of the files provided")
+        if content is None or not content.strip():
+            # The block targets a file that is absent (or holds only
+            # whitespace), so its SEARCH text -- content the model imagined
+            # -- cannot match anything. The REPLACE text is the whole file:
+            # write it instead of failing the run, and let the created path
+            # flow downstream like any other changed file (the CodeChange
+            # convention gives a file that did not exist an original of '').
+            current[path] = replace
             continue
         found, count = _find_block(content, search)
         if found is None:
