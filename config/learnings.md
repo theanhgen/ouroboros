@@ -1,6 +1,3 @@
-2026-12-19 | fix_bug | Fix `generate_code` in src/ouroboros/llm.py so a reply with  | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
-2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | fix_bug | Read github_improvement.py's analyze_issue/apply_github_fix  | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-19 | fix_bug | Fix src/ouroboros/backends.py::CLIClient._invoke so that an  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +95,6 @@
 2026-12-20 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | add_test | Add unit tests for src/ouroboros/lifecycle.py::is_shutting_d | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-20 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix so | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-20 | add_test | Add unit tests for src/ouroboros/test_runner.py::RunnerOutco | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
+2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | duplicate | cooldown: tests/test_llm_generate_code_retry.py failed 3 times in the 
