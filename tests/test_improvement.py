@@ -275,6 +275,52 @@ def test_a_blind_create_over_an_existing_file_is_refused_and_the_file_survives(t
     assert target.read_text() == before
 
 
+def _generate(tmp_path, raw_changes, file_contents):
+    from ouroboros import improvement
+    task = ImprovementTask("fix_bug", "d", ["src/ouroboros/a.py"], "r", "low")
+    with patch.object(improvement.llm, "generate_code", return_value=(raw_changes, {"u": 1})), \
+         patch.object(improvement, "get_repo_root", return_value=tmp_path):
+        return improvement.generate_changes(None, task, "plan", file_contents, SafetyConfig())
+
+
+def test_a_blind_rewrite_of_an_existing_test_file_is_dropped_and_the_fix_kept(tmp_path):
+    """Models add tests by "creating" a test file they were never shown. Over
+    an existing file apply_changes refuses the whole set, so the source fix
+    was lost with it: 4 of 7 tasks in a 2026-12-20 bench run."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_a.py").write_text("def test_old():\n    pass\n")
+    changes, usage = _generate(tmp_path, [
+        {"file_path": "src/ouroboros/a.py", "new_content": "X = 2\n", "description": "fix"},
+        {"file_path": "tests/test_a.py", "new_content": "def test_new():\n    pass\n",
+         "description": "tests"},
+    ], {"src/ouroboros/a.py": "X = 1\n"})
+
+    assert [c.file_path for c in changes] == ["src/ouroboros/a.py"]
+    assert changes[0].original_content == "X = 1\n"
+    assert usage == {"u": 1}
+
+
+def test_a_new_test_file_and_a_shown_test_file_are_kept(tmp_path):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_shown.py").write_text("def test_old():\n    pass\n")
+    changes, _ = _generate(tmp_path, [
+        {"file_path": "tests/test_brand_new.py", "new_content": "def test_n():\n    pass\n"},
+        {"file_path": "tests/test_shown.py", "new_content": "def test_old():\n    assert 1\n"},
+    ], {"tests/test_shown.py": "def test_old():\n    pass\n"})
+
+    assert [c.file_path for c in changes] == ["tests/test_brand_new.py", "tests/test_shown.py"]
+
+
+def test_nothing_left_after_dropping_means_no_changes(tmp_path):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_a.py").write_text("def test_old():\n    pass\n")
+    changes, _ = _generate(tmp_path, [
+        {"file_path": "tests/test_a.py", "new_content": "def test_new():\n    pass\n"},
+    ], {})
+
+    assert changes is None
+
+
 def test_revert_removes_a_new_file_touched_by_two_changes(tmp_path):
     """Two entries can name the same new file (create, then edit it). The
     second one is applied to a file the first just created, so it records

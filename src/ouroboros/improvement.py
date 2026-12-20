@@ -296,11 +296,24 @@ def generate_changes(
         return None, usage
 
     changes = []
+    repo_root = None
     for raw in raw_changes:
         file_path = raw.get("file_path", "")
         new_content = raw.get("new_content", "")
         description = raw.get("description", "")
         original = file_contents.get(file_path, "")
+        if file_path not in file_contents and Path(file_path).parts[:1] == ("tests",):
+            # The model "created" a test file it was never shown. If it already
+            # exists, writing it would replace every test in it, and
+            # apply_changes refuses the whole set, the source fix included.
+            # That refusal was the top failure in bench runs (2026-12-20).
+            # Dropping only this file lets the fix go on to be checked against
+            # the existing tests.
+            repo_root = repo_root or get_repo_root()
+            existing = repo_root / file_path
+            if existing.is_file() and existing.stat().st_size:
+                log.warning("[improve] Dropping a rewrite of %s: it exists and was not read", file_path)
+                continue
         changes.append(CodeChange(
             file_path=file_path,
             original_content=original,
@@ -308,7 +321,7 @@ def generate_changes(
             description=description,
         ))
 
-    return changes, usage
+    return (changes or None), usage
 
 
 def _resolved_inside(repo_root: Path, file_path: str, config: SafetyConfig) -> Path:
