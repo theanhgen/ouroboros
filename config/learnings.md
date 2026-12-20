@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | reverted | Test regression detected: 0 failures before, 3 after
-2026-12-19 | fix_bug | Fix src/ouroboros/backends.py::CLIClient._invoke so that an  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | fix_bug | In src/ouroboros/backends.py, change parse_claude_output to  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so that when cl | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | success | tests: 1673 -> 1677
@@ -98,3 +96,5 @@
 2026-12-20 | add_test | Add unit tests for src/ouroboros/test_runner.py::RunnerOutco | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
 2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | duplicate | cooldown: tests/test_llm_generate_code_retry.py failed 3 times in the 
 2026-12-20 | add_test | Add unit tests for extract_failure_location and _parse_locat | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-20 | fix_bug | Fix `_parse_pytest_output` in `src/ouroboros/test_runner.py` | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
+2026-12-20 | fix_bug | Fix resolve_binary in src/ouroboros/backends.py so its behav | success | tests: 1728 -> 1730
