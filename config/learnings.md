@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | Fix src/ouroboros/llm.py::parse_edit_blocks (and _find_block | failed | Unparseable: tests/test_llm_parse_fences.py (line 6: unterminated triple-quoted 
 2026-12-19 | add_test | Add unit tests for src/ouroboros/retry.py pure functions bac | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add tests/test_metrics.py with deterministic unit tests cove | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-19 | fix_bug | Fix `src/ouroboros/self_modify.py::filter_untrusted_config_u | reverted | Test regression detected: 0 failures before, 19 after
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | add_test | Create tests/test_issue_scouting_helpers.py with determinist | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
 2026-12-20 | fix_test | Add a pytest autouse fixture in tests/conftest.py that calls | failed | generation failed: EditMismatch: tests/conftest.py: SEARCH block not found: 'fr
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
