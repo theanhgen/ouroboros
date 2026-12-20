@@ -1,5 +1,3 @@
-2026-12-19 | fix_bug | In `src/ouroboros/moltbook.py::_drain_knowledge_outbox` (and | success | tests: 1683 -> 1685
-2026-12-19 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_json_reply`  | failed | Unparseable: tests/test_llm_parse_json_fences.py (line 18: invalid syntax)
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Create tests/test_backends_quota_helpers.py (new file, no so | failed | planning call failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, gate applied edits o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +96,5 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-20 | add_test | Create tests/test_holographic.py with deterministic unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py p | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
