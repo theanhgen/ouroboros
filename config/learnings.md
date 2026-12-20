@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_n | success | tests: 1687 -> 1695
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | success | tests: 1695 -> 1700
-2026-12-19 | add_test | Add tests/test_llm_token_utils.py with deterministic unit te | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens failed 8 times in the 
 2026-12-19 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::trun | success | tests: 1700 -> 1704
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/github_improv | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_f | reverted | Test regression detected: 0 failures before, 2 after
@@ -98,3 +95,6 @@
 2026-12-20 | investigation_needed | placeholder | duplicate | already completed: placeholder
 2026-12-20 | improve_docs | Document in apply_github_fix's docstring (src/ouroboros/gith | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-20 | fix_bug | Fix apply_edit_blocks in src/ouroboros/llm.py so a SEARCH/RE | success | tests: 1764 -> 1767
+2026-12-20 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
+2026-12-20 | improve_docs | Add a module-level note in src/ouroboros/moltbook.py above ` | duplicate | cooldown: src/ouroboros/moltbook.py::run_loop failed 3 times in the la
+2026-12-20 | fix_bug | In src/ouroboros/llm.py, `truncate_to_tokens` and its two he | duplicate | cooldown: src/ouroboros/llm.py::_cut_at_line_start failed 4 times in t
