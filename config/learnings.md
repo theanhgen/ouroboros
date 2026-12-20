@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py pure functions  | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-19 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so it s | duplicate | cooldown: src/ouroboros/attention.py::generate_incident_post was alrea
 2026-12-19 | fix_bug | In `src/ouroboros/moltbook.py::_drain_knowledge_outbox` (and | success | tests: 1683 -> 1685
 2026-12-19 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_json_reply`  | failed | Unparseable: tests/test_llm_parse_json_fences.py (line 18: invalid syntax)
 2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
@@ -98,3 +96,5 @@
 2026-12-20 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py so its regex | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-20 | add_test | Create tests/test_holographic.py with deterministic unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | reverted | Test regression detected: 0 failures before, 5 after
