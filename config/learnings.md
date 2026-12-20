@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::trun | success | tests: 1700 -> 1704
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/github_improv | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_f | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1704 -> 1709
@@ -98,3 +96,5 @@
 2026-12-20 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-20 | improve_docs | Add a module-level note in src/ouroboros/moltbook.py above ` | duplicate | cooldown: src/ouroboros/moltbook.py::run_loop failed 3 times in the la
 2026-12-20 | fix_bug | In src/ouroboros/llm.py, `truncate_to_tokens` and its two he | duplicate | cooldown: src/ouroboros/llm.py::_cut_at_line_start failed 4 times in t
+2026-12-20 | fix_bug | In src/ouroboros/backends.py::parse_claude_output, the is_er | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 10 times i
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 8 after
