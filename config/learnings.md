@@ -1,6 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | reverted | Test regression detected: 0 failures before, 6 after
-2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, when the model's rep | failed | Unparseable: tests/test_llm_generate_code_retry.py (line 45: unterminated triple
-2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-20 | improve_docs | Add a module-level docstring to src/ouroboros/system.py expl | success | tests: 1726 -> 1726
 2026-12-20 | fix_bug | In `src/ouroboros/llm.py::generate_code`, the corrective-ret | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
@@ -98,3 +95,6 @@
 2026-12-20 | fix_bug | In src/ouroboros/moltbook.py, the auto-comment and auto-post | failed | Too many lines changed: 205 > 200
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-20 | fix_bug | In src/ouroboros/moltbook.py, the auto-comment block (line ~ | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-20 | fix_bug | In `_parse_pytest_output` (src/ouroboros/test_runner.py, the | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 28
+2026-12-20 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-20 | fix_bug | Add a single truncation-retry to the LLM call path in src/ou | failed | planning call failed: APITimeoutError: Request timed out.
