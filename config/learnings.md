@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py's pure function | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-19 | add_test | Add unit tests for src/ouroboros/config_schema.py's pure val | duplicate | cooldown: tests/test_config_schema.py failed 3 times in the last 7 day
 2026-12-19 | add_test | Add unit tests for src/ouroboros/memory.py's pure helper fun | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-20 | improve_docs | Add a module-level docstring to src/ouroboros/system.py expl | success | tests: 1726 -> 1726
 2026-12-20 | fix_bug | In `src/ouroboros/llm.py::generate_code`, the corrective-ret | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
+2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | reverted | Test regression detected: 0 failures before, 1 after
