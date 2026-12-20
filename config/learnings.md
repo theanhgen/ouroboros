@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1704 -> 1709
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 6 t
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py::_ | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-19 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
@@ -98,3 +96,5 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that when apply | failed | Too many files changed: 4 > 3; Unparseable: tests/test_llm_generate_code_new_fil
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, a truncated edit rep | duplicate | cooldown: tests/test_review_attribution.py::create was already changed
+2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | reverted | Test regression detected: 0 failures before, 3 after
