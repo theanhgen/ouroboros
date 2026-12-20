@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | success | tests: 1712 -> 1716
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so it reads `stder | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1716 -> 1721
 2026-12-19 | fix_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-19 | refactor | Extract the repeated repository-root path resolution duplica | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
@@ -97,4 +94,7 @@
 2026-12-20 | add_test | Create tests/test_github_improvement.py (a new file, the onl | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | add_test | Add deterministic unit tests for _pieces in src/ouroboros/bl | success | tests: 1767 -> 1771
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that when apply | duplicate | cooldown: tests/test_llm_generate_code_new_file.py failed 3 times in t
+2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that when the | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-20 | add_test | Create tests/test_issue_scouting.py with deterministic unit  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-20 | fix_bug | Fix `generate_code` in `src/ouroboros/llm.py` so files newly | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that when the | reverted | Test regression detected: 0 failures before, 1 after
