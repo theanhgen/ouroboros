@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix to | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | improve_docs | Add a concise module-level docstring to src/ouroboros/retry. | success | tests: 1721 -> 1721
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py, | duplicate | cooldown: tests/test_lifecycle.py was already changed successfully in 
 2026-12-19 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-20 | fix_bug | Retry as a smaller change: fix _pieces in src/ouroboros/blue | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 2 after
