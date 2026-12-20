@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for three pure helper functions | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_n | success | tests: 1687 -> 1695
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | success | tests: 1695 -> 1700
@@ -98,3 +97,4 @@
 2026-12-20 | fix_bug | Fix `_find_block`/`parse_edit_blocks` in src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | investigation_needed | placeholder | duplicate | already completed: placeholder
+2026-12-20 | improve_docs | Document in apply_github_fix's docstring (src/ouroboros/gith | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
