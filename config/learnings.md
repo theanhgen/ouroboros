@@ -1,5 +1,3 @@
-2026-12-19 | fix_test | ... | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-19 | fix_bug | Fix load_metrics in src/ouroboros/metrics.py to quarantine c | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-19 | fix_bug | Make src/ouroboros/llm.py::parse_edit_blocks resilient to LL | failed | Unparseable: tests/test_llm_parsing.py (line 12: unterminated triple-quoted stri
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bundle was already changed suc
@@ -98,3 +96,5 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | success | tests: 1730 -> 1740
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/prompts.py in | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_i | success | tests: 1740 -> 1746
