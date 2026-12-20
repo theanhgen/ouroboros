@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_f | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1704 -> 1709
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 6 t
@@ -98,3 +97,4 @@
 2026-12-20 | fix_bug | In src/ouroboros/llm.py, `truncate_to_tokens` and its two he | duplicate | cooldown: src/ouroboros/llm.py::_cut_at_line_start failed 4 times in t
 2026-12-20 | fix_bug | In src/ouroboros/backends.py::parse_claude_output, the is_er | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 10 times i
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 8 after
+2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that when apply | failed | Too many files changed: 4 > 3; Unparseable: tests/test_llm_generate_code_new_fil
