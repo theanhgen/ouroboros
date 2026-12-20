@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/retry.py pure functions bac | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
-2026-12-19 | add_test | Add tests/test_metrics.py with deterministic unit tests cove | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-19 | fix_bug | Fix `src/ouroboros/self_modify.py::filter_untrusted_config_u | reverted | Test regression detected: 0 failures before, 19 after
 2026-12-19 | add_test | Add unit tests for src/ouroboros/codebase.py pure functions  | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so it s | duplicate | cooldown: src/ouroboros/attention.py::generate_incident_post was alrea
 2026-12-19 | fix_bug | In `src/ouroboros/moltbook.py::_drain_knowledge_outbox` (and | success | tests: 1683 -> 1685
@@ -98,3 +95,6 @@
 2026-12-20 | add_test | Create tests/test_issue_scouting_helpers.py with determinist | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
 2026-12-20 | fix_test | Add a pytest autouse fixture in tests/conftest.py that calls | failed | generation failed: EditMismatch: tests/conftest.py: SEARCH block not found: 'fr
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
+2026-12-20 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py so its regex | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
