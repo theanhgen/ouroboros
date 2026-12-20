@@ -445,11 +445,11 @@ def reproduction_failure(
     source = [c for c in changes if not _is_test_path(c.file_path)]
     test_paths = [c.file_path for c in tests]
     if not tests:
-        fixed = _failing_ids(before) - _failing_ids(after)
+        fixed = {t.split("::")[0] for t in _failing_ids(before) - _failing_ids(after)} - {""}
         if not (source and fixed and _failure_count(after) < _failure_count(before)):
             return ("Unproven fix: a fix_bug change must add or change a test that fails "
                     "without the fix, or make a failing test pass; it did neither")
-        test_paths = sorted({t.split("::")[0] for t in fixed})
+        test_paths = sorted(fixed)
     if not source:
         return "Unproven fix: the change touched only tests, so it fixed nothing (that is add_test)"
 
