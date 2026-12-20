@@ -1819,7 +1819,10 @@ def _run_improvement_cycle(
             improvement_result.changes,
         )
     if gate is None and task.task_type == "fix_bug":
-        gate = lessons.reproduction_failure(improvement_result.changes, repo_root)
+        gate = lessons.reproduction_failure(
+            improvement_result.changes, repo_root,
+            before=improvement_result.test_before, after=improvement_result.test_after,
+        )
     if gate is not None:
         log.warning("[improve] %s", gate)
         refused = revert_changes(improvement_result.changes, repo_root)

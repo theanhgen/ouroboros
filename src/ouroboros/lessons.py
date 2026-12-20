@@ -416,8 +416,13 @@ def _run_test_files(repo_root: Path, test_paths: List[str]) -> Tuple[int, int, i
 RunTestFiles = Callable[[Path, List[str]], Tuple[int, int, int, str]]
 
 
+def _failure_count(outcome: Any) -> int:
+    return int(getattr(outcome, "failed", 0) or 0) + int(getattr(outcome, "errors", 0) or 0)
+
+
 def reproduction_failure(
     changes: List[Any], repo_root: Path, run: Optional[RunTestFiles] = None,
+    before: Any = None, after: Any = None,
 ) -> Optional[str]:
     """Why a fix_bug change does not prove its bug, or None if it does.
 
@@ -429,13 +434,22 @@ def reproduction_failure(
     Only a failing test counts, not a collection error. A test that imports a
     function the change adds errors on the old code without showing any bug,
     so "add a helper and test it" cannot pass as a fix.
+
+    A change that touches no test can still prove itself: if tests that failed
+    in `before` pass in `after`, their files are run on the old source the same
+    way. Bench 2026-12-20: correct fixes for tests that were already failing
+    were reverted here because the model had added no test of its own.
     """
     run = run or _run_test_files
     tests = [c for c in changes if _is_test_path(c.file_path)]
     source = [c for c in changes if not _is_test_path(c.file_path)]
+    test_paths = [c.file_path for c in tests]
     if not tests:
-        return ("Unproven fix: a fix_bug change must add or change a test that fails "
-                "without the fix; it changed no test")
+        fixed = _failing_ids(before) - _failing_ids(after)
+        if not (source and fixed and _failure_count(after) < _failure_count(before)):
+            return ("Unproven fix: a fix_bug change must add or change a test that fails "
+                    "without the fix, or make a failing test pass; it did neither")
+        test_paths = sorted({t.split("::")[0] for t in fixed})
     if not source:
         return "Unproven fix: the change touched only tests, so it fixed nothing (that is add_test)"
 
@@ -448,7 +462,7 @@ def reproduction_failure(
                 path.unlink(missing_ok=True)
             else:
                 path.write_text(change.original_content, encoding="utf-8")
-        code, failed, errors, output = run(repo_root, [c.file_path for c in tests])
+        code, failed, errors, output = run(repo_root, test_paths)
     finally:
         for path, new_content in saved:
             path.parent.mkdir(parents=True, exist_ok=True)
