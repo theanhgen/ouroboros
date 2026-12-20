@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | Read github_improvement.py's analyze_issue/apply_github_fix  | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-19 | fix_bug | Fix src/ouroboros/backends.py::CLIClient._invoke so that an  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-19 | fix_bug | In src/ouroboros/backends.py, change parse_claude_output to  | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-20 | add_test | Add unit tests for src/ouroboros/test_runner.py::RunnerOutco | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
 2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | duplicate | cooldown: tests/test_llm_generate_code_retry.py failed 3 times in the 
+2026-12-20 | add_test | Add unit tests for extract_failure_location and _parse_locat | reverted | Test regression detected: 0 failures before, 4 after
