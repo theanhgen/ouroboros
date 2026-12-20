@@ -1,6 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 1716 -> 1721
-2026-12-19 | fix_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
-2026-12-19 | refactor | Extract the repeated repository-root path resolution duplica | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-19 | fix_test | Add deterministic unit tests for `src/ouroboros/storage_help | failed | Unparseable: src/ouroboros/storage_helper.py (line 73: invalid syntax)
 2026-12-19 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix to | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | improve_docs | Add a concise module-level docstring to src/ouroboros/retry. | success | tests: 1721 -> 1721
@@ -98,3 +95,6 @@
 2026-12-20 | add_test | Create tests/test_issue_scouting.py with deterministic unit  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-20 | fix_bug | Fix `generate_code` in `src/ouroboros/llm.py` so files newly | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that when the | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-20 | add_feature | Close the open follow-up 'Implement failure taxonomy in src/ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-20 | fix_bug | Retry as a smaller change: fix _pieces in src/ouroboros/blue | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
