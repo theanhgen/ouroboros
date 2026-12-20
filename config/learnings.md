@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add unit tests for src/ouroboros/test_runner.py's pure helpe | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-19 | fix_bug | Fix NameError in attention.py::cross_post_bluesky: `bluesky` | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
 2026-12-19 | fix_bug | In src/ouroboros/llm.py::generate_code, a reply that contain | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-19 | add_test | Add unit tests for llm.py's pure text-processing helpers (_c | failed | Unparseable: tests/test_llm_text_helpers.py (line 144: invalid syntax)
@@ -98,3 +97,4 @@
 2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, when the model's rep | failed | Unparseable: tests/test_llm_generate_code_retry.py (line 45: unterminated triple
+2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
