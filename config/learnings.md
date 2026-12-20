@@ -1,4 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
 2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Add unit tests for src/ouroboros/state_persistence.py::_stat | success | tests: 1726 -> 1728
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-20 | fix_bug | Add a single truncation-retry to the LLM call path in src/ou | failed | planning call failed: APITimeoutError: Request timed out.
 2026-12-20 | investigation_needed | Verify two candidate bugs before proposing a fix. (A) The at | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | refactor | Remove the dead, misleading docstring claim in src/ouroboros | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-20 | investigation_needed | Verify two candidate bugs and one refactor before proposing  | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
