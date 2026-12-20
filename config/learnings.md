@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_json_reply` so it tolerates | success | tests: 1685 -> 1687
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-19 | add_test | Add deterministic unit tests for three pure helper functions | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_n | success | tests: 1687 -> 1695
@@ -98,3 +97,4 @@
 2026-12-20 | improve_docs | Document that `apply_github_fix` in `src/ouroboros/github_im | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | fix_bug | Fix `_find_block`/`parse_edit_blocks` in src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-20 | investigation_needed | placeholder | duplicate | already completed: placeholder
