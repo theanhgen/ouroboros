@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | In src/ouroboros/backends.py, harden `CLIClient._invoke`'s J | duplicate | cooldown: src/ouroboros/backends.py::CLIClient failed 30 times in the 
 2026-12-19 | add_test | Create tests/test_knowledge_base.py with deterministic unit  | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-19 | add_test | Add a small deterministic unit test file tests/test_storage_ | success | tests: 1677 -> 1683
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so that markdo | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | success | tests: 1751 -> 1764
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | Unparseable: tests/test_test_runner_location.py (line 47: invalid syntax)
