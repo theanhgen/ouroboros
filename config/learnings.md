@@ -1,4 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for the pure, zero-coverage fun | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-19 | fix_bug | Fix `generate_code` in src/ouroboros/llm.py so a reply with  | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
 2026-12-20 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | add_test | Add unit tests for src/ouroboros/lifecycle.py::is_shutting_d | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
+2026-12-20 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix so | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
