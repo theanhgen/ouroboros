@@ -1,5 +1,3 @@
-2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so that when cl | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-19 | add_test | Add deterministic unit tests for test_runner.py's pure helpe | success | tests: 1673 -> 1677
 2026-12-19 | fix_test | ... | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-19 | fix_bug | Fix load_metrics in src/ouroboros/metrics.py to quarantine c | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that a model re | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
@@ -98,3 +96,5 @@
 2026-12-20 | fix_bug | Fix `_parse_pytest_output` in `src/ouroboros/test_runner.py` | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-20 | fix_bug | Fix resolve_binary in src/ouroboros/backends.py so its behav | success | tests: 1728 -> 1730
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | success | tests: 1730 -> 1740
