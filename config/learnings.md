@@ -1,5 +1,3 @@
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py::_ | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-19 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
 2026-12-19 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
@@ -98,3 +96,5 @@
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, a truncated edit rep | duplicate | cooldown: tests/test_review_attribution.py::create was already changed
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-20 | fix_bug | Fix _pieces in src/ouroboros/bluesky.py so that a sentence l | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
