@@ -1,4 +1,3 @@
-2026-12-19 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | failed | generation failed: EditMismatch: src/ouroboros/backends.py: SEARCH block not fo
 2026-12-19 | fix_bug | Fix `src/ouroboros/llm.py::parse_edit_blocks` so it tolerate | failed | Unparseable: tests/test_llm_parse_fences.py (line 12: unterminated triple-quoted
 2026-12-19 | fix_bug | Fix a real bug in `src/ouroboros/llm.py::parse_edit_blocks`: | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-19 | add_test | Add a small deterministic unit test file tests/test_storage_ | reverted | Test regression detected: 0 failures before, 6 after
@@ -98,3 +97,4 @@
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
 2026-12-20 | add_test | Add deterministic unit tests for the pure helper functions i | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
 2026-12-20 | fix_test | Fix tests/test_state_persistence.py imports to reference our | reverted | Hollow fix_test: no test was failing
+2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure t | reverted | Test regression detected: 0 failures before, 13 after
