@@ -158,7 +158,7 @@ def _quota_reset_ts(exc: BaseException) -> float:
     return time.time() + 3600
 
 
-def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any]) -> Any:
+def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any], retry_empty: bool = True) -> Any:
     """Send one completion to the overflow gateway in place of the primary."""
     overflow_client, overflow_model = overflow
     kwargs = dict(kwargs)
@@ -167,7 +167,7 @@ def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any]) -> A
     kwargs.pop("extra_body", None)
     if kwargs.get("messages"):
         kwargs["messages"] = fit_messages_to_budget(kwargs["messages"], overflow_model)
-    return _complete(overflow_client, kwargs)
+    return _complete(overflow_client, kwargs, retry_empty)
 
 
 def create_completion(client: Any, **kwargs: Any) -> Any:
@@ -180,13 +180,14 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
     import time
 
     global _primary_exhausted_until
+    retry_empty = kwargs.pop("retry_empty", True)
     overflow = getattr(client, "_ouroboros_overflow", None)
     if not isinstance(overflow, tuple):
         overflow = None
     if overflow and time.time() < _primary_exhausted_until:
-        return _overflow_completion(overflow, kwargs)
+        return _overflow_completion(overflow, kwargs, retry_empty)
     try:
-        return _complete(client, kwargs)
+        return _complete(client, kwargs, retry_empty)
     except Exception as exc:
         if not (overflow and is_daily_quota_exhausted(exc)):
             raise
@@ -196,15 +197,13 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
             time.strftime("%Y-%m-%d %H:%M", time.localtime(_primary_exhausted_until)),
             overflow[1],
         )
-        return _overflow_completion(overflow, kwargs)
+        return _overflow_completion(overflow, kwargs, retry_empty)
 
 
-class _EmptyCompletion(Exception):
-    """A completion that succeeded but carried no content and no tool calls."""
-
-    def __init__(self, response: Any) -> None:
-        super().__init__("model returned an empty completion")
-        self.response = response
+# One immediate resend, no more: callers (review, identify, ReAct) already
+# have their own fallbacks for an empty reply, so more attempts here multiply
+# with theirs, and an empty reply is not a rate limit that a wait would clear.
+EMPTY_REPLY_ATTEMPTS = 2
 
 
 def _is_empty_completion(resp: Any) -> bool:
@@ -212,38 +211,57 @@ def _is_empty_completion(resp: Any) -> bool:
 
     Read defensively: test doubles and passthrough clients return plain
     strings or None, and those are not completions to judge. A tool-call
-    message legitimately has no content, and a reply cut off at max_tokens
-    is chat_completion's TruncatedResponse -- resending the same cap would
-    spend three more calls on it.
+    message legitimately has no content, a reply cut off at max_tokens is
+    chat_completion's TruncatedResponse, and a content filter or a refusal is
+    the model's final word -- resending would only repeat them.
     """
     choices = getattr(resp, "choices", None)
     if not isinstance(choices, list) or not choices:
         return False
     choice = choices[0]
-    if getattr(choice, "finish_reason", None) == "length":
+    if getattr(choice, "finish_reason", None) in ("length", "content_filter"):
         return False
     msg = getattr(choice, "message", None)
-    if msg is None or getattr(msg, "tool_calls", None):
+    if msg is None or getattr(msg, "tool_calls", None) or getattr(msg, "refusal", None):
         return False
     content = getattr(msg, "content", None)
     return content is None or (isinstance(content, str) and not content.strip())
 
 
-def _completion_retryable(exc: BaseException) -> bool:
-    return isinstance(exc, _EmptyCompletion) or is_retryable(exc)
+def _add_usage(resp: Any, spent: Any) -> None:
+    """Fold a discarded attempt's token usage into the reply that is kept."""
+    usage = getattr(resp, "usage", None)
+    for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        extra = getattr(spent, field, None)
+        have = getattr(usage, field, None)
+        if isinstance(extra, int) and isinstance(have, int):
+            try:
+                setattr(usage, field, have + extra)
+            except Exception:
+                pass
 
 
-def _complete(client: Any, kwargs: Dict[str, Any]) -> Any:
-    """Run the retried request; an empty reply that outlives the retries is
-    still returned, so callers keep telling "empty" from "failed"."""
-    try:
-        return _create_completion_once(client, **kwargs)
-    except _EmptyCompletion as exc:
-        log.warning("completion still empty after retries; returning it")
-        return exc.response
+def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True) -> Any:
+    """Run the retried request, resending once if the reply comes back empty.
+
+    An empty reply that survives the resend is still returned, so callers keep
+    telling "empty" from "failed". No resend once shutdown is requested, and
+    none when the caller opts out (retry_empty=False) because it runs to a
+    deadline of its own. Tokens spent on a discarded reply are added to the
+    usage of the one returned.
+    """
+    resp = _create_completion_once(client, **kwargs)
+    for _ in range(EMPTY_REPLY_ATTEMPTS - 1):
+        if not retry_empty or not _is_empty_completion(resp) or lifecycle.is_shutting_down():
+            break
+        log.warning("model returned an empty completion; asking once more")
+        spent = getattr(resp, "usage", None)
+        resp = _create_completion_once(client, **kwargs)
+        _add_usage(resp, spent)
+    return resp
 
 
-@retry_with_backoff(retryable=_completion_retryable, cancelled=lifecycle.is_shutting_down)
+@retry_with_backoff(cancelled=lifecycle.is_shutting_down)
 def _create_completion_once(client: Any, **kwargs: Any) -> Any:
     """create_completion's retried body: one logical request.
 
@@ -252,7 +270,7 @@ def _create_completion_once(client: Any, **kwargs: Any) -> Any:
 
     Transient faults (429, 5xx, dropped connections, timeouts) are retried with
     exponential backoff and jitter; everything else propagates on the first
-    attempt. See retry.is_retryable. An empty reply is retried the same way:
+    attempt. See retry.is_retryable. An empty reply is resent once by _complete:
     free models return one often enough ("empty-reply" on the scoreboard), and
     passing it on made every caller fail on it as if the model had answered.
 
@@ -275,10 +293,7 @@ def _create_completion_once(client: Any, **kwargs: Any) -> Any:
             extra["reasoning"] = {"effort": effort}
         if extra:
             kwargs["extra_body"] = extra
-    resp = client.chat.completions.create(**kwargs)
-    if _is_empty_completion(resp):
-        raise _EmptyCompletion(resp)
-    return resp
+    return client.chat.completions.create(**kwargs)
 
 
 def parse_json_reply(content: Optional[str]) -> dict:
@@ -585,9 +600,11 @@ def chat_completion(
                 on_error(msg)
             return "", usage
         content = choice.message.content or ""
-        if not content:
+        if isinstance(content, str) and not content.strip():
             # Not an error (callers tell "empty" from "failed"), but say why:
             # typically a reasoning model that spent the reply thinking.
+            # Whitespace counts as empty, so no caller takes it for a plan.
+            content = ""
             details = getattr(resp.usage, "completion_tokens_details", None) if resp.usage else None
             log.warning(
                 "empty completion from %s: finish_reason=%s reasoning_tokens=%s max_tokens=%s",

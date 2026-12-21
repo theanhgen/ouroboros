@@ -822,14 +822,46 @@ def test_create_completion_retries_an_empty_reply(monkeypatch, empty):
 
 
 def test_create_completion_returns_an_empty_reply_once_retries_run_out(monkeypatch):
-    """Callers still see "empty", not an exception, so they keep telling it from a failure."""
+    """One resend only (callers have fallbacks of their own); then "empty", not an exception."""
     from ouroboros import retry
 
     monkeypatch.setattr(retry.time, "sleep", lambda _d: None)
     client, calls = _sequence_client(*[_reply("")] * 4)
     resp = _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}])
     assert resp.choices[0].message.content == ""
-    assert len(calls) == 4
+    assert len(calls) == 2
+
+
+def test_an_empty_reply_resend_keeps_the_discarded_tokens():
+    client, _calls = _sequence_client(_reply(""), _reply("real answer"))
+    resp = _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}])
+    assert (resp.usage.prompt_tokens, resp.usage.completion_tokens) == (2, 2)
+
+
+def test_a_content_filter_or_refusal_is_not_resent():
+    filtered = _reply(None, finish_reason="content_filter")
+    refused = _reply(None)
+    refused.choices[0].message.refusal = "I can't help with that."
+    for reply in (filtered, refused):
+        client, calls = _sequence_client(reply, _reply("other"))
+        assert _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}]) is reply
+        assert len(calls) == 1
+
+
+def test_no_empty_reply_resend_when_opted_out_or_shutting_down(monkeypatch):
+    client, calls = _sequence_client(_reply(""), _reply("real answer"))
+    _llm.create_completion(client, model="m", messages=[{"role": "user", "content": "hi"}], retry_empty=False)
+    assert len(calls) == 1 and "retry_empty" not in calls[0]
+    monkeypatch.setattr(_llm.lifecycle, "is_shutting_down", lambda: True)
+    client, calls = _sequence_client(_reply(""), _reply("real answer"))
+    _llm.create_completion(client, model="m", messages=[{"role": "user", "content": "hi"}])
+    assert len(calls) == 1
+
+
+def test_chat_completion_reads_a_whitespace_reply_as_empty():
+    client, _calls = _sequence_client(_reply("  \n"), _reply(" \n"))
+    content, _usage = _llm.chat_completion(client, "s", "u", "m")
+    assert content == ""
 
 
 def test_create_completion_does_not_retry_tool_calls_or_truncation(monkeypatch):
