@@ -1,4 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py p | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that a model  | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a SEARCH block i | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-21 | add_feature | Add a failure-taxonomy function `classify_error(exc) -> str` | duplicate | cooldown: src/ouroboros/retry.py::is_daily_quota_exhausted was already
 2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py's pure functions | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-21 | fix_bug | Fix apply_edit_blocks fuzzy SEARCH matching to handle traili | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
