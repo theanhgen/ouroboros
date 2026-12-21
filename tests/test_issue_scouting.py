@@ -1,6 +1,8 @@
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from ouroboros.improvement import ImprovementTask
 from ouroboros.issue_scouting import run_issue_scouting_cycle
 from ouroboros.test_runner import RunnerOutcome
@@ -89,4 +91,65 @@ def test_run_issue_scouting_cycle_dry_run(
 
     assert result.status == "dry_run"
     assert "Would open issue" in result.message
+    mock_create_issue.assert_not_called()
+
+
+@patch("ouroboros.issue_scouting.git_ops.create_issue")
+@patch("ouroboros.issue_scouting.git_ops.find_open_issue_by_marker", return_value=None)
+@patch("ouroboros.issue_scouting.identify_improvements")
+@patch("ouroboros.issue_scouting.run_tests")
+@patch("ouroboros.issue_scouting.get_codebase_summary", return_value="summary")
+@patch("ouroboros.issue_scouting.load_history", return_value=[])
+@pytest.mark.parametrize(
+    "failing",
+    ["history", "summary", "run_tests", "identify"],
+)
+def test_run_issue_scouting_cycle_reports_failure_before_task(
+    mock_history,
+    mock_summary,
+    mock_run_tests,
+    mock_identify,
+    _mock_find_open,
+    mock_create_issue,
+    failing,
+):
+    mock_run_tests.return_value = RunnerOutcome(passed=12, failed=0, errors=0, returncode=0)
+    mock_identify.return_value = _task()
+    {
+        "history": mock_history,
+        "summary": mock_summary,
+        "run_tests": mock_run_tests,
+        "identify": mock_identify,
+    }[failing].side_effect = RuntimeError("boom")
+
+    result = run_issue_scouting_cycle(object(), Path("/tmp/repo"))
+
+    assert result.status == "failed"
+    assert "boom" in result.message
+    assert result.task is None
+    mock_create_issue.assert_not_called()
+
+
+@patch("ouroboros.issue_scouting.git_ops.create_issue")
+@patch("ouroboros.issue_scouting.git_ops.find_open_issue_by_marker", side_effect=RuntimeError("gh down"))
+@patch("ouroboros.issue_scouting.identify_improvements")
+@patch("ouroboros.issue_scouting.run_tests")
+@patch("ouroboros.issue_scouting.get_codebase_summary", return_value="summary")
+@patch("ouroboros.issue_scouting.load_history", return_value=[])
+def test_run_issue_scouting_cycle_reports_duplicate_lookup_failure(
+    _mock_history,
+    _mock_summary,
+    mock_run_tests,
+    mock_identify,
+    _mock_find_open,
+    mock_create_issue,
+):
+    mock_run_tests.return_value = RunnerOutcome(passed=12, failed=0, errors=0, returncode=0)
+    mock_identify.return_value = _task()
+
+    result = run_issue_scouting_cycle(object(), Path("/tmp/repo"))
+
+    assert result.status == "failed"
+    assert "gh down" in result.message
+    assert result.task is not None
     mock_create_issue.assert_not_called()
