@@ -9,8 +9,9 @@ Field names and types come from the dataclass. Only the bounds are written
 down here, and only where a value is nonsensical rather than merely unusual.
 """
 
+import types
 from dataclasses import fields as dataclass_fields
-from typing import Any, Dict, List, NamedTuple, Optional, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple, Union, get_args, get_origin
 
 
 class Bounds(NamedTuple):
@@ -152,6 +153,17 @@ def _is_bool_field(declared: Any) -> bool:
 
 def _is_float_field(declared: Any) -> bool:
     return declared in ("float", float)
+
+
+def _is_list_field(declared: Any) -> bool:
+    # By origin rather than by name: str(list[str]) is "list[str]", which a
+    # check for "List" misses. A string annotation has no origin to read.
+    if isinstance(declared, str):
+        return "List[" in declared or "list[" in declared
+    origin = get_origin(declared)
+    if origin in (Union, types.UnionType):
+        return any(_is_list_field(arg) for arg in get_args(declared))
+    return origin is list
 
 
 # Fields the loader ignores when their replacement is present, so writing one
@@ -331,7 +343,7 @@ def parse_value(key: str, raw: str) -> Tuple[Any, Optional[str]]:
         except ValueError:
             return None, f"{key} must be a whole number, got {raw!r}"
 
-    if "List" in str(declared):
+    if _is_list_field(declared):
         items = [part.strip() for part in raw.split(",") if part.strip()]
         return (items or None), None
 
@@ -353,7 +365,7 @@ def describe(key: str) -> str:
         if bounds.maximum is None:
             return f"a whole number >= {bounds.minimum}"
         return f"a whole number from {bounds.minimum} to {bounds.maximum}"
-    if "List" in str(declared):
+    if _is_list_field(declared):
         return "a comma-separated list"
     return "text"
 
