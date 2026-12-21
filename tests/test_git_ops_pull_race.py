@@ -59,7 +59,7 @@ def test_a_branch_switch_during_the_pull_does_not_pull_the_old_branch(tmp_path, 
 def test_main_still_pulls_new_commits_from_origin(tmp_path):
     repo = _clone_with_pushed_branch(tmp_path)
     other = tmp_path / "other"
-    _run(tmp_path, "clone", "-q", str(tmp_path / "remote.git"), str(other))
+    _run(tmp_path, "clone", "-q", "-b", "main", str(tmp_path / "remote.git"), str(other))
     (other / "src").mkdir()
     (other / "src" / "c.py").write_text("x = 1\n")
     _run(other, "add", ".")
