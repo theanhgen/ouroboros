@@ -938,13 +938,40 @@ def generate_code(
             "It contained no SEARCH/REPLACE blocks, so nothing could be applied. "
             "Reply again with ONLY the blocks, in exactly the format from the instructions."
         )
+
+        no_blocks_truncated = False
+
+        def _no_blocks_on_error(msg: str) -> None:
+            nonlocal no_blocks_truncated
+            if msg.startswith("TruncatedResponse"):
+                no_blocks_truncated = True
+            if on_error is not None:
+                on_error(msg)
+
         retry_content, retry_usage = chat_completion(
-            client, edit_prompt, retry_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=on_error,
+            client, edit_prompt, retry_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=_no_blocks_on_error,
         )
         if retry_usage and usage:
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
         content = retry_content or content
         blocks = parse_edit_blocks(retry_content or "")
+        if not blocks and no_blocks_truncated:
+            # The corrective reply was cut off by the output token limit, so it
+            # yielded no blocks even though a shorter prompt might fit. Retry
+            # once with a shorter prompt, mirroring the truncation retry on the
+            # initial call.
+            shorter_user = (
+                f"{user}\n\n## Problem\n"
+                "The previous reply was cut off by the output token limit. "
+                "Reply with only the essential SEARCH/REPLACE blocks, no extra prose."
+            )
+            shorter_content, shorter_usage = chat_completion(
+                client, edit_prompt, shorter_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=_no_blocks_on_error,
+            )
+            if shorter_usage and usage:
+                usage = {k: usage.get(k, 0) + shorter_usage.get(k, 0) for k in usage}
+            content = shorter_content or content
+            blocks = parse_edit_blocks(shorter_content or "")
     if not blocks:
         log.warning("generate_code: no SEARCH/REPLACE blocks in reply; starts %r", content[:300])
         if on_error is not None:
