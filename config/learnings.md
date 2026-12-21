@@ -1,7 +1,4 @@
 2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that when the | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-20 | add_test | Create tests/test_issue_scouting.py with deterministic unit  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-20 | fix_bug | Fix `generate_code` in `src/ouroboros/llm.py` so files newly | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so that when the | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_feature | Close the open follow-up 'Implement failure taxonomy in src/ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-20 | fix_bug | Retry as a smaller change: fix _pieces in src/ouroboros/blue | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +95,6 @@
 2026-12-21 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | failed | generation failed: EditMismatch: tests/test_improvement_runner.py: SEARCH block
 2026-12-21 | fix_bug | Fix `_extract_coverage_from_output` in src/ouroboros/test_ru | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-21 | fix_bug | Fix agent mode binary resolution for gateways in src/ourobor | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py pure HRR fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-21 | fix_bug | Fix `content_overlap` in src/ouroboros/backlog.py to return  | duplicate | cooldown: src/ouroboros/backlog.py::add_item was already changed succe
+2026-12-21 | fix_test | Add a regression test `tests/test_cross_post_no_credentials. | reverted | Test regression detected: 0 failures before, 1 after
