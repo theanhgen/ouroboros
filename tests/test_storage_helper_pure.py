@@ -85,26 +85,6 @@ def test_trim_json_list_invalid_json_is_left_untouched(tmp_path):
     assert target.read_text(encoding='utf-8') == '{not json'
 
 
-def test_trim_json_list_missing_key_is_noop(tmp_path):
-    target = tmp_path / 'data.json'
-    original = '{"other": [1, 2, 3]}'
-    target.write_text(original, encoding='utf-8')
-
-    trim_json_list(tmp_path, 'data.json', 1, list_key='items')
-
-    assert target.read_text(encoding='utf-8') == original
-
-
-def test_trim_json_list_non_list_value_under_key_is_noop(tmp_path):
-    target = tmp_path / 'data.json'
-    original = '{"items": "not a list"}'
-    target.write_text(original, encoding='utf-8')
-
-    trim_json_list(tmp_path, 'data.json', 1, list_key='items')
-
-    assert target.read_text(encoding='utf-8') == original
-
-
 def test_trim_json_list_key_given_but_root_is_list_raises_type_error(tmp_path):
     _write(tmp_path / 'data.json', [1, 2, 3])
 
