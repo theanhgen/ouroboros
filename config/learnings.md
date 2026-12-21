@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/prompts.py in | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_i | success | tests: 1740 -> 1746
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::_cut_ | reverted | Test regression detected: 0 failures before, 9 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::_sugg | success | tests: 1746 -> 1751
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
@@ -98,3 +96,5 @@
 2026-12-21 | add_test | Add tests/test_lifecycle.py with deterministic unit tests fo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
 2026-12-21 | add_test | Add tests/test_knowledge_base.py with deterministic unit tes | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-21 | refactor | Read review_code_changes and its caller to understand the me | success | tests: 1780 -> 1780
+2026-12-21 | add_test | Add tests/test_memory.py with unit tests for MemoryStore.ind | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
+2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
