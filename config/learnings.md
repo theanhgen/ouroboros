@@ -1,4 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | fix_bug | Fix _pieces in src/ouroboros/bluesky.py so that a sentence l | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | fix_bug | Retry the reverted chat_completion truncation fix as a small | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | add_test | Create tests/test_github_improvement.py (a new file, the onl | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +97,4 @@
 2026-12-21 | add_test | Add unit tests for src/ouroboros/community_improvement.py::_ | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure func | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | reverted | Test regression detected: 0 failures before, 17 after
+2026-12-21 | add_test | Add unit tests for src/ouroboros/prompts.py pure prompt-load | reverted | Test regression detected: 0 failures before, 3 after
