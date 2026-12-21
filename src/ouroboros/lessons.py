@@ -148,10 +148,17 @@ def task_targets(description: str, target_files: Iterable[str], repo_root: Path)
     words never become targets. A test-file task naming no symbol is keyed on
     the file alone: "add tests to tests/test_holographic.py" reworded eight
     ways is still one target.
+
+    Only when the task has no symbol target, though. A fix that names its
+    function and lists the test file it must change (as a fix_bug has to) is
+    about the function: keyed on the bare test file too, it matched every
+    change to that file in the last week, and 225 proposals in 2026-12-14..21
+    were rejected that way (tests/test_backends.py alone 41 times).
     """
     files = set(target_files or []) | _paths_in(description)
     names = _identifiers_in(description)
     targets: Set[Target] = set()
+    bare_test_files: List[str] = []
     for f in sorted(files):
         path = repo_root / f
         try:
@@ -162,7 +169,9 @@ def task_targets(description: str, target_files: Iterable[str], repo_root: Path)
         if hits:
             targets.update((f, n) for n in hits)
         elif f.startswith("tests/"):
-            targets.add((f, None))
+            bare_test_files.append(f)
+    if not targets:
+        targets.update((f, None) for f in bare_test_files)
     return targets
 
 
@@ -209,7 +218,7 @@ def target_cooldown(
 
 
 def cooling_targets_context(
-    history: Sequence[Any], repo_root: Path, now: Optional[float] = None, limit: int = 15,
+    history: Sequence[Any], repo_root: Path, now: Optional[float] = None, limit: int = 40,
 ) -> str:
     """The targets on cooldown, for the identify prompt, so no cycle is spent on them."""
     now = time.time() if now is None else now

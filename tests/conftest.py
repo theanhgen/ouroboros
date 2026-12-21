@@ -23,3 +23,11 @@ def _never_touch_the_real_database(tmp_path, monkeypatch):
         real_init(self, db_path=db_path)
 
     monkeypatch.setattr(storage_module.OuroborosStorage, "__init__", guarded_init)
+
+
+@pytest.fixture(autouse=True)
+def _never_touch_the_real_test_result_cache(tmp_path, monkeypatch):
+    """A test that fakes a green run must not leave it for the real agent to reuse."""
+    from ouroboros import test_runner
+
+    monkeypatch.setattr(test_runner, "_RESULT_CACHE_DIR", tmp_path / "test-run-cache", raising=False)

@@ -108,6 +108,16 @@ def test_a_test_file_task_is_keyed_on_the_file(repo):
         ("tests/test_holographic.py", None)}
 
 
+def test_a_fix_that_lists_its_test_file_is_keyed_on_the_function(repo):
+    """2026-12-14..21: 225 proposals rejected because a fix listed the test file
+    it had to change, and any change to that file in the week cooled it."""
+    history = [_rec(f"Add tests for {_q('snr_estimate')} in tests/test_holographic.py", "merged")]
+    d = f"Fix {_q('encode_text')} in {_q('src/ouroboros/holographic.py')} and add a regression test"
+    targets = lessons.task_targets(d, ["src/ouroboros/holographic.py", "tests/test_holographic.py"], repo)
+    assert targets == {("src/ouroboros/holographic.py", "encode_text")}
+    assert lessons.target_cooldown(targets, history, NOW) is None
+
+
 def test_a_reworded_task_on_a_done_target_is_cooling(repo):
     """#490..#501: content_overlap "fixed" five times, each time reworded."""
     history = [_rec(f"Fix {_q('content_overlap')} in {_q('src/ouroboros/backlog.py')} to handle the case "
@@ -890,3 +900,18 @@ def test_cycle_reverts_a_change_that_deletes_tests(cycle, repo):
     assert result.status == "reverted" and result.details.startswith("Deleted tests"), result.details
     cycle.git.commit_changes.assert_not_called()
     assert (repo / "tests/test_runner_x.py").read_text(encoding="utf-8") == RUNNER_TESTS
+
+
+
+# ------------------------------------------------- placeholder identify answers
+
+@pytest.mark.parametrize("description", ["...", "placeholder", " Placeholder. ", "\u2026", "TODO"])
+def test_a_placeholder_description_names_no_task(description):
+    """20 "..."/"placeholder" tasks in 2026-12-01..21 each spent a plan and a
+    generate call before dying as EmptyChanges."""
+    assert improvement.names_no_task({"task_type": "fix_bug", "description": description})
+
+
+def test_a_real_description_still_names_a_task():
+    assert not improvement.names_no_task(
+        {"task_type": "fix_bug", "description": "Fix encode_text to return the empty marker"})

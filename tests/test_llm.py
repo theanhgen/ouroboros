@@ -779,3 +779,14 @@ def test_generate_code_retries_once_when_an_edit_misses():
     changes, _ = _llm.generate_code(client, "plan", {"a.py": "import sys\n"}, "", model="m:free")
     assert changes == [{"file_path": "a.py", "new_content": "import os\n", "description": "edit a.py"}]
     assert len(seen) == 2 and "SEARCH block not found" in seen[1]["messages"][1]["content"]
+
+
+
+def test_a_gateway_client_gives_up_connecting_after_ten_seconds():
+    """2026-12-18: with the gateway unreachable each attempt waited ~135s to
+    fail connecting, four attempts a call."""
+    from ouroboros import llm as llm_module
+
+    client = llm_module.make_client("k", base_url="http://127.0.0.1:9/v1")
+    assert client.timeout.connect == 10
+    assert client.timeout.read == 300
