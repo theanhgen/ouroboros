@@ -1,5 +1,3 @@
-2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | duplicate | cooldown: tests/test_llm_generate_code_retry.py failed 3 times in the 
-2026-12-20 | add_test | Add unit tests for extract_failure_location and _parse_locat | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-20 | fix_bug | Fix `_parse_pytest_output` in `src/ouroboros/test_runner.py` | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-20 | fix_bug | Fix resolve_binary in src/ouroboros/backends.py so its behav | success | tests: 1728 -> 1730
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +96,5 @@
 2026-12-21 | fix_bug | Fix generate_code in src/ouroboros/llm.py so a truncated mod | failed | Unparseable: tests/test_llm_generate_code_truncated_retry.py (line 42: untermina
 2026-12-21 | add_test | Add unit tests for the untested failure-analysis helpers in  | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-21 | add_test | Add unit tests for src/ouroboros/config_schema.py covering v | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
+2026-12-21 | add_test | Add tests/test_lifecycle.py covering the process-wide shutdo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
