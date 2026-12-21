@@ -1480,7 +1480,19 @@ def _run_improvement_cycle(
         if id_err:
             log.warning("[improve] LLM error during identification: %s", id_err)
             _fire("failed", f"LLM error: {id_err}")
-            return None
+            if dry_run:
+                return None
+            # A failed call is not "nothing to do": 43 cycles from 2026-12-14
+            # to 2026-12-21 were counted as idle this way. Not recorded in the
+            # history, so no task or target is blamed for the gateway.
+            return ImprovementResult(
+                task=ImprovementTask(
+                    task_id="identify", task_type="none",
+                    description="(no task: the identify call failed)", target_files=[], evidence="",
+                ),
+                status="failed",
+                details=f"LLM error during identification: {id_err}",
+            )
         if not task_data:
             log.info("[improve] Identify attempt %d returned nothing", identify_attempt)
             rejections.append(_NAMED_NO_TASK)

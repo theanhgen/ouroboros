@@ -561,6 +561,23 @@ def test_identify_gives_up_after_three_rejections(cycle, repo, monkeypatch):
     assert any("3 proposals rejected" in m for m in fired)
 
 
+def test_an_identify_call_error_is_a_failed_cycle_not_an_idle_one(cycle, repo, monkeypatch):
+    """43 cycles from 2026-12-14 to 2026-12-21 logged as idle were identify-call
+    errors: the gateway or model failed, not the search for work."""
+    _seq(monkeypatch, improvement.llm, "identify_improvements", [(None, "APIConnectionError: gateway unreachable")])
+    result = improvement._run_improvement_cycle({}, MagicMock(), {}, config=SafetyConfig(reviewer_model="r"))
+    assert result is not None and result.status == "failed"
+    assert "APIConnectionError" in result.details
+    assert lessons.classify_failure(result.details) == ("llm-error", "mechanical")
+    assert cycle.recorded == []
+
+
+def test_an_identify_call_error_in_a_dry_run_still_names_no_task(cycle, repo, monkeypatch):
+    _seq(monkeypatch, improvement.llm, "identify_improvements", [(None, "APIConnectionError")])
+    assert improvement._run_improvement_cycle({}, MagicMock(), {}, config=SafetyConfig(reviewer_model="r"),
+                                              dry_run=True) is None
+
+
 def test_an_empty_react_answer_gets_one_more_ask_in_the_same_conversation(cycle, repo, monkeypatch):
     """Lesson 8: 57 cycles in a week ended on "{}" right after a tool round."""
     import json as _json

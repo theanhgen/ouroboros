@@ -797,6 +797,36 @@ def _find_block(content: str, search: str) -> Tuple[Optional[Tuple[int, int, str
     return None, 0
 
 
+def _drift_hint(content: str, search: str) -> str:
+    """Where a SEARCH block that starts on real lines stops matching, or "".
+
+    Compared with surrounding whitespace ignored, like the corrective round
+    is. Only when the block's first line is real: otherwise there is no
+    single place to point at.
+    """
+    want = search.splitlines()
+    while want and not want[0].strip():
+        want.pop(0)
+    while want and not want[-1].strip():
+        want.pop()
+    lines = content.splitlines()
+    best_at, best_len = -1, 0
+    for i in range(len(lines)):
+        n = 0
+        while n < len(want) and i + n < len(lines) and lines[i + n].strip() == want[n].strip():
+            n += 1
+        if n > best_len:
+            best_at, best_len = i, n
+    if best_len == 0 or best_len >= len(want):
+        return ""
+    at = best_at + best_len
+    real = f"line {at + 1} is {lines[at].strip()[:120]!r}" if at < len(lines) else "that is the end of the file"
+    return (
+        f"; its first {best_len} line(s) match the file from line {best_at + 1}, then it has "
+        f"{want[best_len].strip()[:120]!r} where {real}"
+    )
+
+
 def apply_edit_blocks(
     files: Dict[str, str], blocks: List[Tuple[str, str, str]]
 ) -> Tuple[Dict[str, str], List[str]]:
@@ -836,6 +866,7 @@ def apply_edit_blocks(
             errors.append(
                 f"{path}: SEARCH block {'not found' if count == 0 else f'matches {count} times'}: "
                 f"{search.strip().splitlines()[0][:80]!r}"
+                + (_drift_hint(content, search) if count == 0 else "")
             )
             continue
         start, end, shift = found
