@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::estim | success | tests: 1730 -> 1740
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/prompts.py in | duplicate | cooldown: tests/test_prompts.py failed 3 times in the last 7 days
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py::_i | success | tests: 1740 -> 1746
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::_cut_ | reverted | Test regression detected: 0 failures before, 9 after
@@ -98,3 +96,5 @@
 2026-12-21 | add_test | Add tests/test_lifecycle.py with deterministic unit tests fo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
 2026-12-21 | fix_test | Check whether tests/test_github_improvement.py exists and ex | failed | generation failed: EditMismatch: tests/test_github_improvement.py: SEARCH block
 2026-12-21 | add_test | Add tests/test_lifecycle.py with deterministic unit tests fo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
+2026-12-21 | add_test | Add tests/test_knowledge_base.py with deterministic unit tes | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-21 | refactor | Read review_code_changes and its caller to understand the me | success | tests: 1780 -> 1780
