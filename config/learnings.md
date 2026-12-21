@@ -1,6 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 8 after
-2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that when apply | failed | Too many files changed: 4 > 3; Unparseable: tests/test_llm_generate_code_new_fil
-2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, a truncated edit rep | duplicate | cooldown: tests/test_review_attribution.py::create was already changed
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +95,6 @@
 2026-12-21 | refactor | In src/ouroboros/moltbook.py, extract the duplicated list-tr | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | add_test | Add unit tests for src/ouroboros/test_runner.py::_extract_co | failed | Unparseable: src/ouroboros/test_runner.py (line 1: unexpected indent)
 2026-12-21 | add_test | Add comprehensive unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-21 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in a new  | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-21 | fix_bug | Fix `parse_edit_blocks` in `llm.py` to extract file paths fr | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
+2026-12-21 | add_test | Add unit tests for src/ouroboros/community_improvement.py::_ | reverted | Test regression detected: 0 failures before, 1 after
