@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
-2026-12-20 | investigation_needed | placeholder | duplicate | already completed: placeholder
 2026-12-20 | improve_docs | Document in apply_github_fix's docstring (src/ouroboros/gith | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-20 | fix_bug | Fix apply_edit_blocks in src/ouroboros/llm.py so a SEARCH/RE | success | tests: 1764 -> 1767
 2026-12-20 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
@@ -98,3 +96,5 @@
 2026-12-21 | fix_bug | Add a confidence threshold check to apply_github_fix in src/ | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py pure functio | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-21 | fix_bug | Fix `_parse_pytest_output` in src/ouroboros/test_runner.py s | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 18
+2026-12-21 | fix_bug | Fix `_run_claude` in src/ouroboros/backends.py so a model st | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
+2026-12-21 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
