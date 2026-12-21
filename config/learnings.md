@@ -1,4 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure t | reverted | Test regression detected: 0 failures before, 13 after
 2026-12-20 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | success | tests: 1751 -> 1764
@@ -98,3 +97,4 @@
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | reviewer rejected
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | refactor | Extract the repeated trim-state logic from src/ouroboros/mol | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
+2026-12-21 | add_test | Add unit tests for the untested pure functions in src/ourobo | reverted | Test regression detected: 0 failures before, 5 after
