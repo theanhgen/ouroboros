@@ -274,10 +274,16 @@ def pull_latest(repo: Path) -> bool:
     """Pull latest changes from origin for the current branch.
 
     Returns True if source files (src/) were updated.
+
+    A plain `git pull`, so git reads the branch and its upstream at the moment
+    it runs. Looking the branch name up first raced the improvement cycle in
+    the same checkout: on 2026-12-21 the lookup saw a PR branch, the cycle
+    switched back to main, and main fast-forwarded onto the PR's unsquashed
+    commit, which left every later cycle skipped_dirty_repo.
     """
     try:
         head_before = _git(repo, "rev-parse", "HEAD").stdout.strip()
-        _git(repo, "pull", "--ff-only", "origin", current_branch(repo), timeout=60)
+        _git(repo, "pull", "--ff-only", timeout=60)
         head_after = _git(repo, "rev-parse", "HEAD").stdout.strip()
 
         if head_before == head_after:
