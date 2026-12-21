@@ -1,4 +1,3 @@
-2026-12-20 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py so its regex | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
 2026-12-20 | add_test | Create tests/test_holographic.py with deterministic unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
@@ -98,3 +97,4 @@
 2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py so  | duplicate | cooldown: tests/test_test_runner_summary.py failed 3 times in the last
 2026-12-21 | fix_bug | Fix `generate_code`'s 'no SEARCH/REPLACE blocks' corrective  | duplicate | already completed: Fix generate_code's "no SEARCH/REPLACE blocks" corr
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-21 | refactor | Extract the repeated trimming logic from `_trim_self_questio | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
