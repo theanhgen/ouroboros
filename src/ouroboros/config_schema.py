@@ -9,6 +9,7 @@ Field names and types come from the dataclass. Only the bounds are written
 down here, and only where a value is nonsensical rather than merely unusual.
 """
 
+import re
 import types
 from dataclasses import fields as dataclass_fields
 from typing import Any, Dict, List, NamedTuple, Optional, Tuple, Union, get_args, get_origin
@@ -158,8 +159,11 @@ def _is_float_field(declared: Any) -> bool:
 def _is_list_field(declared: Any) -> bool:
     # By origin rather than by name: str(list[str]) is "list[str]", which a
     # check for "List" misses. A string annotation has no origin to read.
+    # Bare list has no origin either, so it is matched by identity.
     if isinstance(declared, str):
-        return "List[" in declared or "list[" in declared
+        return re.search(r"\b[Ll]ist\b", declared) is not None
+    if declared is list:
+        return True
     origin = get_origin(declared)
     if origin in (Union, types.UnionType):
         return any(_is_list_field(arg) for arg in get_args(declared))

@@ -532,8 +532,8 @@ def test_parse_value_reports_bad_input(key, raw):
 
 @pytest.mark.parametrize(
     "declared",
-    [list[str], Optional[list[str]], list[str] | None],
-    ids=["list", "optional-list", "list-or-none"],
+    [list[str], Optional[list[str]], list[str] | None, list, Optional[list], list | None, "List", "Optional[List]"],
+    ids=["list", "optional-list", "list-or-none", "bare-list", "optional-bare-list", "bare-list-or-none", "str-List", "str-optional-List"],
 )
 def test_parse_value_splits_modern_list_annotations(monkeypatch, declared):
     """str(list[str]) has no capital "List", so a field written in PEP 585
