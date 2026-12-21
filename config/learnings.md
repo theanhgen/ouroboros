@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Add unit tests for src/ouroboros/lifecycle.py::is_shutting_d | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
-2026-12-20 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix so | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-20 | add_test | Add unit tests for src/ouroboros/test_runner.py::RunnerOutco | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
 2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | duplicate | cooldown: tests/test_llm_generate_code_retry.py failed 3 times in the 
@@ -98,3 +96,5 @@
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-21 | add_test | Add tests/test_issue_scouting.py with focused unit tests for | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
+2026-12-21 | fix_bug | In src/ouroboros/retry.py, `is_retryable` (line ~60) classif | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
+2026-12-21 | fix_bug | Fix generate_code in src/ouroboros/llm.py so a truncated mod | failed | Unparseable: tests/test_llm_generate_code_truncated_retry.py (line 42: untermina
