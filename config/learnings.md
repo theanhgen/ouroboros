@@ -1,4 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-20 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | add_test | Create tests/test_issue_scouting_helpers.py with determinist | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
@@ -98,3 +97,4 @@
 2026-12-21 | fix_bug | Fix brittle pytest output parsing in test_runner.py's _parse | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | Unparseable: tests/test_config_schema.py (line 176: invalid syntax)
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::generate_code, the edit-mismatch co | success | tests: 1782 -> 1784
+2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py: it | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
