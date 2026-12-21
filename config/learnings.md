@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Much-smaller retry of the mechanically-failed add_test for s | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-20 | fix_bug | Fix chat_completion in src/ouroboros/llm.py so a model reply | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Create tests/test_issue_scouting.py with deterministic unit  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-20 | improve_docs | Document that `apply_github_fix` in `src/ouroboros/github_im | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | fix_bug | Fix `_find_block`/`parse_edit_blocks` in src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::_find_block failed 3 times in the last
@@ -98,3 +96,5 @@
 2026-12-21 | add_test | Create tests/test_issue_scouting.py with focused, determinis | duplicate | cooldown: src/ouroboros/issue_scouting.py::_build_issue_body failed 3 
 2026-12-21 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-21 | fix_bug | Fix generate_code's 'no SEARCH/REPLACE blocks' corrective ro | duplicate | already completed: Fix generate_code's "no SEARCH/REPLACE blocks" corr
+2026-12-21 | fix_bug | Fix `generate_code` in src/ouroboros/llm.py so its correctiv | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
+2026-12-21 | fix_test | Add unit tests for metrics.py pure functions _policy_violati | reverted | Hollow fix_test: no test was failing
