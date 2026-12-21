@@ -961,14 +961,42 @@ def generate_code(
             + "\n\nRe-emit ALL the blocks. Copy each SEARCH section character for "
             "character from the Current Code above."
         )
+
+        corrective_truncated = False
+
+        def _corrective_on_error(msg: str) -> None:
+            nonlocal corrective_truncated
+            if msg.startswith("TruncatedResponse"):
+                corrective_truncated = True
+            if on_error is not None:
+                on_error(msg)
+
         retry_content, retry_usage = chat_completion(
-            client, edit_prompt, retry_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=on_error,
+            client, edit_prompt, retry_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=_corrective_on_error,
         )
         if retry_usage and usage:
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
         retry_blocks = parse_edit_blocks(retry_content or "")
         if retry_blocks:
             new_contents, errors = apply_edit_blocks(files, retry_blocks)
+        elif corrective_truncated:
+            # The corrective reply was cut off by the output token limit, so it
+            # yielded no blocks even though a shorter prompt might fit. Retry
+            # once with a shorter prompt, mirroring the truncation retry on the
+            # initial call.
+            shorter_user = (
+                f"{user}\n\n## Problem\n"
+                "The previous reply was cut off by the output token limit. "
+                "Reply with only the essential SEARCH/REPLACE blocks, no extra prose."
+            )
+            shorter_content, shorter_usage = chat_completion(
+                client, edit_prompt, shorter_user, model, max_tokens=EDIT_MAX_TOKENS, on_error=_corrective_on_error,
+            )
+            if shorter_usage and usage:
+                usage = {k: usage.get(k, 0) + shorter_usage.get(k, 0) for k in usage}
+            shorter_blocks = parse_edit_blocks(shorter_content or "")
+            if shorter_blocks:
+                new_contents, errors = apply_edit_blocks(files, shorter_blocks)
     if errors:
         log.warning("generate_code: %d edit(s) did not apply: %s", len(errors), "; ".join(errors)[:500])
         if on_error is not None:
