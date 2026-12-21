@@ -1,6 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py in t | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
-2026-12-20 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | add_test | Add unit tests for src/ouroboros/lifecycle.py::is_shutting_d | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-20 | fix_bug | Fix src/ouroboros/github_improvement.py::apply_github_fix so | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-21 | fix_bug | In src/ouroboros/backends.py::_snapshot_tracked_dirty, dirty | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
 2026-12-21 | fix_bug | In src/ouroboros/backends.py, a tracked file that was alread | success | tests: 1777 -> 1780
 2026-12-21 | fix_bug | ... | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-21 | add_test | Add tests/test_issue_scouting.py with focused unit tests for | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-21 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
