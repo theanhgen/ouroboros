@@ -1,4 +1,3 @@
-2026-12-20 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py in t | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
 2026-12-20 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +97,4 @@
 2026-12-21 | add_test | Resolve the priority-8 backlog item by writing the corrected | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-21 | fix_bug | In src/ouroboros/backends.py::_snapshot_tracked_dirty, dirty | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
 2026-12-21 | fix_bug | In src/ouroboros/backends.py, a tracked file that was alread | success | tests: 1777 -> 1780
+2026-12-21 | fix_bug | ... | reverted | Test regression detected: 0 failures before, 1 after
