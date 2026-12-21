@@ -1,5 +1,3 @@
-2026-12-20 | fix_bug | In src/ouroboros/llm.py::generate_code, a truncated edit rep | duplicate | cooldown: tests/test_review_attribution.py::create was already changed
-2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | fix_bug | Fix _pieces in src/ouroboros/bluesky.py so that a sentence l | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | fix_bug | Retry the reverted chat_completion truncation fix as a small | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +96,5 @@
 2026-12-21 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in a new  | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-21 | fix_bug | Fix `parse_edit_blocks` in `llm.py` to extract file paths fr | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
 2026-12-21 | add_test | Add unit tests for src/ouroboros/community_improvement.py::_ | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-21 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure func | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-21 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | reverted | Test regression detected: 0 failures before, 17 after
