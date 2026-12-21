@@ -1,4 +1,3 @@
-2026-12-20 | fix_bug | Fix `_parse_pytest_output` in `src/ouroboros/test_runner.py` | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-20 | fix_bug | Fix resolve_binary in src/ouroboros/backends.py so its behav | success | tests: 1728 -> 1730
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py:: | duplicate | cooldown: tests/test_codebase.py failed 3 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-21 | add_test | Add unit tests for src/ouroboros/config_schema.py covering v | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
 2026-12-21 | add_test | Add tests/test_lifecycle.py covering the process-wide shutdo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
+2026-12-21 | add_test | Add tests/test_lifecycle.py with deterministic unit tests fo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
