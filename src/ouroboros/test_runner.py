@@ -1,8 +1,10 @@
 """Test execution -- runs pytest and returns structured results."""
 
 import hashlib
+import importlib.util
 import json
 import logging
+import os
 import re
 import subprocess
 import sys
@@ -706,11 +708,44 @@ def _run_tests_sandboxed(repo_root: Path, config: SafetyConfig, timeout: int, ph
         return RunnerOutcome(stdout=f"Sandbox error: {e}", returncode=-1)
 
 
-def _run_pytest(repo_root: Path, timeout: int, with_cov: bool, phase: Optional[str] = None) -> RunnerOutcome:
-    log.info("Running tests directly in phase: %s (with_cov=%s)", phase or "unknown", with_cov)
-    cmd = [sys.executable, "-m", "pytest", "--tb=short", "-q"]
+# pytest-xdist workers. The Pi has 4 cores; its suite took ~110 s serially
+# (2026-12-21), and a third of that on 4 workers locally.
+_MAX_TEST_WORKERS = 4
+
+
+def _has_xdist() -> bool:
+    return importlib.util.find_spec("xdist") is not None
+
+
+def _test_workers() -> int:
+    """How many xdist workers to use, or 0 to run serially."""
+    if not _has_xdist():
+        return 0
+    cores = os.cpu_count() or 1
+    return min(_MAX_TEST_WORKERS, cores) if cores > 1 else 0
+
+
+def _pytest_args(repo_root: Path, with_cov: bool, parallel: bool) -> List[str]:
+    args = ["--tb=short", "-q"]
+    workers = _test_workers() if parallel else 0
+    if workers:
+        args += ["-n", str(workers)]
     if with_cov:
-        cmd.append("--cov=ouroboros")
+        # By path, not by package name. With --cov=ouroboros, coverage.py
+        # decides per file, the first time the file runs, from the running
+        # module's name; a test that imports src.ouroboros.x leaves x unmeasured
+        # for the rest of that process. Serially the test order hid it; on 4
+        # workers coverage read 78% instead of 81%, past the 1-point gate.
+        source = "src/ouroboros" if (repo_root / "src" / "ouroboros").is_dir() else "ouroboros"
+        args.append(f"--cov={source}")
+    return args
+
+
+def _run_pytest(
+    repo_root: Path, timeout: int, with_cov: bool, phase: Optional[str] = None, parallel: bool = True,
+) -> RunnerOutcome:
+    log.info("Running tests directly in phase: %s (with_cov=%s)", phase or "unknown", with_cov)
+    cmd = [sys.executable, "-m", "pytest", *_pytest_args(repo_root, with_cov, parallel)]
     try:
         proc = subprocess.run(
             cmd, cwd=repo_root, capture_output=True, text=True, timeout=timeout,
@@ -773,6 +808,9 @@ def _tree_key(repo_root: Path) -> Optional[str]:
     kept = [line for line in tree.splitlines() if not _is_auto_state_path(line.split("\t", 1)[-1])]
     digest = hashlib.sha256("\n".join(kept).encode())
     digest.update(f"{sys.executable}|{sys.version}".encode())
+    # Coverage differs by how it is measured, so a result from another setup
+    # would trip the coverage gate against this one.
+    digest.update(" ".join(_pytest_args(repo_root, with_cov=True, parallel=True)).encode())
     return digest.hexdigest()
 
 
@@ -835,8 +873,8 @@ def run_tests(repo_root: Path, timeout: int = 120, phase: Optional[str] = None) 
     if outcome.returncode == 4 or (
         outcome.total == 0 and "unrecognized arguments" in outcome.stdout
     ):
-        log.warning("pytest --cov failed (pytest-cov missing?); retrying without coverage")
-        outcome = _run_pytest(repo_root, timeout, with_cov=False, phase=phase)
+        log.warning("pytest usage error (pytest-cov or xdist missing?); retrying serially without coverage")
+        outcome = _run_pytest(repo_root, timeout, with_cov=False, phase=phase, parallel=False)
 
     if key:
         _store_outcome(key, outcome)
