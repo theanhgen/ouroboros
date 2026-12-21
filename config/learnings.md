@@ -1,4 +1,3 @@
-2026-12-20 | fix_bug | In src/ouroboros/backends.py::parse_claude_output, the is_er | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 10 times i
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that when apply | failed | Too many files changed: 4 > 3; Unparseable: tests/test_llm_generate_code_new_fil
 2026-12-20 | fix_bug | Fix generate_code in src/ouroboros/llm.py so that files newl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +97,4 @@
 2026-12-21 | refactor | In `src/ouroboros/moltbook.py`, replace the inline list trim | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | refactor | In src/ouroboros/moltbook.py, extract the duplicated list-tr | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | add_test | Add unit tests for src/ouroboros/test_runner.py::_extract_co | failed | Unparseable: src/ouroboros/test_runner.py (line 1: unexpected indent)
+2026-12-21 | add_test | Add comprehensive unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 1 after
