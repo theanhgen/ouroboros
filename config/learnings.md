@@ -1,4 +1,3 @@
-2026-12-20 | improve_docs | Add a module-level note in src/ouroboros/moltbook.py above ` | duplicate | cooldown: src/ouroboros/moltbook.py::run_loop failed 3 times in the la
 2026-12-20 | fix_bug | In src/ouroboros/llm.py, `truncate_to_tokens` and its two he | duplicate | cooldown: src/ouroboros/llm.py::_cut_at_line_start failed 4 times in t
 2026-12-20 | fix_bug | In src/ouroboros/backends.py::parse_claude_output, the is_er | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 10 times i
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 8 after
@@ -98,3 +97,4 @@
 2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py pure functions ` | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-21 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to use the | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-21 | refactor | In `src/ouroboros/moltbook.py`, replace the inline list trim | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
+2026-12-21 | refactor | In src/ouroboros/moltbook.py, extract the duplicated list-tr | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
