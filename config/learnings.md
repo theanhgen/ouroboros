@@ -1,4 +1,3 @@
-2026-12-20 | add_feature | Close the open follow-up 'Implement failure taxonomy in src/ | duplicate | cooldown: tests/test_retry.py failed 3 times in the last 7 days
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-20 | fix_bug | Retry as a smaller change: fix _pieces in src/ouroboros/blue | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | fix_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +97,4 @@
 2026-12-21 | fix_bug | Fix `content_overlap` in src/ouroboros/backlog.py to return  | duplicate | cooldown: src/ouroboros/backlog.py::add_item was already changed succe
 2026-12-21 | fix_test | Add a regression test `tests/test_cross_post_no_credentials. | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/moltbook.py::_shorten in a  | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-21 | add_test | Add unit tests for src/ouroboros/backends.py::_build_agent_p | failed | Unparseable: tests/test_backends_agent_prompt.py (line 63: invalid syntax)
