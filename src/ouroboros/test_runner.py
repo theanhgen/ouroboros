@@ -1,10 +1,13 @@
 """Test execution -- runs pytest and returns structured results."""
 
+import hashlib
+import json
 import logging
 import re
 import subprocess
 import sys
-from dataclasses import dataclass, field
+import time
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -733,6 +736,70 @@ def _run_pytest(repo_root: Path, timeout: int, with_cov: bool, phase: Optional[s
     )
 
 
+# A green full-suite result, kept per tree. Each cycle starts by running the
+# suite on main, which most cycles have not changed: on the Pi that is ~110s of
+# a ~17 minute cycle, repeated every 15 minutes (2026-12-21). Only green runs
+# are kept, so a flaky failure is never replayed, and only for a day.
+_RESULT_CACHE_DIR = Path.home() / ".cache" / "ouroboros" / "test-runs"
+_RESULT_CACHE_SECONDS = 24 * 3600
+
+
+def _git(repo_root: Path, *args: str) -> Optional[str]:
+    try:
+        proc = subprocess.run(["git", *args], cwd=repo_root, capture_output=True,
+                              text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def _tree_key(repo_root: Path) -> Optional[str]:
+    """A key for exactly the code the suite would run, or None.
+
+    None unless every file but the auto-committed state files matches HEAD:
+    those change every cycle, so keying on HEAD would never hit. Untracked
+    files count as changes, since a new test file changes what runs.
+    """
+    from .git_ops import _is_auto_state_path
+
+    status = _git(repo_root, "status", "--porcelain=v1", "-z", "--untracked-files=all")
+    tree = _git(repo_root, "ls-tree", "-r", "HEAD")
+    if status is None or tree is None:
+        return None
+    for entry in filter(None, status.split("\0")):
+        path = entry[3:] if len(entry) > 3 and entry[2] == " " else entry
+        if not _is_auto_state_path(path):
+            return None
+    kept = [line for line in tree.splitlines() if not _is_auto_state_path(line.split("\t", 1)[-1])]
+    digest = hashlib.sha256("\n".join(kept).encode())
+    digest.update(f"{sys.executable}|{sys.version}".encode())
+    return digest.hexdigest()
+
+
+def _cached_outcome(key: str) -> Optional[RunnerOutcome]:
+    path = _RESULT_CACHE_DIR / f"{key}.json"
+    try:
+        if time.time() - path.stat().st_mtime > _RESULT_CACHE_SECONDS:
+            return None
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["failure_details"] = []
+        return RunnerOutcome(**data)
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def _store_outcome(key: str, outcome: RunnerOutcome) -> None:
+    if not outcome.success:
+        return
+    try:
+        _RESULT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        data = asdict(outcome)
+        data["stdout"] = data["stdout"][-20000:]
+        (_RESULT_CACHE_DIR / f"{key}.json").write_text(json.dumps(data), encoding="utf-8")
+    except (OSError, TypeError, ValueError) as e:
+        log.debug("Could not cache the test result: %s", e)
+
+
 def run_tests(repo_root: Path, timeout: int = 120, phase: Optional[str] = None) -> RunnerOutcome:
     """Run pytest with coverage in the repo and return structured results.
 
@@ -752,6 +819,12 @@ def run_tests(repo_root: Path, timeout: int = 120, phase: Optional[str] = None) 
     if config.sandbox_enabled:
         return _run_tests_sandboxed(repo_root, config, timeout, phase)
 
+    key = _tree_key(repo_root)
+    cached = _cached_outcome(key) if key else None
+    if cached is not None:
+        log.info("Tests: this tree passed earlier; reusing that result (%s)", cached.summary())
+        return cached
+
     outcome = _run_pytest(repo_root, timeout, with_cov=True, phase=phase)
 
     # If the coverage plugin is missing, pytest aborts with a usage error
@@ -764,6 +837,9 @@ def run_tests(repo_root: Path, timeout: int = 120, phase: Optional[str] = None) 
     ):
         log.warning("pytest --cov failed (pytest-cov missing?); retrying without coverage")
         outcome = _run_pytest(repo_root, timeout, with_cov=False, phase=phase)
+
+    if key:
+        _store_outcome(key, outcome)
 
     if outcome.failure_details:
         log.info("Fix attempt failure signals in phase %s:", phase)

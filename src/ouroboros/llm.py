@@ -6,7 +6,7 @@ import os
 import re
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
-from openai import OpenAI
+from openai import OpenAI, Timeout
 
 from .model_defaults import DEFAULT_OPENAI_MODEL
 from .backends import CLIBackendError
@@ -67,8 +67,11 @@ def make_client(
     if base_url:
         # The SDK's 600s default let one hung free-model request stall a
         # cycle for 10 minutes before the retry. 300s still fits a long
-        # generate reply at free-tier speed.
-        client = OpenAI(api_key=api_key, base_url=base_url, max_retries=0, timeout=300)
+        # generate reply at free-tier speed. Connecting gets 10s: with the
+        # gateway unreachable (2026-12-18) each attempt waited ~135s to fail
+        # connecting, four attempts a call, ~9 minutes before the cycle died.
+        client = OpenAI(api_key=api_key, base_url=base_url, max_retries=0,
+                        timeout=Timeout(300, connect=10))
     else:
         client = OpenAI(api_key=api_key, max_retries=0)
     client._ouroboros_fallback_models = list(fallback_models or [])
@@ -1067,6 +1070,11 @@ def review_code_changes(
     )
     if call_errors:
         suggested = _suggested_slug(call_errors[0])
+        # Never from a free model to a paid one: the slug a gateway names when
+        # a free tier ends is the paid version, billed to whoever's key it is.
+        if suggested and model.endswith(":free") and not suggested.endswith(":free"):
+            log.warning("reviewer model %s left the free tier; not moving to paid %s", model, suggested)
+            suggested = None
         if suggested and suggested != model:
             log.warning(
                 "reviewer model %s retired by the gateway; retrying with %s",
@@ -1080,6 +1088,20 @@ def review_code_changes(
                 client, system, user, model, max_tokens=8000,
                 on_error=call_errors.append,
             )
+    if call_errors and call_errors[0].startswith("TruncatedResponse"):
+        # A reasoning reviewer can spend the whole cap thinking (4 cycles in
+        # 2026-12-18..21). Plan and generate retry a cut-off reply; so does this.
+        log.info("review_code_changes: verdict cut off by the output cap; asking once more")
+        call_errors.clear()
+        brief_user = (
+            f"{user}\n\n## Problem\nYour previous reply was cut off by the output token limit. "
+            "Keep your reasoning short and reply with ONLY the JSON verdict."
+        )
+        content, retry_usage = chat_completion(
+            client, system, brief_user, model, max_tokens=8000, on_error=call_errors.append
+        )
+        if retry_usage and usage:
+            usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
     if call_errors:
         log.warning("review_code_changes: the review call failed: %s", call_errors[0])
         return False, f"Review call failed (not a rejection): {call_errors[0]}", usage

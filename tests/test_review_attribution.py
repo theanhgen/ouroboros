@@ -170,3 +170,47 @@ class TestModelRetirementRedirect:
         assert ok is False
         assert "not a rejection" in feedback
         assert len(client.calls) == 1
+
+
+class _Choice:
+    def __init__(self, content, finish_reason="stop"):
+        self.message = type("M", (), {"content": content})()
+        self.finish_reason = finish_reason
+
+
+class _CutOffThenClient(_RecordingClient):
+    """First reply hits the output cap; later ones are scripted texts."""
+
+    def create(self, **kw):
+        if not self.calls:
+            self.calls.append(kw)
+            return type("R", (), {"choices": [_Choice("", "length")], "usage": None})()
+        return super().create(**kw)
+
+
+class TestFreeToPaidAndTruncation:
+    def test_a_free_reviewer_is_never_moved_to_the_paid_slug(self, monkeypatch):
+        monkeypatch.setattr(llm, "_review_slug_redirects", {})
+        client = _RecordingClient([RuntimeError(RETIRED_404), '{"approved": true, "feedback": ""}'])
+        ok, feedback, _ = llm.review_code_changes(client, TASK, CHANGES, model="meta/muse-ember-1.1:free")
+        assert ok is False and "not a rejection" in feedback
+        assert len(client.calls) == 1
+        assert llm._review_slug_redirects == {}
+
+    def test_a_cut_off_verdict_is_asked_for_once_more(self):
+        client = _CutOffThenClient(['{"approved": true, "feedback": ""}'])
+        ok, feedback, _ = llm.review_code_changes(client, TASK, CHANGES, model="m")
+        assert ok is True and feedback == ""
+        assert len(client.calls) == 2
+        assert "cut off" in client.calls[1]["messages"][1]["content"]
+
+    def test_a_second_cut_off_still_fails_closed(self):
+        class _AlwaysCutOff(_RecordingClient):
+            def create(self, **kw):
+                self.calls.append(kw)
+                return type("R", (), {"choices": [_Choice("", "length")], "usage": None})()
+
+        client = _AlwaysCutOff([])
+        ok, feedback, _ = llm.review_code_changes(client, TASK, CHANGES, model="m")
+        assert ok is False and "TruncatedResponse" in feedback
+        assert len(client.calls) == 2

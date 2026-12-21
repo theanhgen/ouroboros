@@ -53,10 +53,19 @@ class ImprovementTask:
         )
 
 
+_PLACEHOLDER_DESCRIPTIONS = frozenset({"placeholder", "todo", "tbd", "none", "n/a"})
+
+
 def names_no_task(data: dict) -> bool:
     """True when an identify answer proposes nothing to do: task_type "none",
-    or no description -- "{}", which the attached _usage makes truthy (#213)."""
-    return data.get("task_type") == "none" or not str(data.get("description") or "").strip()
+    or no description -- "{}", which the attached _usage makes truthy (#213).
+
+    A placeholder counts as no description: "..." and "placeholder" were
+    identified 20 times in 2026-12-01..21 and each spent a plan and a generate
+    call on nothing before dying as EmptyChanges.
+    """
+    words = str(data.get("description") or "").strip().strip(".… ").lower()
+    return data.get("task_type") == "none" or not words or words in _PLACEHOLDER_DESCRIPTIONS
 
 
 @dataclass
