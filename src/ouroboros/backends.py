@@ -595,19 +595,26 @@ def _build_agent_prompt(task: Any, plan: str, config: Any, model: Optional[str] 
     )
 
 
-def _snapshot_tracked_dirty(repo: Path) -> Dict[str, str]:
-    """Contents of every already-modified tracked file, before the agent runs.
+def _snapshot_tracked_dirty(repo: Path) -> Dict[str, Optional[str]]:
+    """Contents of every already-dirty tracked file, before the agent runs.
 
     Without this, a file that was dirty beforehand is indistinguishable from one
     the agent edited: `_collect_changes` compares against HEAD, so it attributed
     the pre-existing edit to the agent. On 2026-08-21 that turned an untouched
     `config/learnings.md` into an agent change and tripped the forbidden-path
     policy, failing a cycle whose actual code changes were fine.
+
+    A file already deleted in the worktree is recorded as ``None`` -- both so
+    `_collect_changes` can keep that deletion out of the agent's change set and
+    so `_reset_worktree` can re-delete what `git checkout` resurrects.
     """
-    snapshot: Dict[str, str] = {}
+    snapshot: Dict[str, Optional[str]] = {}
     proc = _git(repo, "status", "--porcelain")
     for status, path in _git_porcelain_changes(proc.stdout):
-        if status == "??" or "D" in status:
+        if status == "??":
+            continue
+        if "D" in status:
+            snapshot[path] = None
             continue
         try:
             snapshot[path] = (repo / path).read_text(encoding="utf-8")
@@ -632,7 +639,7 @@ def _collect_changes(
     repo: Path,
     untracked_before: set,
     code_change_cls: Any,
-    dirty_before: Optional[Dict[str, str]] = None,
+    dirty_before: Optional[Dict[str, Optional[str]]] = None,
 ) -> List[Any]:
     dirty_before = dirty_before or {}
     proc = _git(repo, "status", "--porcelain")
@@ -654,6 +661,13 @@ def _collect_changes(
                 new_content = full.read_text(encoding="utf-8")
             except (OSError, UnicodeDecodeError):
                 continue
+        # Deleted before the run and still deleted: not the agent's work. The
+        # membership test matters: `dirty_before.get(path) is None` is also true
+        # for files never in the snapshot, which would swallow a genuine agent
+        # deletion of a previously-clean file. A file the agent recreates
+        # flips its status off "D" and is still collected below.
+        if "D" in status and path in dirty_before and dirty_before[path] is None:
+            continue
         if new_content == original:
             continue
         # Already dirty before the agent ran and untouched by it: not its work.
@@ -671,15 +685,21 @@ def _collect_changes(
 def _reset_worktree(
     repo: Path,
     untracked_before: set,
-    dirty_before: Optional[Dict[str, str]] = None,
+    dirty_before: Optional[Dict[str, Optional[str]]] = None,
 ) -> None:
-    """Restore tracked files, preserving pre-existing dirty contents."""
+    """Restore tracked files, preserving pre-existing dirty contents
+    and pre-existing deletions."""
     _git(repo, "reset", "-q")            # unstage anything the agent staged
     _git(repo, "checkout", "--", ".")    # restore modified tracked files
     if dirty_before:
         for path, content in dirty_before.items():
             try:
-                (repo / path).write_text(content, encoding="utf-8")
+                if content is None:
+                    # Deleted before the run: checkout resurrected it above,
+                    # so put the operator's deletion back.
+                    (repo / path).unlink()
+                else:
+                    (repo / path).write_text(content, encoding="utf-8")
             except OSError:
                 pass
     for path in _untracked_files(repo) - untracked_before:

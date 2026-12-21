@@ -83,6 +83,29 @@ class TestCollectChanges:
         assert "learnings.md" not in paths, "an untouched dirty file was attributed to the agent"
         assert paths == ["code.py"]
 
+    def test_a_pre_existing_deletion_is_not_blamed_on_the_agent(self, repo):
+        """The deletion sibling of the 2026-08-21 regression: a file `rm`ed
+        before the run must not come back as an agent deletion."""
+        (repo / "learnings.md").unlink()                     # deleted BEFORE the run
+        before = backends._snapshot_tracked_dirty(repo)
+        (repo / "code.py").write_text("agent wrote this\n")  # the agent's real edit
+
+        changes = backends._collect_changes(repo, set(), _Change, before)
+        paths = [c.file_path for c in changes]
+        assert "learnings.md" not in paths, "a pre-existing deletion was attributed to the agent"
+        assert paths == ["code.py"]
+
+    def test_an_agent_deletion_is_still_collected(self, repo):
+        """Regression guard: only pre-existing deletions are excluded, so an
+        agent deleting a previously-clean file must still be collected."""
+        before = backends._snapshot_tracked_dirty(repo)       # clean tree -> {}
+        (repo / "learnings.md").unlink()                      # the agent's deletion
+
+        changes = backends._collect_changes(repo, set(), _Change, before)
+        assert [c.file_path for c in changes] == ["learnings.md"]
+        assert changes[0].original_content == "entry one\n"
+        assert changes[0].new_content == ""
+
     def test_the_agent_editing_an_already_dirty_file_is_still_collected(self, repo):
         """The exclusion must be content-based, not path-based -- otherwise a
         genuine agent edit to a dirty file would be silently dropped."""
@@ -132,6 +155,15 @@ class TestResetWorktree:
         backends._reset_worktree(repo, untracked_before, dirty_before)
 
         assert (repo / "learnings.md").read_text() == "entry one\nlocal note\n"
+        assert (repo / "code.py").read_text() == "original\n"
+
+    def test_reset_restores_a_pre_existing_deletion(self, repo):
+        (repo / "learnings.md").unlink()                      # deleted BEFORE the run
+        dirty_before = backends._snapshot_tracked_dirty(repo)
+
+        backends._reset_worktree(repo, set(), dirty_before)
+
+        assert not (repo / "learnings.md").exists(), "reset resurrected a pre-existing deletion"
         assert (repo / "code.py").read_text() == "original\n"
 
     def test_deleted_tracked_file_is_collected_then_restored_with_dirty_file(self, repo):
