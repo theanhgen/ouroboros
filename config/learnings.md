@@ -1,5 +1,3 @@
-2026-12-20 | fix_bug | Fix apply_edit_blocks in src/ouroboros/llm.py so a SEARCH/RE | success | tests: 1764 -> 1767
-2026-12-20 | fix_bug | Fix brittle pytest output parsing in src/ouroboros/test_runn | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
 2026-12-20 | improve_docs | Add a module-level note in src/ouroboros/moltbook.py above ` | duplicate | cooldown: src/ouroboros/moltbook.py::run_loop failed 3 times in the la
 2026-12-20 | fix_bug | In src/ouroboros/llm.py, `truncate_to_tokens` and its two he | duplicate | cooldown: src/ouroboros/llm.py::_cut_at_line_start failed 4 times in t
 2026-12-20 | fix_bug | In src/ouroboros/backends.py::parse_claude_output, the is_er | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 10 times i
@@ -98,3 +96,5 @@
 2026-12-21 | fix_bug | Fix `_run_claude` in src/ouroboros/backends.py so a model st | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-21 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py pure functions ` | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-21 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to use the | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
+2026-12-21 | refactor | In `src/ouroboros/moltbook.py`, replace the inline list trim | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
