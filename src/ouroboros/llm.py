@@ -892,13 +892,40 @@ def generate_code(
     file_contents = "\n\n".join(f"### {path}\n```python\n{content}\n```" for path, content in files.items())
     user = f"## Plan\n{plan}\n\n## Constraints\n{constraints}\n\n## Current Code\n{file_contents}"
 
+    truncated = False
+
+    def _on_error(msg: str) -> None:
+        nonlocal truncated
+        if msg.startswith("TruncatedResponse"):
+            truncated = True
+        if on_error is not None:
+            on_error(msg)
+
     content, usage = chat_completion(
         client, edit_prompt, user, model,
         max_tokens=EDIT_MAX_TOKENS,
-        on_error=on_error,
+        on_error=_on_error,
     )
     if not content:
-        return None, usage
+        if not truncated:
+            return None, usage
+        # The reply was cut off by the output token limit. Retry once with a
+        # shorter prompt asking for only the essential SEARCH/REPLACE blocks.
+        retry_user = (
+            f"{user}\n\n## Problem\n"
+            "The previous reply was cut off by the output token limit. "
+            "Reply with only the essential SEARCH/REPLACE blocks, no extra prose."
+        )
+        retry_content, retry_usage = chat_completion(
+            client, edit_prompt, retry_user, model,
+            max_tokens=EDIT_MAX_TOKENS,
+            on_error=_on_error,
+        )
+        if retry_usage and usage:
+            usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
+        if not retry_content:
+            return None, usage
+        content = retry_content
 
     blocks = parse_edit_blocks(content)
     if not blocks:
