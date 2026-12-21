@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-20 | add_test | Add unit tests for src/ouroboros/test_runner.py::RunnerOutco | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
 2026-12-20 | fix_bug | Fix `src/ouroboros/llm.py::generate_code` so that when the m | duplicate | cooldown: tests/test_llm_generate_code_retry.py failed 3 times in the 
 2026-12-20 | add_test | Add unit tests for extract_failure_location and _parse_locat | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-20 | fix_bug | Fix `_parse_pytest_output` in `src/ouroboros/test_runner.py` | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 30
@@ -98,3 +96,5 @@
 2026-12-21 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | fix_bug | In src/ouroboros/retry.py, `is_retryable` (line ~60) classif | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
 2026-12-21 | fix_bug | Fix generate_code in src/ouroboros/llm.py so a truncated mod | failed | Unparseable: tests/test_llm_generate_code_truncated_retry.py (line 42: untermina
+2026-12-21 | add_test | Add unit tests for the untested failure-analysis helpers in  | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
+2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
