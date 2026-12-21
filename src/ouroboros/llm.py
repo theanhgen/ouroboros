@@ -953,14 +953,19 @@ def generate_code(
     ], usage
 
 
+def _extract_json_object(content: str) -> Optional[dict]:
+    """Parse the first JSON object in a model reply, tolerating fences/prose.
+
+    Returns the dict, or None when the reply holds no parseable object.
+    """
+    try:
+        return parse_json_reply(content)
+    except Exception:
+        return None
+
 def _parses_as_review(content: str) -> bool:
     """Whether a reviewer reply holds a JSON object with an 'approved' key."""
-    if "{" not in (content or ""):
-        return False
-    try:
-        data = json.loads(content[content.find("{"):content.rfind("}") + 1])
-    except ValueError:
-        return False
+    data = _extract_json_object(content or "")
     return isinstance(data, dict) and "approved" in data
 
 
@@ -998,9 +1003,9 @@ def review_code_changes(
     # A gateway may retire the reviewer model and name a replacement slug;
     # cache that so later reviews go straight to the live model.
     model = _review_slug_redirects.get(model, model)
-    # Fail-closed is right here -- an unreadable review must not merge code.
-    # But the REASON has to survive: 5 of 18 historical rejections were this
-    # branch, logged as though the reviewer had judged the change and objected.
+    # Fail-closed: an unreadable or failed review must not merge code.
+    # The reason for the failure survives so a call failure is not mistaken
+    # for a reviewer judgment.
     call_errors: list = []
     content, usage = chat_completion(
         client, system, user, model, max_tokens=8000, on_error=call_errors.append
@@ -1039,27 +1044,26 @@ def review_code_changes(
         )
         if retry_usage and usage:
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
-        if not call_errors and retry_content.strip():
-            content = retry_content
-        elif call_errors:
+        if call_errors:
             # The retry call itself failed. Report the call failure rather
             # than trying to parse the previous non-JSON reply as a verdict.
             log.warning("review_code_changes: review retry call failed: %s", call_errors[0])
             return False, f"Review call failed (not a rejection): {call_errors[0]}", usage
+        if not retry_content.strip():
+            log.warning("review_code_changes: reviewer returned empty output")
+            return False, "Reviewer returned no output (not a rejection).", usage
+        content = retry_content
     if not content.strip():
         log.warning("review_code_changes: reviewer returned empty output")
         return False, "Reviewer returned no output (not a rejection).", usage
-    try:
-        if "{" in content:
-            content = content[content.find("{"):content.rfind("}")+1]
-        result = json.loads(content)
-        return result.get("approved", False), result.get("feedback", ""), usage
-    except Exception:
-        log.warning("review_code_changes: failed to parse reviewer response", exc_info=True)
+    result = _extract_json_object(content)
+    if result is None:
+        log.warning("review_code_changes: reviewer output was not valid JSON")
         return False, (
             "Reviewer output was not valid JSON (not a rejection): "
             f"{content[:160]}"
         ), usage
+    return result.get("approved", False), result.get("feedback", ""), usage
 
 
 def generate_question_post(
