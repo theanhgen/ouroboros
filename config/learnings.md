@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Create tests/test_holographic.py with deterministic unit tes | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/codebase.py p | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 4 after
@@ -98,3 +96,5 @@
 2026-12-21 | refactor | Extract the repeated trimming logic from `_trim_self_questio | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, when a SEARCH bl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a SEARCH block i | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-21 | add_feature | Add a failure-taxonomy function `classify_error(exc) -> str` | duplicate | cooldown: src/ouroboros/retry.py::is_daily_quota_exhausted was already
+2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py's pure functions | reverted | Test regression detected: 0 failures before, 2 after
