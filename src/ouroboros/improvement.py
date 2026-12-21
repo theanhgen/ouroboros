@@ -214,8 +214,13 @@ def identify_improvements(
     history: List[EvaluationRecord],
     model: str = DEFAULT_OPENAI_MODEL,
     additional_context: str = "",
+    on_error: Optional[Callable[[str], None]] = None,
 ) -> Optional[ImprovementTask]:
-    """Ask the LLM to identify one improvement to make."""
+    """Ask the LLM to identify one improvement to make.
+
+    `on_error` receives the LLM error, so a caller can tell a failed call
+    from "no improvement found" (both return None).
+    """
     test_summary = test_results.summary()
     if test_results.failure_details:
         test_summary += "\n\nFailure details:\n"
@@ -232,6 +237,8 @@ def identify_improvements(
 
     if err:
         log.warning("[improve] LLM error during identification: %s", err)
+        if on_error is not None:
+            on_error(err)
         return None
     if not result or names_no_task(result):
         return None

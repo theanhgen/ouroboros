@@ -78,6 +78,7 @@ def run_issue_scouting_cycle(
     dry_run: bool = False,
 ) -> IssueScoutResult:
     """Identify one improvement opportunity and track it as a GitHub issue."""
+    identify_errors: list[str] = []
     try:
         history = load_history(repo_root)
         codebase_summary = get_codebase_summary(repo_root)
@@ -89,6 +90,7 @@ def run_issue_scouting_cycle(
             test_results,
             history,
             model=model,
+            on_error=identify_errors.append,
         )
     except Exception as exc:
         log.exception("Failed to identify scout task")
@@ -97,6 +99,11 @@ def run_issue_scouting_cycle(
             f"Failed to identify scout task: {exc}",
         )
     if task is None:
+        if identify_errors:
+            return IssueScoutResult(
+                "failed",
+                f"Failed to identify scout task: {identify_errors[-1]}",
+            )
         return IssueScoutResult("idle", "No improvements identified.")
 
     marker = _task_issue_marker(task)
