@@ -790,3 +790,54 @@ def test_a_gateway_client_gives_up_connecting_after_ten_seconds():
     client = llm_module.make_client("k", base_url="http://127.0.0.1:9/v1")
     assert client.timeout.connect == 10
     assert client.timeout.read == 300
+
+
+def _sequence_client(*responses):
+    calls = []
+
+    def create(**kw):
+        calls.append(kw)
+        return responses[len(calls) - 1]
+
+    return _NS(chat=_NS(completions=_NS(create=create))), calls
+
+
+def _reply(content, tool_calls=None, finish_reason="stop"):
+    return _NS(
+        choices=[_NS(message=_NS(content=content, tool_calls=tool_calls), finish_reason=finish_reason)],
+        usage=_NS(prompt_tokens=1, completion_tokens=1),
+    )
+
+
+@pytest.mark.parametrize("empty", ["", None, "  \n"])
+def test_create_completion_retries_an_empty_reply(monkeypatch, empty):
+    """An empty reply is retried like a transient fault, not passed on (#523)."""
+    from ouroboros import retry
+
+    monkeypatch.setattr(retry.time, "sleep", lambda _d: None)
+    client, calls = _sequence_client(_reply(empty), _reply("real answer"))
+    resp = _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}])
+    assert resp.choices[0].message.content == "real answer"
+    assert len(calls) == 2
+
+
+def test_create_completion_returns_an_empty_reply_once_retries_run_out(monkeypatch):
+    """Callers still see "empty", not an exception, so they keep telling it from a failure."""
+    from ouroboros import retry
+
+    monkeypatch.setattr(retry.time, "sleep", lambda _d: None)
+    client, calls = _sequence_client(*[_reply("")] * 4)
+    resp = _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}])
+    assert resp.choices[0].message.content == ""
+    assert len(calls) == 4
+
+
+def test_create_completion_does_not_retry_tool_calls_or_truncation(monkeypatch):
+    """A tool-call message has no content by design; a truncated one is reported as such."""
+    from ouroboros import retry
+
+    monkeypatch.setattr(retry.time, "sleep", lambda _d: None)
+    for reply in (_reply(None, tool_calls=["call"]), _reply("", finish_reason="length")):
+        client, calls = _sequence_client(reply)
+        assert _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}]) is reply
+        assert len(calls) == 1

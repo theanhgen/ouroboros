@@ -167,7 +167,7 @@ def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any]) -> A
     kwargs.pop("extra_body", None)
     if kwargs.get("messages"):
         kwargs["messages"] = fit_messages_to_budget(kwargs["messages"], overflow_model)
-    return _create_completion_once(overflow_client, **kwargs)
+    return _complete(overflow_client, kwargs)
 
 
 def create_completion(client: Any, **kwargs: Any) -> Any:
@@ -186,7 +186,7 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
     if overflow and time.time() < _primary_exhausted_until:
         return _overflow_completion(overflow, kwargs)
     try:
-        return _create_completion_once(client, **kwargs)
+        return _complete(client, kwargs)
     except Exception as exc:
         if not (overflow and is_daily_quota_exhausted(exc)):
             raise
@@ -199,7 +199,51 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
         return _overflow_completion(overflow, kwargs)
 
 
-@retry_with_backoff(cancelled=lifecycle.is_shutting_down)
+class _EmptyCompletion(Exception):
+    """A completion that succeeded but carried no content and no tool calls."""
+
+    def __init__(self, response: Any) -> None:
+        super().__init__("model returned an empty completion")
+        self.response = response
+
+
+def _is_empty_completion(resp: Any) -> bool:
+    """True for a reply with neither content nor tool calls.
+
+    Read defensively: test doubles and passthrough clients return plain
+    strings or None, and those are not completions to judge. A tool-call
+    message legitimately has no content, and a reply cut off at max_tokens
+    is chat_completion's TruncatedResponse -- resending the same cap would
+    spend three more calls on it.
+    """
+    choices = getattr(resp, "choices", None)
+    if not isinstance(choices, list) or not choices:
+        return False
+    choice = choices[0]
+    if getattr(choice, "finish_reason", None) == "length":
+        return False
+    msg = getattr(choice, "message", None)
+    if msg is None or getattr(msg, "tool_calls", None):
+        return False
+    content = getattr(msg, "content", None)
+    return content is None or (isinstance(content, str) and not content.strip())
+
+
+def _completion_retryable(exc: BaseException) -> bool:
+    return isinstance(exc, _EmptyCompletion) or is_retryable(exc)
+
+
+def _complete(client: Any, kwargs: Dict[str, Any]) -> Any:
+    """Run the retried request; an empty reply that outlives the retries is
+    still returned, so callers keep telling "empty" from "failed"."""
+    try:
+        return _create_completion_once(client, **kwargs)
+    except _EmptyCompletion as exc:
+        log.warning("completion still empty after retries; returning it")
+        return exc.response
+
+
+@retry_with_backoff(retryable=_completion_retryable, cancelled=lifecycle.is_shutting_down)
 def _create_completion_once(client: Any, **kwargs: Any) -> Any:
     """create_completion's retried body: one logical request.
 
@@ -208,7 +252,9 @@ def _create_completion_once(client: Any, **kwargs: Any) -> Any:
 
     Transient faults (429, 5xx, dropped connections, timeouts) are retried with
     exponential backoff and jitter; everything else propagates on the first
-    attempt. See retry.is_retryable.
+    attempt. See retry.is_retryable. An empty reply is retried the same way:
+    free models return one often enough ("empty-reply" on the scoreboard), and
+    passing it on made every caller fail on it as if the model had answered.
 
     Messages are also fitted to the model's input budget here. Doing it at the
     call sites alone would only cover the prompts someone remembered to cap --
@@ -229,7 +275,10 @@ def _create_completion_once(client: Any, **kwargs: Any) -> Any:
             extra["reasoning"] = {"effort": effort}
         if extra:
             kwargs["extra_body"] = extra
-    return client.chat.completions.create(**kwargs)
+    resp = client.chat.completions.create(**kwargs)
+    if _is_empty_completion(resp):
+        raise _EmptyCompletion(resp)
+    return resp
 
 
 def parse_json_reply(content: Optional[str]) -> dict:
