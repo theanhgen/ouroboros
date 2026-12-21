@@ -1,4 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-20 | add_test | Create tests/test_issue_scouting_helpers.py with determinist | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
 2026-12-20 | fix_test | Add a pytest autouse fixture in tests/conftest.py that calls | failed | generation failed: EditMismatch: tests/conftest.py: SEARCH block not found: 'fr
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | generation failed: TruncatedResponse: hit max_tokens=32000 (finish_reason=lengt
@@ -98,3 +97,4 @@
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::generate_code, the edit-mismatch co | success | tests: 1782 -> 1784
 2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py: it | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py: re | reverted | Test regression detected: 0 failures before, 9 after
+2026-12-21 | fix_bug | Fix generate_code's "no SEARCH/REPLACE blocks" corrective ro | success | tests: 1784 -> 1785
