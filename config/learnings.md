@@ -1,5 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-20 | fix_test | Fix tests/test_state_persistence.py::test_state_path_basenam | reverted | Hollow fix_test: no test was failing
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | generation failed: EditMismatch: tests/test_retry.py: SEARCH block not found: '
 2026-12-20 | add_test | Add deterministic unit tests for the pure helper functions i | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
@@ -98,3 +96,5 @@
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-21 | add_test | Add tests/test_metrics.py with deterministic unit tests for  | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-21 | fix_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | no code generated
+2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py covering all | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 5 after
