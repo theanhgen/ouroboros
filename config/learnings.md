@@ -1,6 +1,3 @@
-2026-12-20 | add_test | Create tests/test_github_improvement.py with focused unit te | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py, w | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | success | tests: 1751 -> 1764
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | Unparseable: tests/test_test_runner_location.py (line 47: invalid syntax)
 2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/test_runner.p | failed | Unparseable: tests/test_test_runner_location.py (line 63: invalid syntax)
 2026-12-20 | fix_bug | Add confidence gating to apply_github_fix so it refuses low- | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
@@ -98,3 +95,6 @@
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | refactor | Extract the repeated trim-state logic from src/ouroboros/mol | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | add_test | Add unit tests for the untested pure functions in src/ourobo | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-21 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-21 | add_test | Add deterministic unit tests for pure functions in src/ourob | failed | generation failed: EditMismatch: tests/test_lessons.py: SEARCH block not found:
