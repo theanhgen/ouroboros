@@ -1,6 +1,3 @@
-2026-12-21 | add_test | Add unit tests for src/ouroboros/moltbook.py::_shorten in a  | reverted | Test regression detected: 0 failures before, 5 after
-2026-12-21 | add_test | Add unit tests for src/ouroboros/backends.py::_build_agent_p | failed | Unparseable: tests/test_backends_agent_prompt.py (line 63: invalid syntax)
-2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py in tests/test_me | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-21 | add_test | Add unit tests for src/ouroboros/self_modify.py::modify_conf | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-21 | add_test | Add unit tests for the pure string helpers in src/ouroboros/ | success | tests: 1821 -> 1828
 2026-12-22 | fix_bug | Fix _step_implement in src/ouroboros/community_improvement.p | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +95,6 @@
 2026-12-22 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-22 | fix_bug | Fix `attention.py::parse_json_object` so that JSON with trai | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-22 | add_test | Add deterministic unit tests for the untested pure helpers i | duplicate | cooldown: tests/test_test_runner_simple_helpers.py was already changed
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-22 | add_test | Add unit tests for _extract_error_type in src/ouroboros/test | reverted | Test regression detected: 0 failures before, 4 after
