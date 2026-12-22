@@ -155,6 +155,8 @@ def parse_claude_output(stdout: str) -> Tuple[str, Optional[Dict[str, int]]]:
         data = json.loads(stdout)
     except json.JSONDecodeError as exc:
         raise CLIBackendError(f"claude produced invalid JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise CLIBackendError(f"claude produced non-dict JSON: {type(data).__name__}")
     if data.get("is_error"):
         raise CLIBackendError(f"claude reported error: {str(data.get('result', ''))[:300]}")
     text = data.get("result", "") or ""
