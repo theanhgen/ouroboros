@@ -1,5 +1,3 @@
-2026-12-20 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
-2026-12-20 | fix_bug | Add a single truncation-retry to the LLM call path in src/ou | failed | planning call failed: APITimeoutError: Request timed out.
 2026-12-20 | investigation_needed | Verify two candidate bugs before proposing a fix. (A) The at | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-20 | refactor | Remove the dead, misleading docstring claim in src/ouroboros | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-20 | investigation_needed | Verify two candidate bugs and one refactor before proposing  | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
@@ -98,3 +96,5 @@
 2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure help | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::trunc | duplicate | cooldown: tests/test_llm_truncate_tokens.py was already changed succes
 2026-12-22 | fix_bug | Fix `filter_untrusted_config_updates` in src/ouroboros/self_ | failed | reviewer rejected
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/retry.py: bac | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | reverted | Test regression detected: 0 failures before, 9 after
