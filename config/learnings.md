@@ -1,5 +1,3 @@
-2026-12-21 | add_test | Add tests/test_lifecycle.py covering the process-wide shutdo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
-2026-12-21 | add_test | Add tests/test_lifecycle.py with deterministic unit tests fo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
 2026-12-21 | fix_test | Check whether tests/test_github_improvement.py exists and ex | failed | generation failed: EditMismatch: tests/test_github_improvement.py: SEARCH block
 2026-12-21 | add_test | Add tests/test_lifecycle.py with deterministic unit tests fo | failed | generation failed: EditMismatch: tests/test_lifecycle.py: SEARCH block not foun
 2026-12-21 | add_test | Add tests/test_knowledge_base.py with deterministic unit tes | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
@@ -98,3 +96,5 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure l | success | tests: 1858 -> 1868
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::_form | reverted | Test regression detected: 0 failures before, 7 after
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-22 | add_test | Add deterministic unit tests for the pure helper functions i | reverted | Test regression detected: 0 failures before, 12 after
