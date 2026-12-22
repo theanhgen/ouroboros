@@ -226,7 +226,7 @@ def _step_post(
 
     from . import attention
 
-    if attention.verification_blocked(state):
+    if attention.verification_blocked(state, now):
         return "verification_blocked"
 
     post_data = llm.generate_question_post(
