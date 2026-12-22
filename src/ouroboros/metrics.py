@@ -218,7 +218,6 @@ def record_snapshot(
 ) -> Dict[str, Any]:
     """Record a metrics snapshot after an improvement cycle."""
     from .evaluation import load_history
-    from .test_runner import run_tests
 
     history = load_history(repo_root)
 
