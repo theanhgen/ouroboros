@@ -124,6 +124,36 @@ class TestWiki:
         assert "Reason: NameError" in content
         assert "Feedback: Check global scope" in content
 
+    @patch("ouroboros.evaluation.load_history")
+    def test_generate_changelog_page_none_test_delta(self, mock_history):
+        mock_history.return_value = [
+            MagicMock(
+                timestamp=time.time(),
+                outcome="merged",
+                task_type="refactor",
+                description="clean code",
+                pr_url=None,
+                test_delta=None,
+            )
+        ]
+
+        content = generate_changelog_page(self.tmp_dir)
+        assert "# Changelog" in content
+
+    @patch("ouroboros.evaluation.load_history")
+    def test_generate_failures_page_missing_feedback(self, mock_history):
+        record = MagicMock(
+            spec=["outcome", "task_type", "description", "details"],
+            outcome="failed",
+            task_type="fix_bug",
+            description="crash on startup",
+            details="NameError: name 'x' is not defined",
+        )
+        mock_history.return_value = [record]
+
+        content = generate_failures_page(self.tmp_dir)
+        assert "# Failure Patterns" in content
+
     def test_write_page_replace_failure_preserves_existing_and_cleans_temp(self):
         self.wiki_dir.mkdir(parents=True)
         page = self.wiki_dir / "architecture.md"
