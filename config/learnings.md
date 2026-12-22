@@ -1,5 +1,3 @@
-2026-12-21 | fix_bug | Fix `_extract_coverage_from_output` in src/ouroboros/test_ru | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
-2026-12-21 | fix_bug | Fix agent mode binary resolution for gateways in src/ourobor | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py pure HRR fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-21 | fix_bug | Fix `content_overlap` in src/ouroboros/backlog.py to return  | duplicate | cooldown: src/ouroboros/backlog.py::add_item was already changed succe
 2026-12-21 | fix_test | Add a regression test `tests/test_cross_post_no_credentials. | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +96,5 @@
 2026-12-22 | fix_test | Run the full test suite once more and reproduce test_github_ | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-22 | add_test | Add unit tests for src/ouroboros/self_question.py::get_quest | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to pass `now` to  | success | tests: 1934 -> 1935
+2026-12-22 | add_test | Add unit tests for src/ouroboros/codebase.py pure functions: | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
+2026-12-22 | add_test | Add deterministic unit tests for config.reviewer_safety_kwar | success | tests: 1935 -> 1942
