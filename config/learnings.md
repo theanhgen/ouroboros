@@ -1,6 +1,3 @@
-2026-12-20 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-20 | fix_bug | In src/ouroboros/moltbook.py, the auto-comment block (line ~ | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
-2026-12-20 | fix_bug | In `_parse_pytest_output` (src/ouroboros/test_runner.py, the | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 28
 2026-12-20 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-20 | fix_bug | Add a single truncation-retry to the LLM call path in src/ou | failed | planning call failed: APITimeoutError: Request timed out.
 2026-12-20 | investigation_needed | Verify two candidate bugs before proposing a fix. (A) The at | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix `_shorten` in src/ouroboros/moltbook.py so that when `li | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::chat_ | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/backends.py p | failed | Unparseable: tests/test_backends_pure_helpers.py (line 114: invalid syntax)
+2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure help | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::trunc | duplicate | cooldown: tests/test_llm_truncate_tokens.py was already changed succes
+2026-12-22 | fix_bug | Fix `filter_untrusted_config_updates` in src/ouroboros/self_ | failed | reviewer rejected
