@@ -1,6 +1,3 @@
-2026-12-21 | refactor | Extract the repeated trim-state logic from src/ouroboros/mol | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
-2026-12-21 | add_test | Add unit tests for the untested pure functions in src/ourobo | reverted | Test regression detected: 0 failures before, 5 after
-2026-12-21 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-21 | add_test | Add deterministic unit tests for pure functions in src/ourob | failed | generation failed: EditMismatch: tests/test_lessons.py: SEARCH block not found:
 2026-12-21 | fix_bug | Fix brittle pytest output parsing in test_runner.py's _parse | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
 2026-12-22 | add_test | Add deterministic unit tests for the pure JSON-parsing helpe | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when `state | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
+2026-12-22 | fix_test | Add unit tests for evaluation.py's load_history, _backfill_h | reverted | Test regression detected: 0 failures before, 2 after
