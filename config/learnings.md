@@ -1,6 +1,3 @@
-2026-12-21 | add_test | Add unit tests for src/ouroboros/self_modify.py::modify_conf | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-21 | add_test | Add unit tests for the pure string helpers in src/ouroboros/ | success | tests: 1821 -> 1828
-2026-12-22 | fix_bug | Fix _step_implement in src/ouroboros/community_improvement.p | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-22 | fix_bug | Fix `_step_implement` in `src/ouroboros/community_improvemen | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-22 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | success | tests: 1828 -> 1834
@@ -98,3 +95,6 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | add_test | Add unit tests for _extract_error_type in src/ouroboros/test | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-22 | add_test | Add deterministic unit tests for the pure HRR/vector helpers | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-22 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: i | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
+2026-12-22 | fix_bug | Fix wiki.py generate_changelog_page to guard against None te | success | tests: 1942 -> 1944
