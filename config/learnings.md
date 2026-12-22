@@ -1,5 +1,3 @@
-2026-12-21 | add_test | Add tests/test_knowledge_base.py with deterministic unit tes | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
-2026-12-21 | refactor | Read review_code_changes and its caller to understand the me | success | tests: 1780 -> 1780
 2026-12-21 | add_test | Add tests/test_memory.py with unit tests for MemoryStore.ind | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-21 | add_test | Add tests/test_metrics.py with deterministic unit tests for  | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +96,5 @@
 2026-12-22 | add_test | Add deterministic unit tests for the pure helper functions i | reverted | Test regression detected: 0 failures before, 12 after
 2026-12-22 | fix_bug | Fix `parse_claude_output` in src/ouroboros/backends.py so a  | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 11 times i
 2026-12-22 | add_test | Add deterministic unit tests for the pure helper functions i | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
+2026-12-22 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` so the `pa | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/community_imp | failed | generation failed: EditMismatch: tests/test_community_improvement.py: SEARCH bl
