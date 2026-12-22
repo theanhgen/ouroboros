@@ -704,6 +704,8 @@ def step_replies(
             result = moltbook.create_comment(
                 creds.api_key, post["id"], reply, parent_id=comment_id
             )
+            if verification_blocked(state, now):
+                break
             day["replies"] += 1
             if publish(creds.api_key, result, client, model, state):
                 sent += 1
