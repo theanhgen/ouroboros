@@ -1,6 +1,3 @@
-2026-12-21 | refactor | In `src/ouroboros/moltbook.py`, replace the inline list trim | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
-2026-12-21 | refactor | In src/ouroboros/moltbook.py, extract the duplicated list-tr | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
-2026-12-21 | add_test | Add unit tests for src/ouroboros/test_runner.py::_extract_co | failed | Unparseable: src/ouroboros/test_runner.py (line 1: unexpected indent)
 2026-12-21 | add_test | Add comprehensive unit tests for src/ouroboros/test_runner.p | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in a new  | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-21 | fix_bug | Fix `parse_edit_blocks` in `llm.py` to extract file paths fr | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
@@ -98,3 +95,6 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to call `attentio | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-22 | add_test | Add deterministic unit tests for storage_helper.py JSON util | reverted | Test regression detected: 0 failures before, 8 after
+2026-12-22 | add_test | Add deterministic unit tests for the pure helpers in src/our | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
+2026-12-22 | fix_bug | Fix `apply_edit_blocks` in src/ouroboros/llm.py so that when | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-22 | fix_bug | Fix step_replies in src/ouroboros/attention.py to call verif | success | tests: 1927 -> 1928
