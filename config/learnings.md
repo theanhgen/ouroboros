@@ -1,6 +1,3 @@
-2026-12-21 | add_test | Resolve the priority-8 backlog item by writing the corrected | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-21 | fix_bug | In src/ouroboros/backends.py::_snapshot_tracked_dirty, dirty | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
-2026-12-21 | fix_bug | In src/ouroboros/backends.py, a tracked file that was alread | success | tests: 1777 -> 1780
 2026-12-21 | fix_bug | ... | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-21 | add_test | Add tests/test_issue_scouting.py with focused unit tests for | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +95,6 @@
 2026-12-22 | add_test | Add deterministic unit tests for the pure HRR functions in s | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/prompts.py pr | success | tests: 1834 -> 1858
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/system.py::_t | duplicate | cooldown: tests/test_system.py failed 3 times in the last 7 days
+2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | already completed: Add deterministic unit tests for src/ouroboros/llm.
