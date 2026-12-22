@@ -1,5 +1,3 @@
-2026-12-21 | fix_bug | Fix `_parse_pytest_output` in src/ouroboros/test_runner.py s | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 18
-2026-12-21 | fix_bug | Fix `_run_claude` in src/ouroboros/backends.py so a model st | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-21 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py pure functions ` | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-21 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to use the | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
@@ -98,3 +96,5 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-22 | add_test | Add deterministic unit tests in tests/test_memory_pure.py fo | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-22 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure help | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | reverted | Test regression detected: 0 failures before, 3 after
