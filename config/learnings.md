@@ -1,5 +1,3 @@
-2026-12-21 | add_test | Create tests/test_issue_scouting.py with focused, determinis | duplicate | cooldown: src/ouroboros/issue_scouting.py::_build_issue_body failed 3 
-2026-12-21 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-21 | fix_bug | Fix generate_code's 'no SEARCH/REPLACE blocks' corrective ro | duplicate | already completed: Fix generate_code's "no SEARCH/REPLACE blocks" corr
 2026-12-21 | fix_bug | Fix `generate_code` in src/ouroboros/llm.py so its correctiv | duplicate | cooldown: src/ouroboros/llm.py::generate_code was already changed succ
 2026-12-21 | fix_test | Add unit tests for metrics.py pure functions _policy_violati | reverted | Hollow fix_test: no test was failing
@@ -98,3 +96,5 @@
 2026-12-22 | add_feature | Add a RetryDecision dataclass with fields retryable (bool),  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable was already changed suc
 2026-12-22 | fix_test | Add deterministic unit tests for snr_estimate in src/ourobor | failed | Refusing to overwrite src/ouroboros/holographic.py: it exists but the change was
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | success | tests: 1874 -> 1927
+2026-12-22 | fix_bug | In attention.py::step_replies, day['replies'] is incremented | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-22 | fix_bug | Fix `attention.py::step_replies` to call `verification_block | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
