@@ -1,5 +1,3 @@
-2026-12-21 | fix_bug | In src/ouroboros/retry.py, `is_retryable` (line ~60) classif | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
-2026-12-21 | fix_bug | Fix generate_code in src/ouroboros/llm.py so a truncated mod | failed | Unparseable: tests/test_llm_generate_code_truncated_retry.py (line 42: untermina
 2026-12-21 | add_test | Add unit tests for the untested failure-analysis helpers in  | duplicate | cooldown: tests/test_test_runner.py failed 3 times in the last 7 days
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-21 | add_test | Add unit tests for src/ouroboros/config_schema.py covering v | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
@@ -98,3 +96,5 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::model | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py so a cl | reverted | Deleted tests: the change removes 1 existing test(s): test_parse_claude_output_e
 2026-12-22 | refactor | Remove the unused `from .test_runner import run_tests` impor | success | tests: 1858 -> 1858
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | Refusing to overwrite src/ouroboros/holographic.py: it exists but the change was
