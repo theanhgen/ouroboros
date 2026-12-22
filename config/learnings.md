@@ -1,5 +1,3 @@
-2026-12-20 | fix_bug | In src/ouroboros/moltbook.py's comment/reply publishing path | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
-2026-12-20 | add_test | Add deterministic unit tests for the failure-triage and root | duplicate | cooldown: tests/test_test_runner_triage.py failed 3 times in the last 
 2026-12-20 | add_test | Read the apply_github_fix source to write a failing-reproduc | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-20 | add_test | Add tests/test_llm_create_completion_guard.py with determini | duplicate | cooldown: src/ouroboros/llm.py::_create_completion_once failed 3 times
 2026-12-20 | fix_bug | In src/ouroboros/moltbook.py, the auto-comment and auto-post | failed | Too many lines changed: 205 > 200
@@ -98,3 +96,5 @@
 2026-12-22 | fix_bug | Fix `_step_implement` in `src/ouroboros/community_improvemen | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_implement fail
 2026-12-22 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | success | tests: 1828 -> 1834
+2026-12-22 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
+2026-12-22 | fix_bug | Fix `moltbook.py::_shorten` bug where appending the ellipsis | failed | Unparseable: tests/test_moltbook_shorten.py (line 28: invalid syntax)
