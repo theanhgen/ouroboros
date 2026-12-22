@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | reverted | Test regression detected: 0 failures before, 9 after
-2026-12-22 | fix_bug | Add a low-confidence guard to `apply_github_fix` in src/ouro | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-22 | add_test | Add deterministic unit tests for the pure HRR functions in s | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/prompts.py pr | success | tests: 1834 -> 1858
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/system.py::_t | duplicate | cooldown: tests/test_system.py failed 3 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix `attention.py::write_posts` to check `state.get("blocked | duplicate | cooldown: src/ouroboros/attention.py::step_post was already changed su
 2026-12-22 | add_test | Add unit tests for src/ouroboros/policies.py pure path-norma | reverted | Test regression detected: 0 failures before, 21 after
 2026-12-23 | fix_bug | Fix parse_edit_blocks in src/ouroboros/llm.py so that edit b | success | tests: 1957 -> 1960
+2026-12-23 | add_test | Add deterministic unit tests for the untested HRR/vector fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-23 | fix_bug | Fix verification_blocked calls in attention.py step_post: at | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
+2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
