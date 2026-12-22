@@ -1,4 +1,3 @@
-2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-21 | add_test | Add tests/test_issue_scouting.py with focused unit tests for | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | fix_bug | Fix the argument wiring at the auto-comment publish call sit | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | fix_bug | In src/ouroboros/retry.py, `is_retryable` (line ~60) classif | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
@@ -98,3 +97,4 @@
 2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | already completed: Add deterministic unit tests for src/ouroboros/llm.
 2026-12-22 | fix_bug | Fix path inheritance in parse_edit_blocks: when a model emit | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::model | reverted | Test regression detected: 0 failures before, 3 after
