@@ -1,4 +1,3 @@
-2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-21 | fix_bug | Make generate_code in src/ouroboros/llm.py retry once on a t | success | tests: 1780 -> 1782
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | reviewer rejected
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +97,4 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-22 | fix_bug | Fix snr_estimate in src/ouroboros/holographic.py so that whe | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config.py cov | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-22 | add_test | Add deterministic unit tests for pure string/numeric helpers | reverted | Test regression detected: 0 failures before, 6 after
