@@ -37,7 +37,12 @@ def modify_config(updates: Dict[str, Any], config_type: str = "safety") -> None:
             "Use modify_runner_config for runtime configuration."
         )
     elif config_type == "runner":
-        modify_runner_config(updates)
+        try:
+            modify_runner_config(updates)
+        except Exception as exc:
+            raise SelfModificationError(
+                f"Unexpected error wrapping message: {exc}"
+            ) from exc
     else:
         raise ValueError(f"Unknown config_type: {config_type}")
 
