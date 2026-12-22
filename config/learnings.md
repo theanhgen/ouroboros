@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | reverted | Test regression detected: 0 failures before, 8 after
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | success | tests: 1828 -> 1834
-2026-12-22 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | fix_bug | Fix `moltbook.py::_shorten` bug where appending the ellipsis | failed | Unparseable: tests/test_moltbook_shorten.py (line 28: invalid syntax)
 2026-12-22 | fix_bug | Fix `_shorten` in src/ouroboros/moltbook.py so that when `li | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::chat_ | reverted | Test regression detected: 0 failures before, 5 after
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: i | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-22 | fix_bug | Fix wiki.py generate_changelog_page to guard against None te | success | tests: 1942 -> 1944
 2026-12-22 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | reverted | Test regression detected: 0 failures before, 19 after
+2026-12-22 | add_test | Add unit tests for retry.py covering is_retryable (retryable | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-22 | add_test | Add deterministic unit tests for llm.py pure helpers _cut_at | duplicate | cooldown: tests/test_llm_cut_helpers.py was already changed successful
+2026-12-22 | add_test | Add deterministic unit tests for the HRR vector operations i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
