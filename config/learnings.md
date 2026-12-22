@@ -1,5 +1,3 @@
-2026-12-21 | fix_bug | Fix `parse_edit_blocks` in `llm.py` to extract file paths fr | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
-2026-12-21 | add_test | Add unit tests for src/ouroboros/community_improvement.py::_ | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure func | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | reverted | Test regression detected: 0 failures before, 17 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/prompts.py pure prompt-load | reverted | Test regression detected: 0 failures before, 3 after
@@ -98,3 +96,5 @@
 2026-12-22 | fix_bug | Fix step_replies in src/ouroboros/attention.py to call verif | success | tests: 1927 -> 1928
 2026-12-22 | add_test | Add test test_apply_github_fix_fails_on_low_confidence to te | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-22 | add_test | Add deterministic unit tests for lessons.py pure functions c | failed | generation failed: EditMismatch: tests/test_lessons.py: SEARCH block not found:
+2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when called | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
+2026-12-22 | add_test | Add deterministic unit tests for snr_estimate in src/ourobor | success | tests: 1928 -> 1934
