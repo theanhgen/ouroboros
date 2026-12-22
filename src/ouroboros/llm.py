@@ -771,6 +771,7 @@ def _find_block(content: str, search: str) -> Tuple[Optional[Tuple[int, int, str
 
     def shifted(window, want_):
         shift = None
+        sign = 0
         for got, exp in zip(window, want_):
             if not got.strip() and not exp.strip():
                 continue
@@ -778,14 +779,24 @@ def _find_block(content: str, search: str) -> Tuple[Optional[Tuple[int, int, str
                 return None
             delta = got[: len(got) - len(got.lstrip())]
             base = exp[: len(exp) - len(exp.lstrip())]
-            if not delta.endswith(base):
+            if delta.endswith(base):
+                # File line is more/equally indented than the search line.
+                this = delta[: len(delta) - len(base)] if base else delta
+                this_sign = 1
+            elif base.endswith(delta):
+                # Search line is more indented than the file line.
+                this = base[: len(base) - len(delta)] if delta else base
+                this_sign = -1
+            else:
                 return None
-            this = delta[: len(delta) - len(base)] if base else delta
             if shift is None:
                 shift = this
-            elif this != shift:
+                sign = this_sign
+            elif this != shift or sign != this_sign:
                 return None
-        return shift if shift is not None else ""
+        if shift is None or not shift:
+            return ""
+        return (shift, sign)
 
     for normalize in (same, shifted):
         hits = scan(normalize)
@@ -871,6 +882,7 @@ def apply_edit_blocks(
             continue
         start, end, shift = found
         if shift:
+            shift_str, sign = shift
             # A shared indent shift is only safe to apply to the replacement
             # when the replacement was written at the same (dedented)
             # indentation level as the SEARCH block. If the replacement
@@ -897,10 +909,23 @@ def apply_edit_blocks(
                     f"{search.strip().splitlines()[0][:80]!r}"
                 )
                 continue
-            replace = "".join(
-                (shift + line) if line.strip() else line
-                for line in replace.splitlines(keepends=True)
-            )
+            if sign > 0:
+                # File is more indented than SEARCH: bump replacement to file level.
+                replace = "".join(
+                    (shift_str + line) if line.strip() else line
+                    for line in replace.splitlines(keepends=True)
+                )
+            else:
+                # SEARCH is more indented than file: dedent replacement to file level.
+                def _dedent(line: str) -> str:
+                    if not line.strip():
+                        return line
+                    if line.startswith(shift_str):
+                        return line[len(shift_str):]
+                    return line
+                replace = "".join(
+                    _dedent(line) for line in replace.splitlines(keepends=True)
+                )
         current[path] = content[:start] + replace + content[end:]
     return current, errors
 
