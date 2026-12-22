@@ -61,6 +61,14 @@ def test_modify_config_runner_delegation(mock_modify_runner, mock_can):
     modify_config(updates, config_type="runner")
     mock_modify_runner.assert_called_once_with(updates)
 
+@mock.patch("ouroboros.self_modify.can_self_modify")
+@mock.patch("ouroboros.self_modify.save_json_file")
+def test_modify_config_runner_save_error_wrapped(mock_save, mock_can):
+    mock_can.return_value = True
+    mock_save.side_effect = ValueError("corrupt/readonly config file")
+    with pytest.raises(SelfModificationError, match="corrupt/readonly config file"):
+        modify_config({"interval_seconds": 60}, config_type="runner")
+
 @mock.patch("ouroboros.config.SafetyConfig")
 def test_can_self_modify(mock_safety):
     mock_instance = mock_safety.return_value
