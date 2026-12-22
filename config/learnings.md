@@ -1,4 +1,3 @@
-2026-12-21 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure func | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | failed | generation failed: EditMismatch: tests/test_improvement_runner.py: SEARCH block
 2026-12-21 | fix_bug | Fix `_extract_coverage_from_output` in src/ouroboros/test_ru | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_coverage_from_output 
 2026-12-21 | fix_bug | Fix agent mode binary resolution for gateways in src/ourobor | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +97,4 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure t | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens was already changed su
 2026-12-22 | add_test | Add deterministic unit tests for the untested pure helper fu | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-22 | fix_test | Run the full test suite once more and reproduce test_github_ | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-22 | add_test | Add unit tests for src/ouroboros/self_question.py::get_quest | reverted | Test regression detected: 0 failures before, 2 after
