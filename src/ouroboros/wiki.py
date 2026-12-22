@@ -206,8 +206,9 @@ def generate_changelog_page(repo_root: Path) -> str:
             lines.append(line)
 
             # Test delta
-            before = r.test_delta.get("before", {})
-            after = r.test_delta.get("after", {})
+            test_delta = r.test_delta or {}
+            before = test_delta.get("before", {})
+            after = test_delta.get("after", {})
             if before or after:
                 bp = before.get("passed", 0)
                 bf = before.get("failed", 0)
@@ -347,8 +348,9 @@ def generate_failures_page(repo_root: Path) -> str:
             lines.append(f"- **{r.outcome}**: {r.description}")
             if getattr(r, "details", ""):
                 lines.append(f"  - Reason: {r.details[:200]}")
-            if r.feedback:
-                lines.append(f"  - Feedback: {r.feedback[:200]}")
+            feedback = getattr(r, "feedback", "")
+            if feedback:
+                lines.append(f"  - Feedback: {feedback[:200]}")
         lines.append("")
 
     return "\n".join(lines)
