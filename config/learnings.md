@@ -1,4 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/backends.py p | failed | Unparseable: tests/test_backends_pure_helpers.py (line 114: invalid syntax)
 2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure help | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::trunc | duplicate | cooldown: tests/test_llm_truncate_tokens.py was already changed succes
 2026-12-22 | fix_bug | Fix `filter_untrusted_config_updates` in src/ouroboros/self_ | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-22 | fix_bug | Fix `snr_estimate` in src/ouroboros/holographic.py to check  | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
 2026-12-22 | fix_bug | Fix two calls to attention.verification_blocked(state) in sr | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-22 | fix_test | Add unit tests for src/ouroboros/codebase.py pure functions  | reverted | Hollow fix_test: no test was failing
+2026-12-22 | add_test | Add unit tests for llm.model_input_budget and llm.estimate_t | success | tests: 1944 -> 1957
