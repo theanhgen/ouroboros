@@ -1,4 +1,3 @@
-2026-12-21 | fix_bug | Fix `generate_code`'s 'no SEARCH/REPLACE blocks' corrective  | duplicate | already completed: Fix generate_code's "no SEARCH/REPLACE blocks" corr
 2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-21 | refactor | Extract the repeated trimming logic from `_trim_self_questio | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, when a SEARCH bl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +97,4 @@
 2026-12-22 | fix_bug | Fix self_modify.modify_config to wrap unexpected exceptions  | success | tests: 1869 -> 1870
 2026-12-22 | fix_bug | Fix NameError in attention.py::step_replies: `verification_b | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to vali | success | tests: 1870 -> 1874
+2026-12-22 | fix_bug | Fix NameError in attention.py: `verification_blocked` is cal | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
