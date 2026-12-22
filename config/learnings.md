@@ -1,5 +1,3 @@
-2026-12-21 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
-2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py pure functions ` | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-21 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to use the | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-21 | refactor | In `src/ouroboros/moltbook.py`, replace the inline list trim | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | refactor | In src/ouroboros/moltbook.py, extract the duplicated list-tr | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
@@ -98,3 +96,5 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-22 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure help | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to call `attentio | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
