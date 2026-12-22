@@ -1,6 +1,3 @@
-2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py pure HRR fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
-2026-12-21 | fix_bug | Fix `content_overlap` in src/ouroboros/backlog.py to return  | duplicate | cooldown: src/ouroboros/backlog.py::add_item was already changed succe
-2026-12-21 | fix_test | Add a regression test `tests/test_cross_post_no_credentials. | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/moltbook.py::_shorten in a  | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-21 | add_test | Add unit tests for src/ouroboros/backends.py::_build_agent_p | failed | Unparseable: tests/test_backends_agent_prompt.py (line 63: invalid syntax)
 2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py in tests/test_me | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to pass `now` to  | success | tests: 1934 -> 1935
 2026-12-22 | add_test | Add unit tests for src/ouroboros/codebase.py pure functions: | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
 2026-12-22 | add_test | Add deterministic unit tests for config.reviewer_safety_kwar | success | tests: 1935 -> 1942
+2026-12-22 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-22 | fix_bug | Fix `attention.py::parse_json_object` so that JSON with trai | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
+2026-12-22 | add_test | Add deterministic unit tests for the untested pure helpers i | duplicate | cooldown: tests/test_test_runner_simple_helpers.py was already changed
