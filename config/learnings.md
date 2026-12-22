@@ -1,4 +1,3 @@
-2026-12-21 | fix_test | Add deterministic unit tests for src/ouroboros/retry.py cove | failed | no code generated
 2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py covering all | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-21 | fix_bug | Make generate_code in src/ouroboros/llm.py retry once on a t | success | tests: 1780 -> 1782
@@ -98,3 +97,4 @@
 2026-12-22 | fix_bug | Change parse_claude_output in src/ouroboros/backends.py to r | success | tests: 1868 -> 1869
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | generation failed: EditMismatch: tests/test_holographic_snr.py: SEARCH block no
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-22 | fix_bug | Fix snr_estimate in src/ouroboros/holographic.py so that whe | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
