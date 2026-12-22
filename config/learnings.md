@@ -1,6 +1,3 @@
-2026-12-21 | fix_bug | Make generate_code in src/ouroboros/llm.py retry once on a t | success | tests: 1780 -> 1782
-2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/improvement_r | failed | reviewer rejected
-2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-21 | refactor | Extract the repeated trim-state logic from src/ouroboros/mol | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
 2026-12-21 | add_test | Add unit tests for the untested pure functions in src/ourobo | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-21 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix snr_estimate in src/ouroboros/holographic.py so that whe | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config.py cov | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-22 | add_test | Add deterministic unit tests for pure string/numeric helpers | reverted | Test regression detected: 0 failures before, 6 after
+2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
+2026-12-22 | add_test | Add deterministic unit tests for the pure JSON-parsing helpe | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
