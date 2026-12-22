@@ -1,6 +1,3 @@
-2026-12-21 | fix_bug | ... | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-21 | refactor | Extract the repeated trimming logic from `_trim_self_questio | failed | generation failed: EditMismatch: src/ouroboros/moltbook.py: SEARCH block not fo
-2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, when a SEARCH bl | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a SEARCH block i | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-21 | add_feature | Add a failure-taxonomy function `classify_error(exc) -> str` | duplicate | cooldown: src/ouroboros/retry.py::is_daily_quota_exhausted was already
 2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py's pure functions | reverted | Test regression detected: 0 failures before, 2 after
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix NameError in attention.py::step_replies: `verification_b | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to vali | success | tests: 1870 -> 1874
 2026-12-22 | fix_bug | Fix NameError in attention.py: `verification_blocked` is cal | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
+2026-12-22 | add_test | Add deterministic unit tests for the pure failure-triage hel | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
+2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::_build_i | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
+2026-12-22 | fix_bug | Fix brittle pytest output parsing in test_runner.py::_parse_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_location_from_string fa
