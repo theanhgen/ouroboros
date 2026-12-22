@@ -78,6 +78,12 @@ def test_parse_claude_output_error_raises():
     with pytest.raises(RuntimeError):
         backends.parse_claude_output(stdout)
 
+def test_parse_claude_output_is_error_raises_clibackenderror():
+    """claude output with is_error=true must raise CLIBackendError so _invoke can retry it."""
+    stdout = json.dumps({"is_error": True, "result": "boom"})
+    with pytest.raises(backends.CLIBackendError):
+        backends.parse_claude_output(stdout)
+
 
 def test_parse_claude_output_empty_or_malformed_raises_clibackenderror():
     """Empty or invalid JSON from claude should raise CLIBackendError, not JSONDecodeError."""
