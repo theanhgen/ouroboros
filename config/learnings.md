@@ -1,6 +1,3 @@
-2026-12-20 | investigation_needed | Verify two candidate bugs before proposing a fix. (A) The at | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
-2026-12-20 | refactor | Remove the dead, misleading docstring claim in src/ouroboros | reverted | Test regression detected: 0 failures before, 4 after
-2026-12-20 | investigation_needed | Verify two candidate bugs and one refactor before proposing  | failed | generation failed: EditMismatch: src/ouroboros/llm.py: SEARCH block not found: 
 2026-12-21 | fix_bug | Add a one-shot truncation retry to src/ouroboros/llm.py::cha | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-21 | add_test | Resolve the priority-8 backlog item by writing the corrected | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-21 | fix_bug | In src/ouroboros/backends.py::_snapshot_tracked_dirty, dirty | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix `filter_untrusted_config_updates` in src/ouroboros/self_ | failed | reviewer rejected
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/retry.py: bac | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | reverted | Test regression detected: 0 failures before, 9 after
+2026-12-22 | fix_bug | Add a low-confidence guard to `apply_github_fix` in src/ouro | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-22 | add_test | Add deterministic unit tests for the pure HRR functions in s | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/storage_helpe | reverted | Test regression detected: 0 failures before, 7 after
