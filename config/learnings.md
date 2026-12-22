@@ -1,6 +1,3 @@
-2026-12-21 | fix_bug | In src/ouroboros/llm.py::apply_edit_blocks, a SEARCH block i | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
-2026-12-21 | add_feature | Add a failure-taxonomy function `classify_error(exc) -> str` | duplicate | cooldown: src/ouroboros/retry.py::is_daily_quota_exhausted was already
-2026-12-21 | add_test | Add unit tests for src/ouroboros/metrics.py's pure functions | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-21 | fix_bug | Fix apply_edit_blocks fuzzy SEARCH matching to handle traili | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-21 | add_test | Create tests/test_issue_scouting.py with focused, determinis | duplicate | cooldown: src/ouroboros/issue_scouting.py::_build_issue_body failed 3 
 2026-12-21 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
@@ -98,3 +95,6 @@
 2026-12-22 | add_test | Add deterministic unit tests for the pure failure-triage hel | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::_build_i | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
 2026-12-22 | fix_bug | Fix brittle pytest output parsing in test_runner.py::_parse_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_location_from_string fa
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-22 | add_feature | Add a RetryDecision dataclass with fields retryable (bool),  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable was already changed suc
+2026-12-22 | fix_test | Add deterministic unit tests for snr_estimate in src/ourobor | failed | Refusing to overwrite src/ouroboros/holographic.py: it exists but the change was
