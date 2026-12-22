@@ -1,4 +1,3 @@
-2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-21 | add_test | Add deterministic unit tests for pure functions in src/ourob | failed | generation failed: EditMismatch: tests/test_lessons.py: SEARCH block not found:
 2026-12-21 | fix_bug | Fix brittle pytest output parsing in test_runner.py's _parse | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-21 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | failed | Unparseable: tests/test_config_schema.py (line 176: invalid syntax)
@@ -98,3 +97,4 @@
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when `state | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
 2026-12-22 | fix_test | Add unit tests for evaluation.py's load_history, _backfill_h | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-22 | add_test | Add unit tests for lessons.py drop_noop_changes, hollow_reas | failed | Unparseable: tests/test_lesson_helpers.py (line 91: invalid syntax)
