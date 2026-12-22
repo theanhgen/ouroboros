@@ -1,6 +1,3 @@
-2026-12-21 | fix_test | Add unit tests for metrics.py pure functions _policy_violati | reverted | Hollow fix_test: no test was failing
-2026-12-21 | fix_bug | Add a confidence threshold check to apply_github_fix in src/ | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
-2026-12-21 | add_test | Add unit tests for src/ouroboros/holographic.py pure functio | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-21 | fix_bug | Fix `_parse_pytest_output` in src/ouroboros/test_runner.py s | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_pytest_output failed 18
 2026-12-21 | fix_bug | Fix `_run_claude` in src/ouroboros/backends.py so a model st | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 3 times in the la
 2026-12-21 | fix_test | Fix tests/test_github_improvement.py::TestGitHubImprovement: | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix `attention.py::step_replies` to call `verification_block | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-22 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_post` to  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-22 | add_test | Add deterministic unit tests in tests/test_memory_pure.py fo | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
