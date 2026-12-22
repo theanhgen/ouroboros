@@ -1,6 +1,3 @@
-2026-12-21 | fix_bug | In src/ouroboros/llm.py::generate_code, the edit-mismatch co | success | tests: 1782 -> 1784
-2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py: it | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
-2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py: re | reverted | Test regression detected: 0 failures before, 9 after
 2026-12-21 | fix_bug | Fix generate_code's "no SEARCH/REPLACE blocks" corrective ro | success | tests: 1784 -> 1785
 2026-12-21 | fix_bug | Fix _parse_pytest_output in src/ouroboros/test_runner.py so  | duplicate | cooldown: tests/test_test_runner_summary.py failed 3 times in the last
 2026-12-21 | fix_bug | Fix `generate_code`'s 'no SEARCH/REPLACE blocks' corrective  | duplicate | already completed: Fix generate_code's "no SEARCH/REPLACE blocks" corr
@@ -98,3 +95,6 @@
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to rais | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | fix_bug | Fix `verify=False` handling in `llm.create_completion` so th | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
+2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-22 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` so it corr | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
+2026-12-22 | fix_bug | Fix self_modify.modify_config to wrap unexpected exceptions  | success | tests: 1869 -> 1870
