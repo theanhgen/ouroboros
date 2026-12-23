@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add unit tests for retry.py covering is_retryable (retryable | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
-2026-12-22 | add_test | Add deterministic unit tests for llm.py pure helpers _cut_at | duplicate | cooldown: tests/test_llm_cut_helpers.py was already changed successful
 2026-12-22 | add_test | Add deterministic unit tests for the HRR vector operations i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-22 | fix_bug | Fix `snr_estimate` in src/ouroboros/holographic.py to check  | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
 2026-12-22 | fix_bug | Fix two calls to attention.verification_blocked(state) in sr | reverted | New test errors detected: 0 errors before, 1 after
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add a dedicated unit test file tests/test_retry.py covering  | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering enc | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::parse_json_reply co | success | tests: 2113 -> 2120
+2026-12-23 | fix_bug | Decide on test_apply_github_fix_fails_on_low_confidence: the | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::estimate_tokens and | success | tests: 2120 -> 2124
