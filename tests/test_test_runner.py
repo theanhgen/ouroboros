@@ -498,3 +498,25 @@ ERROR tests/test_baz.py::test_setup - RuntimeError
     assert parsed["passed"] == 3
     # Ensure at least one failure detail was extracted
     assert len(parsed["failures"]) == 2
+
+
+def test_a_traceback_keeps_everything_after_an_equality_assert():
+    """The section ended at the first "==", so every `assert a == b` lost its E lines."""
+    output = (
+        "=================================== FAILURES ===================================\n"
+        "___________________________________ test_eq ____________________________________\n"
+        "tests/test_a.py:5: in test_eq\n"
+        '    assert f() == {"k": 2}, "wrong k"\n'
+        "E   AssertionError: wrong k\n"
+        "E   assert {'k': 1} == {'k': 2}\n"
+        "__________________________________ test_other __________________________________\n"
+        "tests/test_a.py:8: in test_other\n"
+        "E   assert 1 == 3\n"
+        "=========================== short test summary info ============================\n"
+        "FAILED tests/test_a.py::test_eq - AssertionError: wrong k\n"
+        "FAILED tests/test_a.py::test_other - assert 1 == 3\n"
+        "2 failed in 0.04s\n"
+    )
+    first, second = _parse_pytest_output(output)["failures"]
+    assert first.traceback.endswith("E   assert {'k': 1} == {'k': 2}")
+    assert second.traceback.endswith("E   assert 1 == 3")

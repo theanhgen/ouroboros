@@ -771,14 +771,21 @@ def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
         if line.strip() == "<<<<<<< SEARCH":
             search: List[str] = []
             replace: List[str] = []
+            start = i
             i += 1
-            while i < len(lines) and lines[i].strip() != "=======":
+            while i < len(lines) and lines[i].strip() not in ("=======", "<<<<<<< SEARCH"):
                 search.append(lines[i])
                 i += 1
-            i += 1
-            while i < len(lines) and lines[i].strip() != ">>>>>>> REPLACE":
+            if i < len(lines) and lines[i].strip() == "=======":
+                i += 1
+            while i < len(lines) and lines[i].strip() not in (">>>>>>> REPLACE", "<<<<<<< SEARCH"):
                 replace.append(lines[i])
                 i += 1
+            if i < len(lines) and lines[i].strip() == "<<<<<<< SEARCH":
+                # Unterminated, and another block follows. Drop this one and
+                # reread its lines: the next block's path is among them.
+                i = start + 1
+                continue
             if i >= len(lines):
                 break  # unterminated block: ignore it rather than guess
             blocks.append((
