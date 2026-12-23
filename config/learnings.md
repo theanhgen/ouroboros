@@ -1,6 +1,3 @@
-2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
-2026-12-23 | add_test | Add direct unit tests for `_top_idle_pct` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/system.py::get_system_stats was already change
-2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py covering is_retrya | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | fix_bug | Fix `_extract_error_type` Priority 7 fallback in src/ourobor | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation-shift handling in `src/o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | fix_bug | Fix `attention.py` `_ask` so a model reply containing zero c | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | refactor | Rename the `load_json_file` function in `src/ouroboros/stora | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
 2026-12-23 | add_test | Add deterministic unit tests for generate_incident_post in s | reverted | Test regression detected: 0 failures before, 8 after
+2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
+2026-12-23 | add_test | Add unit tests to tests/test_backends_messages_to_prompt.py  | duplicate | cooldown: tests/test_backends_messages_to_prompt.py was already change
+2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | success | tests: 2133 -> 2137
