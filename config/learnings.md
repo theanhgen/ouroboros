@@ -1,4 +1,3 @@
-2026-12-22 | fix_bug | Fix `attention.py::step_replies` so `day['replies']` is only | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure t | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens was already changed su
 2026-12-22 | add_test | Add deterministic unit tests for the untested pure helper fu | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-22 | fix_test | Run the full test suite once more and reproduce test_github_ | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/attention.py::generate_repl | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add direct unit tests for bluesky.create_post covering recor | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for `answer_question` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 4 times in th
+2026-12-23 | add_test | Add unit tests for _cached_outcome error-handling paths in t | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
