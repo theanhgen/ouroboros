@@ -1,5 +1,3 @@
-2026-12-22 | fix_bug | Fix `attention.py::write_posts` to check `state.get("blocked | duplicate | cooldown: src/ouroboros/attention.py::step_post was already changed su
-2026-12-22 | add_test | Add unit tests for src/ouroboros/policies.py pure path-norma | reverted | Test regression detected: 0 failures before, 21 after
 2026-12-23 | fix_bug | Fix parse_edit_blocks in src/ouroboros/llm.py so that edit b | success | tests: 1957 -> 1960
 2026-12-23 | add_test | Add deterministic unit tests for the untested HRR/vector fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-23 | fix_bug | Fix verification_blocked calls in attention.py step_post: at | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add deterministic unit tests for pure helper functions in sr | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | add_test | Add unit tests for `extract_insights_batch` and `answer_ques | success | tests: 2124 -> 2125
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-23 | fix_bug | Implement confidence thresholding in `apply_github_fix` with | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-23 | add_test | Add unit tests for `organize_backlog` in `src/ouroboros/back | reverted | Test regression detected: 0 failures before, 7 after
