@@ -1,5 +1,3 @@
-2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to vali | success | tests: 1870 -> 1874
-2026-12-22 | fix_bug | Fix NameError in attention.py: `verification_blocked` is cal | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
 2026-12-22 | add_test | Add deterministic unit tests for the pure failure-triage hel | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::_build_i | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
 2026-12-22 | fix_bug | Fix brittle pytest output parsing in test_runner.py::_parse_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_location_from_string fa
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering the | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
+2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-23 | add_test | Add unit tests for src/ouroboros/backends.py covering cli_av | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 4 times in the la
