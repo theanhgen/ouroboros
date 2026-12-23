@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add unit tests for _extract_error_type in src/ouroboros/test | reverted | Test regression detected: 0 failures before, 4 after
-2026-12-22 | add_test | Add deterministic unit tests for the pure HRR/vector helpers | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-22 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: i | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-22 | fix_bug | Fix wiki.py generate_changelog_page to guard against None te | success | tests: 1942 -> 1944
 2026-12-22 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | reverted | Test regression detected: 0 failures before, 19 after
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering the pa | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for `chat_completion` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | failed | generation failed: EditMismatch: tests/test_backends_agent_prompt.py: empty SEA
+2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | duplicate | cooldown: tests/test_llm_edit_blocks.py was already changed successful
+2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::generate_code in a  | reverted | Test regression detected: 0 failures before, 4 after
