@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | success | tests: 1874 -> 1927
-2026-12-22 | fix_bug | In attention.py::step_replies, day['replies'] is incremented | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-22 | fix_bug | Fix `attention.py::step_replies` to call `verification_block | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-22 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_post` to  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +96,5 @@
 2026-12-23 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | fix_bug | Add a regression test to tests/test_github_improvement.py ve | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-23 | add_test | Add direct unit tests for _normalize_content_words in src/ou | success | tests: 2100 -> 2106
+2026-12-23 | add_test | Add unit tests for `_agy_quota_error(log_path)` in `src/ouro | duplicate | cooldown: src/ouroboros/backends.py::_agy_quota_error failed 3 times i
+2026-12-23 | fix_test | Fix the failing test `tests/test_github_improvement.py::Test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
