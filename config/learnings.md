@@ -1,5 +1,3 @@
-2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py to understand its | failed | reviewer rejected
-2026-12-23 | fix_bug | Fix `_extract_error_type` Priority 7 fallback in `src/ourobo | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | add_test | Add a new test file tests/test_knowledge_base.py with unit t | failed | generation failed: EditMismatch: tests/test_knowledge_base.py: SEARCH block not
 2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py, which ha | success | tests: 1962 -> 1966
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py in a new fil | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::_suggested_slug cov | duplicate | cooldown: tests/test_llm_suggested_slug.py was already changed success
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for pure helper functions in src/ouroboros/im | reverted | Test regression detected: 0 failures before, 6 after
+2026-12-23 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py so it r | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
