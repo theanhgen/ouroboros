@@ -1,6 +1,3 @@
-2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | already completed: Add deterministic unit tests for src/ouroboros/llm.
-2026-12-22 | fix_bug | Fix path inheritance in parse_edit_blocks: when a model emit | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::model | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py so a cl | reverted | Deleted tests: the change removes 1 existing test(s): test_parse_claude_output_e
 2026-12-22 | refactor | Remove the unused `from .test_runner import run_tests` impor | success | tests: 1858 -> 1858
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-23 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | success | tests: 1960 -> 1961
 2026-12-23 | add_test | Add unit tests for apply_edit_blocks indentation-shift handl | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-23 | fix_bug | Fix `attention.verification_blocked(state)` missing `now` ar | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
+2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation handling in src/ouroboro | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-23 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so subpro | success | tests: 1961 -> 1962
