@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-22 | fix_bug | Fix `attention.py::parse_json_object` so that JSON with trai | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
-2026-12-22 | add_test | Add deterministic unit tests for the untested pure helpers i | duplicate | cooldown: tests/test_test_runner_simple_helpers.py was already changed
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | add_test | Add unit tests for _extract_error_type in src/ouroboros/test | reverted | Test regression detected: 0 failures before, 4 after
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add unit tests for the pure scheduling helpers in src/ourobo | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-23 | add_test | Add unit tests for `MemoryStore.prune_to_snr` in a new file  | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-23 | fix_bug | Fix `parse_edit_blocks` / `apply_edit_blocks` in src/ourobor | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-23 | add_test | Add unit tests for src/ouroboros/lifecycle.py (is_shutting_d | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
+2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering the pa | reverted | Test regression detected: 0 failures before, 1 after
