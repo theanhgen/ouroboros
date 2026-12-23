@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py to hand | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add a regression test to tests/test_backends_timeout_retry.p | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
 2026-12-23 | fix_bug | Fix `IndexManager.record_outcome_feedback` in `src/ouroboros | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-23 | add_test | Add unit tests for src/ouroboros/memory.py covering MemorySt | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add deterministic unit tests for apply_edit_blocks' indentat | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_edit_blocks` | success | tests: 2137 -> 2141
 2026-12-23 | add_test | Add a deterministic unit test for `src/ouroboros/llm.py::app | failed | reviewer rejected
+2026-12-24 | refactor | Improve error handling in apply_edit_blocks in src/ouroboros | reverted | Test regression detected: 0 failures before, 2 after
