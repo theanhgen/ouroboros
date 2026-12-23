@@ -1,7 +1,7 @@
 """Tests for content_overlap function in backlog module."""
 
 import pytest
-from src.ouroboros.backlog import content_overlap
+from src.ouroboros.backlog import content_overlap, _normalize_content_words
 
 
 class TestContentOverlap:
@@ -74,3 +74,35 @@ class TestContentOverlap:
         assert content_overlap(None, "hello") == 0.0
         assert content_overlap("hello", None) == 0.0
         assert content_overlap(None, None) == 0.0
+
+class TestNormalizeContentWords:
+    """Direct unit tests for _normalize_content_words."""
+
+    def test_normalize_empty_string(self):
+        """Empty string should produce an empty set."""
+        assert _normalize_content_words("") == set()
+
+    def test_normalize_whitespace_only(self):
+        """Whitespace-only input should produce an empty set."""
+        assert _normalize_content_words("   ") == set()
+        assert _normalize_content_words("\t\n  ") == set()
+
+    def test_normalize_filler_words_filtered(self):
+        """Common filler words (a, an, the, it, is, etc.) should be removed."""
+        assert _normalize_content_words("a an the") == set()
+        assert _normalize_content_words("it is") == set()
+        assert _normalize_content_words("fix the bug") == {"fix", "bug"}
+
+    def test_normalize_short_words_filtered(self):
+        """Words with length <= 2 should be removed."""
+        assert _normalize_content_words("it is at in on") == set()
+        assert _normalize_content_words("hello it world") == {"hello", "world"}
+
+    def test_normalize_case_insensitive(self):
+        """Normalization should be case insensitive."""
+        assert _normalize_content_words("Fix BUG fix") == {"fix", "bug"}
+
+    def test_normalize_punctuation_stripped(self):
+        """Punctuation should be stripped from words."""
+        assert _normalize_content_words("fix, bug! hello?") == {"fix", "bug", "hello"}
+        assert _normalize_content_words("...word...") == {"word"}
