@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Fix parse_edit_blocks in src/ouroboros/llm.py so that edit b | success | tests: 1957 -> 1960
 2026-12-23 | add_test | Add deterministic unit tests for the untested HRR/vector fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-23 | fix_bug | Fix verification_blocked calls in attention.py step_post: at | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
 2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | fix_bug | Implement confidence thresholding in `apply_github_fix` with | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | add_test | Add unit tests for `organize_backlog` in `src/ouroboros/back | reverted | Test regression detected: 0 failures before, 7 after
+2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 4 after
