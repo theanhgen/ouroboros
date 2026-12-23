@@ -1,6 +1,3 @@
-2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation-shift handling in `src/o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-23 | add_test | Add unit tests for llm.truncate_to_tokens covering: empty st | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-23 | fix_test | Add regression tests for parse_edit_blocks to pin current be | failed | Unparseable: tests/test_llm_parse_edit_blocks.py (line 43: invalid syntax)
 2026-12-23 | fix_bug | Fix LLMClient._invoke in src/ouroboros/backends.py so subpro | duplicate | already completed: Fix CLIClient._invoke in src/ouroboros/backends.py 
 2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py to understand its | failed | reviewer rejected
 2026-12-23 | fix_bug | Fix `_extract_error_type` Priority 7 fallback in `src/ourobo | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add deterministic unit tests for the pure helpers `_clip` an | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
 2026-12-23 | add_test | Add deterministic unit tests for `parse_edit_blocks` and `ap | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | add_test | Add unit tests for the pure module-level helper functions in | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
+2026-12-23 | fix_bug | Fix `apply_github_fix` in src/ouroboros/github_improvement.p | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::_suggested_slug cov | duplicate | cooldown: tests/test_llm_suggested_slug.py was already changed success
+2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
