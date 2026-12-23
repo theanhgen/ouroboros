@@ -1,4 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
 2026-12-22 | add_test | Add deterministic unit tests for the pure JSON-parsing helpe | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when `state | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-23 | fix_bug | Fix modify_runner_config in src/ouroboros/self_modify.py so  | duplicate | cooldown: tests/test_self_modify.py was already changed successfully i
 2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py to hand | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add a regression test to tests/test_backends_timeout_retry.p | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
+2026-12-23 | fix_bug | Fix `IndexManager.record_outcome_feedback` in `src/ouroboros | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
