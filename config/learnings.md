@@ -1,5 +1,3 @@
-2026-12-22 | fix_bug | Fix two calls to attention.verification_blocked(state) in sr | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-22 | fix_test | Add unit tests for src/ouroboros/codebase.py pure functions  | reverted | Hollow fix_test: no test was failing
 2026-12-22 | add_test | Add unit tests for llm.model_input_budget and llm.estimate_t | success | tests: 1944 -> 1957
 2026-12-22 | fix_bug | Fix `attention.py::_clip` to correctly handle non-positive ` | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
 2026-12-22 | fix_bug | Fix `attention.py::write_posts` to check `state.get("blocked | duplicate | cooldown: src/ouroboros/attention.py::step_post was already changed su
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::estimate_tokens and | success | tests: 2120 -> 2124
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/holographic.py::snr_estima | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::get_summ | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-23 | add_test | Add unit tests for llm.py private truncation helpers `_cut_a | duplicate | cooldown: tests/test_llm_cut_helpers.py was already changed successful
+2026-12-23 | add_test | Add deterministic unit tests for pure helper functions in sr | reverted | Test regression detected: 0 failures before, 2 after
