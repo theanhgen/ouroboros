@@ -1,5 +1,3 @@
-2026-12-22 | fix_bug | Fix self_modify.modify_config to wrap unexpected exceptions  | success | tests: 1869 -> 1870
-2026-12-22 | fix_bug | Fix NameError in attention.py::step_replies: `verification_b | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to vali | success | tests: 1870 -> 1874
 2026-12-22 | fix_bug | Fix NameError in attention.py: `verification_blocked` is cal | failed | generation failed: EditMismatch: tests/test_attention.py: SEARCH block not foun
 2026-12-22 | add_test | Add deterministic unit tests for the pure failure-triage hel | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for `get_questions_with_codebase(repo_root)`  | success | tests: 1969 -> 1971
 2026-12-23 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering the | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
