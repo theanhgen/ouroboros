@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
-2026-12-22 | add_feature | Add a RetryDecision dataclass with fields retryable (bool),  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable was already changed suc
-2026-12-22 | fix_test | Add deterministic unit tests for snr_estimate in src/ourobor | failed | Refusing to overwrite src/ouroboros/holographic.py: it exists but the change was
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | success | tests: 1874 -> 1927
 2026-12-22 | fix_bug | In attention.py::step_replies, day['replies'] is incremented | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-22 | fix_bug | Fix `attention.py::step_replies` to call `verification_block | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add unit tests for `cli_available(backend)` in src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::cli_available failed 3 times in t
 2026-12-23 | add_test | Add focused unit tests to tests/test_memory.py covering Memo | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-23 | fix_test | Add a regression test to tests/test_backends_timeout_retry.p | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-23 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-23 | fix_bug | Add a regression test to tests/test_github_improvement.py ve | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
+2026-12-23 | add_test | Add direct unit tests for _normalize_content_words in src/ou | success | tests: 2100 -> 2106
