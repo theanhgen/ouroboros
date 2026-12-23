@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py, which ha | success | tests: 1962 -> 1966
-2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py in a new fil | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
-2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py, which has zero te | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | add_test | Add direct unit tests for `_top_idle_pct` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/system.py::get_system_stats was already change
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py so it r | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-23 | add_test | Add unit tests for src/ouroboros/backlog.py::add_item coveri | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-23 | add_test | Add unit tests for src/ouroboros/prompts.py which has zero t | duplicate | cooldown: tests/test_prompts.py was already changed successfully in th
+2026-12-23 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-23 | refactor | Rename the `load_json_file` function in `src/ouroboros/stora | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
