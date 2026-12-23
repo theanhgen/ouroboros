@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add unit tests for src/ouroboros/self_question.py::get_quest | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to pass `now` to  | success | tests: 1934 -> 1935
-2026-12-22 | add_test | Add unit tests for src/ouroboros/codebase.py pure functions: | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
 2026-12-22 | add_test | Add deterministic unit tests for config.reviewer_safety_kwar | success | tests: 1935 -> 1942
 2026-12-22 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-22 | fix_bug | Fix `attention.py::parse_json_object` so that JSON with trai | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Add `_trim_feed_suggestions(state)` and `_trim_engagement_sc | duplicate | cooldown: src/ouroboros/moltbook.py::_trim_engagement_scores failed 3 
 2026-12-23 | add_test | Add unit tests for `extract_insights_batch` in src/ouroboros | reverted | New test errors detected: 0 errors before, 4 after
 2026-12-23 | add_test | Add unit tests for `_cached_outcome` error-handling paths in | success | tests: 2110 -> 2113
+2026-12-23 | fix_bug | Fix the `apply_github_fix` confidence-gating bug where a low | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-23 | add_test | Add unit tests for the pure scheduling helpers in src/ourobo | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Test regression detected: 0 failures before, 5 after
