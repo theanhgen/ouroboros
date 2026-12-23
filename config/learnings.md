@@ -1,4 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/system.py::_t | duplicate | cooldown: tests/test_system.py failed 3 times in the last 7 days
 2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | already completed: Add deterministic unit tests for src/ouroboros/llm.
 2026-12-22 | fix_bug | Fix path inheritance in parse_edit_blocks: when a model emit | reverted | Test regression detected: 0 failures before, 2 after
@@ -98,3 +97,4 @@
 2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-23 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | success | tests: 1960 -> 1961
+2026-12-23 | add_test | Add unit tests for apply_edit_blocks indentation-shift handl | reverted | Test regression detected: 0 failures before, 2 after
