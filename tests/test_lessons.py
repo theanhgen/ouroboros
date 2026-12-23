@@ -375,6 +375,28 @@ def test_a_merged_fix_closes_followups_on_the_same_symbol_only(repo):
         ("u1", "src/ouroboros/backlog.py::content_overlap")]
 
 
+def test_a_merged_test_task_does_not_close_a_bug_followup(repo, monkeypatch):
+    """#670 only added tests, and closed the bug report #528 on the same file."""
+    from ouroboros import improvement_runner
+
+    def issue(url, kind):
+        return {"url": url, "title": f"[ouroboros] follow-up: {kind} - content_overlap",
+                "body": f"**Task type**: {kind}\n**Description**: {_q('content_overlap')} in "
+                        f"{_q('src/ouroboros/backlog.py')}\n{MARK}"}
+
+    git = MagicMock()
+    git.list_open_issues.return_value = [issue("bug", "fix_bug"), issue("test", "add_test")]
+    git.close_issue.return_value = True
+    monkeypatch.setattr(improvement_runner, "git_ops", git)
+
+    def merged(kind):
+        return SimpleNamespace(task_type=kind, pr_url="pr",
+                               description=f"{_q('content_overlap')} in {_q('src/ouroboros/backlog.py')}")
+
+    assert improvement_runner._close_settled_followups(repo, [merged("add_test")]) == ["test"]
+    assert improvement_runner._close_settled_followups(repo, [merged("fix_bug")]) == ["bug", "test"]
+
+
 def test_open_followups_are_offered_as_work():
     issues = [{"title": "[ouroboros] follow-up: add_test - Add tests for X", "body": MARK, "url": "u"},
               {"title": "human issue", "body": "", "url": "h"}]

@@ -490,7 +490,7 @@ def _step_implement(
 
     # Validate (apply, test, revert if regression)
     log.info("[community] Validating changes...")
-    improvement_result = validate_improvement(task, changes, repo_root)
+    improvement_result = validate_improvement(task, changes, repo_root, config=safety_config)
 
     if improvement_result.status != "success":
         log.warning("[community] Validation failed: %s", improvement_result.status)

@@ -545,12 +545,19 @@ def worth_a_followup(details: Optional[str]) -> bool:
     return kind != "mechanical" and label not in _NOT_WORTH_TRACKING
 
 
+_TEST_TASK_TYPES = {"add_test", "fix_test"}
+_ISSUE_TASK_TYPE = re.compile(r"^\*\*Task type\*\*: *(\w+)", re.MULTILINE)
+
+
 def followups_to_close(
     issues: Sequence[Dict[str, str]], description: str, target_files: Iterable[str], repo_root: Path,
+    task_type: str = "",
 ) -> List[Tuple[str, str]]:
     """(url, target) for open auto follow-ups that a successful task has settled.
 
-    Matched on (file, symbol), never on wording, and only for auto issues.
+    Matched on (file, symbol), never on wording, and only for auto issues. A
+    test task settles only test follow-ups: #670 added tests for config_schema.py
+    and closed the open bug report on it (#528) with the bug still there.
     """
     done = task_targets(description, target_files, repo_root)
     if not done:
@@ -561,6 +568,10 @@ def followups_to_close(
         url = issue.get("url") or ""
         if _AUTO_ISSUE_MARK not in body or not url:
             continue
+        if task_type in _TEST_TASK_TYPES:
+            asked = _ISSUE_TASK_TYPE.search(body)
+            if not asked or asked.group(1) not in _TEST_TASK_TYPES:
+                continue
         text = f"{issue.get('title') or ''}\n{body}"
         for target in sorted(done, key=_label):
             if _mentions(text, target):
