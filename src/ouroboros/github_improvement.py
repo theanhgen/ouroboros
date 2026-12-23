@@ -236,7 +236,7 @@ Please provide the fix as a JSON object with 'explanation', 'changes' (list of {
     # scope, immutable files, change size and imports -- before anything is
     # written.
     from .config import SafetyConfig
-    from .improvement import CodeChange, _validate_changes, apply_changes
+    from .improvement import CodeChange, _validate_changes, apply_changes, revert_changes
 
     safety = SafetyConfig()
     proposed = []
@@ -276,6 +276,7 @@ Please provide the fix as a JSON object with 'explanation', 'changes' (list of {
 
     # Apply changes on a new branch
     branch_name = git_ops.make_branch_name(f"fix_issue_{issue.id}")
+    committed = False
     try:
         original_branch = git_ops.current_branch(repo_root)
         git_ops.create_branch(repo_root, branch_name)
@@ -290,6 +291,8 @@ Please provide the fix as a JSON object with 'explanation', 'changes' (list of {
         test_res = test_runner.run_tests(repo_root)
         if test_res.failed > 0 or test_res.errors > 0:
             log.warning("Fix for issue #%d failed tests, aborting", issue.id)
+            # Checkout carries uncommitted edits along, so undo them first.
+            revert_changes(gated, repo_root)
             git_ops.checkout_branch(repo_root, original_branch)
             git_ops.delete_branch(repo_root, branch_name)
             return IssueResolutionResult(issue.id, "failed", error=f"Tests failed: {test_res.failed}f, {test_res.errors}e")
@@ -300,6 +303,7 @@ Please provide the fix as a JSON object with 'explanation', 'changes' (list of {
             f"{fix_data.get('explanation')}"
         )
         git_ops.commit_changes(repo_root, commit_msg, affected_files)
+        committed = True
         git_ops.push_branch(repo_root, branch_name)
 
         pr_body = f"""## Fixed Issue #{issue.id}
@@ -328,6 +332,8 @@ Please provide the fix as a JSON object with 'explanation', 'changes' (list of {
         log.exception("Error applying fix for issue #%d", issue.id)
         # Attempt recovery
         try:
+            if not committed:
+                revert_changes(gated, repo_root)
             git_ops.checkout_main(repo_root)
         except Exception: pass
         return IssueResolutionResult(issue.id, "failed", error=str(e))

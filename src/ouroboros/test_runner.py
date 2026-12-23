@@ -342,7 +342,24 @@ def _extract_error_type(message: str) -> str:
     # Convert to lowercase for case-insensitive matching
     lower_msg = message.lower()
     
-    # Priority 1: Most specific framework-specific errors
+    # Priority 1: Standard Python error types (PascalCase). First, because the
+    # words below also turn up inside messages: "TypeError: benchmark() failed"
+    standard_errors = [
+        "AssertionError", "TypeError", "ValueError", "ImportError", "KeyError",
+        "AttributeError", "SyntaxError", "NameError", "IndexError", "TimeoutError",
+        "ConnectionError", "OSError", "PermissionError", "FileNotFoundError",
+        "NotImplementedError", "RuntimeError", "StopIteration", "StopAsyncIteration",
+        "MemoryError", "OverflowError", "ZeroDivisionError", "RecursionError",
+        "NotADirectoryError", "IsADirectoryError", "BlockingIOError", "ChildProcessError",
+        "BrokenPipeError", "ConnectionAbortedError", "ConnectionRefusedError",
+        "ConnectionResetError", "FileExistsError", "InterruptedError", "ProcessLookupError"
+    ]
+    
+    for error_type in standard_errors:
+        if error_type.lower() in lower_msg:
+            return error_type
+    
+    # Priority 2: Framework-specific errors
     pytest_patterns = {
         "xfail": "ExpectedFailure",
         "xpass": "UnexpectedSuccess",
@@ -357,22 +374,6 @@ def _extract_error_type(message: str) -> str:
     
     for pattern, error_type in pytest_patterns.items():
         if pattern in lower_msg:
-            return error_type
-    
-    # Priority 2: Standard Python error types (PascalCase)
-    standard_errors = [
-        "AssertionError", "TypeError", "ValueError", "ImportError", "KeyError",
-        "AttributeError", "SyntaxError", "NameError", "IndexError", "TimeoutError",
-        "ConnectionError", "OSError", "PermissionError", "FileNotFoundError",
-        "NotImplementedError", "RuntimeError", "StopIteration", "StopAsyncIteration",
-        "MemoryError", "OverflowError", "ZeroDivisionError", "RecursionError",
-        "NotADirectoryError", "IsADirectoryError", "BlockingIOError", "ChildProcessError",
-        "BrokenPipeError", "ConnectionAbortedError", "ConnectionRefusedError",
-        "ConnectionResetError", "FileExistsError", "InterruptedError", "ProcessLookupError"
-    ]
-    
-    for error_type in standard_errors:
-        if error_type.lower() in lower_msg:
             return error_type
     
     # Priority 3: Warning types (PascalCase with Warning suffix)
@@ -629,9 +630,10 @@ def _parse_pytest_output(output: str) -> dict:
             header_pattern = rf"ERROR collecting (?:[^\n]*[/\\])?{re.escape(file_path)}"
         tb_pattern = (
             r"_" + "{2,}" + r"\s+" + header_pattern + r"\s+_" + "{2,}"
-            + r"(.*?)(?=_{2,}\s+\w|={2,}|$)"
+            # Section rules start a line; "==" inside one is the failed comparison.
+            + r"(.*?)(?=^_{2,}\s+\w|^={2,}|\Z)"
         )
-        tb_match = re.search(tb_pattern, output, re.DOTALL)
+        tb_match = re.search(tb_pattern, output, re.DOTALL | re.MULTILINE)
         if tb_match:
             tb = tb_match.group(1).strip()
 
