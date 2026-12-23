@@ -936,18 +936,28 @@ def _build_success_rate_context(history: List[EvaluationRecord]) -> str:
 
 
 def _assemble_feed_context(
-    client: Any, state: Dict[str, Any], model: Optional[str] = None
+    client: Any, state: Dict[str, Any], model: Optional[str] = None, *, auto_merge: bool
 ) -> str:
-    """Build additional context string from feed intelligence state keys."""
+    """Build additional context string from feed intelligence state keys.
+
+    With auto-merge on, only the agent's own self-question answers are used.
+    The rest derives from community posts, and nothing that ingests untrusted
+    external text runs with auto-merge (docs/AGENT-BRIEF.md, #89). Checked here
+    because turning a collector off leaves what it already stored in place.
+    """
     parts = []
 
     # Comment mining suggestions
     suggestions = state.get("feed_improvement_suggestions", [])
+    if auto_merge:
+        suggestions = [s for s in suggestions if str(s.get("post_id", "")).startswith("sq-")]
     if suggestions:
         lines = ["### Feed Improvement Suggestions"]
         for s in suggestions[-10:]:  # last 10
             lines.append(f"- [{s.get('post_title', '')}] {s.get('insight', '')}")
         parts.append("\n".join(lines))
+    if auto_merge:
+        return "\n\n".join(parts)
 
     # Engagement scores / topic signals
     scores = state.get("engagement_scores", [])
@@ -1370,7 +1380,9 @@ def _run_improvement_cycle(
     memory = IndexManager()
     memory_ctx = memory.retrieve_relevant_context(codebase_summary[:1000])
 
-    additional_context = _assemble_feed_context(client, state, model=model)
+    additional_context = _assemble_feed_context(
+        client, state, model=model, auto_merge=config.enable_auto_merge
+    )
     final_ctx = f"{system_ctx}\n{memory_ctx}\n{additional_context}" if additional_context else f"{system_ctx}\n{memory_ctx}"
 
     # Failure-driven task prioritization
@@ -1432,9 +1444,7 @@ def _run_improvement_cycle(
         final_ctx = f"{owner_ctx}\n\n{final_ctx}"
     for lesson_ctx in (
         lessons.cooling_targets_context(history, repo_root),
-        lessons.open_followups_context(
-            state.get("open_issues") if isinstance(state.get("open_issues"), list) else None
-        ),
+        lessons.open_followups_context(open_issues, config.github_issue_author_allowlist),
         lessons.scoreboard_context(history, state),
     ):
         if lesson_ctx:

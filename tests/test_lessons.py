@@ -398,11 +398,18 @@ def test_a_merged_test_task_does_not_close_a_bug_followup(repo, monkeypatch):
 
 
 def test_open_followups_are_offered_as_work():
-    issues = [{"title": "[ouroboros] follow-up: add_test - Add tests for X", "body": MARK, "url": "u"},
-              {"title": "human issue", "body": "", "url": "h"}]
-    ctx = lessons.open_followups_context(issues)
+    own = {"author": {"login": "TheAnhgen"}}
+    issues = [{"title": "[ouroboros] follow-up: add_test - Add tests for X", "body": MARK, "url": "u", **own},
+              {"title": "human issue", "body": "", "url": "h", **own}]
+    ctx = lessons.open_followups_context(issues, ("theanhgen",))
     assert "add_test - Add tests for X" in ctx and "human issue" not in ctx
-    assert lessons.open_followups_context(None) == ""
+    assert lessons.open_followups_context(None, ("theanhgen",)) == ""
+
+
+@pytest.mark.parametrize("author", [{"login": "stranger"}, "stranger", None, {}, {"login": None}])
+def test_followups_are_offered_only_from_allowlisted_authors(author):
+    issue = {"title": "[ouroboros] follow-up: do this", "body": MARK, "url": "u", "author": author}
+    assert lessons.open_followups_context([issue], ("theanhgen",)) == ""
 
 
 # ------------------------------------------------ wired into the cycle itself
@@ -464,6 +471,38 @@ def _task(task_type, description, files):
 
 def _run(repo):
     return improvement._run_improvement_cycle({}, MagicMock(), {}, config=SafetyConfig(reviewer_model="r"))
+
+
+_FEED_STATE = {
+    "feed_improvement_suggestions": [
+        {"post_id": "fa0b70aa", "post_title": "community post", "insight": "outside idea"},
+        {"post_id": "sq-1780259832", "post_title": "own question", "insight": "own answer"},
+    ],
+    "engagement_scores": [{"post_title": "popular post", "topic_signal": "outside signal"}],
+    "open_issues": [
+        {"title": "stranger work", "body": MARK, "url": "a", "number": 1, "author": {"login": "stranger"}},
+        {"title": "own work", "body": MARK, "url": "b", "number": 2, "author": {"login": "theanhgen"}},
+    ],
+}
+_real_feed_context = improvement._assemble_feed_context
+
+
+@pytest.mark.parametrize("auto_merge", [True, False])
+def test_untrusted_text_does_not_reach_identify_with_auto_merge(cycle, monkeypatch, auto_merge):
+    import ouroboros.knowledge_base as kb
+    seen = []
+    monkeypatch.setattr(improvement, "_assemble_feed_context", _real_feed_context)
+    monkeypatch.setattr(kb, "load_kb", lambda *a, **k: {"entries": [{"insight": "x"}]})
+    monkeypatch.setattr(kb, "get_summary", lambda *a, **k: "kb summary")
+    monkeypatch.setattr(improvement.llm, "identify_improvements",
+                        lambda *a, **k: seen.append(repr((a, k))) or (None, "stop here"))
+    improvement._run_improvement_cycle({}, MagicMock(), dict(_FEED_STATE), config=SafetyConfig(
+        reviewer_model="r", enable_auto_merge=auto_merge))
+    assert seen
+    assert "own answer" in seen[0] and "own work" in seen[0]
+    assert "stranger work" not in seen[0]
+    for text in ("outside idea", "outside signal", "kb summary"):
+        assert (text in seen[0]) is (not auto_merge), text
 
 
 def test_cycle_reverts_an_unproven_fix_and_opens_no_pr(cycle, repo):

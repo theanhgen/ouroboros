@@ -584,7 +584,7 @@ OWNER_TASK_LABEL = "ouroboros-task"
 
 
 def _login(author: Any) -> str:
-    return (author.get("login") if isinstance(author, dict) else str(author or "")).lower()
+    return str((author.get("login") if isinstance(author, dict) else author) or "").lower()
 
 
 def owner_requests(issues: Optional[Sequence[Dict[str, Any]]], allowlist: Iterable[str]) -> List[Dict[str, Any]]:
@@ -625,9 +625,16 @@ def owner_requests_done(issues: Optional[Sequence[Dict[str, Any]]], allowlist: I
             if re.search(rf"#{int(i.get('number') or 0)}\b", description or "")]
 
 
-def open_followups_context(issues: Optional[Sequence[Dict[str, str]]], limit: int = 5) -> str:
-    """The oldest open follow-ups, offered as candidate work so they get done."""
-    auto = [i for i in (issues or []) if _AUTO_ISSUE_MARK in (i.get("body") or "")]
+def open_followups_context(issues: Optional[Sequence[Dict[str, Any]]], allowlist: Iterable[str],
+                           limit: int = 5) -> str:
+    """The oldest open follow-ups, offered as candidate work so they get done.
+
+    The author is checked as in owner_requests: the marker is plain text, so it
+    does not say who wrote the issue.
+    """
+    allowed = {a.lower() for a in allowlist if a}
+    auto = [i for i in (issues or [])
+            if _AUTO_ISSUE_MARK in (i.get("body") or "") and _login(i.get("author")) in allowed]
     if not auto:
         return ""
     lines = ["### Open follow-up issues (prefer one of these if it still applies; it closes when done)"]

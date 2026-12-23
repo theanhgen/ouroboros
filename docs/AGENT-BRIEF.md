@@ -126,7 +126,8 @@ written down anywhere. See §7 for why that was left alone.
   `enable_knowledge_base` (it stores insights from community posts, not the
   agent's own docs) and any future web browsing need auto-merge off first.
   `enable_wiki` and `enable_issue_scouting` read no outside text.
-  This is a rule for operators; no code enforces it.
+  In the cycle, `_assemble_feed_context` drops stored community text while
+  auto-merge is on; other new inputs still need this check by hand.
 - **Caps:** 3 files, 200 lines, 3 improvements per day. These are the main
   containment. 1 failure in 52 hit them. Do not raise them.
 - **The model reviewer's bar is correctly calibrated** — see §8. Do not loosen it.
