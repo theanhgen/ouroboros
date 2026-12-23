@@ -472,7 +472,12 @@ class CLIClient:
                 else:
                     raise RuntimeError(f"Unsupported CLI backend: {self.backend}")
             except subprocess.TimeoutExpired as exc:
-                raise CLIBackendError(f"{self.backend} timed out after {self.timeout}s") from exc
+                last_exc = CLIBackendError(f"{self.backend} timed out after {self.timeout}s", retryable=True)
+                if attempt == max_attempts:
+                    raise last_exc
+                # Linear backoff: 1s, 2s
+                time.sleep(attempt)
+                continue
             except CLIBackendError as exc:
                 last_exc = exc
                 if not exc.retryable or attempt == max_attempts:
