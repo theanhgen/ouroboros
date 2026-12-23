@@ -96,6 +96,22 @@ class TestMetrics:
         assert snapshot["success_rate_30d"] == 50.0
 
     @patch("ouroboros.evaluation.load_history")
+    def test_record_snapshot_no_improvement_no_history(self, mock_load_history):
+        # Cold start: no prior improvement history and no improvement result.
+        mock_load_history.return_value = []
+
+        snapshot = record_snapshot(self.tmp_dir)
+
+        assert snapshot["test_lines"] == 0
+        assert snapshot["success_rate_30d"] == 0.0
+
+        # The snapshot should be persisted so it can be loaded back.
+        loaded = load_metrics(self.tmp_dir)
+        assert len(loaded) == 1
+        assert loaded[0]["test_lines"] == 0
+        assert loaded[0]["success_rate_30d"] == 0.0
+
+    @patch("ouroboros.evaluation.load_history")
     def test_record_snapshot_includes_policy_decisions(self, mock_load_history):
         mock_load_history.return_value = []
         result = SimpleNamespace(
