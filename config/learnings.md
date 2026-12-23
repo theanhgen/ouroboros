@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | add_test | Add direct unit tests for `_top_idle_pct` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/system.py::get_system_stats was already change
 2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py covering is_retrya | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/prompts.py which has zero t | duplicate | cooldown: tests/test_prompts.py was already changed successfully in th
 2026-12-23 | add_test | Add unit tests for `parse_edit_blocks` and `apply_edit_block | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | refactor | Rename the `load_json_file` function in `src/ouroboros/stora | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
+2026-12-23 | add_test | Add deterministic unit tests for generate_incident_post in s | reverted | Test regression detected: 0 failures before, 8 after
