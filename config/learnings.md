@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests in tests/test_memory_pure.py fo | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-22 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure help | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +96,5 @@
 2026-12-23 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py so that edit | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering enc | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-23 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-23 | add_test | Add unit tests for `apply_edit_blocks` in `src/ouroboros/llm | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-23 | add_test | Add unit tests for `encode_fact` in `src/ouroboros/holograph | failed | Unparseable: src/ouroboros/holographic.py (line 1: invalid syntax. Perhaps you f
