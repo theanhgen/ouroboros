@@ -765,3 +765,36 @@ def test_a_trailing_slash_entry_is_a_directory_not_a_filename():
 
     assert is_forbidden_modification_path("some_dir/x.py", ("some_dir/",))
     assert not is_forbidden_modification_path("tests/some_dir", ("some_dir/",))
+
+# -- missing coverage from the plan -----------------------------------------
+
+def test_validate_change_size_custom_config_triggers_on_low_limits():
+    config = SafetyConfig(max_changed_files_per_pr=1, max_lines_changed_per_pr=10)
+
+    # Within the custom limits.
+    assert validate_change_size(1, 5, config) == []
+
+    # Too many files for the custom limit.
+    violations = validate_change_size(2, 5, config)
+    assert len(violations) == 1
+    assert "files" in violations[0].lower()
+
+    # Too many lines for the custom limit.
+    violations = validate_change_size(1, 100, config)
+    assert len(violations) == 1
+    assert "lines" in violations[0].lower()
+
+    # Both limits exceeded.
+    violations = validate_change_size(2, 100, config)
+    assert len(violations) == 2
+
+def test_validate_modification_scope_allowed_prefixes_restricts_to_prefix():
+    config = SafetyConfig(allowed_modification_paths=("src/ouroboros/",))
+
+    # Inside the allowed prefix -> no violations.
+    assert validate_modification_scope(["src/ouroboros/llm.py"], config) == []
+
+    # Outside the allowed prefix -> out of scope.
+    violations = validate_modification_scope(["tests/test_foo.py"], config)
+    assert len(violations) == 1
+    assert "Out of scope" in violations[0]
