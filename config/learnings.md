@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for the HRR vector operations i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
-2026-12-22 | fix_bug | Fix `snr_estimate` in src/ouroboros/holographic.py to check  | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
 2026-12-22 | fix_bug | Fix two calls to attention.verification_blocked(state) in sr | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-22 | fix_test | Add unit tests for src/ouroboros/codebase.py pure functions  | reverted | Hollow fix_test: no test was failing
 2026-12-22 | add_test | Add unit tests for llm.model_input_budget and llm.estimate_t | success | tests: 1944 -> 1957
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::parse_json_reply co | success | tests: 2113 -> 2120
 2026-12-23 | fix_bug | Decide on test_apply_github_fix_fails_on_low_confidence: the | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::estimate_tokens and | success | tests: 2120 -> 2124
+2026-12-23 | add_test | Add unit tests for `src/ouroboros/holographic.py::snr_estima | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::get_summ | reverted | New test errors detected: 0 errors before, 1 after
