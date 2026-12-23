@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure help | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to call `attentio | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
 2026-12-22 | add_test | Add deterministic unit tests for storage_helper.py JSON util | reverted | Test regression detected: 0 failures before, 8 after
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-23 | add_test | Add unit tests for `apply_edit_blocks` in `src/ouroboros/llm | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | add_test | Add unit tests for `encode_fact` in `src/ouroboros/holograph | failed | Unparseable: src/ouroboros/holographic.py (line 1: invalid syntax. Perhaps you f
+2026-12-23 | refactor | Refactor `load_json_file` from `src/ouroboros/storage.py` in | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
+2026-12-23 | add_test | Add unit tests for answer_question in src/ouroboros/llm.py i | failed | generation failed: EditMismatch: tests/test_llm.py: SEARCH block not found: 'de
