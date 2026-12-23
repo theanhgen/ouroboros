@@ -1,5 +1,3 @@
-2026-12-22 | fix_test | Add unit tests for evaluation.py's load_history, _backfill_h | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-22 | add_test | Add unit tests for lessons.py drop_noop_changes, hollow_reas | failed | Unparseable: tests/test_lesson_helpers.py (line 91: invalid syntax)
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to rais | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | fix_bug | Fix `verify=False` handling in `llm.create_completion` so th | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/memory.py covering MemorySt | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | fix_bug | Fix `_top_idle_pct` in `src/ouroboros/system.py` so that whe | success | tests: 1966 -> 1967
+2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: c | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
+2026-12-23 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | failed | Refusing to overwrite src/ouroboros/storage_helper.py: it exists but the change 
