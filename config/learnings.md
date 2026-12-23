@@ -1,4 +1,3 @@
-2026-12-22 | add_test | Add unit tests for llm.model_input_budget and llm.estimate_t | success | tests: 1944 -> 1957
 2026-12-22 | fix_bug | Fix `attention.py::_clip` to correctly handle non-positive ` | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
 2026-12-22 | fix_bug | Fix `attention.py::write_posts` to check `state.get("blocked | duplicate | cooldown: src/ouroboros/attention.py::step_post was already changed su
 2026-12-22 | add_test | Add unit tests for src/ouroboros/policies.py pure path-norma | reverted | Test regression detected: 0 failures before, 21 after
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::get_summ | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | add_test | Add unit tests for llm.py private truncation helpers `_cut_a | duplicate | cooldown: tests/test_llm_cut_helpers.py was already changed successful
 2026-12-23 | add_test | Add deterministic unit tests for pure helper functions in sr | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-23 | add_test | Add unit tests for `extract_insights_batch` and `answer_ques | success | tests: 2124 -> 2125
