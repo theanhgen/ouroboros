@@ -1,6 +1,3 @@
-2026-12-22 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: i | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
-2026-12-22 | fix_bug | Fix wiki.py generate_changelog_page to guard against None te | success | tests: 1942 -> 1944
-2026-12-22 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | reverted | Test regression detected: 0 failures before, 19 after
 2026-12-22 | add_test | Add unit tests for retry.py covering is_retryable (retryable | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-22 | add_test | Add deterministic unit tests for llm.py pure helpers _cut_at | duplicate | cooldown: tests/test_llm_cut_helpers.py was already changed successful
 2026-12-22 | add_test | Add deterministic unit tests for the HRR vector operations i | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | failed | generation failed: EditMismatch: tests/test_backends_agent_prompt.py: empty SEA
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | duplicate | cooldown: tests/test_llm_edit_blocks.py was already changed successful
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::generate_code in a  | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-23 | add_test | Add a dedicated unit test file tests/test_retry.py covering  | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering enc | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::parse_json_reply co | success | tests: 2113 -> 2120
