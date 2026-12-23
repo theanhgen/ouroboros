@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add unit tests for src/ouroboros/issue_scouting.py::_build_i | duplicate | cooldown: tests/test_issue_scouting_helpers.py failed 3 times in the l
-2026-12-22 | fix_bug | Fix brittle pytest output parsing in test_runner.py::_parse_ | duplicate | cooldown: src/ouroboros/test_runner.py::_parse_location_from_string fa
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-22 | add_feature | Add a RetryDecision dataclass with fields retryable (bool),  | duplicate | cooldown: src/ouroboros/retry.py::is_retryable was already changed suc
 2026-12-22 | fix_test | Add deterministic unit tests for snr_estimate in src/ourobor | failed | Refusing to overwrite src/ouroboros/holographic.py: it exists but the change was
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for src/ouroboros/backends.py covering cli_av | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 4 times in the la
 2026-12-23 | add_test | Add unit tests for `cli_available(backend)` in src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::cli_available failed 3 times in t
+2026-12-23 | add_test | Add focused unit tests to tests/test_memory.py covering Memo | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
+2026-12-23 | fix_test | Add a regression test to tests/test_backends_timeout_retry.p | reverted | Test regression detected: 0 failures before, 1 after
