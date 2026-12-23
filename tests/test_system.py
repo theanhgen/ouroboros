@@ -7,6 +7,7 @@ import pytest
 
 from ouroboros.system import (
     SystemHealth,
+    _top_idle_pct,
     get_service_logs,
     get_system_stats,
     get_system_summary,
@@ -402,3 +403,8 @@ def test_cpu_line_without_an_idle_field_is_ignored():
                     health = get_system_stats()
 
     assert health.cpu_usage_pct == 0.0
+
+def test_top_idle_pct_non_numeric_idle_returns_zero():
+    """A non-numeric idle value must not raise; it yields 0.0."""
+    line = "%Cpu(s):  5.0 us,  2.0 sy,  0.0 ni, not-a-number id,  0.0 wa"
+    assert _top_idle_pct(line) == 0.0
