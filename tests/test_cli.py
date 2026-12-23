@@ -1,6 +1,7 @@
 import pytest
 import argparse
 import json
+from typing import Optional
 from unittest.mock import MagicMock, patch
 from ouroboros.cli import (
     cmd_apply,
@@ -527,6 +528,24 @@ def test_parse_value_reports_bad_input(key, raw):
 
     _parsed, error = parse_value(key, raw)
     assert error is not None
+
+
+@pytest.mark.parametrize(
+    "declared",
+    [list[str], Optional[list[str]], list[str] | None, list, Optional[list], list | None, "List", "Optional[List]"],
+    ids=["list", "optional-list", "list-or-none", "bare-list", "optional-bare-list", "bare-list-or-none", "str-List", "str-optional-List"],
+)
+def test_parse_value_splits_modern_list_annotations(monkeypatch, declared):
+    """str(list[str]) has no capital "List", so a field written in PEP 585
+    style came back as the raw comma-separated string (#528)."""
+    from ouroboros import config_schema
+
+    monkeypatch.setattr(config_schema, "field_types", lambda: {"tags": declared})
+
+    parsed, error = config_schema.parse_value("tags", "a, b")
+    assert error is None
+    assert parsed == ["a", "b"]
+    assert config_schema.describe("tags") == "a comma-separated list"
 
 
 def test_credential_aliases_are_settable():
