@@ -1,6 +1,3 @@
-2026-12-22 | fix_bug | Fix `attention.py::step_replies` to call `verification_block | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
-2026-12-22 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_post` to  | reverted | Unproven fix: a fix_bug change must add or change a test that fails without the 
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | generation failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/metrics.py co | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-22 | add_test | Add deterministic unit tests in tests/test_memory_pure.py fo | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add direct unit tests for _normalize_content_words in src/ou | success | tests: 2100 -> 2106
 2026-12-23 | add_test | Add unit tests for `_agy_quota_error(log_path)` in `src/ouro | duplicate | cooldown: src/ouroboros/backends.py::_agy_quota_error failed 3 times i
 2026-12-23 | fix_test | Fix the failing test `tests/test_github_improvement.py::Test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-23 | refactor | Consolidate the duplicated `load_json_file` implementations  | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
+2026-12-23 | fix_bug | Fix `parse_edit_blocks` in src/ouroboros/llm.py so that edit | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
+2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering enc | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
