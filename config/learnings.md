@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-22 | add_test | Add deterministic unit tests for the pure helper functions i | reverted | Test regression detected: 0 failures before, 12 after
-2026-12-22 | fix_bug | Fix `parse_claude_output` in src/ouroboros/backends.py so a  | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError failed 11 times i
 2026-12-22 | add_test | Add deterministic unit tests for the pure helper functions i | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-22 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` so the `pa | duplicate | cooldown: src/ouroboros/llm.py::parse_edit_blocks was already changed 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/community_imp | failed | generation failed: EditMismatch: tests/test_community_improvement.py: SEARCH bl
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Fix `_extract_error_type` Priority 7 fallback in `src/ourobo | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | add_test | Add a new test file tests/test_knowledge_base.py with unit t | failed | generation failed: EditMismatch: tests/test_knowledge_base.py: SEARCH block not
 2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py, which ha | success | tests: 1962 -> 1966
+2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py in a new fil | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py, which has zero te | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
+2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
