@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for the pure JSON-parsing helpe | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when `state | duplicate | cooldown: tests/test_attention.py failed 4 times in the last 7 days
 2026-12-22 | fix_test | Add unit tests for evaluation.py's load_history, _backfill_h | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-22 | add_test | Add unit tests for lessons.py drop_noop_changes, hollow_reas | failed | Unparseable: tests/test_lesson_helpers.py (line 91: invalid syntax)
 2026-12-22 | fix_bug | Fix parse_claude_output in src/ouroboros/backends.py to rais | duplicate | cooldown: src/ouroboros/backends.py::parse_claude_output was already c
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py to hand | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add a regression test to tests/test_backends_timeout_retry.p | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
 2026-12-23 | fix_bug | Fix `IndexManager.record_outcome_feedback` in `src/ouroboros | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
+2026-12-23 | add_test | Add unit tests for src/ouroboros/memory.py covering MemorySt | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
+2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
+2026-12-23 | fix_bug | Fix `_top_idle_pct` in `src/ouroboros/system.py` so that whe | success | tests: 1966 -> 1967
