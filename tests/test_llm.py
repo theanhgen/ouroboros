@@ -23,6 +23,7 @@ from ouroboros.llm import (
     pick_oddities,
     load_openai_key,
     make_client,
+    parse_edit_blocks,
     truncate_to_tokens,
 )
 from ouroboros.model_defaults import DEFAULT_OPENAI_MODEL
@@ -873,3 +874,57 @@ def test_create_completion_does_not_retry_tool_calls_or_truncation(monkeypatch):
         client, calls = _sequence_client(reply)
         assert _llm.create_completion(client, model="m:free", messages=[{"role": "user", "content": "hi"}]) is reply
         assert len(calls) == 1
+
+# -- parse_edit_blocks tests --
+
+def test_parse_edit_blocks_extracts_well_formed_blocks():
+    text = (
+        "preamble\n"
+        "src/a.py\n"
+        "<<<<<<< SEARCH\n"
+        "def old():\n"
+        "    return 1\n"
+        "=======\n"
+        "def old():\n"
+        "    return 2\n"
+        ">>>>>>> REPLACE\n"
+        "trailing\n"
+    )
+    assert parse_edit_blocks(text) == [
+        ("src/a.py", "def old():\n    return 1\n", "def old():\n    return 2\n")
+    ]
+
+def test_parse_edit_blocks_extracts_multiple_blocks():
+    text = (
+        "a.py\n"
+        "<<<<<<< SEARCH\n"
+        "old one\n"
+        "=======\n"
+        "new one\n"
+        ">>>>>>> REPLACE\n"
+        "b.py\n"
+        "<<<<<<< SEARCH\n"
+        "old two\n"
+        "=======\n"
+        "new two\n"
+        ">>>>>>> REPLACE\n"
+    )
+    assert parse_edit_blocks(text) == [
+        ("a.py", "old one\n", "new one\n"),
+        ("b.py", "old two\n", "new two\n"),
+    ]
+
+def test_parse_edit_blocks_returns_empty_list_without_blocks():
+    assert parse_edit_blocks("just plain text, no markers") == []
+    assert parse_edit_blocks("") == []
+
+def test_parse_edit_blocks_handles_malformed_input_gracefully():
+    # Opened but never closed, or missing the REPLACE divider: no crash.
+    for text in (
+        "src/a.py\n<<<<<<< SEARCH\nold\n",
+        "src/a.py\n<<<<<<< SEARCH\nold\n=======\nnew\n",
+        ">>>>>>> REPLACE\n<<<<<<< SEARCH\n",
+        "   \n   ",
+    ):
+        result = parse_edit_blocks(text)
+        assert isinstance(result, list)
