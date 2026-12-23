@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-23 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | success | tests: 1960 -> 1961
 2026-12-23 | add_test | Add unit tests for apply_edit_blocks indentation-shift handl | reverted | Test regression detected: 0 failures before, 2 after
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-23 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` bug where truncation count is wr | success | tests: 2132 -> 2133
+2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` truncation: when text exceeds `l | reverted | Test regression detected: 0 failures before, 2 after
