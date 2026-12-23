@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add deterministic unit tests for the untested HRR/vector fun | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-23 | fix_bug | Fix verification_blocked calls in attention.py step_post: at | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
 2026-12-23 | fix_bug | Read _extract_error_type in test_runner.py | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
@@ -98,3 +97,4 @@
 2026-12-23 | fix_bug | Implement confidence thresholding in `apply_github_fix` with | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | add_test | Add unit tests for `organize_backlog` in `src/ouroboros/back | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-23 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | New test errors detected: 0 errors before, 1 after
