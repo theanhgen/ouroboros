@@ -4,7 +4,10 @@ Each cycle starts by running the suite on main, which most cycles have not
 changed; on the Pi that is ~110s of a ~17 minute cycle.
 """
 
+import json
+import os
 import subprocess
+import time
 
 import pytest
 
@@ -84,3 +87,46 @@ def test_outside_a_git_repo_nothing_is_cached(tmp_path, pytest_runs):
     test_runner.run_tests(tmp_path)
     test_runner.run_tests(tmp_path)
     assert len(pytest_runs) == 2
+
+def test_cached_outcome_invalid_json_returns_none(repo, monkeypatch, tmp_path):
+    monkeypatch.setattr(test_runner, "_RESULT_CACHE_DIR", tmp_path)
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    (tmp_path / commit).write_text("{not valid json")
+    assert test_runner._cached_outcome(repo) is None
+
+def test_cached_outcome_stale_returns_none(repo, monkeypatch, tmp_path):
+    monkeypatch.setattr(test_runner, "_RESULT_CACHE_DIR", tmp_path)
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    cache_file = tmp_path / commit
+    cache_file.write_text(
+        json.dumps({"passed": 5, "returncode": 0, "coverage_percent": 80.0})
+    )
+    old_time = time.time() - test_runner._RESULT_CACHE_SECONDS - 1
+    os.utime(cache_file, (old_time, old_time))
+    assert test_runner._cached_outcome(repo) is None
+
+def test_cached_outcome_missing_fields_returns_none(repo, monkeypatch, tmp_path):
+    monkeypatch.setattr(test_runner, "_RESULT_CACHE_DIR", tmp_path)
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    (tmp_path / commit).write_text(
+        json.dumps({"passed": 5, "coverage_percent": 80.0})
+    )
+    assert test_runner._cached_outcome(repo) is None
