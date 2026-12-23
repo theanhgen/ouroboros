@@ -1,5 +1,3 @@
-2026-12-22 | fix_bug | Fix step_replies in src/ouroboros/attention.py to call verif | success | tests: 1927 -> 1928
-2026-12-22 | add_test | Add test test_apply_github_fix_fails_on_low_confidence to te | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-22 | add_test | Add deterministic unit tests for lessons.py pure functions c | failed | generation failed: EditMismatch: tests/test_lessons.py: SEARCH block not found:
 2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when called | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
 2026-12-22 | add_test | Add deterministic unit tests for snr_estimate in src/ourobor | success | tests: 1928 -> 1934
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add unit tests for _extract_json_object in src/ouroboros/llm | success | tests: 2106 -> 2110
 2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for answer_question in src/ouroboros/llm.py i | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-23 | add_test | Add unit tests for core holographic HRR operations (bind, un | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-23 | add_test | Add a unit test for `cmd_backlog_list` in `tests/test_cli.py | failed | generation failed: EditMismatch: tests/test_cli.py: SEARCH block not found: 'as
