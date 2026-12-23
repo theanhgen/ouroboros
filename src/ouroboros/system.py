@@ -64,7 +64,10 @@ def _top_idle_pct(line: str) -> Optional[float]:
     for field in line.split(":", 1)[1].split(","):
         parts = field.split()
         if len(parts) == 2 and parts[1] == "id":
-            return float(parts[0])
+            try:
+                return float(parts[0])
+            except ValueError:
+                return 0.0
     return None
 
 
