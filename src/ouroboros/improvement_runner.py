@@ -276,7 +276,9 @@ def _close_settled_followups(repo_root: Any, merged: List[Any]) -> List[str]:
     closed: List[str] = []
     for record in merged:
         try:
-            settled = lessons.followups_to_close(issues, record.description, (), Path(repo_root))
+            settled = lessons.followups_to_close(
+                issues, record.description, (), Path(repo_root), task_type=record.task_type,
+            )
         except Exception:
             log.debug("Could not match follow-ups to close", exc_info=True)
             continue

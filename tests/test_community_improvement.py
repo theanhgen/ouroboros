@@ -366,6 +366,8 @@ def test_step_implement_creates_pr_with_credit(
     result = _step_implement(MagicMock(), state, _make_creds(), cfg, safety)
 
     assert result == "pr_created"
+    # The configured limits, not validate_improvement's defaults.
+    assert mock_validate.call_args.kwargs.get("config") is safety
     assert state["community_improvement"]["pr_url"] == "https://github.com/repo/pull/42"
     assert state["community_improvement"]["status"] == "completed"
 
