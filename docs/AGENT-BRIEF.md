@@ -119,6 +119,14 @@ written down anywhere. See §7 for why that was left alone.
   prompt through the cycle like any other file.
 - **It auto-merges its own PRs, unattended.** Any change to the cycle path is a
   change to the code that decides whether to merge.
+- **Nothing that ingests untrusted external text runs with
+  `enable_auto_merge: True`.** Owner decision, 2026-08-27 (#89). The reviewer is
+  a model reading the same context as the generator, so text that steers one can
+  steer both. `enable_github_improvement`, `enable_comment_mining`,
+  `enable_knowledge_base` (it stores insights from community posts, not the
+  agent's own docs) and any future web browsing need auto-merge off first.
+  `enable_wiki` and `enable_issue_scouting` read no outside text.
+  This is a rule for operators; no code enforces it.
 - **Caps:** 3 files, 200 lines, 3 improvements per day. These are the main
   containment. 1 failure in 52 hit them. Do not raise them.
 - **The model reviewer's bar is correctly calibrated** — see §8. Do not loosen it.
