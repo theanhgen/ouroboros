@@ -1,6 +1,3 @@
-2026-12-23 | fix_bug | Fix `attention.verification_blocked(state)` missing `now` ar | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
-2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation handling in src/ouroboro | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-23 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so subpro | success | tests: 1961 -> 1962
 2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation-shift handling in `src/o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | add_test | Add unit tests for llm.truncate_to_tokens covering: empty st | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | fix_test | Add regression tests for parse_edit_blocks to pin current be | failed | Unparseable: tests/test_llm_parse_edit_blocks.py (line 43: invalid syntax)
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Add a confidence threshold check to apply_github_fix to reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-23 | fix_bug | Fix `verify_submit_uses_verified_answer` -- when `moltbook._ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py core HRR ope | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
+2026-12-23 | add_test | Add deterministic unit tests for the pure helpers `_clip` an | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
+2026-12-23 | add_test | Add deterministic unit tests for `parse_edit_blocks` and `ap | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-23 | add_test | Add unit tests for the pure module-level helper functions in | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
