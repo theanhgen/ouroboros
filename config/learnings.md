@@ -1,6 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for lessons.py pure functions c | failed | generation failed: EditMismatch: tests/test_lessons.py: SEARCH block not found:
-2026-12-22 | fix_bug | Fix `attention.py::verification_blocked` so that when called | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
-2026-12-22 | add_test | Add deterministic unit tests for snr_estimate in src/ourobor | success | tests: 1928 -> 1934
 2026-12-22 | fix_bug | Fix `attention.py::step_replies` so `day['replies']` is only | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure t | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens was already changed su
 2026-12-22 | add_test | Add deterministic unit tests for the untested pure helper fu | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add unit tests for answer_question in src/ouroboros/llm.py i | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-23 | add_test | Add unit tests for core holographic HRR operations (bind, un | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add a unit test for `cmd_backlog_list` in `tests/test_cli.py | failed | generation failed: EditMismatch: tests/test_cli.py: SEARCH block not found: 'as
+2026-12-23 | add_test | Add unit tests for src/ouroboros/attention.py::generate_repl | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
+2026-12-23 | add_test | Add direct unit tests for bluesky.create_post covering recor | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
+2026-12-23 | add_test | Add unit tests for `answer_question` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 4 times in th
