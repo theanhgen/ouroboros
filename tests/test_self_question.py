@@ -6,6 +6,7 @@ from ouroboros.self_question import (
     SelfQuestion,
     choose_question,
     generate_codebase_questions,
+    get_questions_with_codebase,
     record_question,
 )
 
@@ -98,3 +99,28 @@ def test_generate_codebase_questions_for_repo_with_source_files(tmp_path, monkey
     # beta.py has no test_beta.py; alpha.py is covered and __init__.py is skipped.
     assert [q.area for q in questions] == ["missing_tests"]
     assert "beta.py" in questions[0].question
+
+def test_get_questions_with_codebase_returns_questions_for_repo_with_source_files(tmp_path):
+    (tmp_path / "module.py").write_text("def foo():\n    pass\n")
+    (tmp_path / "utils.py").write_text("def bar():\n    pass\n")
+
+    questions = get_questions_with_codebase(tmp_path)
+
+    assert isinstance(questions, list)
+    assert len(questions) > 0
+    for q in questions:
+        assert isinstance(q, (dict, SelfQuestion))
+        if isinstance(q, dict):
+            assert "question" in q
+            assert "area" in q
+        else:
+            assert q.question
+            assert q.area
+
+def test_get_questions_with_codebase_returns_list_for_repo_without_source_files(tmp_path):
+    (tmp_path / "README.md").write_text("# Hello\n")
+    (tmp_path / "data.json").write_text("{}")
+
+    questions = get_questions_with_codebase(tmp_path)
+
+    assert isinstance(questions, list)
