@@ -103,13 +103,16 @@ def _find_verification(response: Any) -> Optional[Dict[str, Any]]:
     return None
 
 
-def _ask(client: Any, model: str, system: str, user: str, max_tokens: int) -> Optional[str]:
+def _ask(
+    client: Any, model: str, system: str, user: str, max_tokens: int, retry_empty: bool = True
+) -> Optional[str]:
     from . import llm
 
     resp = llm.create_completion(
         client,
         model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        retry_empty=retry_empty,
         **llm._completion_token_kwargs(model, max_tokens),
     )
     return resp.choices[0].message.content
@@ -129,7 +132,9 @@ def solve_challenge(client: Any, model: str, challenge_text: str) -> Optional[st
             break
         first_vote = False
         try:
-            text = _ask(client, model, _SOLVER_PROMPT, challenge_text, 2000) or ""
+            # No empty-reply resend: the vote loop already moves on from an
+            # empty answer, and only it checks SOLVE_BUDGET_SECONDS.
+            text = _ask(client, model, _SOLVER_PROMPT, challenge_text, 2000, retry_empty=False) or ""
         except Exception:
             log.warning("[verify] solver call failed", exc_info=True)
             continue
