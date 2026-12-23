@@ -1,5 +1,3 @@
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py pure t | duplicate | cooldown: src/ouroboros/llm.py::estimate_tokens was already changed su
-2026-12-22 | add_test | Add deterministic unit tests for the untested pure helper fu | duplicate | cooldown: tests/test_test_runner_helpers.py failed 3 times in the last
 2026-12-22 | fix_test | Run the full test suite once more and reproduce test_github_ | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-22 | add_test | Add unit tests for src/ouroboros/self_question.py::get_quest | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-22 | fix_bug | Fix `community_improvement.py::_step_post` to pass `now` to  | success | tests: 1934 -> 1935
@@ -98,3 +96,5 @@
 2026-12-23 | add_test | Add direct unit tests for bluesky.create_post covering recor | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for `answer_question` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 4 times in th
 2026-12-23 | add_test | Add unit tests for _cached_outcome error-handling paths in t | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
+2026-12-23 | fix_bug | Add `_trim_feed_suggestions(state)` and `_trim_engagement_sc | duplicate | cooldown: src/ouroboros/moltbook.py::_trim_engagement_scores failed 3 
+2026-12-23 | add_test | Add unit tests for `extract_insights_batch` in src/ouroboros | reverted | New test errors detected: 0 errors before, 4 after
