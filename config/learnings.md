@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add a regression test to tests/test_backends_timeout_retry.p | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
 2026-12-23 | fix_bug | Fix `IndexManager.record_outcome_feedback` in `src/ouroboros | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-23 | add_test | Add unit tests for src/ouroboros/memory.py covering MemorySt | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_edit_blocks` | success | tests: 2137 -> 2141
 2026-12-23 | add_test | Add a deterministic unit test for `src/ouroboros/llm.py::app | failed | reviewer rejected
 2026-12-24 | refactor | Improve error handling in apply_edit_blocks in src/ouroboros | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-24 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | Test regression detected: 0 failures before, 5 after
