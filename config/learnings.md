@@ -1,6 +1,3 @@
-2026-12-22 | fix_bug | Change parse_claude_output in src/ouroboros/backends.py to r | success | tests: 1868 -> 1869
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | generation failed: EditMismatch: tests/test_holographic_snr.py: SEARCH block no
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-22 | fix_bug | Fix snr_estimate in src/ouroboros/holographic.py so that whe | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config.py cov | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-22 | add_test | Add deterministic unit tests for pure string/numeric helpers | reverted | Test regression detected: 0 failures before, 6 after
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: P | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | add_test | Add direct unit tests for `_top_idle_pct` in `src/ouroboros/ | duplicate | cooldown: src/ouroboros/system.py::get_system_stats was already change
 2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py covering is_retrya | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-23 | fix_bug | Fix `_extract_error_type` Priority 7 fallback in src/ourobor | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
+2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation-shift handling in `src/o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-23 | fix_bug | Fix `attention.py` `_ask` so a model reply containing zero c | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
