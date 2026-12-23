@@ -748,12 +748,17 @@ def _run_codex_with_fallbacks(
                 binary, prompt, model=candidate, cwd=str(repo), edit=True, timeout=timeout,
                 base_url=base_url, reasoning_effort=effort if base_url else None,
             )
-        except subprocess.TimeoutExpired:
-            # A slow model, not a busy one: the next is no faster, and trying
-            # it would stack another full timeout onto the cycle.
+        except (subprocess.TimeoutExpired, FileNotFoundError):
+            # These are terminal failures for the current candidate and should not be retried.
+            # TimeoutExpired: A slow model, not a busy one: the next is no faster.
+            # FileNotFoundError: The binary is missing; retrying won't fix it.
             raise
-        except Exception as exc:
+        except CLIBackendError as exc:
+            # Retry on backend errors (e.g. rate limits, 500s, etc.)
             last_exc = exc
+        except Exception as exc:
+            # Do not retry on unknown exceptions
+            raise
     assert last_exc is not None
     raise last_exc
 
