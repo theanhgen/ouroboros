@@ -603,6 +603,9 @@ def _notify(
 def _shorten(text: str, limit: int = 400) -> str:
     if len(text) <= limit:
         return text
+    if limit <= 3:
+        # Cannot fit a three-character ellipsis; return at most `limit` chars.
+        return text[:limit]
     return text[: limit - 3] + "..."
 
 
