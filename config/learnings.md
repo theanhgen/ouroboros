@@ -1,4 +1,3 @@
-2026-12-22 | fix_bug | Fix `verify=False` handling in `llm.create_completion` so th | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 3 times in th
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/issue_scoutin | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-22 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` so it corr | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-22 | fix_bug | Fix self_modify.modify_config to wrap unexpected exceptions  | success | tests: 1869 -> 1870
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | failed | Refusing to overwrite src/ouroboros/storage_helper.py: it exists but the change 
 2026-12-23 | add_test | Add unit tests for the untested I/O functions in src/ourobor | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering valida | success | tests: 1967 -> 1969
+2026-12-23 | add_test | Add unit tests for `get_questions_with_codebase(repo_root)`  | success | tests: 1969 -> 1971
