@@ -78,22 +78,44 @@ def run_issue_scouting_cycle(
     dry_run: bool = False,
 ) -> IssueScoutResult:
     """Identify one improvement opportunity and track it as a GitHub issue."""
-    history = load_history(repo_root)
-    codebase_summary = get_codebase_summary(repo_root)
-    test_results = run_tests(repo_root)
+    identify_errors: list[str] = []
+    try:
+        history = load_history(repo_root)
+        codebase_summary = get_codebase_summary(repo_root)
+        test_results = run_tests(repo_root)
 
-    task = identify_improvements(
-        client,
-        codebase_summary,
-        test_results,
-        history,
-        model=model,
-    )
+        task = identify_improvements(
+            client,
+            codebase_summary,
+            test_results,
+            history,
+            model=model,
+            on_error=identify_errors.append,
+        )
+    except Exception as exc:
+        log.exception("Failed to identify scout task")
+        return IssueScoutResult(
+            "failed",
+            f"Failed to identify scout task: {exc}",
+        )
     if task is None:
+        if identify_errors:
+            return IssueScoutResult(
+                "failed",
+                f"Failed to identify scout task: {identify_errors[-1]}",
+            )
         return IssueScoutResult("idle", "No improvements identified.")
 
     marker = _task_issue_marker(task)
-    existing_url = git_ops.find_open_issue_by_marker(repo_root, marker)
+    try:
+        existing_url = git_ops.find_open_issue_by_marker(repo_root, marker)
+    except Exception as exc:
+        log.exception("Failed to check for an existing scout issue")
+        return IssueScoutResult(
+            "failed",
+            f"Failed to check for an existing scout issue: {exc}",
+            task=task,
+        )
     if existing_url:
         return IssueScoutResult(
             "duplicate",

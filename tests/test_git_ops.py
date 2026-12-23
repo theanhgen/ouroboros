@@ -201,6 +201,12 @@ def test_find_open_issue_by_marker(mock_run):
     assert url == "https://github.com/repo/issues/8"
 
 
+@patch("subprocess.run", side_effect=subprocess.TimeoutExpired(cmd="gh", timeout=30))
+def test_find_open_issue_by_marker_raises_when_listing_fails(_mock_run):
+    with pytest.raises(RuntimeError, match="could not list open issues"):
+        find_open_issue_by_marker(Path("/tmp/repo"), "<!-- ouroboros:auto-issue:abc -->")
+
+
 # -- C-quoted path decoding (migrated here from backends) --------------------
 
 @pytest.mark.parametrize(

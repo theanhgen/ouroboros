@@ -387,8 +387,15 @@ def list_open_issues(repo: Path) -> Optional[List[Dict[str, str]]]:
 
 
 def find_open_issue_by_marker(repo: Path, marker: str) -> Optional[str]:
-    """Return the URL of an open issue containing a hidden marker, if any."""
-    for issue in list_open_issues(repo) or []:
+    """Return the URL of an open issue containing a hidden marker, if any.
+
+    Raises RuntimeError when the open issues could not be listed: "no match"
+    would let the caller open a duplicate issue during a gh outage.
+    """
+    issues = list_open_issues(repo)
+    if issues is None:
+        raise RuntimeError("could not list open issues")
+    for issue in issues:
         if marker in issue.get("body", ""):
             return issue.get("url")
     return None
