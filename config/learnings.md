@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
-2026-12-23 | add_test | Add unit tests for src/ouroboros/metrics.py covering record_ | success | tests: 1960 -> 1961
-2026-12-23 | add_test | Add unit tests for apply_edit_blocks indentation-shift handl | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | fix_bug | Fix `attention.verification_blocked(state)` missing `now` ar | duplicate | cooldown: src/ouroboros/attention.py::verification_blocked was already
 2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation handling in src/ouroboro | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so subpro | success | tests: 1961 -> 1962
@@ -98,3 +95,6 @@
 2026-12-23 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` bug where truncation count is wr | success | tests: 2132 -> 2133
 2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` truncation: when text exceeds `l | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-23 | fix_bug | Add a confidence threshold check to apply_github_fix to reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-23 | fix_bug | Fix `verify_submit_uses_verified_answer` -- when `moltbook._ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py core HRR ope | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
