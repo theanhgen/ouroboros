@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Fix step_replies in src/ouroboros/attention.py so the daily  | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-23 | fix_bug | Fix modify_runner_config in src/ouroboros/self_modify.py so  | duplicate | cooldown: tests/test_self_modify.py was already changed successfully i
 2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py to hand | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add a regression test to tests/test_backends_timeout_retry.p | failed | Unparseable: src/ouroboros/backends.py (line 1: unexpected indent)
@@ -98,3 +97,4 @@
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/bluesky.py::rkey` in `test | failed | generation failed: EditMismatch: tests/test_bluesky.py: SEARCH block not found:
 2026-12-23 | add_test | Add unit tests for src/ouroboros/moltbook.py::load_credentia | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-23 | add_test | Add deterministic unit tests for apply_edit_blocks' indentat | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-23 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_edit_blocks` | success | tests: 2137 -> 2141
