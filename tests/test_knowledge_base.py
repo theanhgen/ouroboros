@@ -6,7 +6,15 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from unittest.mock import MagicMock, patch
 
-from ouroboros.knowledge_base import load_kb, save_kb, add_entries, get_summary, set_test_storage, clear_test_storage
+from ouroboros.knowledge_base import (
+    load_kb,
+    save_kb,
+    add_entries,
+    get_summary,
+    entry_fingerprint,
+    set_test_storage,
+    clear_test_storage,
+)
 
 
 class MockStorage:
@@ -134,4 +142,36 @@ class TestKnowledgeBase:
         }
         summary = get_summary(MagicMock(), kb, path=str(self.kb_file))
         assert summary == "newly generated summary"
+        assert mock_gen.called
+
+    def test_entry_fingerprint_deterministic(self):
+        entry = {"ts": 100, "insight": "hello world"}
+        assert entry_fingerprint(entry) == entry_fingerprint(dict(entry))
+
+    def test_entry_fingerprint_discrimination(self):
+        base = {"ts": 100, "insight": "same"}
+        changed_ts = {"ts": 101, "insight": "same"}
+        changed_insight = {"ts": 100, "insight": "different"}
+        fp_base = entry_fingerprint(base)
+        assert fp_base != entry_fingerprint(changed_ts)
+        assert fp_base != entry_fingerprint(changed_insight)
+
+    @patch("ouroboros.llm.generate_kb_summary")
+    def test_get_summary_empty(self, mock_gen):
+        mock_gen.return_value = "empty kb summary"
+        kb = {"entries": [], "summary_cache": "", "summary_updated_at": 0}
+        summary = get_summary(MagicMock(), kb, path=str(self.kb_file))
+        assert isinstance(summary, str)
+
+    @patch("ouroboros.llm.generate_kb_summary")
+    def test_get_summary_force_refresh(self, mock_gen):
+        """A stale cache is regenerated even when a cached summary exists."""
+        mock_gen.return_value = "refreshed summary"
+        kb = {
+            "entries": [{"ts": 1, "insight": "i1"}],
+            "summary_cache": "stale cached summary",
+            "summary_updated_at": 0,  # very old -> treated as stale
+        }
+        summary = get_summary(MagicMock(), kb, path=str(self.kb_file))
+        assert summary == "refreshed summary"
         assert mock_gen.called
