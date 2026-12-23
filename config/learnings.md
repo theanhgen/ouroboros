@@ -1,6 +1,3 @@
-2026-12-22 | fix_bug | Fix snr_estimate in src/ouroboros/holographic.py so that whe | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
-2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config.py cov | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-22 | add_test | Add deterministic unit tests for pure string/numeric helpers | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-22 | fix_bug | Add a low-confidence guard to apply_github_fix in src/ourobo | duplicate | cooldown: tests/test_github_improvement.py failed 8 times in the last 
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/config_schema | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
 2026-12-22 | add_test | Add deterministic unit tests for the pure JSON-parsing helpe | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
@@ -98,3 +95,6 @@
 2026-12-23 | fix_bug | Fix `_extract_error_type` Priority 7 fallback in src/ourobor | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation-shift handling in `src/o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | fix_bug | Fix `attention.py` `_ask` so a model reply containing zero c | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
+2026-12-23 | fix_bug | Fix step_replies in src/ouroboros/attention.py so the daily  | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-23 | fix_bug | Fix modify_runner_config in src/ouroboros/self_modify.py so  | duplicate | cooldown: tests/test_self_modify.py was already changed successfully i
+2026-12-23 | fix_bug | Fix cross_post_bluesky in src/ouroboros/attention.py to hand | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
