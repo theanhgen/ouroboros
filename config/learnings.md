@@ -1,4 +1,3 @@
-2026-12-22 | refactor | Remove the unused `from .test_runner import run_tests` impor | success | tests: 1858 -> 1858
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py failed 4 times in the last 7 da
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | failed | Refusing to overwrite src/ouroboros/holographic.py: it exists but the change was
 2026-12-22 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | reverted | Test regression detected: 0 failures before, 4 after
@@ -98,3 +97,4 @@
 2026-12-23 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so subpro | success | tests: 1961 -> 1962
 2026-12-23 | fix_bug | Fix `apply_edit_blocks` indentation-shift handling in `src/o | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | add_test | Add unit tests for llm.truncate_to_tokens covering: empty st | reverted | New test errors detected: 0 errors before, 1 after
+2026-12-23 | fix_test | Add regression tests for parse_edit_blocks to pin current be | failed | Unparseable: tests/test_llm_parse_edit_blocks.py (line 43: invalid syntax)
