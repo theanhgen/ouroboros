@@ -928,3 +928,22 @@ def test_parse_edit_blocks_handles_malformed_input_gracefully():
     ):
         result = parse_edit_blocks(text)
         assert isinstance(result, list)
+
+
+def test_the_corrective_round_names_every_block_that_missed():
+    """b98e2c50 raised on the first bad block, so the model was asked to correct
+    one of two and never told about the other."""
+    prompts = []
+
+    def create(**kw):
+        prompts.append(kw["messages"][-1]["content"])
+        reply = "".join(
+            f"src/a.py\n<<<<<<< SEARCH\n{gone}\n=======\nx\n>>>>>>> REPLACE\n" for gone in ("gone_one", "gone_two"))
+        return _NS(choices=[_NS(message=_NS(content=reply), finish_reason="stop")],
+                   usage=_NS(prompt_tokens=1, completion_tokens=1))
+
+    client = _NS(chat=_NS(completions=_NS(create=create)))
+    changes, _ = _llm.generate_code(client, "plan", {"src/a.py": "y = 1\n"}, "", model="m:free")
+    assert changes is None
+    problem = prompts[1].split("## Problem")[1]
+    assert "not found: 'gone_one'" in problem and "not found: 'gone_two'" in problem
