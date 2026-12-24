@@ -1166,11 +1166,7 @@ def generate_code(
         if on_error is not None:
             on_error("EmptyChanges: reply had no SEARCH/REPLACE blocks")
         return [], usage
-    try:
-        new_contents, errors = apply_edit_blocks(files, blocks, raise_on_error=True)
-    except ValueError as e:
-        errors = [str(e)]
-        new_contents = {}
+    new_contents, errors = apply_edit_blocks(files, blocks)
 
     if errors:
         # One corrective round, as aider does: name the blocks that missed
@@ -1199,11 +1195,7 @@ def generate_code(
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
         retry_blocks = parse_edit_blocks(retry_content or "")
         if retry_blocks:
-            try:
-                new_contents, errors = apply_edit_blocks(files, retry_blocks, raise_on_error=True)
-            except ValueError as e:
-                errors = [str(e)]
-                new_contents = {}
+            new_contents, errors = apply_edit_blocks(files, retry_blocks)
         elif corrective_truncated:
             # The corrective reply was cut off by the output token limit, so it
             # yielded no blocks even though a shorter prompt might fit. Retry
@@ -1221,11 +1213,7 @@ def generate_code(
                 usage = {k: usage.get(k, 0) + shorter_usage.get(k, 0) for k in usage}
             shorter_blocks = parse_edit_blocks(shorter_content or "")
             if shorter_blocks:
-                try:
-                    new_contents, errors = apply_edit_blocks(files, shorter_blocks, raise_on_error=True)
-                except ValueError as e:
-                    errors = [str(e)]
-                    new_contents = {}
+                new_contents, errors = apply_edit_blocks(files, shorter_blocks)
     if errors:
         log.warning("generate_code: %d edit(s) did not apply: %s", len(errors), "; ".join(errors)[:500])
         if on_error is not None:
