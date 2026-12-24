@@ -1,4 +1,3 @@
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::gener | failed | generation failed: EditMismatch: tests/test_llm_generate_code.py: empty SEARCH 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_agy so the temporary agy | success | tests: 2208 -> 2210
 2026-12-24 | add_test | Add unit tests for src/ouroboros/prompts.py, a module with z | duplicate | cooldown: tests/test_prompts.py was already changed successfully in th
 2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | success | tests: 2210 -> 2213
+2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
