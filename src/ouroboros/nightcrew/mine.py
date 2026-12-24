@@ -34,20 +34,24 @@ from typing import Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
 from ..config import SafetyConfig
 from ..policies import is_forbidden_modification_path
-from . import detect, sandbox
+from . import detect, runners, rustsplit, sandbox
 from .sandbox import TestRun
 from .target import Target, git
 
 REPEATS = 3
-TARGETED_TIMEOUT = 60
+TARGETED_TIMEOUT = 120
 MAX_CANDIDATES = 200
 WANTED = 60
 # Environments drift: this many in a row that do not run at all means the older
 # history needs older dependencies, and more of it will not run either.
 GIVE_UP_AFTER = 25
+# Fewer tasks than this, and the changes that do not say "fix" are tried as well.
+SMALL_EXAM = 30
+MAX_OTHERS = 60
+NOT_RUNNABLE = "its tests do not run here"
 
-_FIX = re.compile(r"\b(fix(e[sd])?|bugs?|bugfix|regressions?|crash(es|ed)?|hotfix)\b", re.I)
-_NOT_FIX = re.compile(r"^\W*(feat|feature|add|docs?|chore|bump|release|refactor|style|ci|build)\b", re.I)
+_FIX = re.compile(r"\b(fix(e[sd])?|bugs?|bugfix|regressions?|crash(es|ed)?|hotfix|broken|wrong)\b", re.I)
+_NOT_FIX = re.compile(r"^\W*(feat|feature|add|docs?|chore|bump|release|refactor|style|ci|build)\b|^\w+\(docs?\)", re.I)
 _TYPO = re.compile(r"\b(typos?|lint|flake8|mypy|formatting|docs?|documentation|readme|changelog)\b", re.I)
 
 
@@ -73,6 +77,10 @@ class Task:
 @dataclass
 class Mined:
     candidates: int = 0
+    # Changes that came with tests but do not say they fix anything, and which
+    # of them have a test that fails without them.
+    unlabelled: int = 0
+    would_do: List[str] = field(default_factory=list)
     examined: int = 0
     tasks: List[Task] = field(default_factory=list)
     patches: Dict[str, Tuple[str, str]] = field(default_factory=dict)
@@ -94,26 +102,31 @@ def looks_like_a_fix(subject: str, body: str) -> bool:
     return bool(_FIX.search(subject)) and not _NOT_FIX.match(subject) and not _TYPO.search(subject)
 
 
-def candidates(root: Path) -> List[dict]:
-    """Changes on the main line that say "fix" and touch code and tests, newest first."""
+def candidates(root: Path, marked: Iterable[str] = ()) -> Tuple[List[dict], List[dict]]:
+    """Changes on the main line that touch code and tests, newest first.
+
+    Those that say they fix something (or that the owner marked), and the others.
+    """
     log = git(root, "log", "--first-parent", "-z", "--format=%x01%H%x1f%P%x1f%cs%x1f%s%x1f%b%x02",
               "--name-only", "--diff-merges=first-parent")
-    found = []
+    found, others = [], []
+    marked = tuple(marked)
     for entry in log.split("\x01")[1:]:
         head, _, names = entry.partition("\x02")
         sha, parents, date, subject, body = head.split("\x1f", 4)
-        if not parents or not looks_like_a_fix(subject, body):
-            continue
         files = [f.strip("\n") for f in names.split("\0") if f.strip("\n")]
-        if not any(detect.is_test_module(f) for f in files):
+        # A Rust source file may carry its own tests; build_task looks inside.
+        if not parents or not any(detect.is_test_module(f) or f.endswith(".rs") for f in files):
             continue
-        if not any(f.endswith(".py") and not detect.is_test_path(f) for f in files):
+        if not any(Path(f).suffix in detect.LANGUAGE and not detect.is_test_path(f) for f in files):
             continue
-        found.append({"commit": sha, "parent": parents.split()[0], "date": date,
+        is_fix = looks_like_a_fix(subject, body) or any(sha.startswith(m) for m in marked)
+        (found if is_fix else others).append({"commit": sha, "parent": parents.split()[0], "date": date,
                       "files": files})
-    for i, cand in enumerate(found):
-        cand["order"] = len(found) - i
-    return found
+    for some in (found, others):
+        for i, cand in enumerate(some):
+            cand["order"] = len(some) - i
+    return found, others
 
 
 # ------------------------------------------------------------------- trees
@@ -140,46 +153,98 @@ def apply_patch(tree: Path, patch: str, reverse: bool = False) -> bool:
     return subprocess.run(cmd, cwd=tree, input=patch, capture_output=True, text=True, env=env).returncode == 0
 
 
+def split_change(root: Path, parent: str, commit: str, tests: Sequence[str],
+                 code: Sequence[str]) -> Tuple[str, str, List[str], int]:
+    """(test patch, fix patch, files of the fix, its lines) of a change.
+
+    Built as trees: parent, then with the new tests, then with the fix too. A
+    Rust file goes into both, its test modules first and its code second. The
+    objects are written to a scratch store; the repository is only read.
+    """
+    with tempfile.TemporaryDirectory(prefix="nightcrew-git-") as tmp:
+        common = subprocess.run(["git", "-C", str(root), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                check=True, capture_output=True, text=True).stdout.strip()
+        env = {**os.environ, "GIT_INDEX_FILE": f"{tmp}/index", "GIT_OBJECT_DIRECTORY": tmp,
+               "GIT_ALTERNATE_OBJECT_DIRECTORIES": f"{common}/objects"}
+
+        def run(*args: str, data: Optional[bytes] = None) -> str:
+            return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env,
+                                  input=data).stdout.decode(errors="replace")
+
+        def entry(rev: str, path: str) -> Optional[Tuple[str, str]]:
+            line = run("ls-tree", rev, "--", path)
+            return (line.split()[0], line.split()[2]) if line.strip() else None
+
+        def put(path: str, mode_blob: Optional[Tuple[str, str]]) -> None:
+            if mode_blob is None:
+                run("rm", "--cached", "-q", "--ignore-unmatch", "--", path)
+            else:
+                run("update-index", "--add", "--cacheinfo", f"{mode_blob[0]},{mode_blob[1]},{path}")
+
+        run("read-tree", parent)
+        for path in tests:
+            put(path, entry(commit, path))
+        for path in code:
+            old, new = entry(parent, path), entry(commit, path)
+            if path.endswith(".rs") and old and new:
+                mixed = rustsplit.old_code_new_tests(run("cat-file", "blob", old[1]), run("cat-file", "blob", new[1]))
+                put(path, (old[0], run("hash-object", "-w", "--stdin", data=mixed.encode()).strip()))
+        with_tests = run("write-tree").strip()
+        for path in code:
+            put(path, entry(commit, path))
+        fixed = run("write-tree").strip()
+        files, lines = [], 0
+        for row in run("diff", "--numstat", "--no-renames", with_tests, fixed).splitlines():
+            added, deleted, name = row.split("\t", 2)
+            files.append(name)
+            lines += int(added) + int(deleted) if added != "-" else 10**6
+        return run("diff", "--binary", parent, with_tests), run("diff", "--binary", with_tests, fixed), files, lines
+
+
 class Bench:
     """Runs one target's tests in fresh snapshots."""
 
-    def __init__(self, target: Target, suite_timeout: int = 300):
+    def __init__(self, target: Target, suite_timeout: int = 300, trusted: bool = True):
         self.target = target
         self.suite_timeout = suite_timeout
+        self.runner = runners.Runner(target, trusted=trusted)
 
     def snapshot(self, rev: str, dest: Path, *patches: str) -> bool:
         materialize(self.target.root_path, rev, dest)
         sandbox.add_generated(self.target.state_path, self.target.generated, dest)
         return all(apply_patch(dest, p) for p in patches)
 
+    def runs(self, tree: Path, paths: Sequence[str], repeats: int, timeout: Optional[int] = None) -> List[TestRun]:
+        return self.runner.run(tree, paths, timeout=timeout or self.suite_timeout, repeats=repeats)
+
     def run(self, tree: Path, paths: Sequence[str] = (), timeout: Optional[int] = None) -> TestRun:
-        return sandbox.run_pytest(tree, Path(self.target.env_dir), paths,
-                                  timeout=timeout or self.suite_timeout, deselect=self.target.known_failing)
+        return self.runs(tree, paths, 1, timeout)[0]
 
 
 def build_task(bench: Bench, cand: dict, forbidden: Tuple[str, ...] = (), full_suite: bool = True):
     """(Task, test patch, fix patch), or the reason there is none."""
     root = bench.target.root_path
     limits = SafetyConfig()
-    sources = detect.source_paths(git(root, "ls-tree", "-r", "--name-only", cand["parent"]).splitlines())
-    tests = [f for f in cand["files"] if detect.is_test_path(f)]
+    listing = git(root, "ls-tree", "-r", "--name-only", cand["parent"]).splitlines()
+    sources = detect.source_paths(listing)
+    rust = [f for f in cand["files"] if f.endswith(".rs")]
+    whole = rustsplit.test_only_files(
+        (f, git(root, "show", f"{cand['commit']}:{f}", check=False)) for f in listing if rust and f.endswith(".rs"))
+    tests = [f for f in cand["files"] if detect.is_test_path(f) or f in whole]
     code = [f for f in cand["files"] if f not in tests and detect.under(f, sources)]
-    if not any(f.endswith(".py") for f in code):
-        return "changes no package code"
+    if not any(Path(f).suffix in detect.LANGUAGE for f in code):
+        return "changes no project code"
     if any(is_forbidden_modification_path(f, forbidden) for f in code):
         return "touches a file the agent may not change"
-    lines = 0
-    for row in git(root, "diff", "--numstat", cand["parent"], cand["commit"], "--", *code).splitlines():
-        added, deleted, _ = row.split("\t", 2)
-        lines += int(added) + int(deleted) if added != "-" else 10**6
-    if len(code) > limits.max_changed_files_per_pr or lines > limits.max_lines_changed_per_pr:
+    test_patch, fix_patch, fix_files, lines = split_change(root, cand["parent"], cand["commit"], tests, code)
+    if not test_patch.strip():
+        return "came with no test"
+    if len(fix_files) > limits.max_changed_files_per_pr or lines > limits.max_lines_changed_per_pr:
         return "larger than the agent's limits"
-    test_files = [f for f in tests if detect.is_test_module(f)
-                  and git(root, "ls-tree", "--name-only", cand["commit"], "--", f).strip()]
+    test_files = [f for f in re.findall(r"^\+\+\+ b/(.+?)\t?$", test_patch, re.M)
+                  if detect.is_test_module(f) or f.endswith(".rs")]
     if not test_files:
         return "its tests no longer exist"
-    test_patch, fix_patch = (git(root, "diff", "--binary", cand["parent"], cand["commit"], "--", *files)
-                             for files in (tests, code))
 
     with tempfile.TemporaryDirectory(prefix="nightcrew-task-") as tmp:
         tree = Path(tmp) / "repo"
@@ -187,11 +252,9 @@ def build_task(bench: Bench, cand: dict, forbidden: Tuple[str, ...] = (), full_s
             return "patch does not apply"
 
         def repeated() -> Optional[TestRun]:
-            runs = []
-            for _ in range(REPEATS):
-                runs.append(bench.run(tree, test_files, TARGETED_TIMEOUT))
-                if runs[-1].timed_out:
-                    raise TimeoutError
+            runs = bench.runs(tree, test_files, REPEATS, TARGETED_TIMEOUT)
+            if any(r.timed_out for r in runs):
+                raise TimeoutError
             return runs[0] if all(r.ids("passed") == runs[0].ids("passed") for r in runs) else None
 
         try:
@@ -205,7 +268,7 @@ def build_task(bench: Bench, cand: dict, forbidden: Tuple[str, ...] = (), full_s
             return "flaky"
         before, after = broken.ids("passed"), fixed.ids("passed")
         if not after:
-            return "its tests do not run here"
+            return NOT_RUNNABLE
         if not after - before:
             return "no test shows the bug"
         if before - after:
@@ -218,7 +281,7 @@ def build_task(bench: Bench, cand: dict, forbidden: Tuple[str, ...] = (), full_s
                 return "the whole suite does not run"
             seconds = round(full.seconds, 1)
         return Task(id=f"{cand['date']}-{cand['commit'][:8]}", commit=cand["commit"], parent=cand["parent"],
-                    date=cand["date"], order=cand["order"], test_files=test_files, gold_files=code,
+                    date=cand["date"], order=cand["order"], test_files=test_files, gold_files=fix_files,
                     gold_lines=lines, f2p=sorted(after - before), p2p=sorted(after & before),
                     shows_bug=bool((after - before) & broken.ids("failed")),
                     full_suite_seconds=seconds), test_patch, fix_patch
@@ -227,8 +290,9 @@ def build_task(bench: Bench, cand: dict, forbidden: Tuple[str, ...] = (), full_s
 def mine(bench: Bench, *, forbidden: Tuple[str, ...] = (), full_suite: bool = True, workers: int = 2,
          wanted: int = WANTED, limit: int = MAX_CANDIDATES, say=lambda text: None) -> Mined:
     """Newest first, until enough tasks, enough candidates, or nothing runs any more."""
-    found = candidates(bench.target.root_path)
-    mined = Mined(candidates=len(found))
+    exam = Exam(bench.target.state_path)
+    found, others = candidates(bench.target.root_path, exam.marked())
+    mined = Mined(candidates=len(found), unlabelled=len(others))
     dead = 0
     found = found[:limit]
     with ThreadPoolExecutor(workers) as pool:
@@ -238,7 +302,7 @@ def mine(bench: Bench, *, forbidden: Tuple[str, ...] = (), full_suite: bool = Tr
                 mined.examined += 1
                 if isinstance(result, str):
                     mined.dropped[result] += 1
-                    dead = dead + 1 if result in ("its tests do not run here", "the whole suite does not run") else 0
+                    dead = dead + 1 if result in (NOT_RUNNABLE, "the whole suite does not run") else 0
                     continue
                 dead = 0
                 task, test_patch, fix_patch = result
@@ -251,6 +315,13 @@ def mine(bench: Bench, *, forbidden: Tuple[str, ...] = (), full_suite: bool = Tr
             if dead >= GIVE_UP_AFTER:
                 mined.stopped = f"{dead} older fixes in a row do not run in today's environment"
                 break
+    if len(mined.tasks) < SMALL_EXAM and len(others) <= MAX_OTHERS:
+        # A young repository often has more bug fixes than its messages admit.
+        say(f"only {len(mined.tasks)} tasks; trying the {len(others)} changes that do not say they fix anything")
+        with ThreadPoolExecutor(workers) as pool:
+            for cand, result in zip(others, pool.map(lambda c: build_task(bench, c, forbidden, False), others)):
+                if not isinstance(result, str) and result[0].shows_bug:
+                    mined.would_do.append(cand["commit"])
     mined.tasks.sort(key=lambda t: t.order)
     sealed = len(mined.tasks) // 3
     for i, task in enumerate(mined.tasks):
@@ -275,6 +346,15 @@ class Exam:
         self.sealed = self.dir / "sealed.tar"
         self.manifest = self.dir / "manifest.json"
         self.openings = self.dir / "openings.log"
+        # Commits the owner says repaired something, one hash per line.
+        self.marks = state_dir / "fixes.txt"
+
+    def marked(self) -> List[str]:
+        try:
+            lines = self.marks.read_text().splitlines()
+        except OSError:
+            return []
+        return [m.group(0) for m in (re.match(r"[0-9a-f]{7,40}", line.strip()) for line in lines) if m]
 
     @staticmethod
     def _write(base: Path, task: Task, patches: Tuple[str, str]) -> None:
@@ -302,7 +382,7 @@ class Exam:
             "practice": len(practice),
             "sealed": len(mined.tasks) - len(practice),
             "sealed_sha256": hashlib.sha256(self.sealed.read_bytes()).hexdigest(),
-            "candidates": mined.candidates, "examined": mined.examined,
+            "candidates": mined.candidates, "unlabelled": mined.unlabelled, "would_do": mined.would_do, "examined": mined.examined,
             "dropped": dict(mined.dropped.most_common()), "stopped": mined.stopped,
         }
         manifest["exam_id"] = hashlib.sha256(json.dumps(
@@ -360,7 +440,8 @@ def score_test(bench: Bench, task: Task, tests: str, fix: str) -> bool:
     pass on the fixed code and at least one must fail (not merely fail to
     import) once the fix is taken out. No tests catch nothing, so doing nothing scores 0 here too.
     """
-    files = [f for f in re.findall(r"^\+\+\+ b/(.+)$", tests, re.M) if detect.is_test_module(f)]
+    files = [f for f in re.findall(r"^\+\+\+ b/(.+?)\t?$", tests, re.M)
+             if detect.is_test_module(f) or f.endswith(".rs")]
     if not files:
         return False
     with tempfile.TemporaryDirectory(prefix="nightcrew-score-") as tmp:

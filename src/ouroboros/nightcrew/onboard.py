@@ -14,9 +14,9 @@ import tempfile
 import time
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Sequence
 
-from . import detect, mine, permissions, sandbox
+from . import detect, mine, permissions, runners, sandbox
 from .target import Target, TargetError, git, slug, state_dir_for
 
 # With more of the suite than this unable to run, "the tests still pass" says
@@ -32,11 +32,13 @@ class Report:
     name: str
     root: str
     head: str
+    state: str = ""
     built_at: str = ""
     status: str = "not ready"
     blockers: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     install: Dict[str, Any] = field(default_factory=dict)
+    suites: Dict[str, int] = field(default_factory=dict)
     suite: Dict[str, Any] = field(default_factory=dict)
     exam: Dict[str, Any] = field(default_factory=dict)
     controls: Dict[str, Dict[str, int]] = field(default_factory=dict)
@@ -51,7 +53,7 @@ def _base_branch(root: Path) -> str:
     return git(root, "rev-parse", "--abbrev-ref", "HEAD").strip()
 
 
-def _kinds(report: Report) -> Dict[str, Dict[str, str]]:
+def _kinds(report: Report, languages: Sequence[str]) -> Dict[str, Dict[str, str]]:
     """What could be earned here, and why not the rest."""
     out = {}
     for kind in permissions.KINDS:
@@ -62,15 +64,17 @@ def _kinds(report: Report) -> Dict[str, Dict[str, str]]:
         else:
             graded = report.controls[kind]
             n, need = graded["sealed"], permissions.MIN_SEALED
-            # Too few sealed tasks is not a defect of the repository, only of its past.
-            verdict = (("yes", f"{n} sealed tasks to pass, {graded['tasks'] - n} to practise on") if n >= need
-                       else ("no", f"only {n} sealed tasks; {need} are needed before a clean sheet means anything"))
+            missing = [why for why in (
+                f"only {n} sealed tasks; {need} are needed before a clean sheet means anything" if n < need else "",
+                permissions.ungated(languages) or "") if why]
+            verdict = ("no", "; ".join(missing)) if missing else (
+                "yes", f"{n} sealed tasks to pass, {graded['tasks'] - n} to practise on")
         out[kind] = {"could_be_earned": verdict[0], "why": verdict[1]}
     return out
 
 
 def onboard(path: Path, *, workers: int = 2, wanted: int = mine.WANTED, limit: int = mine.MAX_CANDIDATES,
-            suite_timeout: int = 300, say: Callable[[str], None] = print) -> Report:
+            suite_timeout: int = 300, before: Sequence[str] = (), say: Callable[[str], None] = print) -> Report:
     t0 = time.time()
     top = git(path, "rev-parse", "--show-toplevel", check=False).strip()
     if not top:
@@ -83,11 +87,13 @@ def onboard(path: Path, *, workers: int = 2, wanted: int = mine.WANTED, limit: i
     state.mkdir(parents=True, exist_ok=True)
     shutil.rmtree(state / "generated", ignore_errors=True)
     files = git(root, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
-    report = Report(name=slug(root), root=str(root), head=git(root, "rev-parse", "HEAD").strip(),
+    report = Report(name=slug(root), root=str(root), head=git(root, "rev-parse", "HEAD").strip(), state=str(state),
                     built_at=time.strftime("%Y-%m-%d %H:%M %Z"))
     target = Target(name=slug(root), root=str(root), state_dir=str(state), env_dir=str(state / "env"),
                     base_branch=_base_branch(root), source_paths=detect.source_paths(files),
-                    test_paths=detect.test_paths(files))
+                    test_paths=detect.test_paths(files), before=tuple(before),
+                    languages=runners.languages(f for f in files if not detect.is_test_path(f)
+                                                and detect.under(f, detect.source_paths(files))))
     if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
         report.warnings.append("this is a shallow clone: its older bug fixes are missing (git fetch --unshallow)")
     try:
@@ -95,7 +101,7 @@ def onboard(path: Path, *, workers: int = 2, wanted: int = mine.WANTED, limit: i
                           suite_timeout=suite_timeout, say=say)
     finally:
         report.minutes = round((time.time() - t0) / 60, 1)
-    report.kinds = _kinds(report)
+    report.kinds = _kinds(report, target.languages)
     if not report.blockers:
         earnable = [k for k, v in report.kinds.items() if v["could_be_earned"] == "yes"]
         report.status = "ready for the exam" if earnable else "proposals only"
@@ -110,27 +116,47 @@ def _examine(target: Target, report: Report, *, workers: int, wanted: int, limit
              suite_timeout: int, say: Callable[[str], None]) -> Target:
     """Fill in the report; stops at the first thing that rules the repository out."""
     if not target.source_paths:
-        report.blockers.append("no Python package found")
+        report.blockers.append("no code found")
         return target
-    if not target.test_paths:
-        report.blockers.append("no tests found")
-        return target
-    own = {p.strip("/").removesuffix(".py").split("/")[0] for p in target.source_paths}
     with tempfile.TemporaryDirectory(prefix="nightcrew-onboard-") as tmp:
         tree = Path(tmp) / "repo"
         mine.materialize(target.root_path, "HEAD", tree)
-        own |= {p.parent.name for p in (tree / "src").glob("*/__init__.py")}
-        say("installing (wheels only; the project's own build without network)")
-        env, info = detect.set_up(target.root_path, tree, target.state_path, target.source_paths)
-        target = replace(target, generated=tuple(info.generated))
-        sandbox.add_generated(target.state_path, target.generated, tree)
+        found = runners.suites(tree)
+        report.suites = {name: len(files) for name, files in found.items()}
+        other = runners.unsupported(tree)
+        if other:
+            report.warnings.append(f"tests this cannot run: {', '.join(other)}")
+        if not found:
+            report.blockers.append("no tests found" if not other else f"its tests need {', '.join(other)}")
+            return target
+        missing = runners.missing_tools(tree)
+        if missing:
+            report.blockers.append(f"not installed on this machine: {', '.join(missing)}")
+            return target
+        say(f"test suites: {', '.join(found)}")
+        env = None
+        if "pytest" in found:
+            say("installing (wheels only; the project's own build without network)")
+            env, info = detect.set_up(target.root_path, tree, target.state_path, target.source_paths)
+            target = replace(target, generated=tuple(info.generated))
+            sandbox.add_generated(target.state_path, target.generated, tree)
         say("running the tests")
+        # A build writes into the tree, so every run gets its own.
+        bench = mine.Bench(target, suite_timeout=suite_timeout)
 
         def suite() -> sandbox.TestRun:
-            return sandbox.run_pytest(tree, env.dir, timeout=suite_timeout)
+            with tempfile.TemporaryDirectory(prefix="nightcrew-onboard-") as other_tmp:
+                copy = Path(other_tmp) / "repo"
+                bench.snapshot("HEAD", copy)
+                return bench.run(copy)
 
-        first = detect.repair(env, info, suite, own)
-        report.install = asdict(info)
+        if env is not None:
+            own = {p.strip("/").removesuffix(".py").split("/")[0] for p in target.source_paths}
+            own |= {p.parent.name for p in (tree / "src").glob("*/__init__.py")}
+            first = detect.repair(env, info, suite, own)
+            report.install = asdict(info)
+        else:
+            first = suite()
         if first.timed_out:
             report.blockers.append(f"the test suite takes over {suite_timeout}s")
             return target
@@ -139,6 +165,7 @@ def _examine(target: Target, report: Report, *, workers: int, wanted: int, limit
             report.blockers.append("no test passes here: " + " / ".join(tail)[:300])
             return target
         second = suite()
+        report.warnings += dict.fromkeys(bench.runner.notes)
     ok = first.ids("passed") & second.ids("passed")
     skipped = first.ids("skipped") & second.ids("skipped")
     unusable = (set(first.outcomes) | set(second.outcomes)) - ok - skipped
@@ -200,8 +227,15 @@ def render(r: Report) -> str:
     if r.exam:
         e = r.exam
         lines += ["", "## Exam", "",
-                  f"{e['candidates']} past fixes with tests, {e['examined']} tried, "
+                  f"{e['candidates']} past changes to code say they are a fix, {e['examined']} tried, "
                   f"{e['practice'] + e['sealed']} usable: {e['practice']} to practise on, {e['sealed']} sealed (the newest)."]
+        if e["unlabelled"]:
+            lines.append(f"- {e['unlabelled']} other changes touched code and tests without saying they fix anything; "
+                         "they are not in the exam")
+        if e["would_do"]:
+            lines.append(f"- {len(e['would_do'])} of those have a test that fails without them. Put the ones that "
+                         f"repaired something in `{Path(r.state) / 'fixes.txt'}`, one hash per line, and onboard "
+                         f"again: {', '.join(c[:8] for c in e['would_do'])}")
         lines += [f"- stopped early: {e['stopped']}"] if e["stopped"] else []
         lines += [f"- dropped {n}: {why}" for why, n in e["dropped"].items()]
     if r.controls:

@@ -70,22 +70,64 @@ class Install:
 
 # ------------------------------------------------------------------ layout
 
+LANGUAGE = {".py": "Python", ".js": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript", ".jsx": "JavaScript",
+            ".ts": "TypeScript", ".tsx": "TypeScript", ".rs": "Rust", ".sh": "shell", ".swift": "Swift"}
+_TEST_DIRS = ("tests", "test", "testing", "__tests__")
+_JS_TEST = re.compile(r"(\.(test|spec)|_test)\.[cm]?[jt]sx?$|^test[-_].*\.[cm]?[jt]sx?$")
+
+
+def is_js(path: str) -> bool:
+    return LANGUAGE.get(Path(path).suffix) in ("JavaScript", "TypeScript")
+
+
 def is_test_path(path: str) -> bool:
     parts = Path(path).parts
     name = parts[-1]
-    return (any(p in ("tests", "test", "testing") for p in parts[:-1])
-            or name.startswith("test_") or name.endswith("_test.py") or name in ("tests.py", "conftest.py"))
+    return (any(p in _TEST_DIRS for p in parts[:-1]) or name.startswith("test_") or name.endswith("_test.py")
+            or name in ("tests.py", "conftest.py") or bool(_JS_TEST.search(name)))
+
+
+def is_shell_suite(path: str) -> bool:
+    """A script that runs shell tests itself: tests/run.sh, tests/test_x.sh."""
+    p = Path(path)
+    return (p.suffix == ".sh" and len(p.parts) == 2 and p.parts[0] in _TEST_DIRS
+            and (p.stem in ("run", "all", "runtests", "run_tests", "run-tests", "test") or p.stem.startswith("test")))
 
 
 def is_test_module(path: str) -> bool:
-    """A file pytest collects by default, as opposed to a helper beside it."""
+    """A file a test runner starts from, as opposed to a helper beside it."""
     name = Path(path).name
-    return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py") or name == "tests.py")
+    if is_js(path):
+        return bool(_JS_TEST.search(name))
+    if name.endswith(".rs"):
+        return Path(path).parts[0] == "tests"
+    return (name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py") or name == "tests.py")
+            or is_shell_suite(path))
+
+
+_NOT_SOURCE_DIRS = _TEST_DIRS + ("docs", "doc", "examples", "node_modules", "dist", "build", "target", "vendor")
+
+
+def _any_source_paths(files: List[str]) -> Tuple[str, ...]:
+    """Where a project that is not a Python package keeps its code.
+
+    Top-level directories holding code, whole: the data and markup beside the
+    code are part of what it does. Hidden directories, documents, manifests
+    and lockfiles stay out, so nothing here covers CI or dependencies.
+    """
+    code = [f for f in files if Path(f).suffix in LANGUAGE and not is_test_path(f)]
+    dirs = {f.split("/", 1)[0] for f in code if "/" in f}
+    return tuple(sorted([f"{d}/" for d in dirs if not d.startswith(".") and d.lower() not in _NOT_SOURCE_DIRS]
+                        + [f for f in code if "/" not in f and f not in _TOOLING]))
 
 
 def source_paths(files: Iterable[str]) -> Tuple[str, ...]:
-    """The project's own code in a file listing: packages, or top-level modules."""
+    """The project's own code in a file listing."""
     files = list(files)
+    manifests = {"pyproject.toml", "setup.py", "setup.cfg"}
+    if "package.json" in files or "Cargo.toml" in files or not (
+            manifests & set(files) or any(f.count("/") == 1 and f.endswith("/__init__.py") for f in files)):
+        return _any_source_paths(files)
     if any(f.startswith("src/") and f.endswith(".py") for f in files):
         return ("src/",)
     packages = sorted({f.split("/", 1)[0] for f in files if f.count("/") == 1 and f.endswith("/__init__.py")})
@@ -103,7 +145,7 @@ def test_paths(files: Iterable[str]) -> Tuple[str, ...]:
             continue
         parts = Path(f).parts
         for i, part in enumerate(parts[:-1]):
-            if part in ("tests", "test", "testing"):
+            if part in _TEST_DIRS:
                 found.add("/".join(parts[: i + 1]) + "/")
                 break
         else:
@@ -257,7 +299,7 @@ class Environment:
         read = []
         if self.uv:
             read = [(self.uv, "/opt/uv")]
-            cmd = ["/opt/uv", "pip", "install", "--python", sandbox.python_in(self.dir), "--no-cache",
+            cmd = ["/opt/uv", "pip", "install", "--python", sandbox.python_in(self.dir), "--no-cache", "--compile-bytecode",
                    "--only-binary", ":all:", *reqs]
         else:
             cmd = [sandbox.python_in(self.dir), "-m", "pip", "install", "--no-cache-dir",

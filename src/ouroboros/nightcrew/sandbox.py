@@ -31,7 +31,8 @@ _OUT = "/work/out"
 
 # Only for the step that downloads wheels, where a proxy may be the only way out.
 _PROXY_ENV = ("HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "https_proxy", "http_proxy", "no_proxy",
-              "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "PIP_INDEX_URL", "UV_INDEX_URL")
+              "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "PIP_INDEX_URL", "UV_INDEX_URL",
+              "NODE_EXTRA_CA_CERTS", "CARGO_HTTP_CAINFO")
 
 # Reports every test by its full node id. The "-rA" text cuts ids at a space,
 # and parametrized ids have them.
@@ -112,6 +113,21 @@ def available() -> Optional[str]:
     return None if proc.returncode == 0 else f"bubblewrap does not start: {proc.stderr.strip()[:200]}"
 
 
+def tool_dir(name: str) -> Optional[Path]:
+    """The installation prefix of a tool on this machine's PATH, or None."""
+    found = shutil.which(name)
+    return Path(os.path.realpath(found)).parent.parent if found else None
+
+
+def rust_toolchain() -> Optional[Path]:
+    """The Rust toolchain itself: `cargo` on the PATH is usually rustup's proxy."""
+    if not shutil.which("rustc"):
+        return None
+    proc = subprocess.run(["rustc", "--print", "sysroot"], capture_output=True, text=True, cwd="/")
+    path = Path(proc.stdout.strip())
+    return path if proc.returncode == 0 and (path / "bin" / "cargo").exists() else None
+
+
 def _base_python() -> Path:
     return Path(os.path.realpath(sys.executable))
 
@@ -121,6 +137,7 @@ def run(
     *,
     write: Iterable[Tuple[Path, str]] = (),
     read: Iterable[Tuple[Path, str]] = (),
+    scratch: Iterable[str] = (),
     cwd: str = "/",
     env: Optional[Dict[str, str]] = None,
     network: bool = False,
@@ -158,10 +175,13 @@ def run(
                 child_env[key] = value
                 if value.startswith("/"):
                     args += ["--ro-bind-try", value, value]
-    for src, dest in read:
-        args += ["--ro-bind", str(src), dest]
     for src, dest in write:
         args += ["--bind", str(src), dest]
+    # After the writable ones: installed packages are mounted inside the tree.
+    for src, dest in read:
+        args += ["--ro-bind", str(src), dest]
+    for dest in scratch:
+        args += ["--tmpfs", dest]
     child_env.update(env or {})
     for key, value in child_env.items():
         args += ["--setenv", key, value]
@@ -236,9 +256,10 @@ def add_generated(state_dir: Path, generated: Iterable[str], dest: Path) -> None
             shutil.copy2(src, target)
 
 
-def run_target_tests(target: Target, paths: Sequence[str] = (), timeout: int = 300,
-                     extra: Sequence[str] = ()) -> TestRun:
+def run_target_tests(target: Target, paths: Sequence[str] = (), timeout: int = 300) -> TestRun:
     """The target's tests on a copy of its working tree as it stands."""
+    from .runners import Runner
+
     problem = available()
     if problem:
         raise SandboxError(problem)
@@ -247,5 +268,4 @@ def run_target_tests(target: Target, paths: Sequence[str] = (), timeout: int = 3
         tree.mkdir()
         copy_worktree(target.root_path, tree)
         add_generated(target.state_path, target.generated, tree)
-        return run_pytest(tree, Path(target.env_dir), paths, timeout=timeout,
-                          deselect=target.known_failing, extra=extra)
+        return Runner(target, trusted=False).run(tree, paths, timeout=timeout)[0]

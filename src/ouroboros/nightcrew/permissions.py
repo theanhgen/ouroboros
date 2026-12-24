@@ -42,6 +42,10 @@ NO_EXAM = {
     "add_feature": "nothing in the history says what the owner wants next",
 }
 
+# The checks that catch a change which deletes a test, or adds one that proves
+# nothing, read Python. Until they read more, other code is never merged unseen.
+GATED_LANGUAGES = {"Python"}
+
 # The exam must have this many sealed tasks, this many changes the agent would
 # have merged, and none of those may be wrong. A clean sheet on few tasks says
 # little: with n right out of n, the true error rate can still be about 3/n.
@@ -107,6 +111,14 @@ def _owner_says(target: Target, kind: str) -> Dict[str, Any]:
         return {"level": NEVER, "at": 0.0, "set": True, "broken": str(exc)}
 
 
+def ungated(languages: Iterable[str]) -> Optional[str]:
+    """Why no change to code in these languages may merge, or None."""
+    other = sorted(set(languages) - GATED_LANGUAGES)
+    if not other:
+        return None
+    return f"the checks for deleted and empty tests only read Python, and this has {' and '.join(other)}"
+
+
 def exam_passes(result: Dict[str, Any]) -> Optional[str]:
     """Why an exam result does not earn merging, or None if it does."""
     if result.get("split") != "sealed":
@@ -130,6 +142,8 @@ def explain(target: Target, kind: str) -> Dict[str, Any]:
         return {"level": PROPOSE, "why": "not a kind of change the exam knows"}
     if kind in NO_EXAM:
         return {"level": PROPOSE, "why": f"cannot be earned: {NO_EXAM[kind]}"}
+    if ungated(target.languages):
+        return {"level": PROPOSE, "why": ungated(target.languages) or ""}
     ledger = load(target)
     undone = max((u["at"] for u in ledger["undone"] if u["kind"] == kind), default=0.0)
     exam = ledger["exams"].get(kind)

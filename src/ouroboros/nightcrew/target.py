@@ -54,6 +54,9 @@ class Target:
     # A snapshot from git does not have them, so they are copied in.
     generated: Tuple[str, ...] = ()
     suite_seconds: float = 0.0
+    # Commands the tests need run first that nothing in the repository says.
+    before: Tuple[str, ...] = ()
+    languages: Tuple[str, ...] = ("Python",)
 
     @property
     def root_path(self) -> Path:

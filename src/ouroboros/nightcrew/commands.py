@@ -37,7 +37,7 @@ def cmd_onboard(args: argparse.Namespace) -> int:
 
     try:
         report = onboard(Path(args.path), workers=args.workers, limit=args.max_fixes,
-                         suite_timeout=args.suite_timeout)
+                         suite_timeout=args.suite_timeout, before=args.before)
     except (crew.TargetError, SandboxError) as exc:
         print(f"Cannot onboard {args.path}: {exc}")
         return 2
@@ -76,7 +76,11 @@ def cmd_undone(args: argparse.Namespace) -> int:
 def cmd_exam(args: argparse.Namespace) -> int:
     from .exam import sit
 
-    result = sit(crew.resolve(args.name), args.kind, args.split, only=args.task, max_requests=args.max_requests)
+    try:
+        result = sit(crew.resolve(args.name), args.kind, args.split, only=args.task, max_requests=args.max_requests)
+    except crew.TargetError as exc:
+        print(exc)
+        return 2
     print(result.summary())
     return 0
 
@@ -90,6 +94,8 @@ def add_crew_commands(subparsers) -> None:
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--max-fixes", type=int, default=200, help="How many past fixes to try, newest first")
     p.add_argument("--suite-timeout", type=int, default=300)
+    p.add_argument("--before", action="append", default=[],
+                   help="A command its tests need run first, when nothing in the repository says so")
     p.set_defaults(func=cmd_onboard)
 
     p = sub.add_parser("permissions", help="What may be merged where, and why not")
