@@ -310,3 +310,23 @@ def test_unlistable_issues_still_file_the_followup(_mock_list, mock_create):
     url = _maybe_create_followup_issue(
         "/tmp/repo", _cfg(), _failed("Anything", ["src/ouroboros/memory.py"]))
     assert url == "https://github.com/repo/issues/302"
+
+
+@pytest.mark.parametrize("status, details", [
+    ("reverted", "Test regression detected: 0 failures before, 5 after"),
+    ("reverted", "New test errors detected: 0 errors before, 1 after"),
+    ("failed", "Reviewer rejection: the test never calls the function"),
+])
+@pytest.mark.parametrize("task_type, files_issue", [
+    ("add_test", False), ("fix_test", True), ("fix_bug", True), ("refactor", True), ("add_feature", True),
+])
+@patch("ouroboros.improvement_runner.git_ops.create_issue", return_value="https://github.com/repo/issues/303")
+@patch("ouroboros.improvement_runner.git_ops.list_open_issues", return_value=[])
+def test_a_failed_add_test_files_no_followup(_mock_list, mock_create, task_type, files_issue, status, details):
+    """2026-12-23: every failed attempt at writing tests opened an issue."""
+    from ouroboros.improvement_runner import _maybe_create_followup_issue
+    task = ImprovementTask("t", task_type, "Anything", ["src/ouroboros/memory.py"], "why")
+    result = ImprovementResult(task=task, status=status, details=details)
+    url = _maybe_create_followup_issue("/tmp/repo", _cfg(), result)
+    assert mock_create.called is files_issue
+    assert (url is not None) is files_issue

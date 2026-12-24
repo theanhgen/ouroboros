@@ -534,13 +534,19 @@ _AUTO_ISSUE_MARK = "<!-- ouroboros:auto-issue:"
 _NOT_WORTH_TRACKING = {"no-op", "unproven", "hollow", "out-of-scope"}
 
 
-def worth_a_followup(details: Optional[str]) -> bool:
+def worth_a_followup(details: Optional[str], task_type: str = "") -> bool:
     """File a follow-up issue only for a failure that tracks a real, open problem.
 
     A mechanical failure says nothing about the problem; an unproven or hollow
     change says the problem may not exist. 40 follow-ups were open, read by
     nothing, when this was written.
+
+    A failed add_test never qualifies: nothing is broken, the attempt is already
+    in the history, and most of those filed on 2026-12-23 asked for tests that
+    existed. fix_test still does, because a failing test is a real problem.
     """
+    if task_type == "add_test":
+        return False
     label, kind = classify_failure(details)
     return kind != "mechanical" and label not in _NOT_WORTH_TRACKING
 
