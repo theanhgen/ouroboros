@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/attention.py::generate_repl | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add direct unit tests for bluesky.create_post covering recor | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for `answer_question` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 4 times in th
 2026-12-23 | add_test | Add unit tests for _cached_outcome error-handling paths in t | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that e | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | fix_bug | Add a regression test for apply_github_fix verifying it reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-24 | add_test | Add unit tests for CLIClient._invoke empty-output retry beha | reverted | New test errors detected: 0 errors before, 3 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/git_ops.py::_decode_git_path` so it corre | failed | out of scope: targets forbidden file(s): src/ouroboros/git_ops.py
