@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix src/ouroboros/llm.py::generate_code so it validates each | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | reverted | Cannot validate change: fewer tests ran: 2154 before, 0 after
 2026-12-24 | fix_bug | Improve `apply_edit_blocks` in `src/ouroboros/llm.py` to be  | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_bug | Sanitize the environment for `_run_claude` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::_run_claude was already changed s
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `retry.backoff_delay` so it raises `ValueError` for non- | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
 2026-12-24 | fix_bug | Fix identify_improvements in src/ouroboros/llm.py so it uses | success | tests: 2218 -> 2219
 2026-12-24 | add_test | Add deterministic unit tests for the pure edit-block helpers | failed | generation failed: EditMismatch: src/target.py: SEARCH block not found: 'incomp
+2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so that | success | tests: 2222 -> 2223
