@@ -1,6 +1,3 @@
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py in a | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
-2026-12-24 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::pars | reverted | Test regression detected: 0 failures before, 6 after
-2026-12-24 | fix_test | Add a regression test for tests/test_self_modify.py that ver | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | fix_bug | Fix `MemoryStore.prune_to_snr` in src/ouroboros/memory.py so | duplicate | cooldown: src/ouroboros/memory.py::prune_to_snr was already changed su
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py  | duplicate | cooldown: tests/test_attention_helpers.py failed 3 times in the last 7
 2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so it preserve | success | tests: 2153 -> 2154
@@ -98,3 +95,6 @@
 2026-12-24 | add_test | Add a new test file tests/test_metrics.py with deterministic | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-24 | fix_test | Add unit tests for `src/ouroboros/llm.py::truncate_to_tokens | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/memory.py::MemoryStore.index_code` so tha | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
+2026-12-24 | add_test | Add unit tests for src/ouroboros/lifecycle.py to verify that | duplicate | cooldown: src/ouroboros/lifecycle.py::request_shutdown was already cha
+2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so the temporar | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::parse_json_reply` so that when a  | success | tests: 2213 -> 2218
