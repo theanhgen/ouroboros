@@ -11,10 +11,7 @@ from typing import Any, Dict, List, Optional
 
 from .storage_helper import (
     _resolve_repo_path,
-    _ensure_parent_dirs,
     _atomic_write_content,
-    load_json_file,
-    write_json_file,
 )
 
 log = logging.getLogger(__name__)
@@ -24,14 +21,12 @@ WIKI_DIR = "docs/wiki"
 
 def _wiki_path(repo_root: Path) -> Path:
     p = _resolve_repo_path(repo_root, WIKI_DIR)
-    _ensure_parent_dirs(p)
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def _write_page(repo_root: Path, filename: str, content: str) -> Path:
     path = _wiki_path(repo_root) / filename
-    _ensure_parent_dirs(path)
     _atomic_write_content(path, content)
     return path
 
@@ -40,7 +35,7 @@ def generate_architecture_page(repo_root: Path) -> str:
     """Generate the architecture overview from actual source files."""
     from .codebase import list_source_files, get_function_signatures
 
-    src_dir = repo_root / "src" / "ouroboros"
+    src_dir = _resolve_repo_path(repo_root, "src/ouroboros")
     modules = {}
     if src_dir.exists():
         for py in sorted(src_dir.glob("*.py")):
