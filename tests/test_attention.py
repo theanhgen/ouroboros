@@ -454,6 +454,26 @@ def test_generation_gives_up_after_two_bad_drafts():
     assert attention.generate_incident_post(_client(bad, bad), "m", SOURCE, "", [], []) is None
 
 
+def test_generation_gives_up_when_the_model_call_fails():
+    client = _client()
+    client.chat.completions.create.side_effect = RuntimeError("gateway down")
+    with mock.patch("time.sleep"):
+        assert attention.generate_incident_post(client, "m", SOURCE, "", [], []) is None
+
+
+def test_generation_retries_a_reply_that_is_not_json():
+    client = _client("Sorry, no post today.", json.dumps(GOOD_POST))
+    assert attention.generate_incident_post(client, "m", SOURCE, "", [], []) == GOOD_POST
+    second_prompt = client.chat.completions.create.call_args_list[1].kwargs["messages"][1]["content"]
+    assert "not a JSON object" in second_prompt
+
+
+def test_generation_refuses_a_title_already_posted():
+    again = json.dumps(GOOD_POST)
+    client = _client(again, again)
+    assert attention.generate_incident_post(client, "m", SOURCE, "", [GOOD_POST["title"]], []) is None
+
+
 # -- step_post --
 
 
