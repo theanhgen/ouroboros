@@ -478,6 +478,13 @@ class CLIClient:
                 # Linear backoff: 1s, 2s
                 time.sleep(attempt)
                 continue
+            except FileNotFoundError as exc:
+                last_exc = CLIBackendError(f"{self.backend} binary not found: {exc}", retryable=True)
+                if attempt == max_attempts:
+                    raise last_exc
+                # Linear backoff: 1s, 2s
+                time.sleep(attempt)
+                continue
             except CLIBackendError as exc:
                 last_exc = exc
                 if not exc.retryable or attempt == max_attempts:
