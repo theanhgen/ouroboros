@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::_suggested_slug cov | duplicate | cooldown: tests/test_llm_suggested_slug.py was already changed success
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/retry.py pure | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for pure helper functions in src/ouroboros/im | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-23 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix src/ouroboros/moltbook.py::_shorten so that when input t | success | tests: 2176 -> 2179
 2026-12-24 | add_test | Add unit tests for src/ouroboros/metrics.py in a new file te | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-24 | fix_test | Add unit tests for src/ouroboros/backends.py::CLIClient._inv | reverted | New test errors detected: 0 errors before, 3 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | reverted | Test regression detected: 0 failures before, 1 after
