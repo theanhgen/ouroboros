@@ -1,5 +1,3 @@
-2026-12-23 | add_test | Add unit tests for `extract_insights_batch` and `answer_ques | success | tests: 2124 -> 2125
-2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | fix_bug | Implement confidence thresholding in `apply_github_fix` with | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | add_test | Add unit tests for `organize_backlog` in `src/ouroboros/back | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 4 after
@@ -98,3 +96,5 @@
 2026-12-24 | fix_bug | Mark `CLIBackendError` as `retryable=True` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::fit_messages_to_bud | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that F | success | tests: 2159 -> 2161
+2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so it ret | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/codebase.py` | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
