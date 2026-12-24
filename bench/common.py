@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import fcntl
+import importlib.util
 import os
 import re
 import subprocess
@@ -14,6 +15,7 @@ BENCH = Path(__file__).resolve().parent
 REPO = BENCH.parent
 TASKS_DIR = BENCH / "tasks"
 RESULTS_DIR = BENCH / "results"
+LINUX = sys.platform.startswith("linux")
 # Every request the bench spends on the OpenRouter key, by day, across runs and
 # outer-loop invocations. The key is production's: the bench gets what is left
 # under DAILY_CAP, and a 429 must never be the first sign the day is spent.
@@ -35,6 +37,19 @@ SECRET_ENV = ("OPENAI_API_KEY", "LLM_API_KEY", "LLM_OVERFLOW_API_KEY",
               "OPENROUTER_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "BW_SESSION")
 
 _SUMMARY_RE = re.compile(r"^(PASSED|FAILED|ERROR|XPASS|XFAIL|SKIPPED)\s+(\S+)")
+
+
+def _load_jail():
+    """This checkout's jail.py, loaded as a file: `ouroboros` on the path may be
+    the version under test, which can be older than the jail."""
+    spec = importlib.util.spec_from_file_location("bench_jail", JAIL_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+JAIL_FILE = REPO / "src" / "ouroboros" / "jail.py"
+jail = _load_jail()
 
 
 class PatchError(RuntimeError):
@@ -119,9 +134,13 @@ def run_pytest(snap: Path, test_paths: list[str], timeout: int) -> dict:
     """Run pytest in a snapshot and return {outcomes: {nodeid: outcome}, ...}."""
     cmd = [sys.executable, "-m", "pytest", "-q", "-rA", "--no-header", "--tb=no",
            "-p", "no:cacheprovider", "-o", "addopts=", *test_paths]
+    env = snapshot_env(snap)
+    if LINUX and jail.available():
+        # The snapshot may hold code the agent wrote. No network, nothing to read.
+        cmd = jail.command(cmd, cwd=snap, writable=[snap, Path(env["HOME"])])
     t0 = time.time()
     try:
-        proc = subprocess.run(cmd, cwd=snap, env=snapshot_env(snap), capture_output=True,
+        proc = subprocess.run(cmd, cwd=snap, env=env, capture_output=True,
                               text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return {"outcomes": {}, "seconds": time.time() - t0, "timed_out": True, "stdout": ""}

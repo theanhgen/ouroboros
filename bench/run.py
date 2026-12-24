@@ -4,6 +4,7 @@
 Modes:
   cycle  the real scheduled cycle (improvement_runner.run_scheduled_self_improvement),
          sandboxed: no remote, git/GitHub/Telegram side effects stubbed, isolated HOME
+  mini   a plain shell loop (bench/mini.py) on the same model, for comparison
   gold   apply the historical fix (must score 100%: proves the tasks are solvable)
   null   change nothing (must score 0%: proves the tasks are not already solved)
 
@@ -32,6 +33,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+import gateway  # noqa: E402
+import mini  # noqa: E402
 
 TSV_HEADER = ("run_id\tdate\tmode\tagent_sha\tmodel_cfg\ttask_set\tsplit\tn\tscored\tresolved\t"
               "resolved_rate\tfalse_merge\tbroke_other\tllm_requests\tprompt_tokens\t"
@@ -48,8 +51,13 @@ def worker(args: argparse.Namespace) -> int:
     # As production's CLI does. The INFO lines are what bench/habits.py reads
     # to tell one way of failing from another.
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    if args.gateway_sock:
+        gateway.bridge(args.gateway_sock)
+    record: dict = {"requests": 0, "quota_429": 0, "last_429": False, "stubbed": [], "pr_opened": False}
+    if args.mode == "mini":
+        count_requests(args, record, lambda exc: "per-day" in str(exc))
+        return mini_worker(args, record, snap, out)
     sys.path.insert(0, str(Path(args.agent_src).resolve()))
-    import openai.resources.chat.completions as occ
     import ouroboros
     from ouroboros import git_ops, improvement_runner
 
@@ -69,58 +77,7 @@ def worker(args: argparse.Namespace) -> int:
     from ouroboros import llm
     from ouroboros.retry import is_daily_quota_exhausted
 
-    record: dict = {"requests": 0, "quota_429": 0, "stubbed": [], "pr_opened": False}
-    counter = Path(args.counter)
-    stop_flag = counter.with_name("STOP")
-
-    def _take_request() -> None:
-        if stop_flag.exists():
-            raise RuntimeError(f"bench request budget exhausted ({stop_flag.read_text().strip()})")
-        with open(counter, "a+") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
-            f.seek(0)
-            used = int(f.read().strip() or 0)
-            if used >= args.max_requests:
-                raise RuntimeError("bench request budget exhausted (--max-requests)")
-            f.seek(0)
-            f.truncate()
-            f.write(str(used + 1))
-        record["requests"] += 1
-
-    real_create = occ.Completions.create
-
-    def counted_create(self, *a, **kw):
-        _take_request()
-        try:
-            resp = real_create(self, *a, **kw)
-            # The shape of every request and reply, for bench/habits.py: an
-            # empty answer reads very differently with and without tools offered.
-            choice = resp.choices[0] if getattr(resp, "choices", None) else None
-            msg = getattr(choice, "message", None)
-            details = getattr(getattr(resp, "usage", None), "completion_tokens_details", None)
-            logging.getLogger("bench").info(
-                "request %d: model=%s tools=%s response_format=%s history_tool_calls=%d -> "
-                "finish=%s content_chars=%d tool_calls=%d completion_tokens=%s reasoning_tokens=%s",
-                record["requests"], kw.get("model"), "tools" in kw,
-                (kw.get("response_format") or {}).get("type"),
-                sum(1 for m in kw.get("messages", []) if isinstance(m, dict) and m.get("tool_calls")),
-                getattr(choice, "finish_reason", None), len(getattr(msg, "content", None) or ""),
-                len(getattr(msg, "tool_calls", None) or []),
-                getattr(getattr(resp, "usage", None), "completion_tokens", None),
-                getattr(details, "reasoning_tokens", None))
-            return resp
-        except Exception as exc:
-            if "429" in str(exc):
-                record["quota_429"] += 1
-            if type(exc).__name__ in ("AuthenticationError", "PermissionDeniedError"):
-                record["auth_error"] = True
-            if is_daily_quota_exhausted(exc):
-                # The key is shared with the live agent: stop the whole run
-                # rather than keep spending what production has left.
-                stop_flag.write_text("daily quota 429")
-            raise
-
-    occ.Completions.create = counted_create
+    count_requests(args, record, is_daily_quota_exhausted)
 
     # The client holds the key once built; nothing the cycle spawns needs it.
     real_make_client = llm.make_runner_client
@@ -173,7 +130,89 @@ def worker(args: argparse.Namespace) -> int:
         record["task"] = {"type": res.task.task_type, "description": res.task.description[:1000],
                           "target_files": res.task.target_files}
         record["usage"] = res.total_usage
+        record["solver"] = getattr(res, "solver", None)
         record["changed_files"] = [c.file_path for c in res.changes]
+    out.write_text(json.dumps(record, indent=2))
+    return 0
+
+
+def count_requests(args: argparse.Namespace, record: dict, is_daily_quota_exhausted) -> None:
+    """Count, cap and log every completion this process sends, whoever sends it."""
+    import openai.resources.chat.completions as occ
+
+    counter = Path(args.counter)
+    stop_flag = counter.with_name("STOP")
+
+    def _take_request() -> None:
+        if stop_flag.exists():
+            raise RuntimeError(f"bench request budget exhausted ({stop_flag.read_text().strip()})")
+        with open(counter, "a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0)
+            used = int(f.read().strip() or 0)
+            if used >= args.max_requests:
+                raise RuntimeError("bench request budget exhausted (--max-requests)")
+            f.seek(0)
+            f.truncate()
+            f.write(str(used + 1))
+        record["requests"] += 1
+
+    real_create = occ.Completions.create
+
+    def counted_create(self, *a, **kw):
+        _take_request()
+        try:
+            resp = real_create(self, *a, **kw)
+            record["last_429"] = False
+            # The shape of every request and reply, for bench/habits.py: an
+            # empty answer reads very differently with and without tools offered.
+            choice = resp.choices[0] if getattr(resp, "choices", None) else None
+            msg = getattr(choice, "message", None)
+            details = getattr(getattr(resp, "usage", None), "completion_tokens_details", None)
+            logging.getLogger("bench").info(
+                "request %d: model=%s tools=%s response_format=%s history_tool_calls=%d -> "
+                "finish=%s content_chars=%d tool_calls=%d completion_tokens=%s reasoning_tokens=%s",
+                record["requests"], kw.get("model"), "tools" in kw,
+                (kw.get("response_format") or {}).get("type"),
+                sum(1 for m in kw.get("messages", []) if isinstance(m, dict) and m.get("tool_calls")),
+                getattr(choice, "finish_reason", None), len(getattr(msg, "content", None) or ""),
+                len(getattr(msg, "tool_calls", None) or []),
+                getattr(getattr(resp, "usage", None), "completion_tokens", None),
+                getattr(details, "reasoning_tokens", None))
+            return resp
+        except Exception as exc:
+            record["last_429"] = "429" in str(exc)
+            if record["last_429"]:
+                record["quota_429"] += 1
+            if type(exc).__name__ in ("AuthenticationError", "PermissionDeniedError"):
+                record["auth_error"] = True
+            if is_daily_quota_exhausted(exc):
+                # The key is shared with the live agent: stop the whole run
+                # rather than keep spending what production has left.
+                stop_flag.write_text("daily quota 429")
+            raise
+
+    occ.Completions.create = counted_create
+
+
+def mini_worker(args: argparse.Namespace, record: dict, snap: Path, out: Path) -> int:
+    """The plain loop, in place of the cycle. It sees none of the agent's code."""
+    import openai
+
+    cfg = json.loads((Path.home() / ".config" / "moltbook" / "agent.json").read_text())
+    client = openai.OpenAI(api_key=os.environ.pop("LLM_API_KEY"), base_url=cfg["llm_base_url"] or None,
+                           max_retries=0, timeout=300)
+    env = {**os.environ, "PYTHONPATH": str(snap / "src"), "PATH":
+           f"{Path(sys.executable).parent}:{os.environ.get('PATH', '')}"}
+    task = mini.GREEN.format(claim=args.claim) if args.claim else mini.RED
+    t0 = time.time()
+    try:
+        res = mini.solve(client, cfg["improvement_model"], snap, env, task)
+        record["run_status"] = record["cycle_status"] = res["status"]
+        record["usage"], record["steps"] = res["usage"], res["steps"]
+    except Exception as exc:  # recorded, scored as unresolved
+        record["run_status"], record["run_message"] = "harness_error", repr(exc)[:2000]
+    record["seconds"] = round(time.time() - t0, 1)
     out.write_text(json.dumps(record, indent=2))
     return 0
 
@@ -212,7 +251,7 @@ def task_set_hash(tasks: list[dict]) -> str:
     return h.hexdigest()[:10]
 
 
-def bench_agent_json(home: Path) -> dict:
+def bench_agent_json(home: Path, solver: bool = False) -> dict:
     """Production's committed runtime config, made safe for the sandbox."""
     cfg = json.loads((common.REPO / "config" / "agent.json").read_text())
     cfg["enable_auto_merge"] = False
@@ -232,6 +271,14 @@ def bench_agent_json(home: Path) -> dict:
         cfg["improvement_model"] = os.environ["BENCH_IMPROVEMENT_MODEL"]
     if os.environ.get("BENCH_REVIEWER_MODEL"):
         cfg["reviewer_model"] = os.environ["BENCH_REVIEWER_MODEL"]
+    if os.environ.get("BENCH_FALLBACK_MODELS"):
+        cfg["llm_fallback_models"] = os.environ["BENCH_FALLBACK_MODELS"].split(",")
+    # Left out rather than false, so older versions see the config they know
+    # and their model_cfg hash stays what it was.
+    if solver:
+        cfg["enable_solver"] = True
+    if os.environ.get("BENCH_SOLVER_MAX_REQUESTS"):
+        cfg["solver_max_requests"] = int(os.environ["BENCH_SOLVER_MAX_REQUESTS"])
     target = home / ".config" / "moltbook" / "agent.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(cfg, indent=2))
@@ -239,7 +286,7 @@ def bench_agent_json(home: Path) -> dict:
 
 
 def model_cfg_hash(cfg: dict) -> str:
-    keys = sorted(k for k in cfg if any(s in k for s in ("model", "backend", "base_url", "effort")))
+    keys = sorted(k for k in cfg if any(s in k for s in ("model", "backend", "base_url", "effort", "solver")))
     blob = json.dumps({k: cfg[k] for k in keys}, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:8]
 
@@ -255,7 +302,7 @@ SANDBOX_PROFILE = """(version 1)
 """
 
 
-def sandbox_cmd(cmd: list[str], work: Path, shared: Path) -> list[str]:
+def sandbox_cmd(cmd: list[str], work: Path, shared: Path, readable: tuple = ()) -> list[str]:
     """Jail the worker and everything it spawns, generated code included.
 
     Writes only into its own sandbox and the run's shared counter dir; no
@@ -263,7 +310,16 @@ def sandbox_cmd(cmd: list[str], work: Path, shared: Path) -> list[str]:
     of the harness repo's history, which holds every fix.
     Network stays open because the worker must reach the LLM gateway; the key
     is dropped from the environment once the client holds it.
+
+    On Linux the jail is an allowlist (ouroboros/jail.py): the system, Python,
+    `readable` and the two writable dirs exist, nothing else does. It has no
+    network; bench/gateway.py carries the model calls and keeps the key outside.
     """
+    if common.LINUX:
+        cwd = work / "snap" if (work / "snap").is_dir() else work
+        return common.jail.command(cmd, cwd=cwd, writable=[work, shared], readable=[
+            common.BENCH / "run.py", common.BENCH / "common.py", common.BENCH / "gateway.py",
+            common.BENCH / "mini.py", common.JAIL_FILE, *readable])
     profile = SANDBOX_PROFILE.format(
         work=work.resolve(), shared=shared.resolve(), home=Path.home().resolve(),
         tasks=common.TASKS_DIR.resolve(), results=common.RESULTS_DIR.resolve(),
@@ -282,37 +338,69 @@ def agent_src_patch(snap: Path) -> str:
                           cwd=snap, capture_output=True, text=True).stdout
 
 
+def offer_claim(snap: Path, claim: str) -> None:
+    """Hide-tests runs: the suite is green, and the bug arrives as live ones do,
+    as a backlog item that claims it. The commit's subject is the claim."""
+    item = {"id": "bench-claim", "task_type": "fix_bug", "description": claim, "priority": 9,
+            "status": "pending", "source": "bench", "created_at": time.time(), "attempts": 0}
+    path = snap / "config" / "backlog.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"items": [item]}, indent=2))
+    # Committed, because a dirty tree is a reason for the cycle not to run.
+    for cmd in (["add", "-A"], ["-c", "user.name=bench", "-c", "user.email=bench@localhost",
+                                "commit", "-q", "--no-verify", "-m", "backlog"]):
+        subprocess.run(["git", *cmd], cwd=snap, check=True, capture_output=True)
+
+
 def run_task(task: dict, mode: str, run_dir: Path, args: argparse.Namespace) -> dict:
     tdir = Path(task["dir"])
     work = Path(tempfile.mkdtemp(prefix=f"bench-{task['id']}-"))
     snap = work / "snap"
     row = {"id": task["id"], "mode": mode}
     try:
+        claim = task["subject"] if args.hide_tests else ""
         common.materialize(common.REPO, task["parent"], snap,
-                           (tdir / "test.patch").read_text(), init_git=True)
+                           "" if claim else (tdir / "test.patch").read_text(), init_git=True)
+        if claim:
+            offer_claim(snap, claim)
 
         if mode == "gold":
             common.apply_patch(snap, (tdir / "gold.patch").read_text())
-        elif mode == "cycle":
+        elif mode in ("cycle", "mini"):
             home = work / "home"
             (home / ".config" / "moltbook").mkdir(parents=True, exist_ok=True)
-            bench_agent_json(home)
+            cfg = bench_agent_json(home, args.solver)
+            key = os.environ["BENCH_LLM_API_KEY"]
+            if args.gateway:
+                cfg["llm_base_url"], key = gateway.INNER_BASE_URL, args.gateway.token
+                (home / ".config" / "moltbook" / "agent.json").write_text(json.dumps(cfg, indent=2))
             fakebin = work / "bin"
             fakebin.mkdir()
+            tmp = work / "tmp"
+            tmp.mkdir()
             gh = fakebin / "gh"
             gh.write_text("#!/bin/sh\necho 'gh disabled in bench sandbox' >&2\nexit 1\n")
             gh.chmod(0o755)
             env = {k: v for k, v in os.environ.items() if k not in common.SECRET_ENV and k != "PYTHONPATH"}
             env.update(HOME=str(home), PATH=f"{fakebin}:{env.get('PATH', '')}",
-                       LLM_API_KEY=os.environ["BENCH_LLM_API_KEY"], PYTHONDONTWRITEBYTECODE="1")
+                       LLM_API_KEY=key, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(tmp),
+                       **{common.jail.IN_JAIL_ENV: "1"})
+            env.pop("BENCH_LLM_API_KEY", None)
             wout = work / "worker.json"
+            if args.gateway:  # the way out is through the gateway only
+                for name in [k for k in env if k.lower().endswith("_proxy")]:
+                    del env[name]
             cmd = [sys.executable, str(Path(__file__).resolve()), "--worker",
-                   "--worker-out", str(wout), "--agent-src", str(args.agent_src),
+                   "--mode", mode, "--worker-out", str(wout), "--agent-src", str(args.agent_src),
+                   "--claim", claim, "--gateway-sock", str(args.gateway_sock or ""),
                    "--counter", str(args.shared / "requests.count"),
                    "--max-requests", str(args.max_requests)]
             with open(run_dir / f"{task['id']}.log", "w") as log:
                 try:
-                    subprocess.run(sandbox_cmd(cmd, work, args.shared), cwd=snap, env=env,
+                    # The plain loop has a shell, and this checkout's source holds
+                    # the fixes: it is not given a copy.
+                    readable = () if mode == "mini" else (args.agent_src,)
+                    subprocess.run(sandbox_cmd(cmd, work, args.shared, readable), cwd=snap, env=env,
                                    stdout=log, stderr=subprocess.STDOUT, timeout=CYCLE_TIMEOUT)
                 except subprocess.TimeoutExpired:
                     row["worker_timeout"] = True
@@ -350,7 +438,7 @@ def run_task(task: dict, mode: str, run_dir: Path, args: argparse.Namespace) -> 
         # Not the pipeline's fault: the budget or the gateway ran out under it.
         msg = str(row.get("run_message", "")) + str(row.get("details", ""))
         row["invalid"] = ("budget exhausted" in msg or bool(row.get("auth_error"))
-                          or (row.get("quota_429", 0) > 0 and not row["resolved"]))
+                          or (bool(row.get("last_429")) and not row["resolved"]))
         return row
     except Exception as exc:
         row.update(resolved=False, invalid=True, harness_error=repr(exc)[:500])
@@ -364,7 +452,7 @@ def run_task(task: dict, mode: str, run_dir: Path, args: argparse.Namespace) -> 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--mode", choices=("cycle", "gold", "null"), default="cycle")
+    ap.add_argument("--mode", choices=("cycle", "mini", "gold", "null"), default="cycle")
     ap.add_argument("--split", choices=("dev", "smoke", "confirm", "heldout", "all"), default="dev")
     ap.add_argument("--task", action="append", default=[], help="run only these task ids")
     ap.add_argument("--workers", type=int, default=0,
@@ -372,33 +460,45 @@ def main() -> int:
     ap.add_argument("--max-requests", type=int, default=300)
     ap.add_argument("--agent-src", type=Path, default=common.REPO / "src",
                     help="the ouroboros package under test")
+    ap.add_argument("--solver", action="store_true",
+                    help="cycle: turn the multi-step solver on (enable_solver)")
+    ap.add_argument("--hide-tests", action="store_true",
+                    help="the live case: withhold the failing test, offer the bug as a claim")
     ap.add_argument("--note", default="")
     ap.add_argument("--keep", action="store_true", help="keep sandboxes for inspection")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--worker-out", help=argparse.SUPPRESS)
     ap.add_argument("--counter", help=argparse.SUPPRESS)
+    ap.add_argument("--claim", default="", help=argparse.SUPPRESS)
+    ap.add_argument("--gateway-sock", default="", help=argparse.SUPPRESS)
     args = ap.parse_args()
 
     if args.worker:
         return worker(args)
-    if common.REPO.resolve().is_relative_to(Path.home().resolve()):
+    asks_model = args.mode in ("cycle", "mini")
+    if common.LINUX:
+        if not common.jail.available():
+            print("no jail: install bubblewrap (apt-get install bubblewrap) on a kernel that "
+                  "allows user namespaces", file=sys.stderr)
+            return 2
+    elif common.REPO.resolve().is_relative_to(Path.home().resolve()):
         # The sandbox denies reads under $HOME, so the worker could not even
         # load this harness or its venv from there.
         print(f"run the bench from a checkout outside $HOME (this one is {common.REPO})",
               file=sys.stderr)
         return 2
-    if args.mode == "cycle" and not os.environ.get("BENCH_LLM_API_KEY"):
+    if asks_model and not os.environ.get("BENCH_LLM_API_KEY"):
         print("BENCH_LLM_API_KEY is not set (the OpenRouter key production uses)", file=sys.stderr)
         return 2
 
-    if args.mode == "cycle":
+    if asks_model:
         left = common.daily_left()
         if left <= 0:
             print(f"bench daily cap reached ({common.DAILY_CAP} requests; BENCH_DAILY_CAP)",
                   file=sys.stderr)
             return 2
         args.max_requests = min(args.max_requests, left)
-    args.workers = args.workers or (2 if args.mode == "cycle" else 6)
+    args.workers = args.workers or (2 if asks_model else min(6, os.cpu_count() or 1))
     # Outside bench/results, which the sandbox cannot read.
     args.shared = Path(tempfile.mkdtemp(prefix="bench-shared-"))
     tasks = load_tasks(args.split, args.task)
@@ -411,7 +511,12 @@ def main() -> int:
     run_dir = common.RESULTS_DIR / run_id
     run_dir.mkdir(parents=True)
     with tempfile.TemporaryDirectory() as tmp:
-        cfg = bench_agent_json(Path(tmp))
+        cfg = bench_agent_json(Path(tmp), args.solver)
+    args.gateway = args.gateway_sock = None
+    if asks_model and common.LINUX:
+        args.gateway_sock = args.shared / "gateway.sock"
+        args.gateway = gateway.Gateway(args.gateway_sock, cfg["llm_base_url"],
+                                       os.environ["BENCH_LLM_API_KEY"])
 
     print(f"{run_id}: {len(tasks)} tasks, mode={args.mode}, agent={agent_sha}", flush=True)
     t0 = time.time()
@@ -434,8 +539,8 @@ def main() -> int:
     usage = [r.get("usage") or {} for r in rows]
     summary = {
         "run_id": run_id, "date": time.strftime("%Y-%m-%d"), "mode": args.mode,
-        "agent_sha": agent_sha, "model_cfg": model_cfg_hash(cfg) if args.mode == "cycle" else "-",
-        "task_set": task_set_hash(tasks), "split": args.split if not args.task else "custom",
+        "agent_sha": agent_sha, "model_cfg": model_cfg_hash(cfg) if asks_model else "-",
+        "task_set": task_set_hash(tasks), "split": ("custom" if args.task else args.split) + ("-hidden" if args.hide_tests else ""),
         "n": len(rows), "scored": len(scored), "resolved": resolved,
         "resolved_rate": round(resolved / len(scored), 3) if scored else 0.0,
         "false_merge": sum(bool(r.get("false_merge")) for r in scored),
