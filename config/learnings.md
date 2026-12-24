@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering the | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add deterministic unit tests for backend prompt construction | failed | Forbidden file modification: [tests/test_backends_prompt_helpers.py]
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::gener | failed | generation failed: EditMismatch: tests/test_llm_generate_code.py: empty SEARCH 
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | reverted | Test regression detected: 0 failures before, 2 after
