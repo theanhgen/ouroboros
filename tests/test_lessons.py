@@ -1007,3 +1007,25 @@ def test_a_reviewer_rejection_carries_the_baseline_but_records_without_it(cycle,
     assert result.details.startswith("Reviewer rejection")
     assert result.test_before is not None and recorded == [None]
     assert lessons.only_adds_tests(result.task.target_files, result.changes, result.test_before)
+
+
+# ------------------------------------------- what the cycle tells the model (2026-12-24)
+
+def _asked(monkeypatch):
+    """Every identify prompt's additional context, in order; the model proposes nothing."""
+    seen = []
+    monkeypatch.setattr(improvement.llm, "identify_improvements",
+                        lambda *a, **k: seen.append(k["additional_context"]) or ({}, None))
+    return seen
+
+
+def test_a_red_suite_tells_identify_why_each_test_fails(cycle, repo, monkeypatch):
+    """115 of 115 messages in the dev bench tasks arrived blank or cut."""
+    from ouroboros.test_runner import FailureDetail
+    cycle.before = RunnerOutcome(passed=9, failed=1, returncode=1, failure_details=[FailureDetail(
+        "test_div", "tests/test_calc.py", 5, "assert 0 == 2",
+        "tests/test_calc.py:5: in test_div\n    assert div(4, 2) == 2\nE   assert 0 == 2\nE    +  where 0 = div(4, 2)")])
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "tests/test_calc.py::test_div: assert 0 == 2" in seen[0]
+    assert "where 0 = div(4, 2)" in seen[0]

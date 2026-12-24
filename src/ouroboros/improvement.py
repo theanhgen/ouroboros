@@ -23,7 +23,7 @@ from .evaluation import (
     summarize_history,
 )
 from .model_defaults import DEFAULT_OPENAI_MODEL
-from .test_runner import FailureDetail, RunnerOutcome, run_tests
+from .test_runner import FailureDetail, RunnerOutcome, describe_failures, run_tests
 
 log = logging.getLogger(__name__)
 
@@ -223,11 +223,7 @@ def identify_improvements(
     """
     test_summary = test_results.summary()
     if test_results.failure_details:
-        test_summary += "\n\nFailure details:\n"
-        for fail in test_results.failure_details:
-            test_summary += f"- {fail.file}::{fail.test_name}: {fail.message}\n"
-            if fail.traceback:
-                test_summary += f"  {fail.traceback[:200]}\n"
+        test_summary += f"\n\nFailure details:\n{describe_failures(test_results.failure_details)}\n"
 
     history_summary = summarize_history(history)
     result, err = llm.identify_improvements(
@@ -503,12 +499,8 @@ def _format_failure_details(test_result: RunnerOutcome) -> str:
     """Format test failure details for LLM root cause analysis."""
     if not test_result.failure_details:
         return f"Tests: {test_result.summary()}"
-    lines = [f"Tests: {test_result.summary()}", "", "Failure details:"]
-    for fail in test_result.failure_details:
-        lines.append(f"- {fail.file}::{fail.test_name}: {fail.message}")
-        if fail.traceback:
-            lines.append(f"  Traceback: {fail.traceback[:500]}")
-    return "\n".join(lines)
+    return (f"Tests: {test_result.summary()}\n\nFailure details:\n"
+            f"{describe_failures(test_result.failure_details)}")
 
 
 # How many failure clusters the retry prompt names, largest first.
@@ -1056,8 +1048,7 @@ class ToolRunner:
         elif name == "run_tests":
             try:
                 from .test_runner import run_tests
-                res = run_tests(self.repo_root)
-                return res.summary()
+                return _format_failure_details(run_tests(self.repo_root))
             except Exception as e:
                 return f"Error running tests: {e}"
         elif name == "read_system_logs":
@@ -1388,12 +1379,7 @@ def _run_improvement_cycle(
     # Failure-driven task prioritization
     if test_results.failed > 0 or test_results.errors > 0:
         n_failing = test_results.failed + test_results.errors
-        failure_lines = ""
-        if test_results.failure_details:
-            failure_lines = "\n".join(
-                f"  - {f.file}::{f.test_name}: {f.message}"
-                for f in test_results.failure_details
-            )
+        failure_lines = describe_failures(test_results.failure_details or [])
         priority_ctx = (
             f"PRIORITY: There are currently {n_failing} failing tests. "
             f"Prioritize fixing them before any other task type.\n"
