@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Fix `verify_submit_uses_verified_answer` -- when `moltbook._ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py core HRR ope | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add deterministic unit tests for the pure helpers `_clip` an | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
 2026-12-23 | add_test | Add deterministic unit tests for `parse_edit_blocks` and `ap | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/retry.py::re | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | refactor | Refactor `src/ouroboros/backends.py` to use the centralized  | duplicate | cooldown: src/ouroboros/backends.py::_git was already changed successf
 2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::organize_backlo | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-24 | fix_test | Add unit tests for llm.py::parse_edit_blocks and related edi | reverted | New test errors detected: 0 errors before, 1 after
