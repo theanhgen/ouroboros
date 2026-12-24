@@ -1,5 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::parse_json_reply co | success | tests: 2113 -> 2120
-2026-12-23 | fix_bug | Decide on test_apply_github_fix_fails_on_low_confidence: the | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::estimate_tokens and | success | tests: 2120 -> 2124
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/holographic.py::snr_estima | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::get_summ | reverted | New test errors detected: 0 errors before, 1 after
@@ -98,3 +96,5 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::step_replies` so that `day[ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-24 | fix_bug | Fix `src/ouroboros/memory.py` to remove references to undefi | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::_find_block`'s `shifted` inner fu | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
+2026-12-24 | fix_test | Add unit tests for CLIClient._invoke empty-output retry beha | failed | Refusing to overwrite src/ouroboros/backends.py: it exists but the change was ma
