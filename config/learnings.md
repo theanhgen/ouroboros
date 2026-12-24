@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Improve src/ouroboros/llm.py::apply_edit_blocks to detect an | success | tests: 2154 -> 2155
 2026-12-24 | add_test | Add unit tests for src/ouroboros/policies.py in a new file t | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that e | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | fix_bug | Add a regression test for apply_github_fix verifying it reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::truncate_to_tokens` so that when  | duplicate | cooldown: src/ouroboros/llm.py::model_input_budget was already changed
 2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-25 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_analyze was al
+2026-12-25 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so text whose leng | reverted | Test regression detected: 0 failures before, 4 after
