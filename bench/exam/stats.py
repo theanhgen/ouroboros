@@ -97,6 +97,12 @@ def power(n: int, lead: float, changed: float) -> float:
     return total
 
 
+def bugs_per_week(changed: float, weeks: int, options: tuple[int, ...] = (75, 100, 125, 150)) -> int:
+    """Fewest bugs a week that give an 80% chance of seeing a lead of MATTERS."""
+    changed = max(changed, MATTERS + 0.01)
+    return next((n for n in options if power(n * weeks, MATTERS, changed) >= 0.8), options[-1])
+
+
 def main() -> int:
     print("chance of a yes, by true average lead and by how many bugs only one side solves")
     for weekly in (40, 60, 75, 100):

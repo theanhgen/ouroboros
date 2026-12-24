@@ -2,7 +2,7 @@
 """The twin race: a weekly exam for Ouroboros, its frozen twin and its older selves.
 
   python bench/exam/race.py --estimate          # what an exam costs at today's price (no key needed)
-  python bench/exam/race.py --history           # first exam: every monthly version, and main today
+  python bench/exam/race.py --history           # first exam: every monthly version, and main twice
   python bench/exam/race.py --start             # freeze the twin; week 1 begins
   python bench/exam/race.py --week              # the weekly job, safe to repeat: finish the exam
                                                 # that is open, draw and sit the next one if a week
@@ -200,7 +200,8 @@ def unique(versions: dict[str, dict]) -> dict[str, dict]:
     """One entry per distinct code tree; the others are listed as `also`."""
     out: dict[str, dict] = {}
     for v, spec in versions.items():
-        twin = next((k for k, s in out.items() if s["tree"] == spec["tree"]), None)
+        twin = None if spec.get("repeat") else next(
+            (k for k, s in out.items() if s["tree"] == spec["tree"]), None)
         if twin:
             out[twin].setdefault("also", []).append(v)
         else:
@@ -225,10 +226,33 @@ def history(cfg: dict, count: int) -> Path:
     newest = max(arms_mod.git("log", "-1", "--format=%cs", sha).strip() for sha in data["monthly"].values())
     main = arms_mod.main_ref()
     versions["main"] = {"commit": main, "tree": arms_mod.export(main)[1]}
+    # The same code twice: how many bugs change hands by luck alone sets the race's sample size.
+    versions["main again"] = {**versions["main"], "repeat": True}
     pool = [t for t in lib.load_tasks() if t["date"] > max(newest, "2026-11-30")]
     tasks = draw(pool, "history", count, cfg["max_per_project"])
     return create("history", unique(versions), tasks, cfg, kind="history",
                   note="bugs fixed after every monthly version; main today is newer than some of them")
+
+
+def luck(path: Path) -> float | None:
+    """Share of bugs that only one of two runs of the same code solved."""
+    s = scores(path)
+    if not s["complete"] or not s["sat"]:
+        return None
+    return sum(s["last"][i, "main"]["resolved"] != s["last"][i, "main again"]["resolved"] for i in s["sat"]) / len(s["sat"])
+
+
+def start(cfg: dict) -> dict:
+    """Fix the sample size by the pre-registered rule, then freeze the twin."""
+    changed = luck(EXAMS / "history") if (EXAMS / "history").exists() else None
+    if changed is None:
+        raise SystemExit("finish the first exam (--history) before starting: its repeated version sets "
+                         "how many bugs a week the race needs")
+    cfg["bugs_per_week"] = stats.bugs_per_week(changed, cfg["weeks"])
+    arms_mod.freeze()
+    SETTINGS.write_text(json.dumps(cfg, indent=2) + "\n")
+    print(f"luck alone changed {changed:.0%} of results; the race sits {cfg['bugs_per_week']} bugs a week")
+    return cfg
 
 
 def week(cfg: dict, workers: int, mine=None) -> int:
@@ -308,7 +332,7 @@ def estimate(cfg: dict, prices: list[tuple[float, float]]) -> list[str]:
         tin = sum(r["prompt_tokens"] for r in measured) / len(measured)
         tout = sum(r["completion_tokens"] for r in measured) / len(measured)
         basis = f"{len(measured)} exam runs"
-    versions = len(unique({m: {"tree": arms_mod.export(s)[1]} for m, s in arms_mod.load()["monthly"].items()})) + 1
+    versions = len(unique({m: {"tree": arms_mod.export(s)[1]} for m, s in arms_mod.load()["monthly"].items()})) + 2
     out = [f"{tin:,.0f} tokens in and {tout:,.0f} out per version and bug (from {basis})"]
     for pin, pout in prices:
         run = tin * pin / 1e6 + tout * pout / 1e6
@@ -392,8 +416,7 @@ def main() -> int:
         print(report(cfg))
         return 0
     if args.start:
-        arms_mod.freeze()
-        return week(cfg, args.workers)
+        return week(start(cfg), args.workers)
     if args.week:
         return week(cfg, args.workers)
     path = EXAMS / "history"
