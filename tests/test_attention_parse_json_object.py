@@ -14,3 +14,7 @@ def test_parse_json_object_non_json_text():
 
 def test_parse_json_object_malformed_json():
     assert _parse_json_object('{"key": "value"') is None
+
+def test_parse_json_object_skips_leading_prose_brace():
+    reply = 'Status: {pending}\nResult: {"title": "Example", "content": "Body text"}'
+    assert _parse_json_object(reply) == {"title": "Example", "content": "Body text"}
