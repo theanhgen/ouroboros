@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for _extract_json_object in src/ouroboros/llm | success | tests: 2106 -> 2110
 2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for answer_question in src/ouroboros/llm.py i | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-23 | add_test | Add unit tests for core holographic HRR operations (bind, un | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Improve `_find_block` in `src/ouroboros/llm.py` to be robust | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-24 | fix_bug | Fix the failing test `tests/test_github_improvement.py::Test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-24 | refactor | Consolidate duplicated JSON file I/O logic by migrating `sto | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
+2026-12-24 | fix_bug | Improve src/ouroboros/llm.py::apply_edit_blocks to detect an | success | tests: 2154 -> 2155
