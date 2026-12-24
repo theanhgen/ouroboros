@@ -1,7 +1,10 @@
 """The outer loop: edit program.md for the top habit, keep the edit only if the score rises.
 
-One step per invocation, all on the OpenRouter key and inside the bench's
-daily cap (common.DAILY_CAP, shared with every run.py run):
+  python bench/outer.py --nightly [--open-pr]   # the scheduled job: every step that is due,
+                                                # on the paid allowance, until it or the night ends
+
+By hand, one step per invocation on the live agent's OpenRouter key and inside
+the bench's daily cap (common.DAILY_CAP, shared with every run.py run):
 
   python bench/outer.py                     # screen one new edit on smoke
   python bench/outer.py --confirm <exp-id>  # one paired replicate on confirm
@@ -27,14 +30,23 @@ adopted only if its edits score higher on smoke (one-sided exact permutation
 test, p <= KEEP_P). The prompt that rewrites editors (META_SYSTEM) is fixed: the
 recursion stops there, by design.
 
-  python bench/outer.py --auto [--open-pr]  # whatever step is due next (daily job)
+  python bench/outer.py --auto [--open-pr]  # whatever step is due next
   python bench/outer.py --report            # trend: main's score, editors, experiments
+
+Why --nightly exists: on the shared free quota no experiment ever ran. An idea
+takes two reference runs of main, a screen, up to three paired replicates and a
+held-out check, about 1,300 requests, and one invocation did one step inside
+300 requests a day that other bench runs also drew on. The first step found 89
+left and stopped. The nightly job has its own key and its own cap in dollars
+(allowance.py, zero until the owner sets it), and does step after step.
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
+import fcntl
 import hashlib
 import itertools
 import json
@@ -51,8 +63,10 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import allowance  # noqa: E402
 import common  # noqa: E402
 import habits  # noqa: E402
+import paid_gateway  # noqa: E402
 import run as bench_run  # noqa: E402
 
 OPENROUTER = "https://openrouter.ai/api/v1"
@@ -62,7 +76,7 @@ PROGRAM_REL = "src/ouroboros/program.md"
 EXPERIMENTS = common.BENCH / "experiments.tsv"
 EXP_FIELDS = ("exp_id", "date", "step", "base_sha", "cand_sha", "branch", "editor_model", "editor", "habit",
               "hypothesis", "split", "main", "cand", "runs", "wins", "losses", "p", "harm",
-              "decision", "requests", "note")
+              "decision", "requests", "usd", "note")
 SECTION_RE = re.compile(r"<!-- section: (\w+) -->\n(.*?)\n<!-- end: \1 -->", re.S)
 MIN_MAIN_RUNS = 2       # cached main smoke runs a screen compares against
 MAX_REPLICATES = 3      # paired confirm replicates before giving up
@@ -76,6 +90,16 @@ EDITOR_SEED = common.BENCH / "editor.md"
 # run main and candidate). A step that can't is not started: a run cut short
 # is thrown away, so starting it would waste what it spent.
 NEED = {"smoke": 100, "confirm": 280, "heldout": 210}
+# The nightly job. The port is fixed because run.py hashes the base URL into
+# model_cfg: on a random port no run would ever match an earlier one.
+PAID_MODEL = os.environ.get("BENCH_PAID_MODEL") or "z-ai/glm-5.3-flash"
+PAID_EDITOR_MODEL = os.environ.get("BENCH_PAID_EDITOR_MODEL") or PAID_MODEL
+PAID_PORT = int(os.environ.get("BENCH_PAID_PORT") or 8377)
+EDITOR_TOKENS = 16_000
+# Tokens per request in the two complete dev runs of December, for the estimate
+# a step needs before it may start. MARGIN covers a bad night.
+TOKENS_PER_REQUEST = (6_800, 1_500)
+MARGIN = 1.5
 
 
 class BudgetExhausted(RuntimeError):
@@ -535,6 +559,30 @@ class Budget:
         self.used += n
         common.ledger_add(source, n)
 
+    def check(self, split: str) -> None:
+        """Raise unless a run on this split can finish."""
+        if self.left < NEED[split]:
+            raise BudgetExhausted(f"{split} needs ~{NEED[split]} requests, {self.left} left "
+                                  f"(daily cap {common.DAILY_CAP}, {common.ledger_used()} spent today)")
+
+
+class PaidBudget(Budget):
+    """The paid allowance. Requests are free to grow; dollars are not: a step starts
+    only if what it should cost is left, and the gateway stops any request past the cap."""
+
+    def __init__(self, price: paid_gateway.Price):
+        self.total, self.used, self.price = 10 ** 6, 0, price
+
+    def cost(self, split: str) -> float:
+        tin, tout = TOKENS_PER_REQUEST
+        return MARGIN * NEED[split] * (tin * self.price.prompt + tout * self.price.completion)
+
+    def check(self, split: str) -> None:
+        left = allowance.left()
+        if left < self.cost(split):
+            raise BudgetExhausted(f"{split} needs about ${self.cost(split):.2f}, ${left:.2f} of the paid "
+                                  "allowance is left (bench/allowance.py)")
+
 
 class Editor:
     def __init__(self, model: str, budget: Budget):
@@ -577,12 +625,6 @@ def bench(agent_src: Path, split: str, budget: Budget, note: str) -> dict:
     return with_outcomes(row)
 
 
-def need(split: str, budget: Budget) -> None:
-    if budget.left < NEED[split]:
-        raise BudgetExhausted(f"{split} needs ~{NEED[split]} requests, {budget.left} left "
-                              f"(daily cap {common.DAILY_CAP}, {common.ledger_used()} spent today)")
-
-
 class Worktree:
     def __init__(self, ref: str):
         self.path = Path(tempfile.mkdtemp(prefix="bench-outer-")) / "wt"
@@ -605,7 +647,7 @@ def new_experiment(args, budget: Budget, base: str, state: dict) -> dict:
     ref, tree = run_ref("smoke"), agent_tree(base)
     main_runs = scored_runs(tree, ref)
     if len(main_runs) < MIN_MAIN_RUNS:
-        need("smoke", budget)
+        budget.check("smoke")
         with Worktree(base) as bwt:
             bench(bwt / "src", "smoke", budget, "outer: main reference")
         return {**exp, "step": "calibrate", "decision": "calibrating",
@@ -614,7 +656,7 @@ def new_experiment(args, budget: Budget, base: str, state: dict) -> dict:
     exp["habit"] = habits.top_habit(table)
     if exp["habit"] is None:
         return {**exp, "decision": "nothing_to_fix"}
-    need("smoke", budget)
+    budget.check("smoke")
 
     rows = tsv_rows(EXPERIMENTS)
     editor, leaks = Editor(args.editor_model, budget), leak_terms()
@@ -686,7 +728,7 @@ def confirm(args, budget: Budget, base: str, state: dict) -> dict:
                          f"the agent code at HEAD ({base}) differs")
     state = common.RESULTS_DIR / f"outer-{args.confirm}" / "confirm.json"
     done = json.loads(state.read_text()) if state.exists() else []
-    need("confirm", budget)
+    budget.check("confirm")
     with Worktree(screened["branch"]) as wt, Worktree(base) as bwt:
         order = [("main", bwt / "src"), ("cand", wt / "src")]
         if len(done) % 2:
@@ -714,7 +756,7 @@ def heldout(args, budget: Budget, base: str, state: dict) -> dict:
     kept = next((e for e in rows if e["decision"] == "keep"), None)
     if kept is None:
         raise SystemExit(f"{args.heldout}: not kept")
-    need("heldout", budget)
+    budget.check("heldout")
     with Worktree(kept["branch"]) as wt, Worktree(base) as bwt:
         m = bench(bwt / "src", "heldout", budget, f"outer heldout {args.heldout} main")
         c = bench(wt / "src", "heldout", budget, f"outer heldout {args.heldout} cand")
@@ -784,6 +826,106 @@ def report(exps: list[dict], results: list[dict], state: dict) -> str:
     return "\n".join(out)
 
 
+def run_step(args, budget: Budget) -> dict:
+    """The step args ask for, or with --auto the one that is due; its experiments row."""
+    rows = tsv_rows(EXPERIMENTS)
+    if args.auto and not (args.confirm or args.heldout):
+        due = pending(rows)
+        if due:
+            setattr(args, due[0], due[1])
+    state = load_state()
+    head = git("rev-parse", "--short", "HEAD").strip()
+    base = pinned_base(state, head, time.time(), busy=pending(rows) is not None)
+    save_state(state)
+    step = confirm if args.confirm else heldout if args.heldout else new_experiment
+    used, spent = budget.used, allowance.spent()[1]
+    try:
+        exp = step(args, budget, base, state)
+    except BudgetExhausted as exc:
+        exp = {"exp_id": args.confirm or args.heldout or "-", "step": step.__name__,
+               "base_sha": base, "decision": "out_of_budget", "note": str(exc)}
+    except SystemExit as exc:
+        if not args.auto:
+            raise
+        # An experiment that can no longer be decided (its base or branch is gone)
+        # would be due again every night and block all later ones.
+        exp = {"exp_id": args.confirm or args.heldout or "-", "step": step.__name__,
+               "base_sha": base, "decision": "abandoned", "note": str(exc)}
+    save_state(state)
+    exp.update(date=time.strftime("%Y-%m-%d"), requests=budget.used - used)
+    if isinstance(budget, PaidBudget):
+        exp["usd"] = round(max(0.0, allowance.spent()[1] - spent), 4)
+    append_experiment(exp)
+    print(json.dumps({k: exp.get(k, "") for k in EXP_FIELDS}, indent=2), flush=True)
+    return exp
+
+
+@contextlib.contextmanager
+def paid_models(key: str, price_of=paid_gateway.fetch_price, **kw):
+    """Point run.py and the editor at gateways that hold the paid key and the dollar cap."""
+    price, editor_price = price_of(PAID_MODEL), price_of(PAID_EDITOR_MODEL)
+    solver = paid_gateway.Meter("outer solver", 10 ** 9)
+    editor = paid_gateway.Meter("outer editor", 10 ** 9)
+    # A ledger of its own: these requests are not the live agent's.
+    ledger, cap = common.LEDGER, common.DAILY_CAP
+    env = {"BENCH_LLM_BASE_URL": f"http://127.0.0.1:{PAID_PORT}/v1", "BENCH_LLM_API_KEY": "held-by-the-gateway",
+           "BENCH_EDITOR_BASE_URL": f"http://127.0.0.1:{PAID_PORT + 1}/v1", "BENCH_EDITOR_API_KEY": "held-by-the-gateway",
+           "BENCH_IMPROVEMENT_MODEL": PAID_MODEL, "BENCH_REVIEWER_MODEL": PAID_MODEL,
+           "BENCH_LEDGER": str(common.RESULTS_DIR / "paid-requests.tsv"), "BENCH_DAILY_CAP": str(10 ** 9)}
+    old = {k: os.environ.get(k) for k in (*env, "BENCH_PAID_API_KEY")}
+    with paid_gateway.Gateway(solver, PAID_MODEL, key, price, port=PAID_PORT, **kw), \
+            paid_gateway.Gateway(editor, PAID_EDITOR_MODEL, key, editor_price, port=PAID_PORT + 1,
+                                 max_tokens=EDITOR_TOKENS, **kw):
+        os.environ.update(env)
+        os.environ.pop("BENCH_PAID_API_KEY", None)  # nothing run.py starts may see it
+        common.LEDGER, common.DAILY_CAP = Path(env["BENCH_LEDGER"]), 10 ** 9
+        try:
+            yield price
+        finally:
+            common.LEDGER, common.DAILY_CAP = ledger, cap
+            for k, v in old.items():
+                os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+
+def nightly(args) -> int:
+    """Step after step until the allowance, the night or the ideas run out."""
+    if allowance.left() <= 0:
+        print("nothing to do: the paid allowance is $0 or used up (bench/allowance.py --set-daily X --set-monthly Y)")
+        return 0
+    key = os.environ.get("BENCH_PAID_API_KEY")
+    if not key:
+        print("BENCH_PAID_API_KEY is not set (a separate OpenRouter key, not the live agent's)", file=sys.stderr)
+        return 2
+    common.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    with open(common.RESULTS_DIR / "nightly.lock", "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("last night's job is still running", file=sys.stderr)
+            return 0
+        deadline, wasted, last = time.time() + args.hours * 3600, 0, None
+        with paid_models(key) as price:
+            budget = PaidBudget(price)
+            args.editor_model, args.auto = PAID_EDITOR_MODEL, True
+            while time.time() < deadline:
+                args.confirm = args.heldout = None
+                exp = run_step(args, budget)
+                if exp["decision"] in ("out_of_budget", "nothing_to_fix"):
+                    break
+                # A step that taught nothing: a reply that is not an edit, a run cut
+                # short, or a reference run of main that did not count.
+                note = str(exp.get("note", ""))
+                nothing = (exp["decision"] in ("invalid_edit", "incomplete", "abandoned") or "incomplete" in note
+                           or (exp["decision"], note) == ("calibrating", last))
+                wasted, last = wasted + 1 if nothing else 0, note
+                if wasted >= 3:
+                    print("three steps in a row led nowhere; stopping for tonight", file=sys.stderr)
+                    break
+    day, month = allowance.spent()
+    print(f"spent today ${day:.2f}, this month ${month:.2f}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--max-requests", type=int, default=common.DAILY_CAP,
@@ -794,38 +936,24 @@ def main() -> int:
     ap.add_argument("--open-pr", action="store_true", help="with --heldout: open a PR if it passes")
     ap.add_argument("--auto", action="store_true",
                     help="run whichever step is due: heldout, then confirm, then a new screen")
+    ap.add_argument("--nightly", action="store_true",
+                    help="the scheduled job: every step that is due, on the paid allowance")
+    ap.add_argument("--hours", type=float, default=8, help="with --nightly: start no step after this long")
     ap.add_argument("--report", action="store_true", help="print the trend and exit (no requests)")
     args = ap.parse_args()
     if args.report:
         print(report(tsv_rows(EXPERIMENTS), tsv_rows(common.BENCH / "results.tsv"), load_state()))
         return 0
-    if not os.environ.get("BENCH_LLM_API_KEY"):
-        print("BENCH_LLM_API_KEY is not set (the OpenRouter key production uses)", file=sys.stderr)
-        return 2
     if git("status", "--porcelain", "--", "src/ouroboros").strip():
         print("src/ouroboros has uncommitted changes; main must be a commit", file=sys.stderr)
         return 2
     sys.path.insert(0, str(common.REPO / "src"))
-    rows = tsv_rows(EXPERIMENTS)
-    if args.auto and not (args.confirm or args.heldout):
-        due = pending(rows)
-        if due:
-            setattr(args, due[0], due[1])
-    state = load_state()
-    head = git("rev-parse", "--short", "HEAD").strip()
-    base = pinned_base(state, head, time.time(), busy=pending(rows) is not None)
-    save_state(state)
-    budget = Budget(args.max_requests)
-    step = confirm if args.confirm else heldout if args.heldout else new_experiment
-    try:
-        exp = step(args, budget, base, state)
-    except BudgetExhausted as exc:
-        exp = {"exp_id": args.confirm or args.heldout or "-", "step": step.__name__,
-               "base_sha": base, "decision": "out_of_budget", "note": str(exc)}
-    save_state(state)
-    exp.update(date=time.strftime("%Y-%m-%d"), requests=budget.used)
-    append_experiment(exp)
-    print(json.dumps({k: exp.get(k, "") for k in EXP_FIELDS}, indent=2))
+    if args.nightly:
+        return nightly(args)
+    if not os.environ.get("BENCH_LLM_API_KEY"):
+        print("BENCH_LLM_API_KEY is not set (the OpenRouter key production uses)", file=sys.stderr)
+        return 2
+    run_step(args, Budget(args.max_requests))
     return 0
 
 

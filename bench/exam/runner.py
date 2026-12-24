@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import examlib as lib  # noqa: E402
 import focus as focus_mod  # noqa: E402
-import gateway  # noqa: E402
+import paid_gateway as gateway  # noqa: E402
 import sandbox  # noqa: E402
 
 AGENT_REQS = ("openai", "pydantic", "numpy")

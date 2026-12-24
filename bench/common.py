@@ -17,7 +17,8 @@ RESULTS_DIR = BENCH / "results"
 # Every request the bench spends on the OpenRouter key, by day, across runs and
 # outer-loop invocations. The key is production's: the bench gets what is left
 # under DAILY_CAP, and a 429 must never be the first sign the day is spent.
-LEDGER = RESULTS_DIR / "ledger.tsv"
+# BENCH_LEDGER points several checkouts on one machine at the same count.
+LEDGER = Path(os.environ.get("BENCH_LEDGER") or RESULTS_DIR / "ledger.tsv")
 DAILY_CAP = int(os.environ.get("BENCH_DAILY_CAP", "300"))
 
 # Agent state that a historical snapshot carries and a fresh agent must not

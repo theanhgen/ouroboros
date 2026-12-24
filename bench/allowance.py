@@ -10,7 +10,7 @@ key is its own (BENCH_PAID_API_KEY), so the live agent's free quota is never
 touched.
 
 The cap is hard because it is checked before a request leaves, not after:
-gateway.py reserves the most the request can cost (every prompt byte as a token,
+paid_gateway.py reserves the most the request can cost (every prompt byte as a token,
 plus the full max_tokens) and refuses it if spent + reserved would pass either
 limit. The real cost replaces the reservation when the reply arrives. A reply
 without a usable cost keeps the whole reservation.

@@ -196,7 +196,7 @@ def mine(name: str, cfg: dict, args) -> dict:
         if res.get("drop") not in ("does not change both source and tests", "fix exceeds caps",
                                    "touches compiled code", "no test module changed"):
             tried += 1  # only candidates that cost test runs count
-        if tried == 12 and not kept and dropped.get("tests do not run on the fixed tree", 0) >= 10:
+        if tried == 5 and dropped.get("tests do not run on the fixed tree", 0) == 5:
             break  # the environment is wrong, not the commits
     return {**report, "kept": len(kept), "tasks": kept, "dropped": dropped, "logs": logs,
             "tested": tried, "seconds": round(time.time() - t0)}

@@ -84,7 +84,7 @@ def _post(url: str, key: str, body: dict, timeout: float = 600) -> dict:
         return json.load(r)
 
 
-def _handler(meter: Meter, model: str, key: str, price: Price, upstream: str, post, extra: dict):
+def _handler(meter: Meter, model: str, key: str, price: Price, upstream: str, post, extra: dict, most: int):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -112,8 +112,8 @@ def _handler(meter: Meter, model: str, key: str, price: Price, upstream: str, po
             try:
                 asked = json.loads(raw)
                 body = {k: v for k, v in asked.items() if k in FORWARDED}
-                cap = asked.get("max_tokens") or asked.get("max_completion_tokens") or MAX_TOKENS
-                body.update(model=model, max_tokens=max(1, min(int(cap), MAX_TOKENS)),
+                cap = asked.get("max_tokens") or asked.get("max_completion_tokens") or most
+                body.update(model=model, max_tokens=max(1, min(int(cap), most)),
                             usage={"include": True}, **extra)
             except (ValueError, TypeError, AttributeError):
                 return self.refuse(400, "bad_request", "not a chat completion request")
@@ -180,14 +180,15 @@ class Gateway:
     """with Gateway(meter, model, key, price, socket=path) as url: ..."""
 
     def __init__(self, meter: Meter, model: str, key: str, price: Price, *, socket: Path | None = None,
-                 upstream: str = UPSTREAM, post=_post, extra: dict | None = None):
-        handler = _handler(meter, model, key, price, upstream, post, extra or {})
+                 port: int = 0, upstream: str = UPSTREAM, post=_post, extra: dict | None = None,
+                 max_tokens: int = MAX_TOKENS):
+        handler = _handler(meter, model, key, price, upstream, post, extra or {}, max_tokens)
         if socket:
             self.server = _Unix(str(socket), handler)
             os.chmod(socket, 0o666)
             self.url = f"unix:{socket}"
         else:
-            self.server = _Tcp(("127.0.0.1", 0), handler)
+            self.server = _Tcp(("127.0.0.1", port), handler)
             self.url = f"http://127.0.0.1:{self.server.server_address[1]}/v1"
 
     def __enter__(self) -> str:

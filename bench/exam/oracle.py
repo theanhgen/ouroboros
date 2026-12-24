@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arms  # noqa: E402
 import examlib as lib  # noqa: E402
-import gateway  # noqa: E402
+import paid_gateway as gateway  # noqa: E402
 import race  # noqa: E402
 import runner  # noqa: E402
 

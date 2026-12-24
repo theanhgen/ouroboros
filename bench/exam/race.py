@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import allowance  # noqa: E402
 import arms as arms_mod  # noqa: E402
 import examlib as lib  # noqa: E402
-import gateway  # noqa: E402
+import paid_gateway as gateway  # noqa: E402
 import runner  # noqa: E402
 import stats  # noqa: E402
 
