@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/moltbook.py::load_credentia | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-23 | add_test | Add deterministic unit tests for apply_edit_blocks' indentat | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_edit_blocks` | success | tests: 2137 -> 2141
 2026-12-23 | add_test | Add a deterministic unit test for `src/ouroboros/llm.py::app | failed | reviewer rejected
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add unit tests for src/ouroboros/backends.py::cli_available( | duplicate | cooldown: src/ouroboros/backends.py::cli_available failed 4 times in t
 2026-12-24 | add_test | Add unit tests for src/ouroboros/lifecycle.py in tests/test_ | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-24 | add_test | Add unit tests for pure holographic vector operations in src | success | tests: 2179 -> 2184
+2026-12-24 | add_test | Add unit tests for `organize_backlog` in src/ouroboros/backl | reverted | Test regression detected: 0 failures before, 4 after
