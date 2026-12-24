@@ -1799,6 +1799,9 @@ def _run_improvement_cycle(
             improvement_result.details = f"Reviewer rejection: {feedback}"
             record_improvement(improvement_result, repo_root, model=model)
             _append_learning(repo_root, f"{_today()} | {task.task_type} | {task.description[:60]} | failed | reviewer rejected")
+            # For the follow-up only: set after recording, so the history does not
+            # read as a run that went from N passing tests to none.
+            improvement_result.test_before = test_results
             return improvement_result
         else:
             log.info("[improve] Reviewer approved changes.")

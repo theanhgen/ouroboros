@@ -247,6 +247,9 @@ def _maybe_create_followup_issue(repo_root: Any, cfg: Any, result: ImprovementRe
         # A broken pipeline, an empty edit, an unproven bug or a failed attempt
         # at writing tests tracks nothing.
         return None
+    if lessons.only_adds_tests(result.task.target_files, result.changes, result.test_before):
+        # The same failed attempt at writing tests, labelled fix_bug or fix_test.
+        return None
 
     marker = _task_issue_marker(result.task)
     existing_url = _find_open_followup(repo_root, marker, result.task.target_files)
