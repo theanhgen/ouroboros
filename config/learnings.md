@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add deterministic unit tests for apply_edit_blocks' indentat | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/llm.py::parse_edit_blocks` | success | tests: 2137 -> 2141
 2026-12-23 | add_test | Add a deterministic unit test for `src/ouroboros/llm.py::app | failed | reviewer rejected
 2026-12-24 | refactor | Improve error handling in apply_edit_blocks in src/ouroboros | reverted | Test regression detected: 0 failures before, 2 after
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add unit tests for src/ouroboros/lifecycle.py in tests/test_ | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-24 | add_test | Add unit tests for pure holographic vector operations in src | success | tests: 2179 -> 2184
 2026-12-24 | add_test | Add unit tests for `organize_backlog` in src/ouroboros/backl | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
