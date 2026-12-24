@@ -4,6 +4,7 @@ import datetime
 import logging
 import os
 import stat
+import tempfile
 import time
 import uuid
 import json
@@ -12,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from . import backends, git_ops, lessons, llm, prompts
+from . import backends, git_ops, jail, lessons, llm, prompts, solver
 from .codebase import get_codebase_summary, get_repo_root, read_file_raw
 from .config import SafetyConfig
 from .evaluation import (
@@ -23,6 +24,7 @@ from .evaluation import (
     summarize_history,
 )
 from .model_defaults import DEFAULT_OPENAI_MODEL
+from .solver_tools import Workspace
 from .test_runner import FailureDetail, RunnerOutcome, run_tests
 
 log = logging.getLogger(__name__)
@@ -96,6 +98,7 @@ class ImprovementResult:
     details: str = ""
     status: str = "pending"  # pending | success | failed | reverted | skipped
     total_usage: Dict[str, int] = field(default_factory=lambda: {"prompt_tokens": 0, "completion_tokens": 0})
+    solver: Optional[Dict[str, Any]] = None  # how the multi-step solver got there, if it ran
 
 
 PYTHON_SUFFIXES = frozenset({".py", ".pyi", ".pyw"})
@@ -861,6 +864,153 @@ def validate_improvement(
     return result
 
 
+def _gain_failure(
+    task: ImprovementTask, before: Any, after: Any, changes: List[Any], repo_root: Path,
+    run: Optional[Callable] = None,
+) -> Optional[str]:
+    """Why a change that broke nothing still gained nothing, or None.
+
+    Lessons 1 and 3: passing the suite is not the same as gaining something.
+    An add_test that adds no test, or a fix_bug whose test passes without the
+    fix, is reverted here instead of merged.
+    """
+    # Lesson 17: no change may delete an existing test (#527 deleted 10).
+    # Lesson 16: half a bug fixed is still a bug, and auto-merge would ship it.
+    gate = (
+        lessons.deleted_tests(changes)
+        or lessons.hollow_reason(task.task_type, before, after)
+        or lessons.partial_fix_reason(task.task_type, before, after, task.description)
+        or lessons.moved_goalposts(task.task_type, before, after, changes)
+    )
+    if gate is None and task.task_type == "fix_bug":
+        gate = lessons.reproduction_failure(changes, repo_root, run, before=before, after=after)
+    return gate
+
+
+# ---------------------------------------------------------------------------
+# The multi-step solver in place of plan and generate (config.enable_solver)
+# ---------------------------------------------------------------------------
+
+# A job needs a few replies to get anywhere; with fewer left today, wait.
+_MIN_SOLVER_REQUESTS = 10
+
+
+def _failing_tests_task(test_results: RunnerOutcome, history: List[EvaluationRecord]) -> Optional[ImprovementTask]:
+    """A red suite is its own task: nobody has to be asked what to work on.
+
+    23 of the 29 cycles in the first bench baseline named no task with failing
+    tests in front of them. As fix_bug, not fix_test, because then the tests
+    may not be edited. Only while it is new: once an attempt at these files has
+    failed this week, identify decides, or one unfixable test would take every cycle.
+    """
+    files = sorted({d.file for d in test_results.failure_details or [] if d.file})
+    if not files:
+        return None
+    names = ", ".join(files[:3]) + (f" and {len(files) - 3} more files" if len(files) > 3 else "")
+    description = f"Fix the code so that the failing tests in {names} pass"
+    week_ago = time.time() - 7 * 86400
+    if any(r.description == description and r.timestamp > week_ago for r in history):
+        return None
+    failed = test_results.failed + test_results.errors
+    return ImprovementTask(
+        task_id=str(uuid.uuid4())[:8], task_type="fix_bug", description=description, target_files=[],
+        evidence=f"{failed} failing test(s) on the unchanged code",
+    )
+
+
+def _make_solver(
+    client: Any, task: ImprovementTask, repo_root: Path, config: SafetyConfig, model: str, red: bool,
+) -> "solver.Solver":
+    """The solver for one task, held to this module's gates.."""
+
+    def can_write(path: str) -> Optional[str]:
+        if _is_path_allowed(path, config):
+            return None
+        return (f"{path} may not be changed here: only {', '.join(config.allowed_modification_paths)}, "
+                f"and never {', '.join(config.forbidden_modification_paths)}")
+
+    def check(path: str, content: str) -> Optional[str]:
+        from .policies import validate_import_policy
+
+        if not _is_python_source(path, content):
+            return None
+        return "; ".join(validate_import_policy(path, content, config)) or None
+
+    def gate(changes: List[Any], before: Any, after: Any, run_on_old_source: Callable) -> Optional[str]:
+        proposed = _as_code_changes(changes)
+        violations = _validate_changes(proposed, config)
+        if violations:
+            return "; ".join(violations)
+        new = lessons.newly_failing(before, after)
+        if new or after.failed > before.failed or after.errors > before.errors:
+            return f"these tests passed before your change and fail now: {', '.join(new[:5]) or after.summary()}"
+        unvalidated = _unvalidated_run_reason(before, after)
+        if unvalidated:
+            return unvalidated
+        # reproduction_failure swaps the source under repo_root before it calls
+        # `run`; the solver's runner brings its own tree, so any directory will do.
+        with tempfile.TemporaryDirectory() as empty:
+            for c in proposed:
+                (Path(empty) / c.file_path).parent.mkdir(parents=True, exist_ok=True)
+            return _gain_failure(task, before, after, proposed, Path(empty), run=run_on_old_source)
+
+    if red:
+        kind = "fix"
+    else:
+        kind = "hunt" if task.task_type == "fix_bug" else "change"
+    left_today = max(0, config.solver_daily_requests - solver.requests_today())
+    return solver.Solver(
+        client, getattr(config, "generator_model", None) or model,
+        solver.Job(kind, task.description, tuple(task.target_files or ()), task.evidence),
+        Workspace(repo_root, can_write, check), gate,
+        solver.Settings(
+            max_requests=min(config.solver_max_requests, left_today),
+            max_tokens=config.solver_max_tokens, tool_mode=config.solver_tool_mode,
+            fallback_models=tuple(config.solver_fallback_models or ()),
+        ),
+    )
+
+
+class _SolverStep:
+    """The solver in the shape the cycle calls: changes and usage, errors told aside."""
+
+    def __init__(self, engine: "solver.Solver", result: ImprovementResult):
+        self.engine, self.result = engine, result
+        self.claim = ""
+        self._counted: Dict[str, int] = {}
+        self._ledgered = 0
+
+    def generate(self, on_error: Callable[[str], None]) -> tuple[Optional[List[CodeChange]], Dict[str, int]]:
+        return self._take(self.engine.run(), on_error)
+
+    def revise(self, feedback: str, on_error: Callable[[str], None]) -> tuple[Optional[List[CodeChange]], Dict[str, int]]:
+        return self._take(self.engine.resume(
+            f"The work was reviewed and rejected. Fix every point, with an edit:\n{feedback}"), on_error)
+
+    def _take(self, report: "solver.Report", on_error: Callable[[str], None]):
+        self.result.solver = report.stats
+        solver.add_requests(report.stats["requests"] - self._ledgered)
+        self._ledgered = report.stats["requests"]
+        spent = {k: v - self._counted.get(k, 0) for k, v in report.usage.items()}
+        self._counted = report.usage
+        if not report.solved:
+            # "Unproven" when it looked and found nothing to fix: that is about
+            # the idea. Anything else is about the machinery (lessons.classify_failure).
+            on_error(f"Unproven: the solver {report.reason}" if report.reason.startswith("gave up")
+                     else f"Solver stopped: {report.reason}")
+            return None, spent
+        self.claim = report.claim
+        changes = _as_code_changes(report.changes)
+        if report.summary:
+            changes[0].description = report.summary
+        return changes, spent
+
+
+def _as_code_changes(edits: List[Any]) -> List[CodeChange]:
+    return [CodeChange(file_path=e.file_path, original_content=e.original_content, new_content=e.new_content,
+                       description=e.description, existed_before=e.existed_before) for e in edits]
+
+
 def _scope_context(config: SafetyConfig) -> str:
     """The limits a task has to fit, for the identify prompt.
 
@@ -1233,6 +1383,8 @@ def run_improvement_cycle(
             dry_run=dry_run, on_event=on_event,
         )
     finally:
+        if ctx.get("solver") is not None:
+            ctx["solver"].engine.ws.close()
         _record_cycle_memory(ctx)
         _finalize_backlog(ctx)
 
@@ -1362,6 +1514,17 @@ def _run_improvement_cycle(
     if stale_type:
         log.info("[improve] Steering away from '%s': recent attempts made no test progress", stale_type)
 
+    use_solver = config.enable_solver is True and not dry_run
+    if use_solver and not (jail.available() or jail.inside()):
+        # It runs tests the model wrote before the reviewer has seen them.
+        log.warning("[improve] enable_solver is on but no jail can be made (install bubblewrap); "
+                    "using the one-shot steps")
+        use_solver = False
+    if use_solver and config.solver_daily_requests - solver.requests_today() < _MIN_SOLVER_REQUESTS:
+        log.info("[improve] The solver's requests for today are spent (%d)", config.solver_daily_requests)
+        _fire("cycle_end", "Skipped: the solver's requests for today are spent")
+        return None
+
     # Step 1: Understand the codebase
     log.info("[improve] Analyzing codebase...")
     codebase_summary = get_codebase_summary(repo_root)
@@ -1482,7 +1645,9 @@ def _run_improvement_cycle(
 
     rejections: List[str] = []
     task: Optional[ImprovementTask] = None
-    for identify_attempt in range(1, _MAX_IDENTIFY_ATTEMPTS + 1):
+    if use_solver and baseline_red:
+        task = _failing_tests_task(test_results, history)
+    for identify_attempt in range(1, (0 if task else _MAX_IDENTIFY_ATTEMPTS) + 1):
         ask_ctx = final_ctx
         if rejections:
             ask_ctx = (
@@ -1677,9 +1842,17 @@ def _run_improvement_cycle(
     log.info("[improve] Planning changes...")
     _fire("planning", f"Planning: {task.description[:100]}")
     plan_errors: List[str] = []
-    plan, plan_usage = plan_improvement(
-        plan_client, task, relevant_code, model=model, on_error=plan_errors.append
-    )
+    solve: Optional[_SolverStep] = None
+    if use_solver:
+        # It plans as it goes: no separate call.
+        plan, plan_usage = "(made step by step by the solver)", None
+        solve = ctx["solver"] = _SolverStep(
+            _make_solver(client, task, repo_root, config, model, red=baseline_red and not task.target_files),
+            improvement_result)
+    else:
+        plan, plan_usage = plan_improvement(
+            plan_client, task, relevant_code, model=model, on_error=plan_errors.append
+        )
     if plan_usage:
         improvement_result.total_usage["prompt_tokens"] += plan_usage.get("prompt_tokens", 0)
         improvement_result.total_usage["completion_tokens"] += plan_usage.get("completion_tokens", 0)
@@ -1703,9 +1876,21 @@ def _run_improvement_cycle(
     log.info("[improve] Generating code changes...")
     _fire("generating", f"Generating code for: {task.description[:100]}")
     gen_errors: List[str] = []
-    changes, gen_usage = generate_changes(
-        client, task, plan, relevant_code, config, model=model, on_error=gen_errors.append
-    )
+    if solve:
+        changes, gen_usage = solve.generate(gen_errors.append)
+        if changes and solve.claim:
+            # It disproved the claim it was given and proved another bug. That
+            # one has to pass the same "done already, or cooling down" check.
+            task.evidence = f"Found while checking another claim: {task.description[:300]}"
+            task.description = solve.claim
+            taken = _identify_gate(task)
+            if taken:
+                changes = None
+                gen_errors.append(f"Unproven: the bug found instead is not to be worked on ({taken})")
+    else:
+        changes, gen_usage = generate_changes(
+            client, task, plan, relevant_code, config, model=model, on_error=gen_errors.append
+        )
     if gen_usage:
         improvement_result.total_usage["prompt_tokens"] += gen_usage.get("prompt_tokens", 0)
         improvement_result.total_usage["completion_tokens"] += gen_usage.get("completion_tokens", 0)
@@ -1717,7 +1902,8 @@ def _run_improvement_cycle(
         log.warning("[improve] Failed to generate code changes%s", cause)
         improvement_result.status = "failed"
         improvement_result.details = (
-            f"Generation failed: {gen_errors[0]}" if gen_errors
+            gen_errors[0] if solve and gen_errors
+            else f"Generation failed: {gen_errors[0]}" if gen_errors
             else "Failed to generate code changes (model returned nothing)"
         )
         _fire("failed", f"Failed to generate code: {task.description[:100]}")
@@ -1775,11 +1961,14 @@ def _run_improvement_cycle(
         if not approved and "not a rejection" not in (feedback or ""):
             log.info("[improve] Reviewer rejected; revising once with its feedback")
             _fire("revising", f"Revising after review: {(feedback or '')[:100]}")
-            revised, revise_usage = generate_changes(
-                client, task,
-                f"{plan}\n\n## Reviewer feedback on the previous attempt -- fix every point\n{feedback}",
-                relevant_code, config, model=model, on_error=gen_errors.append,
-            )
+            if solve:
+                revised, revise_usage = solve.revise(feedback or "", gen_errors.append)
+            else:
+                revised, revise_usage = generate_changes(
+                    client, task,
+                    f"{plan}\n\n## Reviewer feedback on the previous attempt -- fix every point\n{feedback}",
+                    relevant_code, config, model=model, on_error=gen_errors.append,
+                )
             if revise_usage:
                 improvement_result.total_usage["prompt_tokens"] += revise_usage.get("prompt_tokens", 0)
                 improvement_result.total_usage["completion_tokens"] += revise_usage.get("completion_tokens", 0)
@@ -1815,7 +2004,8 @@ def _run_improvement_cycle(
     # of every cycle's time was a duplicate full-suite run.
     validation_result = validate_improvement(
         task, changes, repo_root,
-        client=client, config=config, model=model,
+        # The one-shot retry is for one-shot edits; the solver has had its say.
+        client=None if solve else client, config=config, model=model,
         on_event=on_event, baseline=test_results,
     )
     # Merge validation result
@@ -1843,27 +2033,10 @@ def _run_improvement_cycle(
         )
         return improvement_result
 
-    # Lessons 1 and 3: passing the suite is not the same as gaining something.
-    # An add_test that adds no test, or a fix_bug whose test passes without the
-    # fix, is reverted here instead of merged.
-    # Lesson 17: no change may delete an existing test (#527 deleted 10).
-    gate = lessons.deleted_tests(improvement_result.changes) or lessons.hollow_reason(
-        task.task_type, improvement_result.test_before, improvement_result.test_after,
+    gate = _gain_failure(
+        task, improvement_result.test_before, improvement_result.test_after,
+        improvement_result.changes, repo_root,
     )
-    if gate is None:
-        # Lesson 16: half a bug fixed is still a bug, and auto-merge would ship it.
-        gate = lessons.partial_fix_reason(
-            task.task_type, improvement_result.test_before, improvement_result.test_after,
-            task.description,
-        ) or lessons.moved_goalposts(
-            task.task_type, improvement_result.test_before, improvement_result.test_after,
-            improvement_result.changes,
-        )
-    if gate is None and task.task_type == "fix_bug":
-        gate = lessons.reproduction_failure(
-            improvement_result.changes, repo_root,
-            before=improvement_result.test_before, after=improvement_result.test_after,
-        )
     if gate is not None:
         log.warning("[improve] %s", gate)
         refused = revert_changes(improvement_result.changes, repo_root)

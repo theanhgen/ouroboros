@@ -158,7 +158,9 @@ def _quota_reset_ts(exc: BaseException) -> float:
     return time.time() + 3600
 
 
-def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any], retry_empty: bool = True) -> Any:
+def _overflow_completion(
+    overflow: Tuple[Any, str], kwargs: Dict[str, Any], retry_empty: bool = True, retry: bool = True,
+) -> Any:
     """Send one completion to the overflow gateway in place of the primary."""
     overflow_client, overflow_model = overflow
     kwargs = dict(kwargs)
@@ -167,7 +169,7 @@ def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any], retr
     kwargs.pop("extra_body", None)
     if kwargs.get("messages"):
         kwargs["messages"] = fit_messages_to_budget(kwargs["messages"], overflow_model)
-    return _complete(overflow_client, kwargs, retry_empty)
+    return _complete(overflow_client, kwargs, retry_empty, retry)
 
 
 def create_completion(client: Any, **kwargs: Any) -> Any:
@@ -176,18 +178,22 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
     With an overflow gateway attached (make_runner_client), a daily-quota 429
     from the primary moves this call, and every later one until the quota
     resets, to the overflow gateway.
+
+    retry=False sends one request and lets its error through: the solver counts
+    every request against a budget and has its own answer to each error.
     """
     import time
 
     global _primary_exhausted_until
     retry_empty = kwargs.pop("retry_empty", True)
+    retry = kwargs.pop("retry", True)
     overflow = getattr(client, "_ouroboros_overflow", None)
     if not isinstance(overflow, tuple):
         overflow = None
     if overflow and time.time() < _primary_exhausted_until:
-        return _overflow_completion(overflow, kwargs, retry_empty)
+        return _overflow_completion(overflow, kwargs, retry_empty, retry)
     try:
-        return _complete(client, kwargs, retry_empty)
+        return _complete(client, kwargs, retry_empty, retry)
     except Exception as exc:
         if not (overflow and is_daily_quota_exhausted(exc)):
             raise
@@ -197,7 +203,7 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
             time.strftime("%Y-%m-%d %H:%M", time.localtime(_primary_exhausted_until)),
             overflow[1],
         )
-        return _overflow_completion(overflow, kwargs, retry_empty)
+        return _overflow_completion(overflow, kwargs, retry_empty, retry)
 
 
 # One immediate resend, no more: callers (review, identify, ReAct) already
@@ -241,7 +247,7 @@ def _add_usage(resp: Any, spent: Any) -> None:
                 pass
 
 
-def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True) -> Any:
+def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True, retry: bool = True) -> Any:
     """Run the retried request, resending once if the reply comes back empty.
 
     An empty reply that survives the resend is still returned, so callers keep
@@ -250,6 +256,8 @@ def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True) -> 
     deadline of its own. Tokens spent on a discarded reply are added to the
     usage of the one returned.
     """
+    if not retry:
+        return _create_completion_once.__wrapped__(client, **kwargs)
     resp = _create_completion_once(client, **kwargs)
     for _ in range(EMPTY_REPLY_ATTEMPTS - 1):
         if not retry_empty or not _is_empty_completion(resp) or lifecycle.is_shutting_down():

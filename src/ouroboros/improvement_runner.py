@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 
 from . import backends, git_ops, lessons, llm
 from .codebase import get_repo_root
-from .config import SafetyConfig, reviewer_safety_kwargs
+from .config import SafetyConfig, reviewer_safety_kwargs, solver_safety_kwargs
 from .evaluation import TERMINAL_OUTCOMES, check_pr_outcomes, load_history
 from .improvement import ImprovementResult, ImprovementTask, run_improvement_cycle
 from .moltbook import load_runner_config, _send_telegram_message
@@ -412,6 +412,7 @@ def run_scheduled_self_improvement(
         codex_fallback_models=tuple(getattr(cfg, "llm_fallback_models", None) or ()),
         codex_reasoning_effort=getattr(cfg, "llm_reasoning_effort", "") or None,
         **reviewer_safety_kwargs(cfg),
+        **solver_safety_kwargs(cfg),
     )
 
     # Build notification callback for Telegram
