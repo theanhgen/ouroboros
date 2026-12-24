@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Add a regression test to tests/test_github_improvement.py ve | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-23 | add_test | Add direct unit tests for _normalize_content_words in src/ou | success | tests: 2100 -> 2106
 2026-12-23 | add_test | Add unit tests for `_agy_quota_error(log_path)` in `src/ouro | duplicate | cooldown: src/ouroboros/backends.py::_agy_quota_error failed 3 times i
 2026-12-23 | fix_test | Fix the failing test `tests/test_github_improvement.py::Test | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py in a | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::pars | reverted | Test regression detected: 0 failures before, 6 after
+2026-12-24 | fix_test | Add a regression test for tests/test_self_modify.py that ver | reverted | Test regression detected: 0 failures before, 1 after
