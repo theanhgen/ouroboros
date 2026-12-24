@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::estimate_tokens and | success | tests: 2120 -> 2124
-2026-12-23 | add_test | Add unit tests for `src/ouroboros/holographic.py::snr_estima | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-23 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::get_summ | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | add_test | Add unit tests for llm.py private truncation helpers `_cut_a | duplicate | cooldown: tests/test_llm_cut_helpers.py was already changed successful
 2026-12-23 | add_test | Add deterministic unit tests for pure helper functions in sr | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | add_test | Add unit tests for `extract_insights_batch` and `answer_ques | success | tests: 2124 -> 2125
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::_find_block`'s `shifted` inner fu | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-24 | fix_test | Add unit tests for CLIClient._invoke empty-output retry beha | failed | Refusing to overwrite src/ouroboros/backends.py: it exists but the change was ma
+2026-12-24 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
+2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_reason(feedback)` so it co | duplicate | cooldown: src/ouroboros/attention.py::_reason failed 4 times in the la
+2026-12-24 | fix_bug | Mark `CLIBackendError` as `retryable=True` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
