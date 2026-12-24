@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering the pa | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for `chat_completion` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | failed | generation failed: EditMismatch: tests/test_backends_agent_prompt.py: empty SEA
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::parse | duplicate | cooldown: tests/test_llm_edit_blocks.py was already changed successful
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::parse_claude_output` so that | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add a new unit test file `tests/test_memory.py` to provide b | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-24 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | success | tests: 2158 -> 2159
+2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::truncate_to_tokens  | reverted | Test regression detected: 0 failures before, 3 after
