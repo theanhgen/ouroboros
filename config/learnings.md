@@ -1,5 +1,3 @@
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
-2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_claude so that when clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-24 | fix_bug | Update CLIClient._invoke to stop retrying empty CLI output ( | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | fix_bug | Improve `_find_block` in `src/ouroboros/llm.py` to be robust | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-24 | fix_bug | Fix the failing test `tests/test_github_improvement.py::Test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +96,5 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | duplicate | cooldown: tests/test_apply_edit_blocks_error.py was already changed su
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so the temporary a | duplicate | cooldown: src/ouroboros/backends.py::_invoke was already changed succe
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py retr | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-24 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
+2026-12-24 | fix_bug | Fix src/ouroboros/test_runner.py::_tree_key so it returns No | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
