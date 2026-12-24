@@ -243,8 +243,9 @@ def _maybe_create_followup_issue(repo_root: Any, cfg: Any, result: ImprovementRe
         return None
     if not result.task:
         return None
-    if not lessons.worth_a_followup(result.details):
-        # A broken pipeline, an empty edit or an unproven bug tracks nothing.
+    if not lessons.worth_a_followup(result.details, result.task.task_type):
+        # A broken pipeline, an empty edit, an unproven bug or a failed attempt
+        # at writing tests tracks nothing.
         return None
 
     marker = _task_issue_marker(result.task)
