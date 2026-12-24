@@ -1,4 +1,3 @@
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 2148 -> 2153
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py in a | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | add_test | Add deterministic unit tests for `src/ouroboros/llm.py::pars | reverted | Test regression detected: 0 failures before, 6 after
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-24 | add_test | Add a new test file tests/test_metrics.py with deterministic | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-24 | fix_test | Add unit tests for `src/ouroboros/llm.py::truncate_to_tokens | reverted | Test regression detected: 0 failures before, 3 after
