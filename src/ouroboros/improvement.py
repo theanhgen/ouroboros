@@ -10,10 +10,10 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from . import backends, git_ops, lessons, llm, prompts
-from .codebase import get_codebase_summary, get_repo_root, read_file_raw
+from .codebase import excerpt_module, get_codebase_summary, get_repo_root, modules_under_test, read_file_raw
 from .config import SafetyConfig
 from .evaluation import (
     EvaluationRecord,
@@ -265,6 +265,39 @@ def plan_improvement(
     }
     return llm.plan_code_change(client, task_dict, code_text, model=model,
                                 on_error=on_error)
+
+
+# Read-only source shown next to the files a task edits, in characters: about
+# 6k tokens in all, and no more than two thirds of that for one module.
+_MAX_REFERENCE_CHARS = 24_000
+
+
+def _reference_code(task: ImprovementTask, shown: Iterable[str], repo_root: Path) -> Dict[str, str]:
+    """The source under a task's tests that the task does not itself edit.
+
+    A test was written against code the model had never seen: only target_files
+    were loaded, and for a new test file that is an empty string.
+    """
+    shown = set(shown)
+    text = f"{task.description}\n{task.evidence}"
+    room = _MAX_REFERENCE_CHARS
+    reference: Dict[str, str] = {}
+    for path in modules_under_test(text, task.target_files or [], repo_root):
+        if path in shown or room < 1000:
+            continue
+        reference[path] = excerpt_module(read_file_raw(repo_root / path), text,
+                                         min(room, _MAX_REFERENCE_CHARS * 2 // 3))
+        room -= len(reference[path])
+    return reference
+
+
+def _format_reference(reference: Dict[str, str]) -> str:
+    """Reference code as a prompt section, or "" when there is none."""
+    if not reference:
+        return ""
+    return ("\n\n## Code under test (read-only: write tests against what it really does; "
+            "edits to these files are refused)\n"
+            + "\n\n".join(f"### {path}\n```python\n{code}\n```" for path, code in reference.items()))
 
 
 def generate_changes(
@@ -624,6 +657,7 @@ def _retry_with_root_cause(
     for fp, content in attempted_code.items():
         retry_prompt += f"\n### {fp} (attempted version)\n```\n{content[:2000]}\n```\n"
 
+    retry_prompt += _format_reference(_reference_code(task, original_code, repo_root))
     retry_prompt += (
         "\n\nAnalyze why the tests failed and generate a CORRECTED version "
         "that fixes the original task WITHOUT causing test regressions."
@@ -1659,12 +1693,19 @@ def _run_improvement_cycle(
         full_path = repo_root / file_path
         relevant_code[file_path] = read_file_raw(full_path) if full_path.exists() else ""
 
+    reference = _reference_code(task, relevant_code, repo_root)
+    reference_text = _format_reference(reference)
+    if reference:
+        log.info("[improve] Showing read-only source: %s", ", ".join(reference))
+
     # Step 4: Plan the improvement
     log.info("[improve] Planning changes...")
     _fire("planning", f"Planning: {task.description[:100]}")
     plan_errors: List[str] = []
     plan, plan_usage = plan_improvement(
-        plan_client, task, relevant_code, model=model, on_error=plan_errors.append
+        plan_client, task,
+        {**relevant_code, **{f"{path} (read-only)": code for path, code in reference.items()}},
+        model=model, on_error=plan_errors.append
     )
     if plan_usage:
         improvement_result.total_usage["prompt_tokens"] += plan_usage.get("prompt_tokens", 0)
@@ -1690,7 +1731,7 @@ def _run_improvement_cycle(
     _fire("generating", f"Generating code for: {task.description[:100]}")
     gen_errors: List[str] = []
     changes, gen_usage = generate_changes(
-        client, task, plan, relevant_code, config, model=model, on_error=gen_errors.append
+        client, task, plan + reference_text, relevant_code, config, model=model, on_error=gen_errors.append
     )
     if gen_usage:
         improvement_result.total_usage["prompt_tokens"] += gen_usage.get("prompt_tokens", 0)
@@ -1763,7 +1804,7 @@ def _run_improvement_cycle(
             _fire("revising", f"Revising after review: {(feedback or '')[:100]}")
             revised, revise_usage = generate_changes(
                 client, task,
-                f"{plan}\n\n## Reviewer feedback on the previous attempt -- fix every point\n{feedback}",
+                f"{plan}{reference_text}\n\n## Reviewer feedback on the previous attempt -- fix every point\n{feedback}",
                 relevant_code, config, model=model, on_error=gen_errors.append,
             )
             if revise_usage:
