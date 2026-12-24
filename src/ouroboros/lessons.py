@@ -329,23 +329,46 @@ def task_cooldown(
 
 
 def cooling_targets_context(
-    history: Sequence[Any], repo_root: Path, now: Optional[float] = None, limit: int = 40,
+    history: Sequence[Any], repo_root: Path, now: Optional[float] = None,
 ) -> str:
-    """The targets on cooldown, for the identify prompt, so no cycle is spent on them."""
+    """Every target task_cooldown refuses, for the identify prompt.
+
+    All of them: the list used to stop at 40, and of the 127 refusals of
+    2026-12-18..21 the journal can reproduce, 78 were for a target it left out. Grouped
+    by file to stay short: 4,800 characters for that week, against 3,600 for 40.
+    """
     now = time.time() if now is None else now
     recent = _recent(history, now)
-    reasons: Dict[Target, str] = {}
-    for r in reversed(recent):
-        for target in task_targets(getattr(r, "description", ""), (), repo_root):
-            if target in reasons:
-                continue
-            reason = target_cooldown({target}, recent, now)
-            if reason:
-                reasons[target] = reason
-    if not reasons:
+    defined_in = _definitions(repo_root)
+    attempts: Dict[Target, List[Any]] = {}
+    for r in recent:
+        text = getattr(r, "description", "") or ""
+        words = {w for w in re.findall(r"\w+", text) if len(w) >= 3}
+        for file in _paths_in(text):
+            # A test file is listed whole: whatever cools a name in it cools it too.
+            for name in (None,) if file.startswith("tests/") else words & defined_in(file):
+                attempts.setdefault((file, name), []).append(r)
+    cooling = {t for t, tried in attempts.items() if _used_up(t, tried)}
+    if not cooling:
         return ""
+    fixes = _attempts_by_subject([r for r in recent if r.task_type not in _NOT_A_FIX], defined_in)
+    fixable = {t for t in cooling if t[1] and not _used_up(t, fixes.get(t, []))}
+
+    def grouped(targets: Set[Target]) -> List[str]:
+        by_file: Dict[str, List[str]] = {}
+        for file, name in sorted((t for t in targets if t[1]), key=_label):
+            by_file.setdefault(file, []).append(name)
+        return [f"- {file}::{', '.join(names)}" for file, names in by_file.items()]
+
     lines = ["### Cooling down (do NOT target these; a task on them is skipped unattempted)"]
-    lines.extend(f"- {reason}" for reason in list(reasons.values())[:limit])
+    lines += grouped(cooling - fixable)
+    if fixable:
+        lines.append("Cooling down for everything but a fix_bug, which may still target these:")
+        lines += grouped(fixable)
+    files = sorted(file for file, name in cooling if name is None)
+    if files:
+        lines.append("Test files cooling down (add no more tests to them; a fix_bug that names its function may list them):")
+        lines.append(f"- {', '.join(files)}")
     return "\n".join(lines)
 
 

@@ -111,3 +111,57 @@ def test_nothing_is_blocked_that_was_not_blocked_before(repo):
     free = f"Fix {SRC}::_run_agy so the log goes away"
     assert lessons.target_cooldown(lessons.task_targets(free, [SRC, TEST], repo), history, NOW) is None
     assert _blocked(repo, history, free) is None
+
+
+# ------------------------------------------------ what identify is told about it
+
+def _listed(ctx):
+    """(everything off limits, the part of it a bug fix may still touch), read back from the prompt."""
+    off, fixable = set(), set()
+    into = off
+    for line in ctx.splitlines():
+        if not line.startswith("- "):
+            into = fixable if "fix_bug" in line and "may still" in line else off
+            continue
+        for group in line[2:].split("; "):
+            file, _, names = group.partition("::")
+            found = {(file, n) for n in names.split(", ")} if names else {(f, None) for f in group.split(", ")}
+            into |= found
+            off |= found
+    return off, fixable
+
+
+def _busy_week(repo, modules=12, functions=9):
+    history = []
+    for m in range(modules):
+        file = f"src/ouroboros/mod_{m}.py"
+        (repo / file).write_text("".join(f"def job_{m}_{i}():\n    pass\n\n\n" for i in range(functions)), encoding="utf-8")
+        for i in range(functions):
+            kind = ("fix_bug", "add_test", "refactor")[i % 3]
+            name = f"job_{m}_{i}" if i % 2 else f"`job_{m}_{i}`"
+            history.append(_did(f"Work on {name} in {file} and mention `job_{m}_0`", kind))
+        history.append(_did(f"Add tests to tests/test_mod_{m}.py", "add_test"))
+        (repo / f"tests/test_mod_{m}.py").write_text("", encoding="utf-8")
+    return history
+
+
+def test_identify_is_told_everything_the_gate_enforces(repo):
+    """The list stopped at 40 targets while the gate enforced all of them: 78 of the
+    127 refusals in 2026-12-18..21 that the journal can reproduce were for one it left out."""
+    history = _busy_week(repo)
+    off, fixable = _listed(lessons.cooling_targets_context(history, repo, NOW))
+    assert len(off) >= 100
+    for m in range(12):
+        test = f"tests/test_mod_{m}.py"
+        assert (_blocked(repo, history, f"Extend {test}", "add_test", files=(test,)) is not None) == ((test, None) in off)
+        for i in range(9):
+            file, name = f"src/ouroboros/mod_{m}.py", f"job_{m}_{i}"
+            blocked = _blocked(repo, history, f"Tidy `{name}` in {file}", "refactor", files=(file,))
+            assert (blocked is not None) == ((file, name) in off), name
+            blocked = _blocked(repo, history, f"Fix `{name}` in {file}", "fix_bug", files=(file, test))
+            assert (blocked is not None) == ((file, name) in off - fixable), name
+
+
+def test_the_list_is_compact(repo):
+    ctx = lessons.cooling_targets_context(_busy_week(repo), repo, NOW)
+    assert len(ctx) < 120 * 40, "120 targets in less than 40 used to take"
