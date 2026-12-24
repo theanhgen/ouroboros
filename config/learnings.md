@@ -1,4 +1,3 @@
-2026-12-23 | fix_bug | Fix `_extract_error_type` in src/ouroboros/test_runner.py: c | duplicate | cooldown: src/ouroboros/test_runner.py::_extract_error_type failed 7 t
 2026-12-23 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | failed | Refusing to overwrite src/ouroboros/storage_helper.py: it exists but the change 
 2026-12-23 | add_test | Add unit tests for the untested I/O functions in src/ourobor | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering valida | success | tests: 1967 -> 1969
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add deterministic unit tests for the pure helpers in src/our | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | success | tests: 2141 -> 2148
 2026-12-24 | fix_bug | Add deterministic unit tests for retry.backoff_delay coverin | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Hollow add_test: the change adds no passing test (2148 -> 2148 passed)
