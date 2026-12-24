@@ -1,5 +1,3 @@
-2026-12-24 | fix_bug | Add deterministic unit tests for retry.backoff_delay coverin | reverted | Test regression detected: 0 failures before, 5 after
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Hollow add_test: the change adds no passing test (2148 -> 2148 passed)
 2026-12-24 | fix_bug | Read src/ouroboros/github_improvement.py to understand apply | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-24 | add_test | Add deterministic unit tests for backend prompt construction | failed | Forbidden file modification: [tests/test_backends_prompt_helpers.py]
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +96,5 @@
 2026-12-24 | add_test | Add unit tests for four pure helper functions in src/ourobor | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
 2026-12-24 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::entry_fi | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-24 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | duplicate | cooldown: src/ouroboros/config_schema.py::coerce_suggestion was alread
+2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | duplicate | cooldown: tests/test_backends_invoke_missing_binary.py was already cha
+2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_agy so the temporary agy | success | tests: 2208 -> 2210
