@@ -674,9 +674,7 @@ def identify_improvements(
             }}, None
 
         content = msg.content or ""
-        if "{" in content:  # tolerate markdown fences / prose around the JSON
-            content = content[content.find("{"):content.rfind("}") + 1]
-        data = json.loads(content)
+        data = parse_json_reply(content)
         if resp.usage:
             data["_usage"] = {
                 "prompt_tokens": resp.usage.prompt_tokens,
@@ -708,9 +706,7 @@ def identify_improvements(
             log.warning("identify_improvements: fallback call failed: %s", call_errors[0])
             return None, call_errors[0]
         try:
-            if "{" in content:
-                content = content[content.find("{"):content.rfind("}") + 1]
-            data = json.loads(content)
+            data = parse_json_reply(content)
             if usage:
                 data["_usage"] = usage
             return data, None
