@@ -412,20 +412,8 @@ def cmd_backlog_clean(_args: argparse.Namespace) -> int:
     return 0 if result.ok else 1
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="ouroboros")
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    p_plan = sub.add_parser("plan", help="Show current safety and workflow plan")
-    p_plan.set_defaults(func=cmd_plan)
-
-    p_prop = sub.add_parser("propose", help="Generate a proposal from a question")
-    p_prop.set_defaults(func=cmd_propose)
-
-    p_apply = sub.add_parser("apply", help="Apply proposal as a PR (gated)")
-    p_apply.set_defaults(func=cmd_apply)
-
-    p_mb = sub.add_parser("moltbook", help="Moltbook tools and runner controls")
+def _add_moltbook_commands(subparsers) -> None:
+    p_mb = subparsers.add_parser("moltbook", help="Moltbook tools and runner controls")
     mb_sub = p_mb.add_subparsers(dest="mb_command", required=True)
 
     p_run = mb_sub.add_parser(
@@ -448,7 +436,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_feed.add_argument("--limit", type=int, default=10)
     p_feed.set_defaults(func=cmd_moltbook_feed)
 
-    p_cfg = sub.add_parser("config", help="Manage agent configuration")
+def _add_config_commands(subparsers) -> None:
+    p_cfg = subparsers.add_parser("config", help="Manage agent configuration")
     cfg_sub = p_cfg.add_subparsers(dest="cfg_command", required=True)
 
     p_show = cfg_sub.add_parser("show", help="Show current configuration")
@@ -458,18 +447,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_modify.add_argument("updates", nargs="+", help="key=value pairs to update")
     p_modify.set_defaults(func=cmd_config_modify)
 
-    # -- backlog --
-    p_backlog = sub.add_parser("backlog", help="Manage the improvement backlog")
+def _add_backlog_commands(subparsers) -> None:
+    p_backlog = subparsers.add_parser("backlog", help="Manage the improvement backlog")
     backlog_subs = p_backlog.add_subparsers(dest="subcommand", required=True)
-    
+
     p_backlog_list = backlog_subs.add_parser("list", help="List pending tasks")
     p_backlog_list.set_defaults(func=cmd_backlog_list)
-    
+
     p_backlog_clean = backlog_subs.add_parser("clean", help="Organize backlog using LLM")
     p_backlog_clean.set_defaults(func=cmd_backlog_clean)
 
-    # -- improve subcommand --
-    p_improve = sub.add_parser("improve", help="Self-improvement tools")
+def _add_improve_commands(subparsers) -> None:
+    p_improve = subparsers.add_parser("improve", help="Self-improvement tools")
     imp_sub = p_improve.add_subparsers(dest="imp_command", required=True)
 
     p_imp_run = imp_sub.add_parser("run", help="Run one improvement cycle")
@@ -502,6 +491,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_imp_scout.add_argument("--model", default=DEFAULT_OPENAI_MODEL, help="LLM model to use")
     p_imp_scout.add_argument("--dry-run", action="store_true", help="Identify only, don't open an issue")
     p_imp_scout.set_defaults(func=cmd_improve_scout)
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ouroboros")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_plan = sub.add_parser("plan", help="Show current safety and workflow plan")
+    p_plan.set_defaults(func=cmd_plan)
+
+    p_prop = sub.add_parser("propose", help="Generate a proposal from a question")
+    p_prop.set_defaults(func=cmd_propose)
+
+    p_apply = sub.add_parser("apply", help="Apply proposal as a PR (gated)")
+    p_apply.set_defaults(func=cmd_apply)
+
+    _add_moltbook_commands(sub)
+    _add_config_commands(sub)
+    _add_backlog_commands(sub)
+    _add_improve_commands(sub)
 
     return parser
 
