@@ -1,6 +1,3 @@
-2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` bug where truncation count is wr | success | tests: 2132 -> 2133
-2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` truncation: when text exceeds `l | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-23 | fix_bug | Add a confidence threshold check to apply_github_fix to reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-23 | fix_bug | Fix `verify_submit_uses_verified_answer` -- when `moltbook._ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py core HRR ope | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add deterministic unit tests for the pure helpers `_clip` an | duplicate | cooldown: src/ouroboros/attention.py::_clip failed 5 times in the last
@@ -98,3 +95,6 @@
 2026-12-24 | add_test | Add a new unit test file tests/test_codebase_get_test_files. | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::agent_generate_changes` so t | duplicate | cooldown: src/ouroboros/backends.py::agent_generate_changes was alread
 2026-12-24 | refactor | Refactor `src/ouroboros/metrics.py` to utilize the centraliz | reverted | Coverage regression: dropped from 85.0% to 82.0%
+2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/retry.py::re | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-24 | refactor | Refactor `src/ouroboros/backends.py` to use the centralized  | duplicate | cooldown: src/ouroboros/backends.py::_git was already changed successf
+2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::organize_backlo | reverted | Test regression detected: 0 failures before, 5 after
