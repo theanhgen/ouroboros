@@ -7,13 +7,16 @@ import sys
 from pathlib import Path
 
 from . import report as text
+from .change import git
 from .check import run_check
+from .wording import reword
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="mergecheck", description=__doc__)
-    ap.add_argument("base", help="the code before the change (any git revision)")
-    ap.add_argument("head", help="the code after the change")
+    ap.add_argument("base", nargs="?", help="the code before the change (any git revision)")
+    ap.add_argument("head", nargs="?", default="HEAD", help="the code after the change")
+    ap.add_argument("--github-event", type=Path, help="take base, head and claim from a pull request event file")
     ap.add_argument("--repo", type=Path, default=Path("."))
     ap.add_argument("--claim", help="what the change says it does; default: its commit messages")
     ap.add_argument("--claim-file", type=Path, help="read the claim (pull request title, then text) from a file")
@@ -43,13 +46,27 @@ def main(argv=None) -> int:
             return 2
         isolated = False
     claim = args.claim_file.read_text(encoding="utf-8") if args.claim_file else args.claim
+    base, head, repo = args.base, args.head, args.repo.resolve()
+    if args.github_event:
+        event = json.loads(args.github_event.read_text(encoding="utf-8"))
+        pull = event.get("pull_request")
+        if not pull:
+            print("mergecheck: this event is not a pull request; nothing to check")
+            return 0
+        base, head = pull["base"]["sha"], pull["head"]["sha"]
+        claim = claim or f"{pull.get('title') or ''}\n\n{pull.get('body') or ''}"
+    if not base:
+        ap.error("say what to compare with: a base revision or --github-event")
     try:
-        result = run_check(args.repo.resolve(), args.base, args.head, claim=claim, python=args.python, seconds=args.seconds,
+        # Compare with the point where the change branched off, not with what others merged since.
+        base = git(repo, "merge-base", base, head).strip()
+        result = run_check(repo, base, head, claim=claim, python=args.python, seconds=args.seconds,
                            tests=args.tests, limit=args.max_test_files, application=args.application, isolated=isolated,
                            pythonpath=args.pythonpath, jobs=args.jobs)
     except RuntimeError as exc:
         print(f"mergecheck: {exc}", file=sys.stderr)
         return 2
+    reword(result)
     if args.json:
         args.json.write_text(json.dumps(result.as_dict(), indent=2) + "\n", encoding="utf-8")
     if args.summary:

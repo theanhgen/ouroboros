@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
 
 CRASHES = {"TypeError", "AttributeError", "NameError", "UnboundLocalError", "KeyError", "IndexError", "ZeroDivisionError",
@@ -84,6 +84,7 @@ class Difference:
     new: dict
     nth: int = 0
     varied: object = None
+    called: bool = False            # with the fixed values the project's own calls pass
 
 
 def judge(old: dict, new: dict) -> Optional[Tuple[str, str]]:
@@ -130,6 +131,7 @@ class Compared:
     differences: List[Difference]
     recorded: int = 0           # real calls compared
     generated: int = 0          # variations compared
+    as_called: Dict[str, int] = field(default_factory=dict)     # function -> variations tried with its callers' fixed values
     unsteady: int = 0           # calls left out because the same code gave two answers
 
 
@@ -157,10 +159,12 @@ def compare(old_calls: List[dict], new_calls: List[dict]) -> Compared:
                 continue
             row = {**row, "input": row["input"] or other["input"] or old["input"]}
             out.generated += 1
+            if row.get("called"):
+                out.as_called[old["function"]] = out.as_called.get(old["function"], 0) + 1
             found = judge(row["out"], other["out"])
             if found:
                 out.differences.append(Difference(*found, old["function"], old["test"], False, row["how"], row["where"],
-                                                  row["input"], row["out"], other["out"], old["nth"], row.get("varied")))
+                                                  row["input"], row["out"], other["out"], old["nth"], row.get("varied"), bool(row.get("called"))))
     return out
 
 

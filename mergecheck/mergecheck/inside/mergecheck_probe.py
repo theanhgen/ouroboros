@@ -562,15 +562,20 @@ def replay(fid, fn, sig, args, kwargs, is_coro):
     """Original twice, then variations. Returns a list of {how, input, out}."""
     seconds = CONFIG.get("call_seconds", 2)
 
-    def one(change=None, reply=None):
+    def one(change=None, reply=None, called=None):
         def work():
             global REPLY_PLAN
             a, k = list(args), dict(kwargs)
             how, where, varied = "as recorded", "", None
+            if called is not None:
+                for name, value in called.items():
+                    _put_arg(a, k, sig, name)(value)
+                how = "as the project calls it"
             if change is not None:
                 sites = _sites(sig, a, k)
                 site = sites[change[0]]
-                how, value = variations(site.value, STATE["pool"].get(fid, {}).get(site.where, ()))[change[1]]
+                sort, value = variations(site.value, STATE["pool"].get(fid, {}).get(site.where, ()))[change[1]]
+                how = sort if called is None else "as the project calls it, " + sort
                 site.put(value)
                 where = site.where
                 varied = describe(value, 3, _Budget(60))
@@ -586,12 +591,14 @@ def replay(fid, fn, sig, args, kwargs, is_coro):
             row["varied"] = varied
             return row
         row = in_child(work, seconds * 6)
-        if row.get("timeout") and change is None and reply is None:
+        if row.get("timeout") and change is None and reply is None and called is None:
             return {"how": "as recorded", "where": "", "input": None, "out": {"timeout": True}}
+        plan = "%s %s" % (change or reply, called)
         if row.get("timeout"):
             # The child died before it could say what it was given; the plan is the same in both runs.
-            return {"how": "variation %s" % (change or reply,), "where": "", "input": None, "out": {"timeout": True}, "plan": str(change or reply)}
-        row["plan"] = str(change or reply)
+            return {"how": "variation " + plan, "where": "", "input": None, "out": {"timeout": True}, "plan": plan}
+        row["plan"] = plan
+        row["called"] = called is not None
         return row
 
     first = one()
@@ -609,16 +616,20 @@ def replay(fid, fn, sig, args, kwargs, is_coro):
         sites = _sites(sig, list(args), dict(kwargs))
         plan = [("arg", p) for p in plan_variations(sites, STATE["pool"].get(fid, {}), rng, count)]
     except Exception:
-        plan = []
+        plan, sites = [], []
     # Vary what the fakes answered, too: that is the outside world in a test.
     replies = [(i, j) for i, n in enumerate(first.get("replies", [])[:4]) for j in range(min(n, 24))]
     replies.sort(key=lambda r: (r[1], r[0]))
     plan = [("reply", r) for r in replies[:count]] + plan
+    # The same function with the fixed values its callers really pass: can the difference be reached from there?
+    for values in CONFIG.get("called_with", {}).get(fid, [])[:3]:
+        plan.append(("called", (None, values)))
+        plan += [("called", (p, values)) for kind, p in list(plan) if kind == "arg" and sites[p[0]].where not in values]
     for kind, what in plan:
         if STATE["replay_spent"] > CONFIG.get("replay_seconds", 40):
             break
         began = time.time()
-        row = one(change=what) if kind == "arg" else one(reply=what)
+        row = one(change=what) if kind == "arg" else one(reply=what) if kind == "reply" else one(change=what[0], called=what[1])
         STATE["replay_spent"] += time.time() - began
         if "out" in row:
             rows.append(row)

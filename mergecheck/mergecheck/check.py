@@ -1,6 +1,7 @@
 """Run the check: gather evidence, turn it into findings, turn findings into one of a few answers."""
 from __future__ import annotations
 
+import ast
 import re
 import shutil
 import tempfile
@@ -95,6 +96,9 @@ class Evidence:
 def gather(repo: Path, change: Change, bench: Bench, *, limit: int = 30, tests: Optional[List[str]] = None) -> Evidence:
     bench.build()
     old_tree, new_tree = bench.trees["old-old"], bench.trees["new-new"]
+    files = source_files(new_tree)
+    callers = {fid: callers_of(new_tree, change.new_functions[fid], files) for fid in change.changed} if len(files) < 2500 else {}
+    bench.settings = {**bench.settings, "called_with": {fid: _fixed_values(c) for fid, c in callers.items() if _private(fid) and _fixed_values(c)}}
     related = tests if tests is not None else related_tests(change, old_tree, limit)
     is_test = lambda p: re.search(r"(^|/)(test_[^/]*|[^/]*_tests?|tests?)\.py$", p)  # noqa: E731
     was = [p for p in change.tests if is_test(p) and (old_tree / p).is_file()]
@@ -140,13 +144,16 @@ def gather(repo: Path, change: Change, bench: Bench, *, limit: int = 30, tests: 
         removed = [n for n in gone if n.startswith("test") and n not in kept]
 
     ev = Evidence(change, related, base, after, proof_new, proof_old, compare(base.calls, after.calls),
-                  compare(proof_old.calls, proof_new.calls), settled, settled_old, settled_head, removed)
-    files = source_files(new_tree)
-    for fid in change.changed:
-        fn = change.new_functions[fid]
-        if len(files) < 2500:
-            ev.callers[fid] = callers_of(new_tree, fn, files)
+                  compare(proof_old.calls, proof_new.calls), settled, settled_old, settled_head, removed, callers)
     return ev
+
+
+def _fixed_values(callers) -> List[dict]:
+    """The literal values the project passes, one set per distinct value (at most three)."""
+    fixed = {p: sorted(v) for p, v in callers.constants.items() if p not in callers.open_params and p not in ("self", "cls")}
+    if not fixed:
+        return []
+    return [{p: ast.literal_eval(v[min(i, len(v) - 1)]) for p, v in fixed.items()} for i in range(min(3, max(map(len, fixed.values()))))]
 
 
 def _name(fid: str) -> str:
@@ -216,7 +223,8 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
 
     # ---- harm: same input, old and new code
     excused = {t for t in edited} | {t for t in ev.after.outcome if ev.after.outcome[t] == "failed"}
-    mine = [d for d in ev.compared.differences if d.test not in excused]
+    mine = [d for d in ev.compared.differences if d.test not in excused and not d.called
+            and not _never_passed(ev, d)]
     recorded = [d for d in mine if d.recorded]
     generated = [d for d in mine if not d.recorded]
 
@@ -315,6 +323,12 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
     return r
 
 
+def _never_passed(ev: Evidence, d: Difference) -> bool:
+    """A variation of an argument that every caller gives a fixed value: not an input that can happen."""
+    c = ev.callers.get(d.function)
+    return bool(not d.recorded and c and _private(d.function) and d.where in c.constants and d.where not in c.open_params)
+
+
 def _unreachable(ev: Evidence, shown: List[Difference], application: bool) -> Optional[str]:
     """The inputs that show the bug are ones no caller in the project ever passes."""
     if not shown:
@@ -334,9 +348,13 @@ def _unreachable(ev: Evidence, shown: List[Difference], application: bool) -> Op
                if p in given and p not in callers.open_params and repr(given[p]) not in consts]
         if not odd:
             return None
+        # Tried with the values the project does pass: any difference there means the bug can be reached.
+        tried = sum(x.as_called.get(d.function, 0) for x in (ev.compared, ev.proof))
+        if not tried or any(x.called and x.function == d.function for x in ev.compared.differences + ev.proof.differences):
+            return None
         p, value, consts = odd[0]
         text = (f"the bug needs {_name(d.function)} to be called with {p}={value!r}, but all {callers.count} calls in the project use "
-                f"{p}={' or '.join(sorted(consts))}")
+                f"{p}={' or '.join(sorted(consts))}; old and new code agree on all {tried} inputs tried that way")
     return text
 
 

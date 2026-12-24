@@ -88,9 +88,9 @@ def environment(repo: Path, project: str, case: dict, envs: Path) -> str:
     uv = {**os.environ, "UV_EXCLUDE_NEWER": limit}
     subprocess.run(["uv", "venv", "-q", "--python", python_for(case["date"]), str(env)], env=uv, check=True, capture_output=True)
 
-    def install(items):
-        return subprocess.run(["uv", "pip", "install", "-q", "--python", exe, "--only-binary", ":all:", *items], env=uv,
-                              capture_output=True, text=True, timeout=600).returncode == 0
+    def install(items, dated=True):
+        return subprocess.run(["uv", "pip", "install", "-q", "--python", exe, "--only-binary", ":all:", *items],
+                              env=uv if dated else os.environ, capture_output=True, text=True, timeout=600).returncode == 0
 
     name = project.split("/")[1]
     name = NAMES.get(name.lower(), name)
@@ -101,9 +101,13 @@ def environment(repo: Path, project: str, case: dict, envs: Path) -> str:
     items = [i for i in wanted(repo, case["sha"]) if not re.match(r"^(%s)\b" % re.escape(name), i, re.I)]
     # All at once when it works; otherwise halve, so one bad name does not lose the rest.
     def attempt(rows, depth=0):
-        if rows and not install(rows) and len(rows) > 1 and depth < 7:
+        if not rows or install(rows):
+            return
+        if len(rows) > 1 and depth < 7:
             attempt(rows[:len(rows) // 2], depth + 1)
             attempt(rows[len(rows) // 2:], depth + 1)
+        elif len(rows) == 1:                            # no wheel that old: take the oldest reachable one, a newer wheel
+            install([re.split(r"[<>=!~; ]", rows[0])[0]], dated=False)
     attempt(items)
     done.write_text("ok")
     return exe
