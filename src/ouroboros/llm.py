@@ -925,6 +925,29 @@ def apply_edit_blocks(
     """
     current: Dict[str, str] = {}
     errors: List[str] = []
+
+    # Detect overlapping edit blocks
+    blocks_by_path: Dict[str, List[str]] = {}
+    for path, search, _ in blocks:
+        blocks_by_path.setdefault(path, []).append(search)
+
+    for path, path_searches in blocks_by_path.items():
+        original_content = files.get(path, "")
+        if original_content is None:
+            original_content = ""
+        ranges = []
+        for search in path_searches:
+            if not search.strip() or not original_content.strip():
+                continue
+            found, _ = _find_block(original_content, search)
+            if found:
+                ranges.append((found[0], found[1]))
+        ranges.sort()
+        for i in range(len(ranges) - 1):
+            if ranges[i][1] > ranges[i + 1][0]:
+                errors.append(f"{path}: overlapping edit blocks")
+                return {}, errors
+
     for path, search, replace in blocks:
         if not path:
             errors.append("a block has no file path before it")
