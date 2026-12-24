@@ -330,3 +330,44 @@ def test_a_failed_add_test_files_no_followup(_mock_list, mock_create, task_type,
     url = _maybe_create_followup_issue("/tmp/repo", _cfg(), result)
     assert mock_create.called is files_issue
     assert (url is not None) is files_issue
+
+
+_OLD = "import os\n\ndef test_a():\n    assert os.sep\n\nclass TestB:\n    def test_b(self):\n        assert 1\n"
+_ADDED = _OLD.replace("import os", "import os\nimport re") + "\n    def test_c(self):\n        assert re\n"
+_REPAIRED = _OLD.replace("assert os.sep", "assert os.sep == '/'")
+_GREEN = dict(passed=9)
+
+
+@pytest.mark.parametrize("why, task_type, targets, change, before, files_issue", [
+    ("#727: new file, fix_bug", "fix_bug", ["tests/test_n.py"], ("tests/test_n.py", "", _OLD), _GREEN, False),
+    ("#747: added to a file", "fix_test", ["tests/test_o.py"], ("tests/test_o.py", _OLD, _ADDED), _GREEN, False),
+    ("new file does not parse", "fix_test", ["tests/test_n.py"], ("tests/test_n.py", "", 'x = """'), _GREEN, False),
+    ("a test is failing", "fix_test", ["tests/test_o.py"], ("tests/test_o.py", _OLD, _ADDED),
+     dict(passed=8, failed=1, returncode=1), True),
+    ("a test file is broken", "fix_test", ["tests/test_o.py"], ("tests/test_n.py", "", _OLD),
+     dict(passed=8, errors=1, returncode=1), True),
+    ("flaky test edited", "fix_test", ["tests/test_o.py"], ("tests/test_o.py", _OLD, _REPAIRED), _GREEN, True),
+    ("edited and added", "fix_test", ["tests/test_o.py"],
+     ("tests/test_o.py", _OLD, _REPAIRED + "\ndef test_d():\n    pass\n"), _GREEN, True),
+    ("fixture only", "fix_test", ["tests/conftest.py"], ("tests/conftest.py", "", "x = 1\n"), _GREEN, True),
+    ("bug in source", "fix_bug", ["src/ouroboros/a.py"], ("tests/test_n.py", "", _OLD), _GREEN, True),
+    ("source changed", "fix_bug", ["tests/test_o.py"], ("src/ouroboros/a.py", "", "x = 1\n"), _GREEN, True),
+    ("edit does not parse", "fix_test", ["tests/test_o.py"], ("tests/test_o.py", _OLD, _OLD + "("), _GREEN, True),
+    ("baseline unknown", "fix_test", ["tests/test_n.py"], ("tests/test_n.py", "", _OLD), None, True),
+    ("nothing generated", "fix_test", ["tests/test_n.py"], None, _GREEN, True),
+])
+@patch("ouroboros.improvement_runner.git_ops.create_issue", return_value="https://github.com/repo/issues/304")
+@patch("ouroboros.improvement_runner.git_ops.list_open_issues", return_value=[])
+def test_only_a_repair_files_a_followup(_mock_list, mock_create, why, task_type, targets, change, before, files_issue):
+    """A task that only adds tests files nothing, whatever its label; a repair does."""
+    from ouroboros.improvement import CodeChange
+    from ouroboros.improvement_runner import _maybe_create_followup_issue
+    from ouroboros.test_runner import RunnerOutcome
+    result = ImprovementResult(
+        task=ImprovementTask("t", task_type, "Anything", targets, "why"), status="reverted",
+        changes=[CodeChange(*change, "")] if change else [],
+        test_before=RunnerOutcome(**before) if before else None,
+        details="Test regression detected: 0 failures before, 1 after",
+    )
+    _maybe_create_followup_issue("/tmp/repo", _cfg(), result)
+    assert mock_create.called is files_issue, why

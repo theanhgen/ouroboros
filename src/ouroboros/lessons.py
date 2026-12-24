@@ -551,6 +551,56 @@ def worth_a_followup(details: Optional[str], task_type: str = "") -> bool:
     return kind != "mechanical" and label not in _NOT_WORTH_TRACKING
 
 
+def _statements(source: str) -> Counter:
+    """A module's statements without its imports, class bodies one by one."""
+    out: Counter = Counter()
+
+    def walk(body: Sequence[ast.stmt], owner: str) -> None:
+        for node in body:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                continue
+            if isinstance(node, ast.ClassDef):
+                head = [ast.dump(n) for n in (*node.bases, *node.keywords, *node.decorator_list)]
+                out[f"{owner}{node.name} {head}"] += 1
+                walk(node.body, f"{owner}{node.name}.")
+            else:
+                out[f"{owner}{ast.dump(node)}"] += 1
+
+    walk(ast.parse(source).body, "")
+    return out
+
+
+def only_adds_tests(target_files: Iterable[str], changes: Sequence[Any], before: Any) -> bool:
+    """Whether a task only wrote new tests, whatever its label says.
+
+    #727 (fix_bug) and #747 (fix_test) were test-writing tasks, so the add_test
+    rule in worth_a_followup missed them. True only when all of this is known:
+    the suite was green before, the task aimed at test files alone, and the
+    change adds tests while leaving every existing statement as it was. A repair
+    has to edit something that exists, or starts from a red suite; in any doubt
+    the answer is False and the follow-up is filed.
+    """
+    targets = list(target_files or [])
+    if not targets or not changes or before is None or not before.success or _failure_count(before):
+        return False
+    if not all(_is_test_path(p) for p in [*targets, *(c.file_path for c in changes)]):
+        return False
+    added = False
+    for c in changes:
+        old = c.original_content or ""
+        if not old.strip():
+            # A new file has nothing to repair, even when it does not parse.
+            added = added or Path(c.file_path).name.startswith("test_")
+            continue
+        try:
+            if _statements(old) - _statements(c.new_content or ""):
+                return False
+        except SyntaxError:
+            return False
+        added = added or bool(_test_names(c.new_content) - _test_names(old))
+    return added
+
+
 _TEST_TASK_TYPES = {"add_test", "fix_test"}
 _ISSUE_TASK_TYPE = re.compile(r"^\*\*Task type\*\*: *(\w+)", re.MULTILINE)
 

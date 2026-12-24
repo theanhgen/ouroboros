@@ -993,3 +993,17 @@ def test_a_placeholder_description_names_no_task(description):
 def test_a_real_description_still_names_a_task():
     assert not improvement.names_no_task(
         {"task_type": "fix_bug", "description": "Fix encode_text to return the empty marker"})
+
+
+def test_a_reviewer_rejection_carries_the_baseline_but_records_without_it(cycle, repo, monkeypatch):
+    """The follow-up rule needs to know the suite was green; the history must not
+    read as a run that went from N passing tests to none."""
+    recorded = []
+    monkeypatch.setattr(improvement, "record_improvement", lambda r, *a, **k: recorded.append(r.test_before))
+    monkeypatch.setattr(improvement.llm, "review_code_changes", lambda *a, **k: (False, "vacuous test", None))
+    cycle.task = _task("fix_test", "Add tests for div", ["tests/test_new.py"])
+    cycle.changes = [CodeChange("tests/test_new.py", "", "def test_x():\n    pass\n", "t")]
+    result = _run(repo)
+    assert result.details.startswith("Reviewer rejection")
+    assert result.test_before is not None and recorded == [None]
+    assert lessons.only_adds_tests(result.task.target_files, result.changes, result.test_before)
