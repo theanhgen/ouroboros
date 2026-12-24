@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/storage_helper.py covering  | failed | Refusing to overwrite src/ouroboros/storage_helper.py: it exists but the change 
 2026-12-23 | add_test | Add unit tests for the untested I/O functions in src/ourobor | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering valida | success | tests: 1967 -> 1969
 2026-12-23 | add_test | Add unit tests for `get_questions_with_codebase(repo_root)`  | success | tests: 1969 -> 1971
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | success | tests: 2141 -> 2148
 2026-12-24 | fix_bug | Add deterministic unit tests for retry.backoff_delay coverin | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Hollow add_test: the change adds no passing test (2148 -> 2148 passed)
+2026-12-24 | fix_bug | Read src/ouroboros/github_improvement.py to understand apply | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
