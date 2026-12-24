@@ -1,6 +1,3 @@
-2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::_validate_organ | reverted | Test regression detected: 0 failures before, 7 after
-2026-12-24 | fix_bug | Improve `apply_edit_blocks` in `src/ouroboros/llm.py` to be  | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-24 | fix_bug | Fix `generate_code` in `src/ouroboros/llm.py` to reset `cont | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 2148 -> 2153
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py in a | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Fix `step_replies` in src/ouroboros/attention.py so `day["re | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-24 | add_test | Add unit tests for src/ouroboros/codebase.py in a new file t | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
 2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-24 | add_test | Add a new test file tests/test_metrics.py with deterministic | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
