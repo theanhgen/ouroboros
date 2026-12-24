@@ -606,7 +606,14 @@ def _shorten(text: str, limit: int = 400) -> str:
     if limit <= 3:
         # Cannot fit a three-character ellipsis; return at most `limit` chars.
         return text[:limit]
-    return text[: limit - 3] + "..."
+    # Leave room for the ellipsis, then back up to the last space so the cut
+    # never splits a word (or a multibyte UTF-8 character). When there is no
+    # space to break at, fall back to cutting at limit - 3 and appending the
+    # ellipsis; the result still never exceeds `limit`.
+    cut = text[: limit - 3].rfind(" ")
+    if cut <= 0:
+        return text[: limit - 3] + "..."
+    return text[:cut] + "..."
 
 
 def _trim_self_question_log(state: Dict[str, Any]) -> None:
