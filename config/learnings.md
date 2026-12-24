@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for `MemoryStore.prune_to_snr` in a new file  | reverted | New test errors detected: 0 errors before, 1 after
-2026-12-23 | fix_bug | Fix `parse_edit_blocks` / `apply_edit_blocks` in src/ourobor | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-23 | add_test | Add unit tests for src/ouroboros/lifecycle.py (is_shutting_d | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering the pa | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for `chat_completion` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::chat_completion was already changed su
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | failed | generation failed: EditMismatch: tests/test_backends_agent_prompt.py: empty SEA
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Fix step_replies in attention.py: publish() is called after  | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::parse_edit_blocks i | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-24 | fix_bug | Improve `src/ouroboros/llm.py::apply_edit_blocks` to validat | success | tests: 2155 -> 2158
+2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::parse_claude_output` so that | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-24 | add_test | Add a new unit test file `tests/test_memory.py` to provide b | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
+2026-12-24 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | success | tests: 2158 -> 2159
