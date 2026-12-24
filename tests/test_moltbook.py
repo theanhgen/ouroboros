@@ -70,6 +70,18 @@ def test_load_credentials_without_agent_name_when_not_required(tmp_path):
     assert creds.agent_name == ""
 
 
+@pytest.mark.parametrize("env, missing", [
+    ({"MOLTBOOK_AGENT_NAME": "a"}, "Missing API key"),
+    ({"MOLTBOOK_API_KEY": "k"}, "Missing agent name"),
+])
+def test_load_credentials_says_what_is_missing(tmp_path, env, missing):
+    no_file = str(tmp_path / "credentials.json")
+    with mock.patch.dict(os.environ, env, clear=True), \
+            mock.patch("ouroboros.moltbook.os.path.expanduser", return_value=no_file):
+        with pytest.raises(MoltbookError, match=missing):
+            load_credentials()
+
+
 def test_runner_config_defaults():
     cfg = RunnerConfig()
     assert cfg.interval_seconds == 1800

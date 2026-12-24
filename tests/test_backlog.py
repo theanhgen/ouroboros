@@ -1085,3 +1085,15 @@ def test_an_id_shared_with_a_completed_record_aborts_the_run(tmp_path):
     assert not result.ok
     assert "x" in result.reason
     assert len(load_backlog(tmp_path)) == 2
+
+
+@pytest.mark.parametrize("source", ["", "   ", None])
+def test_add_item_refuses_a_fix_bug_without_a_source(tmp_path, source):
+    with pytest.raises(ValueError, match="non-empty source"):
+        add_item(tmp_path, "fix_bug", "fix the thing", source=source)
+    assert load_backlog(tmp_path) == []
+
+
+def test_add_item_needs_a_source_only_for_fix_bug(tmp_path):
+    assert add_item(tmp_path, "fix_bug", "fix the thing", source="issue-1")["source"] == "issue-1"
+    assert add_item(tmp_path, "refactor", "tidy something else", source="")["source"] == ""
