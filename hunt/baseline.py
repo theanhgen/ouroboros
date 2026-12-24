@@ -4,6 +4,7 @@ best(n, q) = largest M1 with a <M1, >=q>/n code, taking EVERY listed two-write e
 unknown write number), every side-by-side product of them, and unused bits. So a code only
 counts as beating the table if it beats everything the table implies, not just one row."""
 import json, os
+from math import comb
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = json.load(open(os.path.join(HERE, "data/wom_table.json")))
 
@@ -35,6 +36,17 @@ FRONT, LISTED = build()
 
 def best(n, q):
     return max((m1 for m2, m1 in FRONT[n] if m2 >= q), default=0)
+
+
+def cap(n, q):
+    """Upper bound on M1: a first-write word of weight w is contained in only 2^(n-w) words."""
+    return sum(comb(n, w) for w in range(n + 1) if 2 ** (n - w) >= q)
+
+
+def rate_record(n, m1, q):
+    """(best M1*M2 in the table for this length, does <m1,q> beat it, same for min(M1,M2))"""
+    top = max(a * b for b, a in FRONT[n]); fixed = max(min(a, b) for b, a in FRONT[n])
+    return dict(table_best_product=top, beats_sum_rate=m1 * q > top, table_best_fixed=fixed, beats_fixed_rate=min(m1, q) > fixed)
 
 
 def row_beaten(n, m1, q):

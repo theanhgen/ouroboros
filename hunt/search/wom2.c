@@ -2,7 +2,8 @@
    Colour all 2^n words with q colours so that as many first-write words x as possible
    see every colour among the words containing x. Simulated annealing on the colouring.
    Portable C99, one thread.
-   usage: wom2 n q seed seconds T0 T1 [stop_at] [sat]   prints "BEST count" and the colouring */
+   usage: wom2 n q seed seconds T0 T1 [stop_at] [sat] [start file: 2^n colours]
+   prints "BEST count" and the colouring */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -23,8 +24,9 @@ int main(int c,char**v){
   uint16_t*sub=malloc(tot*2);{size_t k=0;for(int y=0;y<N;y++)for(int x=y;;x=(x-1)&y){if(__builtin_popcount(x)<=wmax)sub[k++]=x;if(!x)break;}}
   double g[4096];for(int m=0;m<=q;m++)g[m]=m?sat-(sat-1)*pow(0.5,m-1):0; /* saturating: hopeless words stop pulling */
   if(sat<=1.0001)for(int m=1;m<=q;m++)g[m]=1; if(sat>50)for(int m=1;m<=q;m++)g[m]=m;
+  FILE*fi=c>9?fopen(v[9],"r"):0;
   for(int x=0;x<N;x++)miss[x]=q;
-  for(int y=0;y<N;y++){D[y]=rnd()%q;for(int k=off[y];k<off[y+1];k++)if(cnt[(size_t)sub[k]*q+D[y]]++==0)miss[sub[k]]--;}
+  for(int y=0;y<N;y++){D[y]=rnd()%q;if(fi){int t;if(fscanf(fi,"%d",&t)==1&&t>=0&&t<q)D[y]=t;}for(int k=off[y];k<off[y+1];k++)if(cnt[(size_t)sub[k]*q+D[y]]++==0)miss[sub[k]]--;}
   int good=0,cand=0;for(int x=0;x<N;x++)if(__builtin_popcount(x)<=wmax){cand++;good+=!miss[x];}
   int best=good;memcpy(B,D,4*N);clock_t t0=clock();double T=T0;uint64_t it=0;double fr=0;
   while(1){

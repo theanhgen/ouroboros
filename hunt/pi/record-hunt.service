@@ -1,0 +1,43 @@
+[Unit]
+Description=Record hunt: search for better write-once-memory codes in idle CPU time
+# Not installed by any deploy. The owner installs it with the one line in hunt/pi/README.md.
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=record-hunt
+Environment=MAX_TEMP_C=65 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/record-hunt/hunt/pi/run.sh
+Restart=always
+RestartSec=300
+RuntimeMaxSec=1500
+
+# Lowest priority: only runs when nothing else wants the processor.
+CPUSchedulingPolicy=idle
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=1
+IOWeight=1
+# At most one core of four, half a gigabyte, first to go if memory is short.
+CPUQuota=100%
+MemoryMax=512M
+MemorySwapMax=0
+TasksMax=32
+OOMScoreAdjust=1000
+
+# It needs no network, no home directories and no secrets.
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

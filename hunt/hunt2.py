@@ -3,7 +3,7 @@
 usage: hunt2.py <wom2 binary> <total seconds> <n:q[,q...]> ...   e.g. hunt2.py ./wom2 600 7:4,8 8:8"""
 import json, os, random, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "check")]
-from baseline import best, row_beaten, TABLE
+from baseline import best, cap, rate_record, row_beaten, TABLE
 from check_wom import check
 
 LOG = os.path.join(HERE, "log/attempts.tsv")
@@ -22,7 +22,9 @@ def save(n, m1, q, cert, method):
     if not ok:
         raise SystemExit(f"CHECKER REJECTED {n} {m1} {q}: {why}")
     cert.update(beats=dict(table="Dobbelaere, two-write WOM codes, known write number", previous_M1=base,
-                           printed_rows_dominated=row_beaten(n, m1, q), source=TABLE["source"] + "WOM2_catalogue.html",
+                           printed_rows_dominated=row_beaten(n, m1, q),
+                           upper_bound_M1=cap(n, q), optimal=m1 == cap(n, q), **rate_record(n, m1, q),
+                           source=TABLE["source"] + "WOM2_catalogue.html",
                            source_commit=TABLE["commit"], table_last_changed="2017-07-21"),
                 found=time.strftime("%Y-%m-%d"), method=method, checked_by="hunt/check/check_wom.py")
     json.dump(cert, open(path, "w"))
@@ -43,10 +45,14 @@ def main():
         n, q = targets[k % len(targets)]
         rnd = k // len(targets)
         k += 1
+        if seen.get((n, q), 0) >= cap(n, q):          # nothing left to gain
+            if all(seen.get(t, 0) >= cap(*t) for t in targets):
+                break
+            continue
         seed = random.getrandbits(31)
         secs = min(60, 3 * 2 ** min(rnd, 4)) * (1 if n < 9 else 2)
         sat, t0, t1 = random.choice([2, 2.5, 3, 3.5]), random.choice([1, .7, .5]), random.choice([.1, .2, .3])
-        out = subprocess.run([binary, *map(str, (n, q, seed, secs, t0, t1, 1 << 29, sat))], capture_output=True, text=True).stdout.split("\n")
+        out = subprocess.run([binary, *map(str, (n, q, seed, secs, t0, t1, cap(n, q), sat))], capture_output=True, text=True).stdout.split("\n")
         m1 = int(out[0].split()[1])
         colour = [int(x) for x in out[1].split()]
         base = best(n, q)
