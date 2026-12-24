@@ -1119,3 +1119,20 @@ def test_fix_test_on_a_red_suite_is_still_accepted(cycle, repo, monkeypatch, bef
     cycle.before = before
     cycle.task = _task("fix_test", "Fix the failing test in tests/test_holographic.py", ["src/ouroboros/holographic.py"])
     assert _finish(cycle, repo).task.task_type == "fix_test"
+
+
+@pytest.mark.parametrize("earlier,task_type", [
+    # A name mentioned in passing, on either side.
+    (f"Change {_q('item_coverage')} in src/ouroboros/backlog.py to call {_q('content_overlap')} once", "fix_bug"),
+    # The function was given tests, not a fix.
+    (f"Add tests for {_q('content_overlap')} in src/ouroboros/backlog.py", "add_test"),
+])
+def test_the_cycle_lets_a_first_fix_through(cycle, repo, earlier, task_type):
+    """At least 18 fixes were turned away for these two reasons in 2026-12-18..24."""
+    cycle.history = [_rec(earlier, "merged", task_type=task_type)]
+    cycle.history[0].timestamp = time.time()
+    cycle.task = _task("fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py to score empty input 0",
+                       ["src/ouroboros/backlog.py", "tests/test_backlog.py"])
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", BACKLOG, "def content_overlap(a, b):\n    return 1.0\n", "d")]
+    result = _run(repo)
+    assert result is not None and "content_overlap" in result.task.description

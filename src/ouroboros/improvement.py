@@ -1504,8 +1504,8 @@ def _run_improvement_cycle(
         # change that broke a function this week has to be fixable this week.
         if baseline_red or candidate.task_type == "fix_test":
             return None
-        cooldown = lessons.target_cooldown(
-            lessons.task_targets(candidate.description, candidate.target_files, repo_root), history,
+        cooldown = lessons.task_cooldown(
+            candidate.task_type, candidate.description, candidate.target_files, history, repo_root,
         )
         return f"cooldown: {cooldown}" if cooldown else None
 
