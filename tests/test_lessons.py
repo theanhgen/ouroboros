@@ -1001,7 +1001,8 @@ def test_a_reviewer_rejection_carries_the_baseline_but_records_without_it(cycle,
     recorded = []
     monkeypatch.setattr(improvement, "record_improvement", lambda r, *a, **k: recorded.append(r.test_before))
     monkeypatch.setattr(improvement.llm, "review_code_changes", lambda *a, **k: (False, "vacuous test", None))
-    cycle.task = _task("fix_test", "Add tests for div", ["tests/test_new.py"])
+    # Mislabelled, as #727 was. #747 was a fix_test, but on a green suite identify now refuses those.
+    cycle.task = _task("fix_bug", "Add tests for div", ["tests/test_new.py"])
     cycle.changes = [CodeChange("tests/test_new.py", "", "def test_x():\n    pass\n", "t")]
     result = _run(repo)
     assert result.details.startswith("Reviewer rejection")
@@ -1097,3 +1098,24 @@ def test_the_run_tests_tool_reuses_the_cycles_own_run(cycle, repo, monkeypatch):
     calls = _investigate(monkeypatch, [[_tool_call("run_tests", "{}", "2")]])
     _finish(cycle, repo)
     assert "10 passed" in calls[1]["messages"][-1]["content"]
+
+
+def test_fix_test_on_a_green_suite_is_refused_before_any_work(cycle, repo, monkeypatch):
+    """18 attempts in 2026-12-21..24, none merged: the gate at the end always
+    reverts them, after a plan, an edit, a review and two test runs."""
+    wrong = _task("fix_test", "Fix the tests in tests/test_holographic.py", ["tests/test_holographic.py"])
+    right = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
+    calls = _seq(monkeypatch, improvement.llm, "identify_improvements", [(wrong, None), (right, None)])
+    result = _finish(cycle, repo)
+    assert result.task.task_type == "refactor"
+    told = calls[1][1]["additional_context"]
+    assert "no test is failing" in told and "add_test" in told
+    assert lessons.hollow_reason("fix_test", cycle.before, cycle.after), "the end gate stays"
+
+
+@pytest.mark.parametrize("before", [
+    RunnerOutcome(passed=9, failed=1, returncode=1), RunnerOutcome(passed=9, errors=1, returncode=1)])
+def test_fix_test_on_a_red_suite_is_still_accepted(cycle, repo, monkeypatch, before):
+    cycle.before = before
+    cycle.task = _task("fix_test", "Fix the failing test in tests/test_holographic.py", ["src/ouroboros/holographic.py"])
+    assert _finish(cycle, repo).task.task_type == "fix_test"

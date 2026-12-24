@@ -1487,6 +1487,11 @@ def _run_improvement_cycle(
     baseline_red = test_results.failed > 0 or test_results.errors > 0
 
     def _identify_gate(candidate: ImprovementTask) -> Optional[str]:
+        if candidate.task_type == "fix_test" and not baseline_red:
+            # hollow_reason reverts every such change at the end of the cycle:
+            # 18 attempts in 2026-12-21..24, none merged.
+            return ("no test is failing, so there is nothing for fix_test to fix; use add_test for "
+                    "new tests, or fix_bug with a test that fails on the current code")
         if stale_type and candidate.task_type == stale_type:
             return (f"task type '{stale_type}' made no test progress in its last "
                     f"{_MAX_STALE_ATTEMPTS} attempts")
