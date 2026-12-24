@@ -2,6 +2,7 @@
 
 import inspect
 import json
+import time
 from types import SimpleNamespace
 from unittest import mock
 
@@ -631,6 +632,43 @@ def test_old_posts_are_left_alone():
     with mock.patch.object(moltbook, "_request") as request:
         assert attention.step_replies(_cfg(), state, CREDS, _client(), "m", now) == 0
     request.assert_not_called()
+
+
+# -- daily counts --
+
+
+@pytest.fixture
+def far_from_utc(monkeypatch):
+    """A local zone 14 hours ahead, so a day counted in local time shows up."""
+    monkeypatch.setenv("TZ", "XXX-14")
+    time.tzset()
+    yield
+    monkeypatch.undo()
+    time.tzset()
+
+
+def test_the_daily_post_cap_lifts_at_utc_midnight(history, far_from_utc):
+    midnight = 86_400
+    state = {"attention_day": {"date": "1970-01-01", "posts": 12, "replies": 30}}
+    client = _client(json.dumps(GOOD_POST))
+    with mock.patch.object(moltbook, "create_post", return_value={"post": {"id": "p1"}}) as create:
+        assert attention.step_post(_cfg(), state, CREDS, client, "m", midnight - 1, mock.MagicMock()) is None
+        create.assert_not_called()
+        assert attention.step_post(_cfg(), state, CREDS, client, "m", midnight, mock.MagicMock()) == "posted"
+    assert state["attention_day"] == {"date": "1970-01-02", "posts": 1, "replies": 0}
+
+
+def test_the_daily_reply_cap_lifts_at_utc_midnight(far_from_utc):
+    midnight = 86_400
+    state = _state_with_post(midnight)
+    state["attention_day"] = {"date": "1970-01-01", "posts": 12, "replies": 30}
+    client = _client("That retry never saw the refusal.")
+    with mock.patch.object(moltbook, "_request", return_value={"comments": [_comment("c1", "someone")]}), \
+            mock.patch.object(moltbook, "create_comment", return_value={}) as create:
+        assert attention.step_replies(_cfg(), state, CREDS, client, "m", midnight - 1) == 0
+        create.assert_not_called()
+        assert attention.step_replies(_cfg(), state, CREDS, client, "m", midnight) == 1
+    assert state["attention_day"] == {"date": "1970-01-02", "posts": 0, "replies": 1}
 
 
 # -- step --
