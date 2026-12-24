@@ -360,6 +360,7 @@ class Workspace:
             "TMPDIR": str(run / "tmp"), "LANG": os.environ.get("LANG", "C.UTF-8"),
             "PYTHONPATH": str(tree / "src"), "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "200",
         }
+        env[jail.IN_JAIL_ENV] = "1"
         if self.jailed:
             cmd = jail.command(cmd, cwd=tree, writable=[run])
 
