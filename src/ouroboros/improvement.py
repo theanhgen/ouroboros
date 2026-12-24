@@ -1023,6 +1023,9 @@ class ToolRunner:
     """Helper to execute tools called by the LLM."""
     def __init__(self, repo_root: Path):
         self.repo_root = repo_root
+        # The cycle's own run of this same tree. Nothing writes to the tree
+        # while tools are on offer, so run_tests need not repeat ~110 s of it.
+        self.test_results: Optional[RunnerOutcome] = None
 
     def _inside_repo(self, file_path: str) -> Path:
         """Resolve a model-supplied read path, refusing anything outside repo_root.
@@ -1082,7 +1085,7 @@ class ToolRunner:
         elif name == "run_tests":
             try:
                 from .test_runner import run_tests
-                return _format_failure_details(run_tests(self.repo_root))
+                return _format_failure_details(self.test_results or run_tests(self.repo_root))
             except Exception as e:
                 return f"Error running tests: {e}"
         elif name == "read_system_logs":
@@ -1391,6 +1394,7 @@ def _run_improvement_cycle(
     log.info("[improve] Analyzing codebase...")
     codebase_summary = get_codebase_summary(repo_root)
     test_results = run_tests(repo_root)
+    tool_runner.test_results = test_results
 
     # Step 2: Identify an improvement (with tool support)
     log.info("[improve] Identifying improvements...")
@@ -1546,68 +1550,58 @@ def _run_improvement_cycle(
             ]) + [
                 {"role": "assistant", "tool_calls": tool_calls}
             ]
-            for tool_call in tool_calls:
-                tool_result = tool_runner.execute(tool_call.function.name, _tool_args(tool_call))
-                messages.append({
-                    "tool_call_id": tool_call.id,
-                    "role": "tool",
-                    "name": tool_call.function.name,
-                    "content": tool_result,
-                })
+            tool_room = llm.MAX_CODE_CONTEXT_TOKENS
 
-            _MAX_REACT_ROUNDS = 5
-            for react_round in range(1, _MAX_REACT_ROUNDS + 1):
-                log.info("[improve] ReAct round %d/%d", react_round, _MAX_REACT_ROUNDS)
-                resp = llm.create_completion(
-                    identify_client,
-                    model=model,
-                    messages=messages,
-                    response_format={"type": "json_object"}
-                )
-                msg = resp.choices[0].message
-                # If no tool calls, treat as final answer
-                if not msg.tool_calls:
-                    task_data = _parse_react_answer(msg.content)
-                    if task_data is None:
-                        break
-                    if resp.usage:
-                        task_data["_usage"] = {
-                            "prompt_tokens": resp.usage.prompt_tokens,
-                            "completion_tokens": resp.usage.completion_tokens,
-                            "total_tokens": resp.usage.total_tokens,
-                        }
-                    break
-                # More tool calls -- execute and feed results back
-                messages.append({"role": "assistant", "tool_calls": msg.tool_calls})
-                for tool_call in msg.tool_calls:
-                    tool_result = tool_runner.execute(tool_call.function.name, _tool_args(tool_call))
+            def _run_tools(calls: List[Any]) -> None:
+                """Answer each call, within what is left of the shared allowance."""
+                nonlocal tool_room
+                for tool_call in calls:
+                    result = llm.truncate_to_tokens(
+                        tool_runner.execute(tool_call.function.name, _tool_args(tool_call)),
+                        max(min(tool_room, llm.MAX_CODE_CONTEXT_TOKENS // 2), 500), label="tool result",
+                    )
+                    tool_room -= llm.estimate_tokens(result)
                     messages.append({
                         "tool_call_id": tool_call.id,
                         "role": "tool",
                         "name": tool_call.function.name,
-                        "content": tool_result,
+                        "content": result,
                     })
-                if react_round == _MAX_REACT_ROUNDS:
-                    log.info("[improve] ReAct loop hit max rounds (%d), forcing final answer", _MAX_REACT_ROUNDS)
+
+            _run_tools(tool_calls)
+
+            _MAX_REACT_ROUNDS = 5
+            for react_round in range(1, _MAX_REACT_ROUNDS + 2):
+                can_look = react_round <= _MAX_REACT_ROUNDS and tool_room > 0
+                if can_look:
+                    log.info("[improve] ReAct round %d/%d", react_round, _MAX_REACT_ROUNDS)
+                    # The tools go with every call: without them the model could
+                    # never look twice, and in 945 investigations (2026-12-14..21)
+                    # it never did. No JSON mode here, because some gateways
+                    # refuse it together with tools; the parser accepts prose.
+                    ask: Dict[str, Any] = {"tools": llm.get_tools_definition(), "tool_choice": "auto"}
+                else:
+                    log.info("[improve] ReAct loop spent its rounds or its reading allowance, forcing final answer")
                     # Force a final answer without tools. Say so: offered no tools,
                     # a model mid-investigation replied with empty content, and
                     # parsing that crashed the whole cycle (2026-09-25 00:29).
                     messages.append({"role": "user", "content": prompts.load_program_section("react_final")})
-                    resp = llm.create_completion(
-                        identify_client,
-                        model=model,
-                        messages=messages,
-                        response_format={"type": "json_object"}
-                    )
-                    task_data = _parse_react_answer(resp.choices[0].message.content)
-                    if task_data is None:
-                        break
-                    if resp.usage:
-                        task_data["_usage"] = {
-                            "prompt_tokens": resp.usage.prompt_tokens,
-                            "completion_tokens": resp.usage.completion_tokens,
-                            "total_tokens": resp.usage.total_tokens,
-                        }
+                    ask = {"response_format": {"type": "json_object"}}
+                resp = llm.create_completion(identify_client, model=model, messages=messages, **ask)
+                msg = resp.choices[0].message
+                if can_look and msg.tool_calls:
+                    # More tool calls -- execute and feed results back
+                    messages.append({"role": "assistant", "tool_calls": msg.tool_calls})
+                    _run_tools(msg.tool_calls)
+                    continue
+                task_data = _parse_react_answer(msg.content)
+                if task_data is not None and resp.usage:
+                    task_data["_usage"] = {
+                        "prompt_tokens": resp.usage.prompt_tokens,
+                        "completion_tokens": resp.usage.completion_tokens,
+                        "total_tokens": resp.usage.total_tokens,
+                    }
+                break
 
             # Lesson 8: "{}" straight after a tool round is the model losing the
             # thread, not a verdict that nothing needs doing; 57 cycles in the week

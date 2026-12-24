@@ -1029,3 +1029,71 @@ def test_a_red_suite_tells_identify_why_each_test_fails(cycle, repo, monkeypatch
     _run(repo)
     assert "tests/test_calc.py::test_div: assert 0 == 2" in seen[0]
     assert "where 0 = div(4, 2)" in seen[0]
+
+
+def _tool_call(name="read_file_content", args='{"file_path": "src/ouroboros/backlog.py"}', id="1"):
+    return SimpleNamespace(id=id, function=SimpleNamespace(name=name, arguments=args))
+
+
+def _completion(content=None, tool_calls=None):
+    return SimpleNamespace(usage=None, choices=[SimpleNamespace(
+        message=SimpleNamespace(tool_calls=tool_calls, content=content))])
+
+
+def _investigate(monkeypatch, replies):
+    """identify opens with a tool call; `replies` answer the follow-ups. Returns those calls."""
+    import json as _json
+    monkeypatch.setattr(improvement.llm, "identify_improvements", lambda *a, **k: ({
+        "_tool_calls": [_tool_call()], "_messages": [{"role": "system", "content": "s"}]}, None))
+    good = _json.dumps(_task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"]))
+    calls = []
+
+    def create(_client, **kw):
+        calls.append({**kw, "messages": list(kw["messages"])})
+        reply = replies[len(calls) - 1] if kw.get("tools") and len(calls) <= len(replies) else good
+        return _completion(content=reply) if isinstance(reply, str) else _completion(tool_calls=reply)
+
+    monkeypatch.setattr(improvement.llm, "create_completion", create)
+    return calls
+
+
+def _finish(cycle, repo):
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "def encode_text(t):\n    return t.strip()\n", "d")]
+    return _run(repo)
+
+
+def test_a_follow_up_call_can_look_again(cycle, repo, monkeypatch):
+    """945 investigations in 2026-12-14..21 and none reached a second round:
+    the follow-up calls were sent without the tools."""
+    calls = _investigate(monkeypatch, [[_tool_call("grep_codebase", '{"pattern": "encode_text"}', "2")]])
+    result = _finish(cycle, repo)
+    assert result is not None and result.task.task_type == "refactor"
+    offered = [[t["function"]["name"] for t in c.get("tools") or []] for c in calls]
+    assert len(calls) == 2 and all("grep_codebase" in names for names in offered)
+    assert all("response_format" not in c for c in calls), "some gateways refuse JSON mode together with tools"
+    assert "encode_text" in calls[1]["messages"][-1]["content"], "the second look's result was sent back"
+
+
+def test_an_investigation_ends_with_a_plain_ask(cycle, repo, monkeypatch):
+    calls = _investigate(monkeypatch, [[_tool_call(id=str(i))] for i in range(5)])
+    assert _finish(cycle, repo) is not None
+    assert len(calls) == 6
+    assert "tools" not in calls[-1] and "JSON" in calls[-1]["messages"][-1]["content"]
+
+
+def test_tool_results_cannot_flood_the_prompt(cycle, repo, monkeypatch):
+    """Every round resends the results before it, so they are bounded together."""
+    monkeypatch.setattr(improvement.ToolRunner, "execute", lambda self, name, args: "line of source\n" * 20_000)
+    calls = _investigate(monkeypatch, [[_tool_call(id=str(i))] for i in range(5)])
+    assert _finish(cycle, repo) is not None
+    read = sum(len(m["content"]) for m in calls[-1]["messages"] if m["role"] == "tool")
+    assert read <= 130_000
+    assert "tools" not in calls[-1]
+
+
+def test_the_run_tests_tool_reuses_the_cycles_own_run(cycle, repo, monkeypatch):
+    from ouroboros import test_runner
+    monkeypatch.setattr(test_runner, "run_tests", lambda *_a, **_k: pytest.fail("ran the suite again"))
+    calls = _investigate(monkeypatch, [[_tool_call("run_tests", "{}", "2")]])
+    _finish(cycle, repo)
+    assert "10 passed" in calls[1]["messages"][-1]["content"]
