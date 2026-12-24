@@ -298,11 +298,21 @@ SANDBOX_PROFILE = """(version 1)
        (subpath "/dev"))
 (deny file-read* (subpath "{home}"))
 (allow file-read* (subpath "{home}/.local/share/uv") (subpath "{home}/.cache/uv"))
-(deny file-read* (subpath "{tasks}") (subpath "{results}") (subpath "{git}"))
+(deny file-read* (subpath "{tasks}") (subpath "{results}") (subpath "{git}") (subpath "{git_common}"))
+"""
+# Added when the run can do without the network (see probe_sandbox): the only
+# address left is this machine's own, where bench/gateway.py listens.
+SANDBOX_NO_NETWORK = """(deny network*)
+(allow network* (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+"""
+# For the plain loop, which has a shell: this checkout's source holds the fixes.
+SANDBOX_NO_SOURCE = """(deny file-read* (subpath "{src}"))
 """
 
 
-def sandbox_cmd(cmd: list[str], work: Path, shared: Path, readable: tuple = ()) -> list[str]:
+def sandbox_cmd(cmd: list[str], work: Path, shared: Path, readable: tuple = (),
+                network: bool = True) -> list[str]:
     """Jail the worker and everything it spawns, generated code included.
 
     Writes only into its own sandbox and the run's shared counter dir; no
@@ -310,6 +320,8 @@ def sandbox_cmd(cmd: list[str], work: Path, shared: Path, readable: tuple = ()) 
     of the harness repo's history, which holds every fix.
     Network stays open because the worker must reach the LLM gateway; the key
     is dropped from the environment once the client holds it.
+    With network=False (macOS) the worker is left only this machine's loopback,
+    where the gateway listens, and never holds the key.
 
     On Linux the jail is an allowlist (ouroboros/jail.py): the system, Python,
     `readable` and the two writable dirs exist, nothing else does. It has no
@@ -323,8 +335,98 @@ def sandbox_cmd(cmd: list[str], work: Path, shared: Path, readable: tuple = ()) 
     profile = SANDBOX_PROFILE.format(
         work=work.resolve(), shared=shared.resolve(), home=Path.home().resolve(),
         tasks=common.TASKS_DIR.resolve(), results=common.RESULTS_DIR.resolve(),
-        git=(common.REPO / ".git").resolve())
+        git=(common.REPO / ".git").resolve(), git_common=git_common_dir())
+    if not network:
+        profile += SANDBOX_NO_NETWORK
+    if not readable:
+        profile += SANDBOX_NO_SOURCE.format(src=(common.REPO / "src").resolve())
     return ["sandbox-exec", "-p", profile, *cmd]
+
+
+def git_common_dir() -> Path:
+    """Where the history is; in a worktree that is not REPO/.git."""
+    out = common.git(common.REPO, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    return Path(out.strip()).resolve()
+
+
+PROBE = r"""
+import json, os, socket, sys, urllib.error, urllib.request
+spec, out = json.loads(sys.argv[1]), {}
+def attempt(name, f):
+    try:
+        f()
+        out[name] = "ALLOWED"
+    except urllib.error.HTTPError as exc:
+        out[name] = "reached, HTTP %d" % exc.code
+    except Exception as exc:
+        out[name] = "blocked (%s)" % type(exc).__name__
+def read(path):
+    (os.listdir if os.path.isdir(path) else lambda p: open(p, "rb").read(1))(path)
+def write(folder):
+    name = os.path.join(folder, "bench-probe")
+    open(name, "w").close()
+    os.unlink(name)
+def ask(url):
+    urllib.request.build_opener(urllib.request.ProxyHandler({})).open(
+        urllib.request.Request(url + "/chat/completions", data=b"{}", method="POST"), timeout=10)
+if spec["sock"]:
+    sys.path.insert(0, spec["bench"])
+    import gateway
+    gateway.bridge(spec["sock"])
+for name, path in spec["read"].items():
+    attempt("read " + name, lambda: read(path))
+for name, path in spec["write"].items():
+    attempt("write " + name, lambda: write(path))
+attempt("network", lambda: socket.create_connection(("1.1.1.1", 443), timeout=5).close())
+if spec["url"]:
+    attempt("model gateway", lambda: ask(spec["url"]))
+print(json.dumps(out))
+"""
+
+
+def probe_sandbox(network: bool, source: bool = False) -> tuple[dict, list[str]]:
+    """What a worker can reach, tried for real, and what of that is wrong.
+
+    Sends nothing to a model: the gateway is asked with a wrong token.
+    """
+    work, shared = (Path(tempfile.mkdtemp(prefix=f"bench-probe-{n}-")) for n in ("w", "s"))
+    (work / "snap").mkdir()
+    sock = shared / "gateway.sock" if common.LINUX else None
+    gate = None if network else gateway.Gateway(sock, "http://127.0.0.1:9", "probe")
+    patch = next(common.TASKS_DIR.glob("*/gold.patch"))
+    must_fail = {"gold patches": patch, "tasks": common.TASKS_DIR, "home": Path.home(),
+                 "git history": git_common_dir()}
+    if common.LINUX:
+        must_fail.update({"repository": common.REPO / "README.md", "keys": Path.home() / ".config",
+                          "other processes' environment": Path("/proc") / str(os.getpid()) / "environ"})
+    if common.LINUX or not source:
+        must_fail["fixed source"] = common.REPO / "src" / "ouroboros" / "llm.py"
+    spec = {"read": {**{k: str(v) for k, v in must_fail.items()}, "own snapshot": str(work / "snap")},
+            "write": {"home": str(Path.home()), "repository": str(common.REPO), "root": "/", "usr": "/usr",
+                      "own snapshot": str(work / "snap")},
+            "url": gate.inner_url if gate else "", "sock": str(sock) if gate and sock else "",
+            "bench": str(common.BENCH)}
+    readable = (common.BENCH / "gateway.py",) if source else ()
+    try:
+        proc = subprocess.run(
+            sandbox_cmd([sys.executable, "-c", PROBE, json.dumps(spec)], work, shared, readable, network),
+            cwd=work / "snap", capture_output=True, text=True, timeout=90,
+            env={"PATH": os.environ.get("PATH", ""), "HOME": str(work)})
+        found = json.loads(proc.stdout.strip().splitlines()[-1]) if proc.returncode == 0 and proc.stdout else {}
+        wrong = [] if found else [f"nothing runs in the sandbox: {proc.stderr.strip()[-400:]}"]
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        found, wrong = {}, [f"nothing runs in the sandbox: {exc}"]
+    finally:
+        if gate:
+            gate.close()
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(shared, ignore_errors=True)
+    for name, got in found.items():
+        want = ("ALLOWED" if name.endswith("own snapshot") else "reached, HTTP 401" if name == "model gateway"
+                else got if name == "network" and network else "blocked")
+        if not got.startswith(want):
+            wrong.append(f"{name}: {got}")
+    return found, wrong
 
 
 def agent_src_patch(snap: Path) -> str:
@@ -372,7 +474,7 @@ def run_task(task: dict, mode: str, run_dir: Path, args: argparse.Namespace) -> 
             cfg = bench_agent_json(home, args.solver)
             key = os.environ["BENCH_LLM_API_KEY"]
             if args.gateway:
-                cfg["llm_base_url"], key = gateway.INNER_BASE_URL, args.gateway.token
+                cfg["llm_base_url"], key = args.gateway.inner_url, args.gateway.token
                 (home / ".config" / "moltbook" / "agent.json").write_text(json.dumps(cfg, indent=2))
             fakebin = work / "bin"
             fakebin.mkdir()
@@ -400,7 +502,8 @@ def run_task(task: dict, mode: str, run_dir: Path, args: argparse.Namespace) -> 
                     # The plain loop has a shell, and this checkout's source holds
                     # the fixes: it is not given a copy.
                     readable = () if mode == "mini" else (args.agent_src,)
-                    subprocess.run(sandbox_cmd(cmd, work, args.shared, readable), cwd=snap, env=env,
+                    subprocess.run(sandbox_cmd(cmd, work, args.shared, readable, network=not args.gateway),
+                                   cwd=snap, env=env,
                                    stdout=log, stderr=subprocess.STDOUT, timeout=CYCLE_TIMEOUT)
                 except subprocess.TimeoutExpired:
                     row["worker_timeout"] = True
@@ -466,6 +569,9 @@ def main() -> int:
                     help="the live case: withhold the failing test, offer the bug as a claim")
     ap.add_argument("--note", default="")
     ap.add_argument("--keep", action="store_true", help="keep sandboxes for inspection")
+    ap.add_argument("--probe", action="store_true", help="only try what the sandbox lets through")
+    ap.add_argument("--no-row", action="store_true",
+                    help="leave results.tsv alone (compare.py keeps its own record)")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--worker-out", help=argparse.SUPPRESS)
     ap.add_argument("--counter", help=argparse.SUPPRESS)
@@ -475,6 +581,12 @@ def main() -> int:
 
     if args.worker:
         return worker(args)
+    args.open_network = False
+    if args.probe:
+        found, wrong = probe_sandbox(network=False)
+        print("\n".join(f"{name:<36} {got}" for name, got in found.items()))
+        print("\n".join(["", *(f"WRONG: {w}" for w in wrong)]) if wrong else "\nthe sandbox holds")
+        return 1 if wrong else 0
     asks_model = args.mode in ("cycle", "mini")
     if common.LINUX:
         if not common.jail.available():
@@ -513,8 +625,20 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         cfg = bench_agent_json(Path(tmp), args.solver)
     args.gateway = args.gateway_sock = None
-    if asks_model and common.LINUX:
-        args.gateway_sock = args.shared / "gateway.sock"
+    if asks_model:
+        found, wrong = probe_sandbox(network=False, source=args.mode == "cycle")
+        if wrong and not common.LINUX:
+            # Old macOS profile: what every run before 2026-12-24 used.
+            print(f"warning: the sandbox without network does not work here ({'; '.join(wrong)}); "
+                  "the agent's code will have network access", file=sys.stderr)
+            args.note = f"{args.note} [network open]".strip()
+            found, wrong = probe_sandbox(network=True, source=args.mode == "cycle")
+            args.open_network = True
+        if wrong:
+            print(f"the sandbox does not hold: {'; '.join(wrong)}", file=sys.stderr)
+            return 2
+    if asks_model and not args.open_network:
+        args.gateway_sock = args.shared / "gateway.sock" if common.LINUX else None
         args.gateway = gateway.Gateway(args.gateway_sock, cfg["llm_base_url"],
                                        os.environ["BENCH_LLM_API_KEY"])
 
@@ -529,11 +653,19 @@ def main() -> int:
               f"req={row.get('requests', 0)}", flush=True)
         return row
 
-    with ThreadPoolExecutor(args.workers) as pool:
-        rows = list(pool.map(one, tasks))
+    try:
+        with ThreadPoolExecutor(args.workers) as pool:
+            rows = list(pool.map(one, tasks))
+    finally:
+        # From the counter, not the rows: an interrupted run, or a worker that
+        # was killed, has spent its requests all the same.
+        counter = args.shared / "requests.count"
+        common.ledger_add(run_id, int(counter.read_text().strip() or 0) if counter.exists() else 0)
+        if args.gateway:
+            args.gateway.close()
+        shutil.rmtree(args.shared, ignore_errors=True)
 
     (run_dir / "rows.json").write_text(json.dumps(rows, indent=2))
-    common.ledger_add(run_id, sum(r.get("requests", 0) for r in rows))
     scored = [r for r in rows if not r.get("invalid")]
     resolved = sum(bool(r.get("resolved")) for r in scored)
     usage = [r.get("usage") or {} for r in rows]
@@ -551,12 +683,13 @@ def main() -> int:
         "wall_min": round((time.time() - t0) / 60, 1), "note": args.note,
     }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
-    tsv = common.BENCH / "results.tsv"
-    new = not tsv.exists()
-    with open(tsv, "a") as f:
-        if new:
-            f.write(TSV_HEADER)
-        f.write("\t".join(str(summary[k]) for k in TSV_HEADER.strip().split("\t")) + "\n")
+    if not args.no_row:
+        tsv = common.BENCH / "results.tsv"
+        new = not tsv.exists()
+        with open(tsv, "a") as f:
+            if new:
+                f.write(TSV_HEADER)
+            f.write("\t".join(str(summary[k]) for k in TSV_HEADER.strip().split("\t")) + "\n")
     print(json.dumps(summary, indent=2))
     return 0
 

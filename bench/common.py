@@ -19,7 +19,8 @@ LINUX = sys.platform.startswith("linux")
 # Every request the bench spends on the OpenRouter key, by day, across runs and
 # outer-loop invocations. The key is production's: the bench gets what is left
 # under DAILY_CAP, and a 429 must never be the first sign the day is spent.
-LEDGER = RESULTS_DIR / "ledger.tsv"
+# BENCH_LEDGER points several checkouts on one machine at the same count.
+LEDGER = Path(os.environ.get("BENCH_LEDGER") or RESULTS_DIR / "ledger.tsv")
 DAILY_CAP = int(os.environ.get("BENCH_DAILY_CAP", "300"))
 
 # Agent state that a historical snapshot carries and a fresh agent must not
@@ -34,7 +35,7 @@ STATE_PATHS = (
 # Never handed to a snapshot's test run: tests mock the network, and a test
 # that does not would spend the live agent's shared quota.
 SECRET_ENV = ("OPENAI_API_KEY", "LLM_API_KEY", "LLM_OVERFLOW_API_KEY",
-              "OPENROUTER_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "BW_SESSION")
+              "OPENROUTER_API_KEY", "BENCH_LLM_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "BW_SESSION")
 
 _SUMMARY_RE = re.compile(r"^(PASSED|FAILED|ERROR|XPASS|XFAIL|SKIPPED)\s+(\S+)")
 
