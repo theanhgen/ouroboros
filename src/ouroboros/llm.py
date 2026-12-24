@@ -924,7 +924,7 @@ def _drift_hint(content: str, search: str) -> str:
 
 
 def apply_edit_blocks(
-    files: Dict[str, str], blocks: List[Tuple[str, str, str]]
+    files: Dict[str, str], blocks: List[Tuple[str, str, str]], raise_on_error: bool = False
 ) -> Tuple[Dict[str, str], List[str]]:
     """Apply blocks to files; return (new contents by path, errors).
 
@@ -957,17 +957,26 @@ def apply_edit_blocks(
         ranges.sort()
         for i in range(len(ranges) - 1):
             if ranges[i][1] > ranges[i + 1][0]:
-                errors.append(f"{path}: overlapping edit blocks")
+                error = f"{path}: overlapping edit blocks"
+                if raise_on_error:
+                    raise ValueError(error)
+                errors.append(error)
                 return {}, errors
 
     for path, search, replace in blocks:
         if not path:
-            errors.append("a block has no file path before it")
+            error = "a block has no file path before it"
+            if raise_on_error:
+                raise ValueError(error)
+            errors.append(error)
             continue
         content = current.get(path, files.get(path))
         if not search.strip():
             if content:
-                errors.append(f"{path}: empty SEARCH on an existing file")
+                error = f"{path}: empty SEARCH on an existing file"
+                if raise_on_error:
+                    raise ValueError(error)
+                errors.append(error)
                 continue
             current[path] = replace
             continue
@@ -982,11 +991,14 @@ def apply_edit_blocks(
             continue
         found, count = _find_block(content, search)
         if found is None:
-            errors.append(
+            error = (
                 f"{path}: SEARCH block {'not found' if count == 0 else f'matches {count} times'}: "
                 f"{search.strip().splitlines()[0][:80]!r}"
                 + (_drift_hint(content, search) if count == 0 else "")
             )
+            if raise_on_error:
+                raise ValueError(error)
+            errors.append(error)
             continue
         start, end, shift = found
         if shift:
@@ -1009,13 +1021,16 @@ def apply_edit_blocks(
                     consistent = False
                     break
             if not consistent:
-                errors.append(
+                error = (
                     f"{path}: SEARCH block uses a different indentation than "
                     f"the file and the replacement is not at the same "
                     f"indentation level as the SEARCH block; refusing to "
                     f"apply it (would double-indent): "
                     f"{search.strip().splitlines()[0][:80]!r}"
                 )
+                if raise_on_error:
+                    raise ValueError(error)
+                errors.append(error)
                 continue
             if sign > 0:
                 # File is more indented than SEARCH: bump replacement to file level.
@@ -1146,7 +1161,12 @@ def generate_code(
         if on_error is not None:
             on_error("EmptyChanges: reply had no SEARCH/REPLACE blocks")
         return [], usage
-    new_contents, errors = apply_edit_blocks(files, blocks)
+    try:
+        new_contents, errors = apply_edit_blocks(files, blocks, raise_on_error=True)
+    except ValueError as e:
+        errors = [str(e)]
+        new_contents = {}
+
     if errors:
         # One corrective round, as aider does: name the blocks that missed
         # and ask for the whole set again with SEARCH copied exactly.
@@ -1174,7 +1194,11 @@ def generate_code(
             usage = {k: usage.get(k, 0) + retry_usage.get(k, 0) for k in usage}
         retry_blocks = parse_edit_blocks(retry_content or "")
         if retry_blocks:
-            new_contents, errors = apply_edit_blocks(files, retry_blocks)
+            try:
+                new_contents, errors = apply_edit_blocks(files, retry_blocks, raise_on_error=True)
+            except ValueError as e:
+                errors = [str(e)]
+                new_contents = {}
         elif corrective_truncated:
             # The corrective reply was cut off by the output token limit, so it
             # yielded no blocks even though a shorter prompt might fit. Retry
@@ -1192,7 +1216,11 @@ def generate_code(
                 usage = {k: usage.get(k, 0) + shorter_usage.get(k, 0) for k in usage}
             shorter_blocks = parse_edit_blocks(shorter_content or "")
             if shorter_blocks:
-                new_contents, errors = apply_edit_blocks(files, shorter_blocks)
+                try:
+                    new_contents, errors = apply_edit_blocks(files, shorter_blocks, raise_on_error=True)
+                except ValueError as e:
+                    errors = [str(e)]
+                    new_contents = {}
     if errors:
         log.warning("generate_code: %d edit(s) did not apply: %s", len(errors), "; ".join(errors)[:500])
         if on_error is not None:
