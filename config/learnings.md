@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | reverted | Test regression detected: 0 failures before, 1 after
-2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering the | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
-2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | failed | planning call failed: InternalServerError: Error code: 502 - {'error': {'message':
 2026-12-23 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for src/ouroboros/backends.py covering cli_av | duplicate | cooldown: src/ouroboros/backends.py::_run_agy failed 4 times in the la
 2026-12-23 | add_test | Add unit tests for `cli_available(backend)` in src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::cli_available failed 3 times in t
@@ -98,3 +95,6 @@
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::gener | failed | generation failed: EditMismatch: tests/test_llm_generate_code.py: empty SEARCH 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::trunc | duplicate | cooldown: tests/test_llm_truncate_tokens.py was already changed succes
+2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::_validate_organ | reverted | Test regression detected: 0 failures before, 7 after
