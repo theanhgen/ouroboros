@@ -228,6 +228,9 @@ def _run_claude(
     proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
     if proc.returncode != 0:
         raise CLIBackendError(f"claude exited {proc.returncode}: {proc.stderr[:500]}")
+    if not proc.stdout.strip():
+        # Parsed, this was "invalid JSON" and final; codex and agy retry it.
+        raise CLIBackendError("claude exited 0 but printed nothing", retryable=True)
     return parse_claude_output(proc.stdout)
 
 

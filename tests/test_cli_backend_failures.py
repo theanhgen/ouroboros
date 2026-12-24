@@ -230,3 +230,18 @@ def test_cli_client_retries_on_empty_reply(monkeypatch):
     
     assert text == "success"
     assert len(attempts) == 3
+
+
+@pytest.mark.parametrize("returncode, calls, message", [
+    (0, 3, "claude exited 0 but printed nothing"),
+    (1, 1, "claude exited 1: boom"),
+])
+def test_claude_printing_nothing_is_retried_but_a_failed_exit_is_not(monkeypatch, returncode, calls, message):
+    seen = []
+    monkeypatch.setattr(backends, "resolve_binary", lambda name: "/usr/bin/" + name)
+    monkeypatch.setattr(backends.time, "sleep", lambda _d: None)
+    monkeypatch.setattr(backends.subprocess, "run", lambda cmd, **k: seen.append(cmd) or
+                        subprocess.CompletedProcess(cmd, returncode, "", "boom"))
+    with pytest.raises(backends.CLIBackendError, match=message):
+        backends.CLIClient("claude")._invoke("system", "user", False)
+    assert len(seen) == calls
