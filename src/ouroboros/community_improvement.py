@@ -376,6 +376,14 @@ def _step_analyze(
     suggestions.sort(key=lambda s: s.get("confidence", 0), reverse=True)
     best = suggestions[0]
 
+    if best.get("confidence", 0) < 0.6:
+        log.info(
+            "[community] Low confidence (%.2f), skipping",
+            best.get("confidence", 0)
+        )
+        analysis["skipped_reason"] = "low_confidence"
+        return analysis
+
     ci["selected_comment"] = {
         "author": best.get("author", "unknown"),
         "content": best.get("approach", ""),
