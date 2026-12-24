@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for answer_question in src/ouroboros/llm.py i | reverted | Test regression detected: 0 failures before, 5 after
-2026-12-23 | add_test | Add unit tests for core holographic HRR operations (bind, un | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
-2026-12-23 | add_test | Add a unit test for `cmd_backlog_list` in `tests/test_cli.py | failed | generation failed: EditMismatch: tests/test_cli.py: SEARCH block not found: 'as
 2026-12-23 | add_test | Add unit tests for src/ouroboros/attention.py::generate_repl | duplicate | cooldown: tests/test_attention.py failed 5 times in the last 7 days
 2026-12-23 | add_test | Add direct unit tests for bluesky.create_post covering recor | duplicate | cooldown: tests/test_bluesky.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests for `answer_question` in `src/ouroboros/llm.p | duplicate | cooldown: src/ouroboros/llm.py::create_completion failed 4 times in th
@@ -98,3 +95,6 @@
 2026-12-24 | refactor | Consolidate duplicated JSON file I/O logic by migrating `sto | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
 2026-12-24 | fix_bug | Improve src/ouroboros/llm.py::apply_edit_blocks to detect an | success | tests: 2154 -> 2155
 2026-12-24 | add_test | Add unit tests for src/ouroboros/policies.py in a new file t | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that e | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-24 | fix_bug | Add a regression test for apply_github_fix verifying it reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-24 | add_test | Add unit tests for CLIClient._invoke empty-output retry beha | reverted | New test errors detected: 0 errors before, 3 after
