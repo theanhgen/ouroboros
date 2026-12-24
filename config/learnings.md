@@ -1,5 +1,3 @@
-2026-12-23 | add_test | Add unit tests for `encode_fact` in `src/ouroboros/holograph | failed | Unparseable: src/ouroboros/holographic.py (line 1: invalid syntax. Perhaps you f
-2026-12-23 | refactor | Refactor `load_json_file` from `src/ouroboros/storage.py` in | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
 2026-12-23 | add_test | Add unit tests for answer_question in src/ouroboros/llm.py i | failed | generation failed: EditMismatch: tests/test_llm.py: SEARCH block not found: 'de
 2026-12-23 | add_test | Add unit tests for `encode_fact` in `src/ouroboros/holograph | duplicate | cooldown: src/ouroboros/holographic.py::encode_fact failed 3 times in 
 2026-12-23 | add_test | Add a unit test for `cmd_moltbook_status` in `tests/test_cli | failed | generation failed: EditMismatch: tests/test_cli.py: SEARCH block not found: '@p
@@ -98,3 +96,5 @@
 2026-12-24 | fix_bug | Improve `apply_edit_blocks` in `src/ouroboros/llm.py` to be  | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_bug | Sanitize the environment for `_run_claude` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::_run_claude was already changed s
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
+2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_claude so that when clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
+2026-12-24 | fix_bug | Update CLIClient._invoke to stop retrying empty CLI output ( | reverted | Test regression detected: 0 failures before, 1 after
