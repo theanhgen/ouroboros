@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add focused unit tests to tests/test_memory.py covering Memo | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-23 | fix_test | Add a regression test to tests/test_backends_timeout_retry.p | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | fix_bug | Add a regression test to tests/test_github_improvement.py ve | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Improve `apply_edit_blocks` in `src/ouroboros/llm.py` to be  | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_bug | Fix `generate_code` in `src/ouroboros/llm.py` to reset `cont | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | success | tests: 2148 -> 2153
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::fit_m | reverted | Test regression detected: 0 failures before, 4 after
