@@ -1000,6 +1000,8 @@ def apply_edit_blocks(
                     _dedent(line) for line in replace.splitlines(keepends=True)
                 )
         current[path] = content[:start] + replace + content[end:]
+    if errors:
+        return {}, errors
     return current, errors
 
 
