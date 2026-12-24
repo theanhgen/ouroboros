@@ -1,5 +1,3 @@
-2026-12-23 | add_test | Add deterministic unit tests for generate_incident_post in s | reverted | Test regression detected: 0 failures before, 8 after
-2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests to tests/test_backends_messages_to_prompt.py  | duplicate | cooldown: tests/test_backends_messages_to_prompt.py was already change
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | success | tests: 2133 -> 2137
 2026-12-23 | add_test | Add unit tests for `src/ouroboros/bluesky.py::rkey` in `test | failed | generation failed: EditMismatch: tests/test_bluesky.py: SEARCH block not found:
@@ -98,3 +96,5 @@
 2026-12-24 | add_test | Add unit tests for src/ouroboros/memory.py::CodeASTVisitor i | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | add_test | Add unit tests for pure scheduling helpers in src/ouroboros/ | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
+2026-12-24 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | duplicate | cooldown: tests/test_memory_prune_to_snr.py failed 3 times in the last
+2026-12-24 | fix_test | Add a regression test for attention.py `_reason`/`_cluster_k | reverted | Test regression detected: 0 failures before, 7 after
