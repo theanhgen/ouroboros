@@ -6,6 +6,8 @@ import os
 import re
 from pathlib import Path
 
+from .nightcrew import target as crew
+
 def _prompts_path() -> str:
     """Path to the prompts.json file."""
     # Try to find it relative to this file
@@ -31,7 +33,9 @@ def load_program_section(name: str) -> str:
     sections = dict(_PROGRAM_SECTION_RE.findall(_PROGRAM_PATH.read_text(encoding="utf-8")))
     if name not in sections:
         raise KeyError(f"program.md has no '{name}' section")
-    return sections[name]
+    text = sections[name]
+    target = crew.current()
+    return text.replace("the Ouroboros codebase", f"the {target.root_path.name} codebase") if target else text
 
 
 def load_comment_system_prompt() -> str:

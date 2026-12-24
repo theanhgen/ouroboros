@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .nightcrew.target import state_root
 from .storage import load_json_file, save_json_file, update_json_file
 from .state_persistence import _state_path
 from .storage_helper import extract_snapshots
@@ -17,7 +18,7 @@ MAX_SNAPSHOTS = 200
 
 
 def _metrics_path(repo_root: Path) -> Path:
-    return _state_path(repo_root, METRICS_FILE)
+    return _state_path(state_root(repo_root), METRICS_FILE)
 
 
 

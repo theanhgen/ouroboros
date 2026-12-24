@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from . import git_ops
 from .codebase import get_repo_root
 from .model_defaults import DEFAULT_OPENAI_MODEL
+from .nightcrew.target import for_repo, state_root
 from .storage import (
     CycleRecord,
     MetricRecord,
@@ -64,7 +65,7 @@ class EvaluationRecord:
 
 def _history_path(repo_root: Optional[Path] = None) -> Path:
     root = repo_root or get_repo_root()
-    return root / HISTORY_FILE
+    return state_root(root) / HISTORY_FILE
 
 
 def record_improvement(result: "ImprovementResult", repo_root: Optional[Path] = None, model: str = DEFAULT_OPENAI_MODEL) -> None:
@@ -161,7 +162,7 @@ def _history_storage(repo_root: Optional[Path] = None) -> OuroborosStorage:
     """
     if repo_root is None:
         return OuroborosStorage()
-    return OuroborosStorage(db_path=Path(repo_root) / "config" / "ouroboros.db")
+    return OuroborosStorage(db_path=state_root(repo_root) / "config" / "ouroboros.db")
 
 
 def load_history(repo_root: Optional[Path] = None) -> List[EvaluationRecord]:
@@ -237,6 +238,7 @@ def check_pr_outcomes(
 ) -> List[EvaluationRecord]:
     """Poll open PRs and update their outcomes in history."""
     root = repo_root or get_repo_root()
+    target = for_repo(root)
     history = load_history(root)
     updated = False
 
@@ -261,7 +263,7 @@ def check_pr_outcomes(
                 checks_status = git_ops.get_pr_checks_status(root, record.pr_url)
                 if checks_status == "pass":
                     log.info("PR %s checks passed; attempting auto-merge", record.pr_url)
-                    if git_ops.auto_merge_pr(root, record.pr_url):
+                    if git_ops.auto_merge_pr(root, record.pr_url, kind=record.task_type):
                         res = subprocess.run(
                             ["gh", "pr", "view", record.pr_url, "--json", "state", "-q", ".state"],
                             cwd=root,
@@ -272,7 +274,9 @@ def check_pr_outcomes(
                         )
                         state = res.stdout.strip()
 
-            if state == "OPEN":
+            # In a repository the agent only looks after, an open PR is a
+            # proposal waiting for the owner. It is not closed for waiting.
+            if state == "OPEN" and target is None:
                 # A PR that never merges does not slow the agent down, it stops
                 # it: has_open_improvement_prs gates every later cycle on this
                 # one staying open. Warn while a human might still be coming,
@@ -313,6 +317,12 @@ def check_pr_outcomes(
                         state.lower(),
                     )
                     continue
+                if target is not None and state == "MERGED":
+                    from .nightcrew import permissions
+                    sha = git_ops.get_merge_commit(root, record.pr_url)
+                    if not sha:
+                        continue  # without it an undo could not be noticed; retry
+                    permissions.record_merged(target, record.task_type, record.pr_url, sha)
                 record.outcome = state.lower()
                 record.feedback = feedback
                 # Update the one row rather than rewriting every record.

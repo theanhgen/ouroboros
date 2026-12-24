@@ -8,6 +8,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .nightcrew import target as crew
+
 log = logging.getLogger(__name__)
 
 
@@ -98,7 +100,13 @@ def extract_code_metadata(content: str, path: str = "") -> FileMetadata:
 
 
 def get_repo_root() -> Path:
-    """Return the git repository root directory."""
+    """Return the root of the repository to work on.
+
+    Ouroboros's own checkout, unless OUROBOROS_TARGET names another.
+    """
+    target = crew.current()
+    if target is not None:
+        return target.root_path
     try:
         out = subprocess.check_output(
             ["git", "rev-parse", "--show-toplevel"],
@@ -117,9 +125,23 @@ def get_repo_root() -> Path:
     return here.parents[2]
 
 
+def _python_files(root: Path, roots: Any, tests: bool) -> List[Path]:
+    """Python files under a target's paths, tests or everything but."""
+    from .nightcrew.detect import is_test_path
+
+    files = set()
+    for rel in roots:
+        path = root / rel
+        files.update(path.rglob("*.py") if path.is_dir() else [path] if path.is_file() else [])
+    return sorted(f for f in files if is_test_path(f.relative_to(root).as_posix()) == tests)
+
+
 def list_source_files(repo_root: Path | None = None) -> List[Path]:
-    """Return all .py files under src/ouroboros/."""
+    """Return all .py files under src/ouroboros/ (or the target's source)."""
     root = repo_root or get_repo_root()
+    target = crew.for_repo(root)
+    if target is not None:
+        return _python_files(root, target.source_paths, tests=False)
     src_dir = root / "src" / "ouroboros"
     if not src_dir.exists():
         return []
@@ -127,8 +149,11 @@ def list_source_files(repo_root: Path | None = None) -> List[Path]:
 
 
 def get_test_files(repo_root: Path | None = None) -> List[Path]:
-    """Return all test .py files under tests/."""
+    """Return all test .py files under tests/ (or the target's tests)."""
     root = repo_root or get_repo_root()
+    target = crew.for_repo(root)
+    if target is not None:
+        return _python_files(root, target.test_paths, tests=True)
     test_dir = root / "tests"
     if not test_dir.exists():
         return []
@@ -205,7 +230,8 @@ def get_codebase_summary(repo_root: Path | None = None) -> str:
     test_files = get_test_files(root)
 
     parts = ["# Codebase Summary\n"]
-    parts.append("## Source Files (src/ouroboros/)\n")
+    target = crew.for_repo(root)
+    parts.append(f"## Source Files ({', '.join(target.source_paths) if target else 'src/ouroboros/'})\n")
 
     for f in src_files:
         rel = f.relative_to(root)
@@ -230,7 +256,7 @@ def get_codebase_summary(repo_root: Path | None = None) -> str:
                 parts.append(f"  def {func.name}({args_str})")
         parts.append("")
 
-    parts.append("## Test Files (tests/)\n")
+    parts.append(f"## Test Files ({', '.join(target.test_paths) if target else 'tests/'})\n")
     for f in test_files:
         rel = f.relative_to(root)
         line_count = len(f.read_text(encoding="utf-8").splitlines())

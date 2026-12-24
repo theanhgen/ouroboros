@@ -6,6 +6,7 @@ from .config import SafetyConfig
 from .model_defaults import DEFAULT_OPENAI_MODEL
 from .moltbook import MoltbookError, get_feed, get_status, load_credentials, run_loop
 from .policies import require_pr_only
+from .nightcrew.commands import add_crew_commands, select_target
 from .self_modify import get_current_config, modify_runner_config, can_self_modify
 
 
@@ -465,12 +466,15 @@ def _add_improve_commands(subparsers) -> None:
     p_imp_run.add_argument("--model", default=None, help="LLM model to use (default: improvement_model from agent.json)")
     p_imp_run.add_argument("--dry-run", action="store_true", help="Identify only, don't act")
     p_imp_run.add_argument("--force", action="store_true", help="Ignore schedule and run immediately")
+    p_imp_run.add_argument("--target", help="Work on this onboarded repository instead of Ouroboros itself")
     p_imp_run.set_defaults(func=cmd_improve_run)
 
     p_imp_status = imp_sub.add_parser("status", help="Show pending PRs and recent history")
+    p_imp_status.add_argument("--target", help="Of this onboarded repository")
     p_imp_status.set_defaults(func=cmd_improve_status)
 
     p_imp_history = imp_sub.add_parser("history", help="Show past improvements")
+    p_imp_history.add_argument("--target", help="Of this onboarded repository")
     p_imp_history.set_defaults(func=cmd_improve_history)
 
     p_imp_identify = imp_sub.add_parser("identify", help="Dry-run: identify but don't act")
@@ -509,6 +513,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_config_commands(sub)
     _add_backlog_commands(sub)
     _add_improve_commands(sub)
+    add_crew_commands(sub)
 
     return parser
 
@@ -516,6 +521,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    problem = select_target(args)
+    if problem:
+        print(problem)
+        return 2
     return args.func(args)
 
 

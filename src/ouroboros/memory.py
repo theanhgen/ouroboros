@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional
 from . import holographic as hrr
 from .holographic import STOPWORDS
 from .codebase import get_repo_root
+from .nightcrew.target import state_root
 
 log = logging.getLogger(__name__)
 
@@ -296,7 +297,7 @@ class MemoryStore:
         if hrr_dim <= 0:
             raise ValueError(f"hrr_dim must be positive, got {hrr_dim}")
         if db_path is None:
-            db_path = get_repo_root() / "config" / "memory.db"
+            db_path = state_root(get_repo_root()) / "config" / "memory.db"
         self.db_path = Path(db_path).expanduser()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.hrr_dim = hrr_dim

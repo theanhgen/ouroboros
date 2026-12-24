@@ -14,6 +14,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from . import backends, git_ops, lessons, llm, prompts
 from .codebase import get_codebase_summary, get_repo_root, read_file_raw
+from .nightcrew import permissions as crew_permissions
+from .nightcrew import target as crew
 from .config import SafetyConfig
 from .evaluation import (
     EvaluationRecord,
@@ -1022,11 +1024,14 @@ class ToolRunner:
     def execute(self, name: str, args: dict) -> str:
         if name == "grep_codebase":
             pattern = args.get("pattern", "")
+            target = crew.for_repo(self.repo_root)
+            roots = target.source_paths if target else ("src",)
             try:
                 import subprocess
                 # grep exits 1 when it simply found nothing; only >=2 is a real error.
                 proc = subprocess.run(
-                    ["grep", "-r", "-n", "--include=*.py", pattern, str(self.repo_root / "src")],
+                    ["grep", "-r", "-n", "--include=*.py", pattern,
+                     *(str(self.repo_root / r) for r in roots)],
                     text=True, capture_output=True
                 )
                 if proc.returncode == 0:
@@ -1463,6 +1468,9 @@ def _run_improvement_cycle(
     baseline_red = test_results.failed > 0 or test_results.errors > 0
 
     def _identify_gate(candidate: ImprovementTask) -> Optional[str]:
+        forbidden_kind = crew_permissions.refuses_task(repo_root, candidate.task_type)
+        if forbidden_kind:
+            return forbidden_kind
         if stale_type and candidate.task_type == stale_type:
             return (f"task type '{stale_type}' made no test progress in its last "
                     f"{_MAX_STALE_ATTEMPTS} attempts")
@@ -1881,6 +1889,7 @@ def _run_improvement_cycle(
     log.info("[improve] Creating PR...")
     branch_name = git_ops.make_branch_name(task.task_type)
     original_branch = git_ops.current_branch(repo_root)
+    target = crew.for_repo(repo_root)
 
     try:
         git_ops.create_branch(repo_root, branch_name)
@@ -1894,7 +1903,7 @@ def _run_improvement_cycle(
             repo_root,
             title=f"[ouroboros] {task.task_type}: {task.description[:60]}",
             body=pr_body,
-            base="main",
+            base=target.base_branch if target else "main",
         )
         improvement_result.pr_url = pr_url
         log.info("[improve] PR created: %s", pr_url)
@@ -1905,7 +1914,7 @@ def _run_improvement_cycle(
 
         if config.enable_auto_merge and pr_url:
             log.info("[improve] Attempting auto-merge...")
-            if git_ops.auto_merge_pr(repo_root, pr_url):
+            if git_ops.auto_merge_pr(repo_root, pr_url, kind=task.task_type):
                 _fire("auto_merged", f"Auto-merged: {pr_url}")
 
     except Exception as exc:
@@ -1990,7 +1999,7 @@ def _today() -> str:
 
 def _append_learning(repo_root: Path, entry: str) -> None:
     """Append a one-line learning entry to config/learnings.md, capped at 100 lines."""
-    learnings_path = repo_root / "config" / "learnings.md"
+    learnings_path = crew.state_root(repo_root) / "config" / "learnings.md"
     learnings_path.parent.mkdir(parents=True, exist_ok=True)
 
     existing_lines: List[str] = []
@@ -2008,7 +2017,7 @@ def _append_learning(repo_root: Path, entry: str) -> None:
 
 def _read_recent_learnings(repo_root: Path, n: int = 20) -> str:
     """Read the last n lines from config/learnings.md. Returns empty string if file absent."""
-    learnings_path = repo_root / "config" / "learnings.md"
+    learnings_path = crew.state_root(repo_root) / "config" / "learnings.md"
     if not learnings_path.exists():
         return ""
     lines = learnings_path.read_text(encoding="utf-8").splitlines()

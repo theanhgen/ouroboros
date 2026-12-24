@@ -39,6 +39,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from .nightcrew import target as crew
+
 log = logging.getLogger(__name__)
 
 COOLDOWN_SECONDS = 7 * 86400
@@ -404,6 +406,10 @@ def moved_goalposts(task_type: str, before: Any, after: Any, changes: Sequence[A
 # ---------------------------------------------------------------------------
 
 def _is_test_path(path: str) -> bool:
+    if crew.current() is not None:
+        from .nightcrew.detect import is_test_path
+
+        return is_test_path(path)
     return path.startswith("tests/") or Path(path).name.startswith("test_")
 
 
@@ -411,6 +417,13 @@ def _run_test_files(repo_root: Path, test_paths: List[str]) -> Tuple[int, int, i
     """(returncode, failed, errors, output) of pytest on just these files."""
     from .test_runner import _parse_pytest_output
 
+    target = crew.for_repo(repo_root)
+    if target is not None:
+        from .nightcrew.sandbox import run_target_tests
+
+        ran = run_target_tests(target, test_paths, timeout=REPRO_TIMEOUT_SECONDS)
+        counts = ran.counts()
+        return ran.returncode, counts["failed"], counts["error"], ran.output
     cmd = [sys.executable, "-m", "pytest", "-q", "--tb=line", "-p", "no:cacheprovider", *test_paths]
     try:
         proc = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True,

@@ -480,7 +480,7 @@ def get_pr_status(repo: Path, branch: str) -> Optional[str]:
         return None
 
 
-def auto_merge_pr(repo: Path, pr_url: str, strategy: str = "squash") -> bool:
+def auto_merge_pr(repo: Path, pr_url: str, strategy: str = "squash", kind: Optional[str] = None) -> bool:
     """Enable auto-merge on a PR. Returns True on success.
 
     Uses --auto so the PR merges once all checks pass. When the repository has
@@ -488,7 +488,17 @@ def auto_merge_pr(repo: Path, pr_url: str, strategy: str = "squash") -> bool:
     the PR immediately, before CI has had a chance to run, which is the opposite
     of what this function promises. In that case it refuses and returns False,
     leaving the PR open for a human to merge.
+
+    In a repository other than Ouroboros's own, merging also has to be earned
+    for this kind of change (nightcrew/permissions.py). It is checked here
+    because every merge goes through here.
     """
+    from .nightcrew.permissions import refuses_merge
+
+    refusal = refuses_merge(repo, kind, lambda: get_pr_files(repo, pr_url))
+    if refusal:
+        log.info("Leaving %s open for the owner: %s", pr_url, refusal)
+        return False
     try:
         subprocess.run(
             ["gh", "pr", "merge", pr_url, f"--{strategy}", "--auto"],
@@ -633,20 +643,49 @@ def get_pr_checks_status(repo: Path, pr_url: str) -> Optional[str]:
     return None
 
 
+def _gh_lines(repo: Path, *args: str) -> Optional[List[str]]:
+    """Output lines of a read-only gh command, or None if it failed."""
+    try:
+        return subprocess.run(["gh", *args], cwd=repo, capture_output=True, text=True,
+                              check=True, timeout=30).stdout.splitlines()
+    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+
+
+def get_pr_files(repo: Path, pr_url: str) -> Optional[List[str]]:
+    """The files a PR changes, or None when that could not be read."""
+    return _gh_lines(repo, "pr", "view", pr_url, "--json", "files", "-q", ".files[].path") or None
+
+
+def get_merge_commit(repo: Path, pr_url: str) -> str:
+    """The commit a merged PR landed as, or ""."""
+    return next(iter(_gh_lines(repo, "pr", "view", pr_url, "--json", "mergeCommit",
+                               "-q", ".mergeCommit.oid") or []), "")
+
+
 def get_pr_feedback(repo: Path, pr_url: str, max_chars: int = 2000) -> Optional[str]:
-    """Extract review and comment bodies from a PR, truncated.
+    """Extract the owner's review and comment bodies from a PR, truncated.
+
+    Only from allowlisted authors: this text is stored as the record's
+    feedback and shown to later cycles as "previously failed attempts", and
+    anyone can comment on a public PR.
 
     Returns "" when the PR genuinely has no feedback, and None when it could
     not be fetched. The caller records this against a terminal outcome and
     then stops polling that record, so collapsing a timeout into "" would
     discard the review permanently.
     """
+    from .config import SafetyConfig
+
+    allowed = json.dumps([a.lower() for a in SafetyConfig().github_issue_author_allowlist if a])
     try:
         result = subprocess.run(
             [
                 "gh", "pr", "view", pr_url,
                 "--json", "reviews,comments",
-                "-q", '[.reviews[].body, .comments[].body] | map(select(. != null and . != "")) | join("\n---\n")',
+                "-q", '[.reviews[], .comments[]'
+                ' | select(.author.login // "" | ascii_downcase | IN(' + allowed + '[]))'
+                ' | .body] | map(select(. != null and . != "")) | join("\n---\n")',
             ],
             cwd=repo,
             capture_output=True,

@@ -7,7 +7,7 @@ import logging
 import os
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -17,6 +17,8 @@ from .config import SafetyConfig, reviewer_safety_kwargs
 from .evaluation import TERMINAL_OUTCOMES, check_pr_outcomes, load_history
 from .improvement import ImprovementResult, ImprovementTask, run_improvement_cycle
 from .moltbook import load_runner_config, _send_telegram_message
+from .nightcrew import permissions as crew_permissions
+from .nightcrew import target as crew
 from .storage import save_json_file
 
 log = logging.getLogger(__name__)
@@ -44,6 +46,9 @@ class ScheduledImprovementRun:
 
 
 def _scheduler_state_path() -> str:
+    target = crew.current()
+    if target is not None:
+        return str(target.state_path / "config" / "self_improvement_state.json")
     return os.path.expanduser("~/.config/moltbook/self_improvement_state.json")
 
 
@@ -68,6 +73,8 @@ def save_scheduler_state(state: Dict[str, Any]) -> None:
 
 
 def _load_feed_context_state() -> Dict[str, Any]:
+    if crew.current() is not None:
+        return {}  # community text, about Ouroboros: neither belongs in another repository
     path = os.path.expanduser("~/.config/moltbook/state.json")
     if not os.path.exists(path):
         return {}
@@ -243,6 +250,8 @@ def _maybe_create_followup_issue(repo_root: Any, cfg: Any, result: ImprovementRe
         return None
     if not result.task:
         return None
+    if crew.for_repo(repo_root) is not None:
+        return None  # nobody asked for issues in the repositories it looks after
     if not lessons.worth_a_followup(result.details, result.task.task_type):
         # A broken pipeline, an empty edit, an unproven bug or a failed attempt
         # at writing tests tracks nothing.
@@ -324,6 +333,7 @@ def run_scheduled_self_improvement(
         )
 
     repo_root = get_repo_root()
+    target = crew.for_repo(repo_root)
 
     # Pull latest upstream commits so the cycle builds on fresh main
     try:
@@ -331,9 +341,15 @@ def run_scheduled_self_improvement(
     except Exception as exc:
         log.warning("Failed to pull latest before improvement cycle: %s", exc)
 
+    if target is not None:
+        # Before anything else: a merge that did not last costs the permission.
+        for pr_url in crew_permissions.check_undone(target):
+            _send_notification(cfg, f"[{target.name}] {pr_url} was undone; back to proposals only for that kind")
+
     # Auto-commit volatile state files so the worktree is clean for the PR branch.
+    # A target's state is not in its worktree, so there is nothing to commit.
     try:
-        if git_ops.commit_auto_state(repo_root):
+        if target is None and git_ops.commit_auto_state(repo_root):
             log.info("Auto-committed state files to unblock improvement cycle.")
     except Exception as exc:
         log.warning("Failed to auto-commit state files: %s", exc)
@@ -362,7 +378,7 @@ def run_scheduled_self_improvement(
         _close_settled_followups(repo_root, [
             r for r in (history if isinstance(history, list) else [])
             if (r.task_id, r.timestamp) in pending_prs and r.outcome == "merged"
-        ])
+        ] if target is None else [])
     except Exception:
         log.warning("Closing settled follow-ups failed", exc_info=True)
     open_prs = git_ops.has_open_improvement_prs(repo_root)
@@ -396,7 +412,9 @@ def run_scheduled_self_improvement(
     combined_state["self_improvement_scheduler"] = dict(state)
     # Offered to identify as candidate work (lesson 5), and reused below to
     # close the ones a successful cycle settles.
-    open_issues = git_ops.list_open_issues(repo_root)
+    # Not for a target: other people write its issues, and none of their text
+    # may reach an agent that can merge.
+    open_issues = git_ops.list_open_issues(repo_root) if target is None else None
     combined_state["open_issues"] = open_issues if isinstance(open_issues, list) else None
 
     safety = SafetyConfig(
@@ -413,6 +431,17 @@ def run_scheduled_self_improvement(
         codex_reasoning_effort=getattr(cfg, "llm_reasoning_effort", "") or None,
         **reviewer_safety_kwargs(cfg),
     )
+
+    if target is not None:
+        safety = replace(
+            safety,
+            # Whether this change may merge is decided per kind in auto_merge_pr.
+            enable_auto_merge=safety.enable_auto_merge and crew_permissions.can_merge_anything(target),
+            # A CLI agent works in the checkout itself, with a shell. In a
+            # repository whose files others wrote, it gets neither.
+            generator_backend="openai",
+            **target.safety_paths(),
+        )
 
     # Build notification callback for Telegram
     def _on_event(event_type: str, message: str, data: dict) -> None:

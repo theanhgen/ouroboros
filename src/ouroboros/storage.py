@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 from .codebase import get_repo_root
+from .nightcrew.target import state_root
 
 log = logging.getLogger(__name__)
 _MISSING = object()
@@ -334,7 +335,7 @@ class OuroborosStorage:
 
     def __init__(self, db_path: Optional[Path] = None):
         if db_path is None:
-            db_path = get_repo_root() / "config" / "ouroboros.db"
+            db_path = state_root(get_repo_root()) / "config" / "ouroboros.db"
         
         self.db_path = db_path
         self._ensure_initialized()

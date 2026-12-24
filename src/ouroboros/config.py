@@ -104,6 +104,9 @@ class SafetyConfig:
         # The gates that decide whether a change counts as a gain (repro test,
         # hollow-change check, target cooldown). The agent is scored by them.
         "lessons.py",
+        # What the agent may merge in other repositories, and the exams that
+        # decide it.
+        "src/ouroboros/nightcrew/",
     )
 
     # GitHub logins whose issues may drive an autonomous fix. This repository is

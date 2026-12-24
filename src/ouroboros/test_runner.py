@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from .config import SafetyConfig
+from .nightcrew import target as crew
 
 _COVERAGE_PATTERN = re.compile(r"\s*TOTAL\s+\d+\s+\d+\s+(\d+(?:\.\d+)?)%")
 log = logging.getLogger(__name__)
@@ -840,6 +841,22 @@ def _store_outcome(key: str, outcome: RunnerOutcome) -> None:
         log.debug("Could not cache the test result: %s", e)
 
 
+def _run_target_tests(target: crew.Target, timeout: int) -> RunnerOutcome:
+    """Another repository's suite, always sandboxed: its tests are not our code."""
+    from .nightcrew.sandbox import SandboxError, run_target_tests
+
+    try:
+        ran = run_target_tests(target, timeout=max(timeout, int(target.suite_seconds * 3)))
+    except SandboxError as exc:
+        log.error("Cannot run the tests of %s: %s", target.name, exc)
+        return RunnerOutcome(stdout=f"Sandbox error: {exc}", returncode=-1)
+    counts = ran.counts()
+    return RunnerOutcome(
+        passed=counts["passed"], failed=counts["failed"], errors=counts["error"], skipped=counts["skipped"],
+        failure_details=_parse_pytest_output(ran.output)["failures"], stdout=ran.output, returncode=ran.returncode,
+    )
+
+
 def run_tests(repo_root: Path, timeout: int = 120, phase: Optional[str] = None) -> RunnerOutcome:
     """Run pytest with coverage in the repo and return structured results.
 
@@ -855,6 +872,10 @@ def run_tests(repo_root: Path, timeout: int = 120, phase: Optional[str] = None) 
     config = SafetyConfig()
     phase = phase or "unknown"
     log.info("Running tests in phase: %s", phase)
+
+    target = crew.for_repo(repo_root)
+    if target is not None:
+        return _run_target_tests(target, timeout)
 
     if config.sandbox_enabled:
         return _run_tests_sandboxed(repo_root, config, timeout, phase)

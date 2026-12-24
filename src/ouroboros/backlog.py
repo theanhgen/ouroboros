@@ -11,6 +11,7 @@ from collections import Counter
 from statistics import mean
 
 from .model_defaults import DEFAULT_OPENAI_MODEL
+from .nightcrew.target import state_root
 from .storage import load_json_file, save_json_file, update_json_file
 from .storage_helper import extract_items
 
@@ -30,7 +31,7 @@ BACKLOG_FILE = "config/backlog.json"
 def load_backlog(repo_root: Path) -> List[Dict[str, Any]]:
     """Load backlog items from the backlog file."""
     data = load_json_file(
-        repo_root / BACKLOG_FILE,
+        state_root(repo_root) / BACKLOG_FILE,
         default={"items": []},
         error_msg="Corrupt backlog file, returning empty",
         logger=log,
@@ -40,7 +41,7 @@ def load_backlog(repo_root: Path) -> List[Dict[str, Any]]:
 
 def save_backlog(repo_root: Path, items: List[Dict[str, Any]]) -> None:
     """Save backlog items to the backlog file."""
-    save_json_file(repo_root / BACKLOG_FILE, {"items": items})
+    save_json_file(state_root(repo_root) / BACKLOG_FILE, {"items": items})
 
 
 def _update_backlog(repo_root: Path, mutate) -> Any:
@@ -68,7 +69,7 @@ def _update_backlog(repo_root: Path, mutate) -> Any:
         return new_data
     
     update_json_file(
-        repo_root / BACKLOG_FILE, _apply, default={"items": []}
+        state_root(repo_root) / BACKLOG_FILE, _apply, default={"items": []}
     )
     
     return captured_result
