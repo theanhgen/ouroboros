@@ -346,41 +346,42 @@ def _run_agy(
         stdin=subprocess.DEVNULL,
     )
     try:
-        while True:
-            try:
-                stdout, stderr = proc.communicate(
-                    timeout=max(0.0, min(_QUOTA_POLL_SECONDS, deadline - time.monotonic()))
-                )
-                break
-            except subprocess.TimeoutExpired:
-                quota = _agy_quota_error(log_path)
-                if quota and quota[1] is not None and reset_at is None:
-                    reset_at, quota_message = time.monotonic() + quota[1], quota[0]
-                if reset_at is not None and reset_at > deadline:
-                    raise CLIBackendError(f"agy quota exhausted: {quota_message} (log: {log_path})")
-                if time.monotonic() >= deadline:
-                    raise subprocess.TimeoutExpired(cmd, timeout)
-    finally:
-        if proc.poll() is None:
-            proc.kill()
-            proc.communicate()
+        try:
+            while True:
+                try:
+                    stdout, stderr = proc.communicate(
+                        timeout=max(0.0, min(_QUOTA_POLL_SECONDS, deadline - time.monotonic()))
+                    )
+                    break
+                except subprocess.TimeoutExpired:
+                    quota = _agy_quota_error(log_path)
+                    if quota and quota[1] is not None and reset_at is None:
+                        reset_at, quota_message = time.monotonic() + quota[1], quota[0]
+                    if reset_at is not None and reset_at > deadline:
+                        raise CLIBackendError(f"agy quota exhausted: {quota_message} (log: {log_path})")
+                    if time.monotonic() >= deadline:
+                        raise subprocess.TimeoutExpired(cmd, timeout)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.communicate()
 
-    quota = _agy_quota_error(log_path)
-    if proc.returncode != 0:
-        if quota:
+        quota = _agy_quota_error(log_path)
+        if proc.returncode != 0:
+            if quota:
+                raise CLIBackendError(f"agy quota exhausted: {quota[0]} (log: {log_path})")
+            raise CLIBackendError(f"agy exited {proc.returncode}: {stderr[:500]}")
+        text = parse_agy_output(stdout)
+        if not text and quota:
+            # An expired --print-timeout exits 0 with nothing on stdout.
             raise CLIBackendError(f"agy quota exhausted: {quota[0]} (log: {log_path})")
-        raise CLIBackendError(f"agy exited {proc.returncode}: {stderr[:500]}")
-    text = parse_agy_output(stdout)
-    if not text and quota:
-        # An expired --print-timeout exits 0 with nothing on stdout.
-        raise CLIBackendError(f"agy quota exhausted: {quota[0]} (log: {log_path})")
-    # Kept on every failure path above, for whoever reads the error.
-    try:
-        os.unlink(log_path)
-    except OSError:
-        pass
-    # agy print mode does not expose token usage.
-    return text, None
+        # agy print mode does not expose token usage.
+        return text, None
+    finally:
+        try:
+            os.unlink(log_path)
+        except OSError:
+            pass
 
 
 # --------------------------------------------------------------------------- #
