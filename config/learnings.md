@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that w | reverted | Cannot validate change: fewer tests ran: 2154 before, 0 after
-2026-12-24 | fix_bug | Improve `apply_edit_blocks` in `src/ouroboros/llm.py` to be  | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
-2026-12-24 | fix_bug | Sanitize the environment for `_run_claude` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::_run_claude was already changed s
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/memory.py pur | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
 2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_claude so that when clau | duplicate | cooldown: tests/test_backends.py was already changed successfully in t
 2026-12-24 | fix_bug | Update CLIClient._invoke to stop retrying empty CLI output ( | reverted | Test regression detected: 0 failures before, 1 after
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Fix identify_improvements in src/ouroboros/llm.py so it uses | success | tests: 2218 -> 2219
 2026-12-24 | add_test | Add deterministic unit tests for the pure edit-block helpers | failed | generation failed: EditMismatch: src/target.py: SEARCH block not found: 'incomp
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so that | success | tests: 2222 -> 2223
+2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | duplicate | cooldown: tests/test_apply_edit_blocks_error.py was already changed su
+2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so the temporary a | duplicate | cooldown: src/ouroboros/backends.py::_invoke was already changed succe
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py retr | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
