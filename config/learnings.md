@@ -1,4 +1,3 @@
-2026-12-23 | refactor | Rename the `load_json_file` function in `src/ouroboros/stora | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
 2026-12-23 | add_test | Add deterministic unit tests for generate_incident_post in s | reverted | Test regression detected: 0 failures before, 8 after
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-23 | add_test | Add unit tests to tests/test_backends_messages_to_prompt.py  | duplicate | cooldown: tests/test_backends_messages_to_prompt.py was already change
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add comprehensive unit tests for src/ouroboros/codebase.py i | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
 2026-12-24 | add_test | Add unit tests for src/ouroboros/memory.py::CodeASTVisitor i | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | add_test | Add unit tests for pure scheduling helpers in src/ouroboros/ | reverted | Test regression detected: 0 failures before, 7 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
