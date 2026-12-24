@@ -1,6 +1,3 @@
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | reverted | Test regression detected: 0 failures before, 2 after
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::trunc | duplicate | cooldown: tests/test_llm_truncate_tokens.py was already changed succes
 2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::_validate_organ | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-24 | fix_bug | Improve `apply_edit_blocks` in `src/ouroboros/llm.py` to be  | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_bug | Fix `generate_code` in `src/ouroboros/llm.py` to reset `cont | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | success | tests: 2210 -> 2213
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-24 | fix_bug | Improve `src/ouroboros/llm.py::parse_json_reply` to robustly | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-24 | fix_bug | Fix `step_replies` in src/ouroboros/attention.py so `day["re | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-24 | add_test | Add unit tests for src/ouroboros/codebase.py in a new file t | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
+2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
