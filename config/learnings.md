@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Improve `_find_block` in `src/ouroboros/llm.py` to be robust | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
-2026-12-24 | fix_bug | Fix the failing test `tests/test_github_improvement.py::Test | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-24 | refactor | Consolidate duplicated JSON file I/O logic by migrating `sto | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
 2026-12-24 | fix_bug | Improve src/ouroboros/llm.py::apply_edit_blocks to detect an | success | tests: 2154 -> 2155
 2026-12-24 | add_test | Add unit tests for src/ouroboros/policies.py in a new file t | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that e | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
 2026-12-24 | fix_bug | Fix src/ouroboros/test_runner.py::_tree_key so it returns No | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
+2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::truncate_to_tokens` so that when  | duplicate | cooldown: src/ouroboros/llm.py::model_input_budget was already changed
+2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-25 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_analyze was al
