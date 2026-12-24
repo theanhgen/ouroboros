@@ -1,6 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::generate_code in a  | reverted | Test regression detected: 0 failures before, 4 after
-2026-12-23 | add_test | Add a dedicated unit test file tests/test_retry.py covering  | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
-2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering enc | duplicate | cooldown: tests/test_holographic.py was already changed successfully i
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::parse_json_reply co | success | tests: 2113 -> 2120
 2026-12-23 | fix_bug | Decide on test_apply_github_fix_fails_on_low_confidence: the | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-23 | add_test | Add unit tests for src/ouroboros/llm.py::estimate_tokens and | success | tests: 2120 -> 2124
@@ -98,3 +95,6 @@
 2026-12-24 | fix_bug | Read apply_github_fix source to understand its confidence ha | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-24 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to validat | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_test | Remove references to the deleted tests/test_github_improveme | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::step_replies` so that `day[ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
+2026-12-24 | fix_bug | Fix `src/ouroboros/memory.py` to remove references to undefi | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
+2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
