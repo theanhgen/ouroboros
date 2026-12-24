@@ -297,7 +297,12 @@ def _create_completion_once(client: Any, **kwargs: Any) -> Any:
 
 
 def parse_json_reply(content: Optional[str]) -> dict:
-    """Parse a JSON object out of a model reply that may carry fences or prose."""
+    """Parse a JSON object out of a model reply that may carry fences or prose.
+
+    Hunts each '{' position and tries to parse a JSON object starting there,
+    returning the first one that succeeds. This tolerates prose that contains
+    braces before the real JSON object.
+    """
     text = content or ""
     fence = "```"
     start = text.find(fence)
@@ -309,15 +314,19 @@ def parse_json_reply(content: Optional[str]) -> dict:
         if close != -1:
             text = text[after_open:close]
     text = text.strip()
-    if "{" in text:
-        first = text.find("{")
-        last = text.rfind("}")
-        if last > first:
-            text = text[first:last + 1]
-    data = json.loads(text)
-    if not isinstance(data, dict):
-        raise ValueError(f"expected a JSON object, got {type(data).__name__}")
-    return data
+    decoder = json.JSONDecoder()
+    for i, ch in enumerate(text):
+        if ch != "{":
+            continue
+        try:
+            data, _end = decoder.raw_decode(text[i:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(data, dict):
+            return data
+    raise json.JSONDecodeError(
+        "no parseable JSON object found in reply", text, 0
+    )
 
 
 def fit_messages_to_budget(
