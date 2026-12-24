@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add unit tests for `extract_insights_batch` in src/ouroboros | reverted | New test errors detected: 0 errors before, 4 after
 2026-12-23 | add_test | Add unit tests for `_cached_outcome` error-handling paths in | success | tests: 2110 -> 2113
 2026-12-23 | fix_bug | Fix the `apply_github_fix` confidence-gating bug where a low | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-23 | add_test | Add unit tests for the pure scheduling helpers in src/ourobo | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
@@ -98,3 +97,4 @@
 2026-12-24 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | refactor | Refactor `fit_messages_to_budget` in `src/ouroboros/llm.py`  | duplicate | cooldown: src/ouroboros/llm.py::fit_messages_to_budget failed 4 times 
 2026-12-24 | refactor | Extract command registration logic from `src/ouroboros/cli.p | success | tests: 2155 -> 2155
+2026-12-24 | add_test | Add unit tests for `MemoryStore.prune_to_snr` in a new file  | reverted | New test errors detected: 0 errors before, 1 after
