@@ -1,5 +1,3 @@
-2026-12-23 | add_test | Add unit tests for src/ouroboros/policies.py covering valida | success | tests: 1967 -> 1969
-2026-12-23 | add_test | Add unit tests for `get_questions_with_codebase(repo_root)`  | success | tests: 1969 -> 1971
 2026-12-23 | add_test | Add unit tests for CLIClient._invoke retry behavior in tests | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py in a new  | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-23 | add_test | Add unit tests for src/ouroboros/holographic.py covering the | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
@@ -98,3 +96,5 @@
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Hollow add_test: the change adds no passing test (2148 -> 2148 passed)
 2026-12-24 | fix_bug | Read src/ouroboros/github_improvement.py to understand apply | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-24 | add_test | Add deterministic unit tests for backend prompt construction | failed | Forbidden file modification: [tests/test_backends_prompt_helpers.py]
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::apply | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
+2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/llm.py::gener | failed | generation failed: EditMismatch: tests/test_llm_generate_code.py: empty SEARCH 
