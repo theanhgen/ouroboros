@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add deterministic unit tests for pure helper functions in sr | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | add_test | Add unit tests for `extract_insights_batch` and `answer_ques | success | tests: 2124 -> 2125
 2026-12-23 | add_test | Add unit tests for src/ouroboros/issue_scouting.py covering  | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | fix_bug | Implement confidence thresholding in `apply_github_fix` with | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_reason(feedback)` so it co | duplicate | cooldown: src/ouroboros/attention.py::_reason failed 4 times in the la
 2026-12-24 | fix_bug | Mark `CLIBackendError` as `retryable=True` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::fit_messages_to_bud | reverted | Test regression detected: 0 failures before, 6 after
+2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that F | success | tests: 2159 -> 2161
