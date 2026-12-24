@@ -1,6 +1,3 @@
-2026-12-24 | fix_test | Add unit tests for src/ouroboros/backlog.py::add_item coveri | reverted | Hollow fix_test: no test was failing
-2026-12-24 | add_test | Add deterministic unit tests for the pure helpers in src/our | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/holographic.p | success | tests: 2141 -> 2148
 2026-12-24 | fix_bug | Add deterministic unit tests for retry.backoff_delay coverin | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Hollow add_test: the change adds no passing test (2148 -> 2148 passed)
 2026-12-24 | fix_bug | Read src/ouroboros/github_improvement.py to understand apply | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
@@ -98,3 +95,6 @@
 2026-12-24 | refactor | Refactor src/ouroboros/wiki.py to use the centralized _atomi | success | tests: 2184 -> 2184
 2026-12-24 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so that when text  | success | tests: 2184 -> 2185
 2026-12-24 | add_test | Add unit tests for `src/ouroboros/llm.py::_is_empty_completi | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-24 | add_test | Add unit tests for four pure helper functions in src/ourobor | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
+2026-12-24 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::entry_fi | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-24 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | duplicate | cooldown: src/ouroboros/config_schema.py::coerce_suggestion was alread
