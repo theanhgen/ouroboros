@@ -1,4 +1,3 @@
-2026-12-24 | refactor | Improve error handling in apply_edit_blocks in src/ouroboros | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-24 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-24 | fix_test | Add unit tests for src/ouroboros/backlog.py::add_item coveri | reverted | Hollow fix_test: no test was failing
 2026-12-24 | add_test | Add deterministic unit tests for the pure helpers in src/our | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-24 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | refactor | Refactor src/ouroboros/wiki.py to use the centralized _atomi | success | tests: 2184 -> 2184
+2026-12-24 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so that when text  | success | tests: 2184 -> 2185
