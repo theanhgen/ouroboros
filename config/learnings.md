@@ -1,5 +1,3 @@
-2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 4 after
-2026-12-23 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` bug where truncation count is wr | success | tests: 2132 -> 2133
 2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` truncation: when text exceeds `l | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-23 | fix_bug | Add a confidence threshold check to apply_github_fix to reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
@@ -98,3 +96,5 @@
 2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/codebase.py` | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
 2026-12-24 | fix_bug | Fix src/ouroboros/moltbook.py::_shorten so that when input t | duplicate | cooldown: tests/test_moltbook_shorten.py failed 3 times in the last 7 
 2026-12-24 | add_test | Add a new unit test file tests/test_codebase_get_test_files. | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::agent_generate_changes` so t | duplicate | cooldown: src/ouroboros/backends.py::agent_generate_changes was alread
+2026-12-24 | refactor | Refactor `src/ouroboros/metrics.py` to utilize the centraliz | reverted | Coverage regression: dropped from 85.0% to 82.0%
