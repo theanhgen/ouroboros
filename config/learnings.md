@@ -1,4 +1,3 @@
-2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/attention.py: | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-23 | add_test | Add unit tests for `MemoryStore.prune_to_snr` in a new file  | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | fix_bug | Fix `parse_edit_blocks` / `apply_edit_blocks` in src/ourobor | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-23 | add_test | Add unit tests for src/ouroboros/lifecycle.py (is_shutting_d | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-24 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` so that wh | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_bug | Fix step_replies in attention.py: publish() is called after  | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::parse_edit_blocks i | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-24 | fix_bug | Improve `src/ouroboros/llm.py::apply_edit_blocks` to validat | success | tests: 2155 -> 2158
