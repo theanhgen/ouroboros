@@ -866,6 +866,10 @@ class _Lane:
         shutil.copytree(root, where, ignore=shutil.ignore_patterns(".git", "__pycache__"), symlinks=True)
         self.root = where
         self.modules = list(modules)
+        # Tries read this bytecode for every file but the edited one, whose
+        # timestamp no longer matches. passes() puts the timestamp back.
+        subprocess.run([sys.executable, "-m", "compileall", "-q", "src", "tests"], cwd=where,
+                       capture_output=True)
         self._start()
 
     def _start(self) -> None:
@@ -880,7 +884,7 @@ class _Lane:
 
     def passes(self, path: str, content: bytes, tests: Sequence[str], timeout: float) -> bool:
         target = self.root / path
-        before = target.read_bytes()
+        before, stamp = target.read_bytes(), target.stat()
         target.write_bytes(content)
         try:
             args = [*_PYTEST, "-x", "--tb=no", "--assert=plain",
@@ -895,6 +899,7 @@ class _Lane:
             return False
         finally:
             target.write_bytes(before)
+            os.utime(target, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
 
     def close(self) -> None:
         self.proc.kill()
@@ -904,7 +909,7 @@ class _Lane:
 def _still_good(root: Path, path: str, content: bytes, targets: Set[str], baseline: Dict[str, str]) -> bool:
     """Fresh full run: the targets pass and nothing that passed has stopped."""
     target = root / path
-    before = target.read_bytes()
+    before, stamp = target.read_bytes(), target.stat()
     target.write_bytes(content)
     try:
         first = run_tests(root, sorted({t.split("::")[0] for t in targets}))
@@ -918,6 +923,7 @@ def _still_good(root: Path, path: str, content: bytes, targets: Set[str], baseli
         return not lost
     finally:
         target.write_bytes(before)
+        os.utime(target, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
 
 
 def repair(root: Path, budget: float = 600.0, lanes: int = 2, forbidden: Sequence[str] = (),

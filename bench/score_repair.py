@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -52,6 +53,11 @@ def jail(cmd: list[str], work: Path) -> list[str]:
     return [*args, "--setenv", "TMPDIR", str(work / "tmp"), "--chdir", str(work), *cmd]
 
 
+def clean_env() -> dict:
+    """Only what python needs: no secrets, and no proxy the jail could not reach."""
+    return {k: os.environ[k] for k in ("PATH", "LANG", "LC_ALL", "TZ") if k in os.environ}
+
+
 def repair_task(task: dict, budget: float, lanes: int) -> tuple[dict, str]:
     """(the repairer's report, its patch to src/ouroboros)."""
     work = Path(tempfile.mkdtemp(prefix=f"repair-{task['id']}-"))
@@ -66,7 +72,7 @@ def repair_task(task: dict, budget: float, lanes: int) -> tuple[dict, str]:
         for name in common.forbidden_paths():
             cmd += ["--forbid", name]
         try:
-            proc = subprocess.run(jail(cmd, work), env=common._clean_env(), capture_output=True, text=True,
+            proc = subprocess.run(jail(cmd, work), env=clean_env(), capture_output=True, text=True,
                                   timeout=budget + 1200)
             tail = (proc.stdout + proc.stderr)[-2000:]
         except subprocess.TimeoutExpired:
