@@ -804,6 +804,18 @@ def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
     return blocks
 
 
+def _count_overlapping(content: str, search: str) -> int:
+    """Count all occurrences of search in content, including overlapping ones."""
+    count = 0
+    start = 0
+    while True:
+        idx = content.find(search, start)
+        if idx == -1:
+            break
+        count += 1
+        start = idx + 1
+    return count
+
 def _find_block(content: str, search: str) -> Tuple[Optional[Tuple[int, int, str]], int]:
     """Locate search in content: (start, end, indent_shift) and match count.
 
@@ -812,7 +824,7 @@ def _find_block(content: str, search: str) -> Tuple[Optional[Tuple[int, int, str
     non-blank line -- the two ways weaker models most often miscopy a
     SEARCH block. Returns (None, count) when there is no unique match.
     """
-    count = content.count(search)
+    count = _count_overlapping(content, search)
     if count == 1:
         start = content.index(search)
         return (start, start + len(search), ""), 1
