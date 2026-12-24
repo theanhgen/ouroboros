@@ -1,5 +1,3 @@
-2026-12-23 | fix_bug | Implement confidence thresholding in `apply_github_fix` with | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-23 | add_test | Add unit tests for `organize_backlog` in `src/ouroboros/back | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-23 | add_test | Add deterministic unit tests for src/ouroboros/backends.py:: | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-23 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-23 | fix_bug | Fix `moltbook.py::_shorten` bug where truncation count is wr | success | tests: 2132 -> 2133
@@ -98,3 +96,5 @@
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that F | success | tests: 2159 -> 2161
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so it ret | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/codebase.py` | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
+2026-12-24 | fix_bug | Fix src/ouroboros/moltbook.py::_shorten so that when input t | duplicate | cooldown: tests/test_moltbook_shorten.py failed 3 times in the last 7 
+2026-12-24 | add_test | Add a new unit test file tests/test_codebase_get_test_files. | reverted | Test regression detected: 0 failures before, 3 after
