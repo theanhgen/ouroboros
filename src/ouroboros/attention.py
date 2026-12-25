@@ -625,6 +625,8 @@ def cross_post_bluesky(
         log.info("[bluesky] Published %d-part thread: %s", len(posted), url)
         notify(f"Bluesky: {post['title']}\nURL: {url}")
         return url
+    except bluesky.BlueskyError:
+        raise
     except Exception:
         log.warning("[bluesky] cross-post failed", exc_info=True)
         return None
