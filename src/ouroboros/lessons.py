@@ -177,6 +177,64 @@ def task_targets(description: str, target_files: Iterable[str], repo_root: Path)
     return targets
 
 
+# More ways a description writes a name: path.py::name, name in path.py, and
+# anything shaped like code (snake_case, _private, CamelCase).
+_CODE_NAME_PATTERNS = (
+    re.compile(r"::([A-Za-z_]\w*)"),
+    re.compile(r"\b([A-Za-z_]\w*)`? in `?src/"),
+    re.compile(r"\b(_\w+|[A-Za-z]\w*_\w+|[A-Z]\w*[a-z][A-Z]\w*|[A-Z]{2,}[a-z]\w*)\b"),
+)
+# Where a description stops saying what it changes and starts saying how or why.
+_CLAUSE_END = re.compile(
+    r"\b(?:so|when|where|whose|which|that|because|since|instead|to|by|if|after|before|while|with|using|from|via|"
+    r"into|mirroring|currently|today|asserting)\b|[.;:](?=\s|$)|\s--\s|\u2014", re.IGNORECASE)
+_EXCEPTION_NAME = re.compile(r"(?:Error|Exception|Warning)$")
+
+Definitions = Callable[[str], Set[str]]
+
+
+def _definitions(repo_root: Path) -> Definitions:
+    """A reader of the names each file defines; every file is read once."""
+    cache: Dict[str, Set[str]] = {}
+
+    def of(file: str) -> Set[str]:
+        if file not in cache:
+            path = repo_root / file
+            try:
+                source = path.read_text(encoding="utf-8") if path.is_file() else ""
+            except OSError:
+                source = ""
+            cache[file] = set(re.findall(r"^\s*(?:async\s+)?(?:def|class)\s+(\w+)", source, re.MULTILINE))
+        return cache[file]
+
+    return of
+
+
+def task_subjects(description: str, target_files: Iterable[str], defined_in: Definitions) -> Set[Target]:
+    """The (file, symbol) pairs a task is about, as opposed to those it mentions.
+
+    They are the names from the first one up to the end of its clause: "Fix
+    `_run_agy` in src/... so its log is deleted when `CLIBackendError` is
+    raised" is about _run_agy. An exception class is the subject only when
+    nothing else is named. Against the functions 63 merged changes really
+    edited (2026-11-20..12-24) this finds one in 46; task_targets finds 25.
+    """
+    text = description or ""
+    names = _identifiers_in(text)
+    for pattern in _CODE_NAME_PATTERNS:
+        names.update(n for n in pattern.findall(text) if len(n) >= 3)
+    where = {n: [f for f in sorted(set(target_files or []) | _paths_in(text)) if n in defined_in(f)] for n in names}
+    known = [n for n in names if where[n]]
+    known = [n for n in known if not _EXCEPTION_NAME.search(n)] or known
+    # A module's own name (backlog.py) is not a mention of a function.
+    found = sorted((m.start(), m.end(), n) for n in known
+                   for m in re.finditer(rf"\b{re.escape(n)}\b(?!\.py)", text))
+    if not found:
+        return set()
+    end = _CLAUSE_END.search(text, found[0][1])
+    return {(f, n) for start, _, n in found if end is None or start < end.start() for f in where[n]}
+
+
 def _mentions(text: str, target: Target) -> bool:
     file, symbol = target
     text = text or ""
@@ -210,33 +268,109 @@ def target_cooldown(
     now = time.time() if now is None else now
     recent = _recent(history, now)
     for target in sorted(targets, key=_label):
-        hits = [r for r in recent if _mentions(getattr(r, "description", ""), target)]
-        if any(r.outcome in SUCCESS_OUTCOMES for r in hits):
-            return f"{_label(target)} was already changed successfully in the last 7 days"
-        failed = [r for r in hits if r.outcome in FAILURE_OUTCOMES]
-        if len(failed) >= MAX_FAILURES_PER_TARGET:
-            return f"{_label(target)} failed {len(failed)} times in the last 7 days"
+        reason = _used_up(target, [r for r in recent if _mentions(getattr(r, "description", ""), target)])
+        if reason:
+            return reason
+    return None
+
+
+def _used_up(target: Target, attempts: Sequence[Any]) -> Optional[str]:
+    """Why a week's attempts at a target rule out another, or None."""
+    if any(r.outcome in SUCCESS_OUTCOMES for r in attempts):
+        return f"{_label(target)} was already changed successfully in the last 7 days"
+    failed = [r for r in attempts if r.outcome in FAILURE_OUTCOMES]
+    if len(failed) >= MAX_FAILURES_PER_TARGET:
+        return f"{_label(target)} failed {len(failed)} times in the last 7 days"
+    return None
+
+
+# Work that never claimed to fix the function's behaviour, so a bug fix to the
+# same function does not repeat it.
+_NOT_A_FIX = {"add_test", "refactor", "improve_docs"}
+
+
+def _attempts_by_subject(recent: Sequence[Any], defined_in: Definitions) -> Dict[Target, List[Any]]:
+    out: Dict[Target, List[Any]] = {}
+    for r in recent:
+        for target in task_subjects(getattr(r, "description", ""), (), defined_in):
+            out.setdefault(target, []).append(r)
+    return out
+
+
+def task_cooldown(
+    task_type: str, description: str, target_files: Iterable[str], history: Sequence[Any],
+    repo_root: Path, now: Optional[float] = None,
+) -> Optional[str]:
+    """Why a proposed task repeats this week's work, or None.
+
+    Any name in a task that is cooling down blocks it (target_cooldown), with
+    one exception. A bug fix is blocked only if the function it is about is
+    cooling as well, from work that could have fixed it. At least 18 fixes
+    were turned away in 2026-12-18..24 without that: 12 because they mentioned
+    CLIBackendError, 6 because the function had just been tested or
+    refactored. The exception only lets fixes through, so nothing is blocked
+    now that was not before, and a fix still has to prove its bug
+    (reproduction_failure).
+    """
+    files = list(target_files or [])
+    now = time.time() if now is None else now
+    named = target_cooldown(task_targets(description, files, repo_root), history, now)
+    # A task that changes only tests is not a fix, whatever its label (#727).
+    if named is None or task_type != "fix_bug" or all(_is_test_path(f) for f in files or _paths_in(description)):
+        return named
+    defined_in = _definitions(repo_root)
+    subjects = task_subjects(description, files, defined_in)
+    if not subjects:
+        return named
+    attempts = _attempts_by_subject(_recent(history, now), defined_in)
+    for target in sorted(subjects, key=_label):
+        reason = _used_up(target, [r for r in attempts.get(target, []) if r.task_type not in _NOT_A_FIX])
+        if reason:
+            return reason
     return None
 
 
 def cooling_targets_context(
-    history: Sequence[Any], repo_root: Path, now: Optional[float] = None, limit: int = 40,
+    history: Sequence[Any], repo_root: Path, now: Optional[float] = None,
 ) -> str:
-    """The targets on cooldown, for the identify prompt, so no cycle is spent on them."""
+    """Every target task_cooldown refuses, for the identify prompt.
+
+    All of them: the list used to stop at 40, and of the 127 refusals of
+    2026-12-18..21 the journal can reproduce, 78 were for a target it left out. Grouped
+    by file to stay short: 4,800 characters for that week, against 3,600 for 40.
+    """
     now = time.time() if now is None else now
     recent = _recent(history, now)
-    reasons: Dict[Target, str] = {}
-    for r in reversed(recent):
-        for target in task_targets(getattr(r, "description", ""), (), repo_root):
-            if target in reasons:
-                continue
-            reason = target_cooldown({target}, recent, now)
-            if reason:
-                reasons[target] = reason
-    if not reasons:
+    defined_in = _definitions(repo_root)
+    attempts: Dict[Target, List[Any]] = {}
+    for r in recent:
+        text = getattr(r, "description", "") or ""
+        words = {w for w in re.findall(r"\w+", text) if len(w) >= 3}
+        for file in _paths_in(text):
+            # A test file is listed whole: whatever cools a name in it cools it too.
+            for name in (None,) if file.startswith("tests/") else words & defined_in(file):
+                attempts.setdefault((file, name), []).append(r)
+    cooling = {t for t, tried in attempts.items() if _used_up(t, tried)}
+    if not cooling:
         return ""
+    fixes = _attempts_by_subject([r for r in recent if r.task_type not in _NOT_A_FIX], defined_in)
+    fixable = {t for t in cooling if t[1] and not _used_up(t, fixes.get(t, []))}
+
+    def grouped(targets: Set[Target]) -> List[str]:
+        by_file: Dict[str, List[str]] = {}
+        for file, name in sorted((t for t in targets if t[1]), key=_label):
+            by_file.setdefault(file, []).append(name)
+        return [f"- {file}::{', '.join(names)}" for file, names in by_file.items()]
+
     lines = ["### Cooling down (do NOT target these; a task on them is skipped unattempted)"]
-    lines.extend(f"- {reason}" for reason in list(reasons.values())[:limit])
+    lines += grouped(cooling - fixable)
+    if fixable:
+        lines.append("Cooling down for everything but a fix_bug, which may still target these:")
+        lines += grouped(fixable)
+    files = sorted(file for file, name in cooling if name is None)
+    if files:
+        lines.append("Test files cooling down (add no more tests to them; a fix_bug that names its function may list them):")
+        lines.append(f"- {', '.join(files)}")
     return "\n".join(lines)
 
 
