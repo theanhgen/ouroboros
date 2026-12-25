@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Fix identify_improvements in src/ouroboros/llm.py so it uses | success | tests: 2218 -> 2219
-2026-12-24 | add_test | Add deterministic unit tests for the pure edit-block helpers | failed | generation failed: EditMismatch: src/target.py: SEARCH block not found: 'incomp
-2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so that | success | tests: 2222 -> 2223
 2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | duplicate | cooldown: tests/test_apply_edit_blocks_error.py was already changed su
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so the temporary a | duplicate | cooldown: src/ouroboros/backends.py::_invoke was already changed succe
 2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py retr | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
@@ -98,3 +95,6 @@
 2026-12-25 | add_test | Add unit tests in a new file `tests/test_llm_empty.py` for ` | duplicate | cooldown: src/ouroboros/llm.py::_is_empty_completion failed 3 times in
 2026-12-25 | add_test | Add unit tests for src/ouroboros/holographic.py::snr_estimat | duplicate | cooldown: tests/test_holographic_snr.py failed 3 times in the last 7 d
 2026-12-25 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | reverted | Test regression detected: 0 failures before, 10 after
+2026-12-25 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-25 | add_test | Add unit tests for src/ouroboros/lifecycle.py (shutdown flag | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
+2026-12-25 | add_test | Add comprehensive unit tests for `src/ouroboros/llm.py::_is_ | reverted | Test regression detected: 0 failures before, 10 after
