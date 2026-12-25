@@ -127,7 +127,7 @@ merged on main. The rules, the sample size and what counts as yes, no and can't 
 fixed before any exam: [exam/PREREGISTRATION.md](exam/PREREGISTRATION.md).
 
 It needs `uv`, git and, on Linux, bubblewrap. The projects are cloned and their environments
-built from the pinned `exam/locks/` into `~/.cache/ouroboros-exam` (`EXAM_CACHE` moves it).
+built from the pinned `exam/locks/` into `bench/results/exam-cache` (about 10 GB; `EXAM_CACHE` moves it).
 Their code only ever runs in a sandbox without network, keys or home directory.
 
 ```bash
