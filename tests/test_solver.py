@@ -361,6 +361,22 @@ def test_a_fix_that_breaks_another_test_is_sent_back(repo):
     assert report.solved
 
 
+def test_one_bug_fixed_beside_an_unrelated_one_is_kept(repo):
+    """Dev task b53517f3: a second test fails there for a reason no allowed file can mend."""
+    (repo / "tests/test_other.py").write_text("def test_other():\n    assert False, 'not in this repository'\n")
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    report, client, _ = run(repo, calls(FIX_CALL), calls(("give_up", {"reason": "the other is outside"})))
+    assert report.solved and len(client.seen) == 2
+    assert "say you are done" in client.seen[1]["messages"][-1]["content"]
+
+
+def test_a_half_fixed_file_is_not_kept(repo):
+    half = ("edit", {"path": "src/ouroboros/calc.py", "old": "items[1:]", "new": "items[:-1] + [3]"})
+    (repo / "tests/test_calc.py").write_text(TEST + "\n\ndef test_one():\n    assert total([7]) == 7\n")
+    report, _, _ = run(repo, calls(half), calls(("give_up", {"reason": "tired"})))
+    assert not report.solved
+
+
 def test_too_large_a_change_is_sent_back(repo):
     big = ("edit", {"path": "src/ouroboros/calc.py", "old": "items[1:]:\n", "new": "items:\n" + "        # filler\n" * 250})
     report, client, _ = run(repo, calls(big), calls(("undo", {"path": "all"}), FIX_CALL))

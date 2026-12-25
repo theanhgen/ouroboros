@@ -161,7 +161,7 @@ class Solver:
                                     "Do something different: make an edit, or look somewhere else.")
                 self._status(step)
         except Stop as stop:
-            return self._report(str(stop))
+            return self._report("" if self._good_part(after_edit) else str(stop))
         except Exception as exc:  # the cycle has to be told, not taken down
             log.exception("[solver] crashed")
             return self._report(f"solver error: {type(exc).__name__}: {exc}"[:300])
@@ -559,6 +559,10 @@ class Solver:
             return False
         if not self._goals_met():
             if done is None:
+                fixed = self._files_fixed()
+                if edited and fixed:
+                    self._say(step, f"All of {', '.join(fixed)} passes now. If what still fails is another problem "
+                                    "that you cannot fix here, say you are done.")
                 return False
             if self.job.kind == "fix" and self._insisted_at != self.ws.version:
                 self._insisted_at = self.ws.version
@@ -576,6 +580,28 @@ class Solver:
             return True
         self._say(step, f"Not finished yet: {why}")
         return False
+
+    def _files_fixed(self) -> List[str]:
+        """Fix: test files whose failing tests all pass now, while others still fail."""
+        if self.job.kind != "fix" or self._ran_at != self.ws.version or not self.ws.changed(tests=False):
+            return []
+        left = {g.split("::")[0] for g in self.goals - self._passed}
+        return sorted({g.split("::")[0] for g in self.goals} - left) if left else []
+
+    def _good_part(self, after_edit: int) -> bool:
+        """Stopped with one bug fixed and an unrelated one left: keep the fix if the
+        gates take it. They refuse one that leaves failures in a file it touched."""
+        fixed = self._files_fixed()
+        if not fixed or self.ws.version == after_edit or lifecycle.is_shutting_down():
+            return False
+        try:
+            why = self._verdict[1] if self._verdict[0] == self.ws.version else self._refused()
+        except Exception:
+            log.exception("[solver] could not check the part that was fixed")
+            return False
+        if why is None:
+            self.events.append(f"kept a part: {', '.join(fixed)}"[:160])
+        return why is None
 
     def _refused(self) -> Optional[str]:
         """What the cycle's gates say about the code as it is, or None."""
