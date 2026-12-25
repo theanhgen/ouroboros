@@ -113,7 +113,7 @@ def environment(repo: Path, project: str, case: dict, envs: Path) -> str:
     return exe
 
 
-def mend(exe: str, log: str) -> bool:
+def mend(exe: str, log: str, when: int) -> bool:
     """Install what the tests could not import, or drop a pytest plugin too old for this pytest. True when something changed."""
     broken = re.search(r"site-packages/(pytest_\w+)[./]", log)
     missing = [m for m in re.findall(r"No module named '([\w]+)", log) if not m.startswith("_")]
@@ -123,9 +123,14 @@ def mend(exe: str, log: str) -> bool:
         return gone.returncode == 0 and "warning" not in gone.stderr.lower()
     for name in dict.fromkeys(missing):
         name = {"yaml": "pyyaml", "git": "gitpython", "attr": "attrs", "dateutil": "python-dateutil", "PIL": "pillow"}.get(name, name)
-        done = subprocess.run(["uv", "pip", "install", "-q", "--python", exe, "--only-binary", ":all:", name], capture_output=True)
-        if done.returncode == 0:
-            return True
+        limit = time.strftime("%Y-%m-%d", time.gmtime(min(when + 45 * 86400, time.time())))
+        for env in ({**os.environ, "UV_EXCLUDE_NEWER": limit}, dict(os.environ)):
+            if subprocess.run(["uv", "pip", "install", "-q", "--python", exe, "--only-binary", ":all:", name], capture_output=True, env=env).returncode == 0:
+                return True
+    if ("argparsing.py" in log or "argparse.py" in log) and not Path(exe).with_name("mended").exists():
+        Path(exe).with_name("mended").touch()           # a plugin and a pytest from different years
+        return subprocess.run(["uv", "pip", "install", "-q", "-U", "--python", exe, "--only-binary", ":all:", "pytest", "pytest-asyncio", "pytest-xdist", "pytest-cov", "pytest-forked", "pytest-mock"],
+                              capture_output=True).returncode == 0
     return False
 
 
@@ -143,7 +148,7 @@ def one(project: str, case: dict, repos: Path, work: Path, out: Path) -> dict:
         for _ in range(4):
             report = run_check(repo, case["sha"] + "^1", case["sha"], python=exe, seconds=90, limit=5, settings=SETTINGS, jobs=2,
                                evidence=target.with_suffix(".pickle.gz") if case["half"] == "tune" else None)
-            if ran({"report": report.as_dict()}) or not mend(exe, str(report.counts.get("log", ""))):
+            if ran({"report": report.as_dict()}) or not mend(exe, str(report.counts.get("log", "")), case["date"]):
                 break
         row["report"] = report.as_dict()
     except Exception as exc:  # noqa: BLE001 - a case that cannot run is counted, not hidden

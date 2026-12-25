@@ -711,6 +711,8 @@ def wrap(fid, line=0):
                 _end(begun, value, None)
                 return value
         wrapper.__mergecheck__ = fid
+        if sig is not None:
+            wrapper.__signature__ = sig         # for code that looks at arguments without following wrappers
         return wrapper
     return decorate
 

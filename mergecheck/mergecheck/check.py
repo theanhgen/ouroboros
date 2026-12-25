@@ -249,11 +249,12 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
         if hang:
             add("new-hang", STRONG if rows is recorded else weight, f"{_name(hang[0].function)} no longer finishes on {source}", example_of(hang[0]))
     less = pick(recorded, "lost") or pick(generated, "lost")
-    if less:
+    if less and not solid:
         add("says-less", WEAK if fix else NOTE,
             f"{_name(less[0].function)} now leaves out something it used to give on {'a real call' if less[0].recorded else 'a small variation of a real call'}",
             example_of(less[0]))
-    quiet = pick(recorded, "changed", "refuse")
+    tried = {f for t in turned for f in ev.proof_new.touched.get(t, {}).get("reached", [])}
+    quiet = [d for d in pick(recorded, "changed", "refuse") if d.function not in tried]
     if quiet and not solid:
         add("quiet-change", WEAK if fix else NOTE, f"{_name(quiet[0].function)} gives a different result on a real call, and no test in the change covers it",
             example_of(quiet[0]))
@@ -296,7 +297,7 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
             if unreachable:
                 add("cannot-happen", STRONG, unreachable)
         if not differs and not turned and (ev.compared.recorded + ev.compared.generated) >= 20:
-            add("no-effect-seen", WEAK, f"old and new code gave the same result on all {ev.compared.recorded + ev.compared.generated} inputs tried")
+            add("no-effect-seen", NOTE, f"old and new code gave the same result on all {ev.compared.recorded + ev.compared.generated} inputs tried")
         for fid in c.changed:
             again = sorted((e for e in c.earlier if e.function == fid and re.search(r"\bfix|bug", e.title, re.I)), key=lambda e: e.days)
             if again:
@@ -325,7 +326,7 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
     elif not ran:
         r.answer = "unclear"
     elif fix:
-        r.answer = "helps" if solid else "unclear"
+        r.answer = "helps" if solid else "does nothing" if any(f.code == "no-effect-seen" for f in found) else "unclear"
     elif turned or (c.kind == "tidy" and not differs):
         r.answer = "helps"
     else:
@@ -377,6 +378,8 @@ def _why(r: Report, ev: Evidence, solid: List[str]) -> str:
         return f"{len(solid)} of its tests fail without the change and pass with it, and nothing else got worse"
     if r.answer == "helps":
         return "behaves as described on every input tried"
+    if r.answer == "does nothing":
+        return "not blocked, but " + next(f.text for f in r.findings if f.code == "no-effect-seen")
     if first:
         return "not blocked, but look at this: " + first.text
     if not (ev.base.outcome or ev.proof_new.outcome):
