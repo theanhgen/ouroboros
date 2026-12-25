@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import ast
+import gzip
+import pickle
 import re
 import shutil
 import tempfile
@@ -199,6 +201,13 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
     def fails_alone(t):
         return ev.settled.outcome.get(t) == "failed" and ev.settled_old.outcome.get(t) == "passed"
 
+    now_covered = {f for t, row in ev.proof_new.touched.items() if t in new_pass for f in row.get("reached", [])}
+
+    def _replaced(t):
+        """Everything of the change this test ran is still run by a test the change brings."""
+        ran = set(ev.base.touched.get(t, {}).get("reached", []))
+        return bool(ran) and ran <= now_covered
+
     broke, dropped, edited = [], [], []
     for t in sorted(ev.settled.outcome):
         if not fails_alone(t):
@@ -207,7 +216,7 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
         at_head = ev.settled_head.outcome.get(t)
         about_removed = any(re.search(r"\b%s\b" % re.escape(_name(f).split(".")[-1]), ev.settled.message.get(t, "")) for f in c.removed)
         if func in ev.removed_tests:
-            (edited if about_removed else dropped).append(t)
+            (edited if about_removed or _replaced(t) else dropped).append(t)
         elif at_head == "failed":
             broke.append(t)
         else:
@@ -271,11 +280,13 @@ def weigh(ev: Evidence, application: bool = False) -> Report:
     if fix:
         if faked and not solid:
             t, fakes = next(iter(faked.items()))
-            add("fakes-its-own-fix", STRONG, f"the test meant to prove the fix ({t}) replaces {_name(fakes[0])}, a function the change rewrites, with a fake: "
+            add("fakes-its-own-fix", STRONG if len(faked) == len(turned) else WEAK, f"the test meant to prove the fix ({t}) replaces {_name(fakes[0])}, a function the change rewrites, with a fake: "
                 "it cannot show the fix works")
         elif turned and not real:
             add("proof-is-circular", WEAK, f"the new test fails on the old code only because it uses something the change adds ({turned[0]}); "
                 "it does not show the bug was there")
+        elif new_pass and not turned and any(o == "skipped" for t, o in ev.proof_new.outcome.items() if o != ev.base.outcome.get(t)):
+            add("test-skipped", NOTE, "the change's new test is skipped here, so it shows nothing either way")
         elif new_pass and not turned:
             add("passes-without-fix", WEAK, "the change's tests pass on the old code too, so they do not show a bug")
         elif not c.tests:
@@ -376,7 +387,8 @@ def _why(r: Report, ev: Evidence, solid: List[str]) -> str:
 def run_check(repo: Path, base: str, head: str, *, claim: Optional[str] = None, python: str, seconds: int = 300,
               tests: Optional[List[str]] = None, limit: int = 30, application: bool = False, isolated: Optional[bool] = None,
               keep: Optional[Path] = None, settings: Optional[dict] = None, pythonpath: Optional[List[str]] = None,
-              extra_args: Optional[List[str]] = None, jobs: int = 2) -> Report:
+              extra_args: Optional[List[str]] = None, jobs: int = 2,
+              evidence: Optional[Path] = None) -> Report:
     began = time.time()
     change = read_change(repo, base, head, claim)
     if not (change.changed or change.added or change.removed or change.nearby or any(change.new_lines.get(p) or change.old_lines.get(p) for p in change.source)):
@@ -388,6 +400,9 @@ def run_check(repo: Path, base: str, head: str, *, claim: Optional[str] = None, 
         bench = Bench(repo, change, python, work, seconds=seconds, isolated=isolated, settings=settings, pythonpath=pythonpath,
                       extra_args=extra_args, jobs=jobs)
         ev = gather(repo, change, bench, limit=limit, tests=tests)
+        if evidence is not None:            # so that rules can be tried again without running anything
+            with gzip.open(evidence, "wb") as fh:
+                pickle.dump(ev, fh)
         report = weigh(ev, application)
         report.isolated = bench.isolated
         report.seconds = round(time.time() - began, 1)

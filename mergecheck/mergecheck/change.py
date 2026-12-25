@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 TEST_FILE = re.compile(r"(^|/)(tests?|testing|_tests?)/|(^|/)(test_[^/]*|[^/]*_tests?|tests?|conftest)\.py$")
+TEST_FOLDER = re.compile(r"(^|/)(tests?|testing|_tests?)/")
 NOT_SOURCE = re.compile(r"(^|/)(docs?|examples?|benchmarks?|bench|scripts|tools|noxfile\.py|setup\.py|tasks\.py|conf\.py)(/|$)")
 FIX = re.compile(r"\b(fix(e[sd]|ing)?|bug(fix)?|hotfix|regress(ion|ed)|crash(es|ed)?|incorrect(ly)?|broken|resolve[sd]?|correct(s|ed|ly)?"
                  r"|wrong(ly)?|prevent(s|ed)?|repair(s|ed)?|handle missing)\b", re.I)
@@ -21,6 +22,13 @@ def git(repo: Path, *args: str, check: bool = True) -> str:
     if check and done.returncode:
         raise RuntimeError(f"git {' '.join(args[:3])}: {done.stderr.strip()[:400]}")
     return done.stdout
+
+
+def is_test(path: str, source: str = "") -> bool:
+    """A test by its place, or by its name when it also holds tests: src/app/test_runner.py may be ordinary code."""
+    if TEST_FOLDER.search(path) or path.endswith("conftest.py"):
+        return True
+    return bool(TEST_FILE.search(path)) and (not source or bool(re.search(r"^\s*(async )?def test|^class \w*Test|^import pytest|^import unittest", source, re.M)))
 
 
 @dataclass
@@ -215,7 +223,8 @@ def read_change(repo: Path, base: str, head: str, claim: Optional[str] = None, h
     for row in git(repo, "diff", "--no-renames", "--name-status", base, head).splitlines():
         status, path = row.split("\t", 1)
         change.files[path] = status[0]
-        if TEST_FILE.search(path):
+        named = TEST_FILE.search(path) and not TEST_FOLDER.search(path)
+        if is_test(path, git(repo, "show", f"{base if status[0] == 'D' else head}:{path}", check=False) if named else ""):
             change.tests.append(path)
         elif path.endswith((".py", ".pyi")) and not NOT_SOURCE.search(path):
             change.source.append(path)

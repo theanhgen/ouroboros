@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set
 
 from . import sandbox
-from .change import NOT_SOURCE, TEST_FILE, Change
+from .change import NOT_SOURCE, TEST_FILE, Change, is_test
 
 try:
     import tomllib
@@ -139,14 +139,14 @@ def project_addopts(tree: Path) -> List[str]:
     return out
 
 
-def test_files(tree: Path) -> List[str]:
+def test_files(tree: Path, ordinary: Iterable[str] = ()) -> List[str]:
     out = []
     for folder, dirs, names in os.walk(tree):
         dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("node_modules", "__pycache__", "build", "dist", "venv")]
         for name in names:
             if re.match(r"^(test_.*|.*_tests?|tests?)\.py$", name):
                 rel = os.path.relpath(os.path.join(folder, name), tree)
-                if not re.match(r"^(docs?|examples?|benchmarks?)/", rel):
+                if not re.match(r"^(docs?|examples?|benchmarks?)/", rel) and rel not in ordinary:
                     out.append(rel)
     return sorted(out)
 
@@ -162,7 +162,7 @@ def related_tests(change: Change, tree: Path, limit: int = 30) -> List[str]:
             if not part.startswith("__") and part != "<locals>" and len(part) > 3:
                 names.add(part)
     scored = []
-    for rel in test_files(tree):
+    for rel in test_files(tree, change.source):
         if rel in change.tests:
             continue
         try:
@@ -351,6 +351,7 @@ def source_files(tree: Path) -> List[Path]:
         for name in names:
             path = Path(folder, name)
             rel = str(path.relative_to(tree))
-            if name.endswith(".py") and not TEST_FILE.search(rel) and not NOT_SOURCE.search(rel):
+            if name.endswith(".py") and not NOT_SOURCE.search(rel) and not (
+                    TEST_FILE.search(rel) and is_test(rel, path.read_text(encoding="utf-8", errors="replace"))):
                 out.append(path)
     return out

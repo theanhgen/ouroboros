@@ -124,7 +124,8 @@ def one(project: str, case: dict, repos: Path, work: Path, out: Path) -> dict:
     row = {"project": project, **case}
     try:
         exe = environment(repo, project, case, work / "envs")
-        report = run_check(repo, case["sha"] + "^1", case["sha"], python=exe, seconds=150, limit=8, settings=SETTINGS, jobs=2)
+        report = run_check(repo, case["sha"] + "^1", case["sha"], python=exe, seconds=90, limit=5, settings=SETTINGS, jobs=2,
+                           evidence=target.with_suffix(".pickle.gz") if case["half"] == "tune" else None)
         row["report"] = report.as_dict()
     except Exception as exc:  # noqa: BLE001 - a case that cannot run is counted, not hidden
         row["failed"] = f"{type(exc).__name__}: {str(exc)[:300]}"
@@ -156,6 +157,7 @@ def main() -> int:
     ap.add_argument("--envs-only", action="store_true", help="install packages, run nothing")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--only", nargs="*", help="project names")
+    ap.add_argument("--first", type=int, default=0, help="only the first N cases, in the frozen mixed order")
     ap.add_argument("--tag", default="", help="results folder suffix")
     a = ap.parse_args()
     if a.half == "sealed" and not (a.open_sealed or a.envs_only):
@@ -173,6 +175,7 @@ def main() -> int:
                 print("environment failed:", project, type(exc).__name__)
         return 0
     jobs.sort(key=lambda j: j[1]["sha"])                # mix projects, so a partial run is still a fair sample
+    jobs = jobs[:a.first or None]
     # Environments first, one at a time per project, then the checks.
     rows = []
     with ThreadPoolExecutor(a.workers) as pool:

@@ -110,6 +110,8 @@ def describe(obj, depth=6, budget=None, seen=None):
         return obj
     kind = type(obj)
     if kind is int:
+        if abs(obj - START) < 86400 * 2 or abs(obj / 1000 - START) < 86400 * 2:
+            return "<now>"
         return obj if abs(obj) < 10 ** 30 else {"$": "int", "v": hashlib.sha1(hex(obj).encode()).hexdigest()[:12]}
     if kind is float:
         if abs(obj - START) < 86400 * 2:
