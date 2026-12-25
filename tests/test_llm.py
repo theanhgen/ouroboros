@@ -947,3 +947,12 @@ def test_the_corrective_round_names_every_block_that_missed():
     assert changes is None
     problem = prompts[1].split("## Problem")[1]
     assert "not found: 'gone_one'" in problem and "not found: 'gone_two'" in problem
+
+
+def test_gateway_timeout_can_be_raised_for_a_local_model(monkeypatch):
+    monkeypatch.delenv("LLM_TIMEOUT_SECONDS", raising=False)
+    assert _llm.make_client("k", base_url="http://127.0.0.1:1/v1").timeout.read == 300
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "1800")
+    slow = _llm.make_client("k", base_url="http://127.0.0.1:1/v1")
+    assert slow.timeout.read == 1800
+    assert slow.timeout.connect == 10

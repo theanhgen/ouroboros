@@ -99,19 +99,22 @@ def main() -> int:
     ap.add_argument("--budget", type=float, default=600.0, help="seconds of trying per task")
     ap.add_argument("--lanes", type=int, default=2)
     ap.add_argument("--note", default="")
+    ap.add_argument("--resume", default="", metavar="RUN_ID", help="go on with a run that was cut off")
     args = ap.parse_args()
 
     tasks = run.load_tasks(args.split, args.task)
     if any(t["split"] == "heldout" for t in tasks):
         print("held-out tasks are not for this script", file=sys.stderr)
         return 2
-    run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-repair-{uuid.uuid4().hex[:4]}"
+    run_id = args.resume or f"{time.strftime('%Y%m%d-%H%M%S')}-repair-{uuid.uuid4().hex[:4]}"
     run_dir = common.RESULTS_DIR / run_id
-    run_dir.mkdir(parents=True)
-    t0 = time.time()
-    rows = []
-    print(f"{run_id}: {len(tasks)} tasks", flush=True)
+    run_dir.mkdir(parents=True, exist_ok=bool(args.resume))
+    rows = json.loads((run_dir / "rows.json").read_text()) if args.resume else []
+    done = {r["id"] for r in rows}
+    print(f"{run_id}: {len(tasks)} tasks, {len(done)} already scored", flush=True)
     for task in tasks:
+        if task["id"] in done:
+            continue
         report, patch = repair_task(task, args.budget, args.lanes)
         # No patch cannot score: the null control is 0 of 43.
         row = score(task, patch, run_dir) if patch else {"id": task["id"], "resolved": False}
@@ -135,7 +138,7 @@ def main() -> int:
         "false_merge": sum(r["false_merge"] for r in scored),
         "broke_other": sum(1 for r in scored if r.get("broke_other")),
         "llm_requests": 0, "prompt_tokens": 0, "completion_tokens": 0,
-        "wall_min": round((time.time() - t0) / 60, 1), "note": args.note,
+        "wall_min": round(sum(r["report"].get("seconds") or 0 for r in rows) / 60, 1), "note": args.note,
     }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     with open(common.BENCH / "results.tsv", "a") as f:
