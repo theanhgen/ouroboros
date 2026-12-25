@@ -30,7 +30,7 @@ TARGETED_TIMEOUT = 60       # seconds for the task's own test files (bench/build
 WALL_TIMEOUT = 150          # when to kill a run: a busy machine is not a slow test suite
 
 TEST_PATH = re.compile(r"(^|/)tests?/|^testing/|(^|/)(test_[^/]*|[^/]*_test|conftest)\.py$")
-TEST_MODULE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test)\.py$")
+TEST_MODULE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test|test[a-z]+)\.py$")
 NOT_SOURCE = re.compile(r"(^|/)(docs?|docs_src|examples?|benchmarks?|scripts?|tools|tasks|release|ci|"
                         r"\.github|changelog|changes|news|newsfragments)/")
 
