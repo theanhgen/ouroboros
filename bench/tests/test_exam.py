@@ -95,7 +95,7 @@ def test_the_factory_proves_the_bug(world):
     assert t, world["result"]
     assert t["f2p"] == ["tests/test_core.py::test_add"] and t["p2p_count"] == 1
     assert t["source_paths"] == ["calc/core.py"] and t["roots"] == ["calc/"]
-    assert "add" not in json.dumps({k: v for k, v in t.items() if k != "f2p"})    # metadata, not source
+    assert "return" not in json.dumps(t)    # metadata, not source
 
 
 def test_gold_solves_and_null_does_not(world):

@@ -1,6 +1,7 @@
 """The paid allowance, the gateway in front of it, and the nightly loop. No network, no money."""
 
 import json
+import socket
 import sys
 import time
 import urllib.error
@@ -143,7 +144,9 @@ def night(tmp_path, monkeypatch, money):
     monkeypatch.setattr(common, "RESULTS_DIR", tmp_path / "results")
     monkeypatch.setattr(outer, "EXPERIMENTS", tmp_path / "experiments.tsv")
     monkeypatch.setattr(outer, "STATE", tmp_path / "state.json")
-    monkeypatch.setattr(outer, "PAID_PORT", 18377)
+    with socket.create_server(("127.0.0.1", 0)) as probe:      # tests may run side by side
+        port = probe.getsockname()[1]
+    monkeypatch.setattr(outer, "PAID_PORT", port)
     monkeypatch.setattr(paid := outer.paid_gateway, "fetch_price", lambda m: paid.Price(1e-7, 5e-7))
     real = outer.paid_models
     monkeypatch.setattr(outer, "paid_models", lambda key: real(key, price_of=paid.fetch_price))
@@ -230,5 +233,5 @@ def test_the_nightly_job_hides_the_key_and_keeps_its_own_request_count(night, mo
     with outer.paid_models("secret"):
         assert "secret" not in "".join(os.environ.get(k, "") for k in ("BENCH_LLM_API_KEY", "BENCH_EDITOR_API_KEY"))
         assert "BENCH_PAID_API_KEY" not in os.environ
-        assert common.LEDGER != free and os.environ["BENCH_LLM_BASE_URL"].endswith(":18377/v1")
+        assert common.LEDGER != free and os.environ["BENCH_LLM_BASE_URL"].endswith(f":{outer.PAID_PORT}/v1")
     assert common.LEDGER == free
