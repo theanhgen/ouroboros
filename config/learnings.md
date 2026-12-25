@@ -1,5 +1,3 @@
-2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::organize_backlo | reverted | Test regression detected: 0 failures before, 5 after
-2026-12-24 | fix_test | Add unit tests for llm.py::parse_edit_blocks and related edi | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-24 | add_test | Add a new unit test file tests/test_config_schema.py with de | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
 2026-12-24 | add_test | Add unit tests for src/ouroboros/knowledge_base.py in tests/ | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-24 | fix_bug | Fix src/ouroboros/moltbook.py::_shorten so that when input t | success | tests: 2176 -> 2179
@@ -98,3 +96,5 @@
 2026-12-25 | add_test | Add comprehensive unit tests for `src/ouroboros/llm.py::pars | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-25 | add_test | Add a unit test in tests/test_attention.py that verifies `_a | success | tests: 2261 -> 2262
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/llm.py::fit_messages_to_bu | reverted | Test regression detected: 0 failures before, 5 after
+2026-12-25 | add_test | Add unit tests for src/ouroboros/retry.py covering is_retrya | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-25 | refactor | Standardize path resolution in `src/ouroboros/wiki.py` by re | success | tests: 2262 -> 2263
