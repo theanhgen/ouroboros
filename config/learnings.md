@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix src/ouroboros/moltbook.py::_shorten so that when input t | duplicate | cooldown: tests/test_moltbook_shorten.py failed 3 times in the last 7 
 2026-12-24 | add_test | Add a new unit test file tests/test_codebase_get_test_files. | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::agent_generate_changes` so t | duplicate | cooldown: src/ouroboros/backends.py::agent_generate_changes was alread
 2026-12-24 | refactor | Refactor `src/ouroboros/metrics.py` to utilize the centraliz | reverted | Coverage regression: dropped from 85.0% to 82.0%
@@ -98,3 +97,4 @@
 2026-12-25 | refactor | Extract the string truncation helper `_shorten` from `src/ou | duplicate | cooldown: src/ouroboros/moltbook.py::_shorten was already changed succ
 2026-12-25 | fix_bug | Increase `EMPTY_REPLY_ATTEMPTS` from 2 to 3 in `src/ouroboro | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-25 | add_test | Add unit tests for src/ouroboros/storage_helper.py's core I/ | reverted | Test regression detected: 0 failures before, 16 after
+2026-12-25 | add_test | Add unit tests for src/ouroboros/llm.py::_find_block and _dr | reverted | Test regression detected: 0 failures before, 8 after
