@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Add a regression test for apply_github_fix verifying it reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
-2026-12-24 | add_test | Add unit tests for CLIClient._invoke empty-output retry beha | reverted | New test errors detected: 0 errors before, 3 after
-2026-12-24 | fix_bug | Fix `src/ouroboros/git_ops.py::_decode_git_path` so it corre | failed | out of scope: targets forbidden file(s): src/ouroboros/git_ops.py
 2026-12-24 | refactor | Consolidate duplicated JSON file I/O logic by migrating the  | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
 2026-12-24 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | refactor | Refactor `fit_messages_to_budget` in `src/ouroboros/llm.py`  | duplicate | cooldown: src/ouroboros/llm.py::fit_messages_to_budget failed 4 times 
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so text whose leng | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-25 | fix_bug | Fix `src/ouroboros/holographic.py::snr_estimate` so it no lo | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-25 | fix_bug | Fix `src/ouroboros/test_runner.py::_tree_key` so it hashes t | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py pure policy-metr | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-25 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
+2026-12-25 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/backlog.py::organize_backlog failed 3 times in
