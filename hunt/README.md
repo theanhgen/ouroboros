@@ -14,4 +14,5 @@ another, in bits that can only go from 0 to 1. `<M1,M2>/n` stores one of M1 mess
 Check everything: `python3 check/test_check.py && python3 check/check_wom.py candidates/*.json`
 
 All finds use the "known write number" rule: the reader knows whether one or two messages have been written.
+Of the printed rows beaten, those marked `derived` are weak: the author filled them in by combining shorter codes, and a plain linear search beats them too.
 Nothing here has been submitted. "Beats the table" is confirmed; "new to the literature" is not, see `status` in each file.
