@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ouroboros import evaluation, git_ops, improvement_runner, llm
+from ouroboros import evaluation, git_ops, improvement_runner, llm, test_runner
 from ouroboros.nightcrew import permissions as perm
 from ouroboros.nightcrew import target as crew
 
@@ -265,8 +265,7 @@ def test_strangers_text_never_reaches_an_agent_that_can_merge(other, gh, monkeyp
     monkeypatch.setattr(llm, "_create_completion_once", model)
     monkeypatch.setattr(llm, "make_runner_client", lambda cfg: object())
     monkeypatch.setattr(git_ops, "pull_latest", lambda repo: False)
-    monkeypatch.setattr("ouroboros.improvement.run_tests", lambda *a, **k: __import__(
-        "ouroboros.test_runner", fromlist=["x"]).RunnerOutcome(passed=1))
+    monkeypatch.setattr("ouroboros.improvement.run_tests", lambda *a, **k: test_runner.RunnerOutcome(passed=1))
     run = improvement_runner.run_scheduled_self_improvement(force=True)
     assert run.status == "idle" and prompts, run
     assert not any(STRANGER in p for p in prompts)
