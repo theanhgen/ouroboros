@@ -87,7 +87,18 @@ order published studies found them common (TSSB-3M, https://github.com/cedricrup
 https://arxiv.org/abs/1903.08409), and keeps one only if the failing tests pass and nothing else breaks.
 The edit list was committed (`a35ba674`) before it was scored and has not changed since.
 
-Score on the 29 dev bugs: being measured.
+**Score by the bench's own rule: 0 of 29** (run `20261224-230930-repair-4368`, 10 minutes and two processes a
+bug, 99,908 edits tried). It offered no wrong fix either: it returned no patch for any bug.
+
+- In 22 bugs it tried every edit on its list. In 7 it stopped earlier, 6 of them out of time on a shared
+  machine, so a faster one might change those.
+- In 5 bugs some edit made the failing tests pass but broke others, and was refused.
+- The likely reason, looked at after the edit list was fixed: these are not one-edit bugs. Of the 29 real fixes only 3
+  add fewer than 4 lines, and most add 10 or more, often a missing check or branch. Studies count common *small*
+  fixes; the commits in this bench are larger.
+
+So it adds nothing to the target by itself. A longer list of single edits is not worth writing; its test
+runner and localiser may still be of use to the solver.
 
 It is not wired into the live cycle.
 
