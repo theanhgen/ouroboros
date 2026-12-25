@@ -60,7 +60,8 @@ def repo(tmp_path, monkeypatch):
     (root / "src/ouroboros/calc.py").write_text(CALC)
     (root / "tests/test_calc.py").write_text(TEST)
     (root / "bench/gold.patch").write_text("the answer\n")
-    subprocess.run("git init -q && git add -A", shell=True, cwd=root, check=True)
+    subprocess.run("git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm x",
+                   shell=True, cwd=root, check=True)
     return root
 
 
@@ -224,6 +225,13 @@ def test_repeating_the_same_action_stops(repo):
     assert not report.solved and "repeating" in report.reason
     assert len(client.seen) == 4
     assert engine.steps[1].results[0].startswith("(the same as before")
+
+
+def test_the_same_insertion_is_not_made_twice(repo):
+    insert = ("edit", {"path": "src/ouroboros/calc.py", "old": "    result = 0\n", "new": "    result = 0\n    result += 0\n"})
+    report, client, engine = run(repo, calls(insert))
+    assert "repeating" in report.reason and len(client.seen) == 5
+    assert engine.ws.text("src/ouroboros/calc.py").count("result += 0") == 1
 
 
 def test_history_folds_when_it_outgrows_the_context(repo, monkeypatch):
@@ -451,6 +459,105 @@ def test_resume_needs_a_new_edit_before_it_can_pass(repo):
     engine.ws.close()
     assert "The docstring is wrong." in client.seen[1]["messages"][-1]["content"]
     assert report.solved and report.stats["requests"] == 3
+
+
+# -- in the cycle -------------------------------------------------------------
+
+@pytest.fixture
+def cycle(repo, monkeypatch):
+    """run_improvement_cycle on the small repo, with git, history and prompts stubbed."""
+    monkeypatch.setenv("PYTHONPATH", str(repo / "src"))
+    done = NS(recorded=[], prs=[], planned=[], repo=repo)
+    git = improvement.git_ops
+    for name, value in (("has_open_improvement_prs", False), ("create_branch", None), ("commit_changes", None),
+                        ("push_branch", None), ("checkout_branch", None), ("auto_merge_pr", False),
+                        ("pull_latest", False)):
+        monkeypatch.setattr(git, name, lambda *a, _v=value, **k: _v)
+    monkeypatch.setattr(git, "create_pr", lambda *a, **k: done.prs.append(a) or "https://pr/1")
+    monkeypatch.setattr(improvement, "get_repo_root", lambda: repo)
+    monkeypatch.setattr(improvement, "improvements_today", lambda *a, **k: 0)
+    monkeypatch.setattr(improvement, "load_history", lambda *a, **k: [])
+    monkeypatch.setattr(improvement, "record_improvement", lambda r, *a, **k: done.recorded.append(r))
+    monkeypatch.setattr(improvement, "_append_learning", lambda *a, **k: None)
+    monkeypatch.setattr(improvement, "_assemble_feed_context", lambda *a, **k: "")
+
+    def go(client, reviewer=None, **config):
+        verdicts = iter(reviewer or [])
+        if reviewer:
+            monkeypatch.setattr(improvement.llm, "review_code_changes", lambda *a, **k: next(verdicts))
+            monkeypatch.setattr(improvement.backends, "make_backend_client", lambda *a, **k: None)
+        cfg = SafetyConfig(**{"enable_solver": True, "reviewer_model": "r" if reviewer else None, **config})
+        real_plan = improvement.plan_improvement
+        monkeypatch.setattr(improvement, "plan_improvement",
+                            lambda *a, **k: done.planned.append(1) or (None, None))
+        try:
+            return improvement.run_improvement_cycle(client=client, state={}, config=cfg, model="m")
+        finally:
+            monkeypatch.setattr(improvement, "plan_improvement", real_plan)
+
+    done.go = go
+    return done
+
+
+def test_the_switch_is_off_by_default():
+    assert SafetyConfig().enable_solver is False
+
+
+def test_with_the_switch_off_the_cycle_plans_as_before(cycle, monkeypatch):
+    monkeypatch.setattr(improvement, "_make_solver", lambda *a, **k: pytest.fail("solver used"))
+    task = text(json.dumps({"task_type": "fix_bug", "description": "Fix total()", "priority": 9,
+                            "target_files": ["src/ouroboros/calc.py"], "evidence": "test_total fails"}))
+    result = cycle.go(Client(task), enable_solver=False)
+    assert cycle.planned and "implementation plan" in result.details and result.solver is None
+
+
+def test_a_red_suite_goes_straight_to_the_solver_and_to_a_pr(cycle):
+    client = Client(calls(FIX_CALL))
+    result = cycle.go(client)
+    assert result.status == "success", result.details
+    assert len(client.seen) == 1 and not cycle.planned  # no identify, no plan, no generate
+    assert (cycle.repo / "src/ouroboros/calc.py").read_text() == FIXED
+    assert len(cycle.prs) == 1 and result.solver["requests"] == 1
+    assert solver.requests_today() == 1
+
+
+def test_a_rejection_goes_back_into_the_same_job(cycle):
+    better = ("edit", {"path": "src/ouroboros/calc.py", "old": '"""Sums."""', "new": '"""Sums of items."""'})
+    client = Client(calls(FIX_CALL), calls(better))
+    result = cycle.go(client, reviewer=[(False, "say what it sums", None), (True, "", None)])
+    assert result.status == "success", result.details
+    assert "say what it sums" in client.seen[1]["messages"][-1]["content"]
+    assert solver.requests_today() == 2
+
+
+def test_a_reviewer_that_keeps_saying_no_ends_it_without_a_pr(cycle):
+    better = ("edit", {"path": "src/ouroboros/calc.py", "old": '"""Sums."""', "new": '"""Sums of items."""'})
+    result = cycle.go(Client(calls(FIX_CALL), calls(better)), reviewer=[(False, "wrong", None), (False, "still wrong", None)])
+    assert result.status == "failed" and not cycle.prs
+    assert "after one revision: still wrong" in result.details
+    assert (cycle.repo / "src/ouroboros/calc.py").read_text() == CALC
+
+
+def test_a_solver_that_stops_is_recorded_as_machinery_not_as_a_bad_idea(cycle):
+    from ouroboros import lessons
+    result = cycle.go(Client(text("")))
+    assert result.status == "failed" and result.details.startswith("Solver stopped:")
+    assert lessons.classify_failure(result.details)[1] == "mechanical" and not cycle.prs
+
+
+def test_without_a_jail_the_old_steps_run(cycle, monkeypatch):
+    monkeypatch.delenv(jail.IN_JAIL_ENV)
+    monkeypatch.setattr(improvement, "_make_solver", lambda *a, **k: pytest.fail("solver used"))
+    task = text(json.dumps({"task_type": "fix_bug", "description": "Fix total()", "priority": 9,
+                            "target_files": ["src/ouroboros/calc.py"], "evidence": "test_total fails"}))
+    cycle.go(Client(task))
+    assert cycle.planned
+
+
+def test_a_day_that_is_used_up_sends_nothing(cycle):
+    solver.add_requests(445)
+    client = Client(calls(FIX_CALL))
+    assert cycle.go(client) is None and not client.seen
 
 
 # -- reading replies ----------------------------------------------------------
