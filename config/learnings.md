@@ -1,4 +1,3 @@
-2026-12-24 | fix_test | Add a regression test for attention.py `_reason`/`_cluster_k | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-24 | add_test | Add unit tests for src/ouroboros/backends.py::cli_available( | duplicate | cooldown: src/ouroboros/backends.py::cli_available failed 4 times in t
 2026-12-24 | add_test | Add unit tests for src/ouroboros/lifecycle.py in tests/test_ | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-24 | add_test | Add unit tests for pure holographic vector operations in src | success | tests: 2179 -> 2184
@@ -98,3 +97,4 @@
 2026-12-25 | refactor | Refactor `src/ouroboros/improvement_runner.py` to use `stora | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
 2026-12-25 | fix_bug | Replace the bare `except:` clause at src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-25 | fix_bug | Fix the bare `except:` clause at src/ouroboros/test_runner.p | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-25 | add_test | Add unit tests for src/ouroboros/memory.py pure helpers _cla | success | tests: 2263 -> 2287
