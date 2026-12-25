@@ -19,7 +19,7 @@ from .improvement import ImprovementResult, ImprovementTask, run_improvement_cyc
 from .moltbook import load_runner_config, _send_telegram_message
 from .nightcrew import permissions as crew_permissions
 from .nightcrew import target as crew
-from .storage import save_json_file
+from .storage import load_json_file, save_json_file
 
 log = logging.getLogger(__name__)
 
@@ -76,10 +76,7 @@ def _load_feed_context_state() -> Dict[str, Any]:
     if crew.current() is not None:
         return {}  # community text, about Ouroboros: neither belongs in another repository
     path = os.path.expanduser("~/.config/moltbook/state.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return load_json_file(path, default={})
 
 
 # Floor for improvement_interval_minutes: below the timer's own period it only
