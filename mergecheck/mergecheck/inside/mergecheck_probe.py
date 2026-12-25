@@ -160,6 +160,8 @@ def describe(obj, depth=6, budget=None, seen=None):
             return {"$": "module", "t": obj.__name__}
         if isinstance(obj, (types.GeneratorType, types.CoroutineType, types.AsyncGeneratorType)):
             return {"$": "generator"}
+        if isinstance(obj, zip) or isinstance(obj, (map, filter, enumerate)) or module_of(kind) == "itertools":
+            return {"$": "generator"}
         if isinstance(obj, os.PathLike):
             return {"$": "path", "v": text_form(str(os.fspath(obj)))}
         if isinstance(obj, io.IOBase):
@@ -194,6 +196,10 @@ def describe(obj, depth=6, budget=None, seen=None):
         return out
     except Exception as exc:  # a value that cannot be looked at
         return {"$": "opaque", "t": kind.__name__, "e": type(exc).__name__}
+
+
+def module_of(kind):
+    return kind.__module__ or ""
 
 
 def fingerprint(described) -> str:
