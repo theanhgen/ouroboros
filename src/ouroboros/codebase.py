@@ -2,11 +2,12 @@
 
 import ast
 import logging
+import re
 import subprocess
 from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 from .nightcrew import target as crew
 
@@ -273,3 +274,117 @@ def get_codebase_summary(repo_root: Path | None = None) -> str:
         parts.append("")
 
     return "\n".join(parts)
+
+
+_TEST_PATH_RE = re.compile(r"\btests/[\w./-]*?\w+\.py\b")
+_DEF_RE = re.compile(r"^[ \t]*(?:async[ \t]+)?(?:def|class)[ \t]+(\w+)", re.MULTILINE)
+
+
+def _imported_modules(test_file: Path) -> List[str]:
+    """Names of the ouroboros modules a test file imports, in order."""
+    try:
+        tree = ast.parse(test_file.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return []
+    dotted: List[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            dotted += [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            dotted.append(node.module)
+            dotted += [f"{node.module}.{alias.name}" for alias in node.names]
+    found = [re.fullmatch(r"(?:src\.)?ouroboros\.(\w+)(?:\.\w+)?", name) for name in dotted]
+    return [m.group(1) for m in found if m]
+
+
+def modules_under_test(text: str, target_files: Iterable[str], repo_root: Path) -> List[str]:
+    """The source files a task is about, surest evidence first.
+
+    A module named in the text settles it. Failing that, what the task's test
+    files are called, then what they import, then a function named in the text
+    that only one module defines.
+    """
+    sources = {p.stem: p for p in list_source_files(repo_root)}
+
+    def paths(stems: Iterable[str]) -> List[str]:
+        return [sources[s].relative_to(repo_root).as_posix() for s in dict.fromkeys(stems) if s in sources]
+
+    named = paths(a or b for a, b in re.findall(r"(?<!\w)([a-z_]\w*)\.py\b|\bouroboros\.(\w+)", text))
+    if named:
+        return named
+
+    tests = [f for f in dict.fromkeys([*target_files, *_TEST_PATH_RE.findall(text)])
+             if Path(f).name.startswith("test_") and f.endswith(".py")]
+    by_name = []
+    for f in tests:
+        stem = Path(f).stem[len("test_"):] + "_"
+        fits = [s for s in sources if stem.startswith(s + "_")]
+        by_name += [max(fits, key=len)] if fits else []
+    if by_name:
+        return paths(by_name)
+    imported = paths(m for f in tests for m in _imported_modules(repo_root / f))
+    if imported or not tests:
+        return imported
+
+    words = {w for w in re.findall(r"\w+", text) if "_" in w.strip("_") or w.startswith("_")}
+    owners: Dict[str, List[str]] = {}
+    for stem, path in sources.items():
+        for name in words & set(_DEF_RE.findall(path.read_text(encoding="utf-8"))):
+            owners.setdefault(name, []).append(stem)
+    return paths(found[0] for _, found in sorted(owners.items()) if len(found) == 1)
+
+
+def excerpt_module(source: str, text: str, limit: int) -> str:
+    """A module in at most `limit` characters: whole if it fits, otherwise the
+    functions and classes `text` names, the constants they use, and the
+    signature of everything else."""
+    if len(source) <= limit:
+        return source
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return source[:limit]
+    lines = source.splitlines()
+    words = set(re.findall(r"\w+", text))
+    kinds = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+
+    def code(first: ast.AST, last_line: int) -> str:
+        start = min([first.lineno, *(d.lineno for d in getattr(first, "decorator_list", []))])
+        return "\n".join(lines[start - 1:last_line])
+
+    named: List[str] = []
+    outline: List[str] = []
+    room = limit
+
+    def visit(body: List[ast.stmt]) -> None:
+        nonlocal room
+        for node in body:
+            if not isinstance(node, kinds):
+                continue
+            whole = code(node, node.end_lineno)
+            # At most two thirds for named code, so the outline still fits.
+            if node.name in words and len(whole) <= room - limit // 3:
+                named.append(whole)
+                room -= len(whole) + 2
+                continue
+            outline.append(code(node, max(node.lineno, node.body[0].lineno - 1)))
+            if isinstance(node, ast.ClassDef):
+                visit(node.body)
+
+    visit(tree.body)
+    if not named:
+        # Nothing named fits: the start of the file says more than names alone.
+        for node in tree.body:
+            whole = code(node, node.end_lineno)
+            if len(whole) > room - limit // 3:
+                break
+            named.append(whole)
+            room -= len(whole) + 2
+    used = set(re.findall(r"\w+", "\n".join(named)))
+    constants = [code(n, n.end_lineno) for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign))
+                 and n.end_lineno - n.lineno < 5
+                 and any(isinstance(t, ast.Name) and t.id in used
+                         for t in (n.targets if isinstance(n, ast.Assign) else [n.target]))]
+    constants = [c for c in constants if c not in named]
+    parts = ["\n".join(constants), "\n\n".join(named), "# ... signatures of the rest:\n" + "\n".join(outline)]
+    return "\n\n".join(p for p in parts if p)[:limit]

@@ -191,6 +191,36 @@ class TestFinalizeBacklog:
              "task": _Task("x"), "result": _Result("success")})
 
 
+class TestFailingTestItems:
+    """Items the agent files for its own failing tests are mostly boilerplate, so
+    no proposal ever overlapped one enough to count: 34 items, 0 attempts."""
+
+    ITEM = ("Decide and act on a failing test the agent wrote: tests/test_memory_helpers.py::TestTokenize::"
+            "test_strips_punctuation[a-b] fails with 'assert 1 == 2'. Read the code under test and its docstring. "
+            "If the code is wrong, recreate this test and fix the code.")
+
+    def _finish(self, repo, description, status, target_files=()):
+        item = backlog.add_item(repo, "fix_bug", self.ITEM, priority=8)
+        task = _Task(description)
+        task.target_files = list(target_files)
+        improvement._finalize_backlog(
+            {"repo_root": repo, "backlog_item": item, "task": task, "result": _Result(status)})
+        return backlog.load_backlog(repo)[0]
+
+    def test_a_task_naming_the_test_takes_the_item(self, repo):
+        words = "Fix `_tokenize` so test_strips_punctuation passes"
+        assert self._finish(repo, words, "reverted")["attempts"] == 1
+        assert self._finish(repo, words, "success")["status"] == "done"
+
+    def test_other_work_on_the_same_test_file_counts_but_never_closes_it(self, repo):
+        files = ["src/ouroboros/memory.py", "tests/test_memory_helpers.py"]
+        assert self._finish(repo, "Fix `_tokenize` on punctuation", "failed", files)["attempts"] == 1
+        assert self._finish(repo, "Fix `_jaccard` on empty sets", "success", files)["status"] == "pending"
+
+    def test_other_files_are_other_work(self, repo):
+        assert self._finish(repo, "Fix tests/test_memory.py", "failed", ["tests/test_memory.py"])["attempts"] == 0
+
+
 class TestTheRepeatItActuallyFixes:
     def test_a_completed_item_stops_being_offered(self, repo):
         """End to end: the exact 2026-06-27 / 2026-08-22 repeat."""

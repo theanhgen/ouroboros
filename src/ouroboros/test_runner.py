@@ -564,6 +564,72 @@ def _create_line_range(line: Optional[int]) -> str:
     return str(line)
 
 
+# A run of "E   " lines is one exception as pytest prints it.
+_ERROR_BLOCK_RE = re.compile(r"^E(?:[ \t].*)?(?:\nE(?:[ \t].*)?)*$", re.MULTILINE)
+_CAPTURED_RE = re.compile(r"^-+ Captured .*? -+$", re.MULTILINE)
+
+
+def _full_message(message: str, tb: str) -> str:
+    """The exception's first line, whole, from the traceback.
+
+    pytest cuts the message in its summary lines to what is left of 80 columns
+    after the test's name, which was nothing for 104 of 115 failures in the dev
+    bench tasks (2026-12-24). In a chained traceback the last exception is the
+    one the summary names.
+    """
+    firsts = [block.split("\n", 1)[0][1:].strip() for block in _ERROR_BLOCK_RE.findall(tb)]
+    firsts = [f for f in firsts if f]
+    return firsts[-1] if firsts else message
+
+
+def _excerpt(tb: str, limit: int) -> str:
+    """A traceback within `limit` characters: the last error first, then the
+    frames nearest to it. Captured output is dropped."""
+    captured = _CAPTURED_RE.search(tb)
+    tb = (tb[:captured.start()] if captured else tb).strip()
+    if len(tb) <= limit:
+        return tb
+    blocks = list(_ERROR_BLOCK_RE.finditer(tb))
+    if not blocks:
+        return "[...]\n" + tb[-limit:]
+    error = tb[blocks[-1].start():]
+    if len(error) > limit * 2 // 3:
+        error = error[:limit * 2 // 3] + " [...]"
+    room = max(limit - len(error), 0)
+    frames = tb[:blocks[-1].start()]
+    if len(frames) > room:
+        # Whole lines only, so no frame is half a path.
+        frames = "[...]\n" + frames[len(frames) - room:].partition("\n")[2]
+    return frames + error
+
+
+def describe_failures(failures: List[FailureDetail], max_chars: int = 6000, per_failure: int = 700) -> str:
+    """Why each test failed, for a prompt: message plus a bounded traceback.
+
+    Tests that fail with the same message share one traceback, and once
+    `max_chars` is spent the rest are counted, not listed.
+    """
+    lines: List[str] = []
+    used = 0
+    explained = set()
+    for i, fail in enumerate(failures):
+        message = fail.message.strip()
+        if len(message) > 300:
+            message = message[:300] + " [...]"
+        entry = f"- {fail.file}::{fail.test_name}: {message}"
+        if fail.traceback and fail.message not in explained:
+            block = "\n".join("    " + line for line in _excerpt(fail.traceback, per_failure).splitlines())
+            if used + len(entry) + len(block) <= max_chars:
+                explained.add(fail.message)
+                entry += "\n" + block
+        if used + len(entry) > max_chars:
+            lines.append(f"- ... and {len(failures) - i} more failing test(s)")
+            break
+        lines.append(entry)
+        used += len(entry) + 1
+    return "\n".join(lines)
+
+
 def _parse_pytest_output(output: str) -> dict:
     """Parse pytest output into counts and failure details."""
     result = {"passed": 0, "failed": 0, "errors": 0, "skipped": 0, "failures": [], "coverage": None}
@@ -630,9 +696,11 @@ def _parse_pytest_output(output: str) -> dict:
         else:
             header_pattern = rf"ERROR collecting (?:[^\n]*[/\\])?{re.escape(file_path)}"
         tb_pattern = (
-            r"_" + "{2,}" + r"\s+" + header_pattern + r"\s+_" + "{2,}"
+            # One underscore a side is all pytest leaves when the name fills
+            # the line, as a parametrized one often does.
+            r"^_+\s+" + header_pattern + r"\s+_+$"
             # Section rules start a line; "==" inside one is the failed comparison.
-            + r"(.*?)(?=^_{2,}\s+\w|^={2,}|\Z)"
+            + r"(.*?)(?=^_+\s+\w.*\s_+$|^={2,}|\Z)"
         )
         tb_match = re.search(tb_pattern, output, re.DOTALL | re.MULTILINE)
         if tb_match:
@@ -646,6 +714,8 @@ def _parse_pytest_output(output: str) -> dict:
             ]
             if error_lines:
                 message = error_lines[-1]
+        if not message.strip() or message.rstrip().endswith("..."):
+            message = _full_message(message, tb)
 
         # Try to extract line number from traceback sections using robust parser
         line_num = None
