@@ -407,7 +407,7 @@ def run_check(repo: Path, base: str, head: str, *, claim: Optional[str] = None, 
         report.isolated = bench.isolated
         report.seconds = round(time.time() - began, 1)
         if report.answer == "unclear" and not (ev.base.outcome or ev.proof_new.outcome):
-            report.counts["log"] = (ev.base.log or ev.proof_new.log)[-600:]  # type: ignore[assignment]
+            report.counts["log"] = (ev.base.log or ev.proof_new.log)[-2500:]  # type: ignore[assignment]
         return report
     finally:
         if keep is None:

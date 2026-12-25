@@ -268,7 +268,7 @@ class Bench:
                "MERGECHECK_CONFIG": out_seen + "/config.json", "NO_COLOR": "1", "COLUMNS": "200",
                "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
         args = ["-m", "pytest", "-p", "mergecheck_probe", "-p", "no:cacheprovider", "-p", "no:randomly", "-o",
-                "addopts=" + shlex.join(project_addopts(tree)), "--tb=short", "-q", *self.extra_args, *tests]
+                "addopts=" + shlex.join(project_addopts(tree)), "--tb=short", "-q", "--continue-on-collection-errors", *self.extra_args, *tests]
         tree_now = tree
         if not self.isolated:
             tree_now = self.work / "repo"

@@ -113,6 +113,22 @@ def environment(repo: Path, project: str, case: dict, envs: Path) -> str:
     return exe
 
 
+def mend(exe: str, log: str) -> bool:
+    """Install what the tests could not import, or drop a pytest plugin too old for this pytest. True when something changed."""
+    broken = re.search(r"site-packages/(pytest_\w+)[./]", log)
+    missing = [m for m in re.findall(r"No module named '([\w]+)", log) if not m.startswith("_")]
+    if broken and ("ImportError" in log or "_pytest" in log or "AttributeError" in log):
+        name = broken[1].replace("_", "-")
+        gone = subprocess.run(["uv", "pip", "uninstall", "-q", "--python", exe, name], capture_output=True, text=True)
+        return gone.returncode == 0 and "warning" not in gone.stderr.lower()
+    for name in dict.fromkeys(missing):
+        name = {"yaml": "pyyaml", "git": "gitpython", "attr": "attrs", "dateutil": "python-dateutil", "PIL": "pillow"}.get(name, name)
+        done = subprocess.run(["uv", "pip", "install", "-q", "--python", exe, "--only-binary", ":all:", name], capture_output=True)
+        if done.returncode == 0:
+            return True
+    return False
+
+
 SETTINGS = {"replay_seconds": 25, "variations": 12, "inputs_per_function": 8}
 
 
@@ -124,8 +140,11 @@ def one(project: str, case: dict, repos: Path, work: Path, out: Path) -> dict:
     row = {"project": project, **case}
     try:
         exe = environment(repo, project, case, work / "envs")
-        report = run_check(repo, case["sha"] + "^1", case["sha"], python=exe, seconds=90, limit=5, settings=SETTINGS, jobs=2,
-                           evidence=target.with_suffix(".pickle.gz") if case["half"] == "tune" else None)
+        for _ in range(4):
+            report = run_check(repo, case["sha"] + "^1", case["sha"], python=exe, seconds=90, limit=5, settings=SETTINGS, jobs=2,
+                               evidence=target.with_suffix(".pickle.gz") if case["half"] == "tune" else None)
+            if ran({"report": report.as_dict()}) or not mend(exe, str(report.counts.get("log", ""))):
+                break
         row["report"] = report.as_dict()
     except Exception as exc:  # noqa: BLE001 - a case that cannot run is counted, not hidden
         row["failed"] = f"{type(exc).__name__}: {str(exc)[:300]}"

@@ -393,7 +393,10 @@ def observe(fn, args, kwargs, bound, is_coro=False, drain=False):
         error = exc
     finally:
         OBS.pop()
-    if error is not None:
+    if IN_CHILD and error is not None and (getattr(error, "errno", None) == 27 or type(error).__name__ == "OperationalError" and re.search(
+            r"disk|readonly|locked", _message(error))):
+        result["stopped"] = "write to an open file"
+    elif error is not None:
         result["error"] = type(error).__name__
         result["message"] = text_form(_message(error))
         result["where"] = _raise_site(error)
@@ -448,6 +451,9 @@ def _child(work, writer):
             with open("/proc/self/statm") as fh:
                 now = int(fh.read().split()[0]) * resource.getpagesize()
             resource.setrlimit(resource.RLIMIT_AS, (now + 2 ** 30, now + 2 ** 30))
+            # Files already open (a database, say) are shared with the test. No write to a file may get through,
+            # not even from C code that no audit hook sees.
+            resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
         except Exception:
             pass
         null = os.open(os.devnull, os.O_WRONLY)

@@ -189,6 +189,27 @@ def test_random_results_and_file_writes_are_not_mistaken_for_harm(repo):
     assert not r.block and not [f for f in r.findings if f.weight != "note"], r.findings
 
 
+def test_trying_variations_does_not_touch_the_database_a_test_is_using(repo):
+    store = "import sqlite3\n\ndef add(db, name):\n    db.execute('insert into t values (?)', (name,))\n    db.commit()\n    return name.strip()\n"
+    repo.write("pkg/store.py", store)
+    repo.write("tests/test_store.py", """
+        import sqlite3
+        from pkg import store
+
+        def test_add(tmp_path):
+            db = sqlite3.connect(tmp_path / "x.db")
+            db.execute("create table t (name)")
+            db.commit()
+            store.add(db, "a")
+            assert db.execute("select name from t").fetchall() == [("a",)]
+        """)
+    repo.commit("Add a store")
+    repo.edit("return name.strip()", "return name.strip().lower()", "pkg/store.py")
+    repo.commit("Lower names")
+    r = repo.check()
+    assert not r.block and not [f for f in r.findings if "test" in f.code]
+
+
 def test_a_hang_is_found(repo):
     repo.edit('return [n.strip() for n in text.split(",")]', 'names = text.split(",")\n    while not text:\n        pass\n    return [n.strip() for n in names]')
     repo.commit("Tidy split_names")
