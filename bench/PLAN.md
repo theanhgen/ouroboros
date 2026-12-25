@@ -1,6 +1,6 @@
 # bench — a fixed scoreboard for the improvement pipeline
 
-Status: Phase 1 built and baselined 2026-10-05. Phase 2 (OpenRouter only) built 2026-10-05: steps 1-3 and 5; step 4 deferred. No experiment has run yet: main needs 2 smoke runs first. 2026-12-18: the editor's own instructions became a scored file (the recursion), keeps are tested once after all replicates, the base is pinned, `--auto` and `--report` added (see README, "The recursion").
+Status: Phase 1 built and baselined 2026-10-05. Phase 2 (OpenRouter only) built 2026-10-05: steps 1-3 and 5; step 4 deferred. No experiment has run yet: main needs 2 smoke runs first. 2026-12-18: the editor's own instructions became a scored file (the recursion), keeps are tested once after all replicates, the base is pinned, `--auto` and `--report` added (see README, "The recursion"). 2026-12-24: why no experiment ran, and the nightly job on a paid allowance: README, "The nightly job and the paid allowance".
 
 ## Why
 

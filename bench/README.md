@@ -36,6 +36,10 @@ export BENCH_LLM_API_KEY="$(bw get item 'OmniRoute / openrouter' | jq -r .notes 
 .venv/bin/python bench/outer.py --heldout <exp-id> --open-pr
 .venv/bin/python bench/habits.py                     # why the newest run missed what it missed
 
+# 4b. The same loop as a nightly job on its own paid key. Spends nothing until limits are set.
+.venv/bin/python bench/allowance.py --set-daily 5 --set-monthly 50      # dollars; 0 stops it again
+BENCH_PAID_API_KEY=... .venv/bin/python bench/outer.py --nightly --open-pr
+
 # Harness tests
 .venv/bin/python -m pytest bench/tests -q
 ```
@@ -74,6 +78,20 @@ decided, so the tasks that picked an edit never also judge it.
 `experiments.tsv` gets one row per outer-loop step: the habit targeted, the hypothesis,
 screen or paired-confirm numbers (wins, losses, McNemar p), and the decision.
 
+### The nightly job and the paid allowance
+
+No experiment ran before 2026-12-24: an idea needs about 1,300 requests, one invocation did
+one step, and all bench use shares 300 requests a day on the live agent's key. `--nightly`
+does step after step until the night (`--hours`, default 7) or the money ends. It uses
+`BENCH_PAID_API_KEY`, never the live agent's key, and `bench/allowance.json` caps what that
+key may spend per UTC day and month. Both limits are 0 until the owner sets them. Before each
+request `paid_gateway.py` reserves the most it could cost and refuses it if that would pass a
+limit, so the cap holds even with runs side by side. Spending is in `bench/results/spend.tsv`,
+which is not tracked: run everything that uses the key from one checkout, and set the same
+limit on the key itself at OpenRouter as a second lock.
+
+A crontab line for 01:00: `0 1 * * * cd /path/to/checkout && BENCH_PAID_API_KEY=... .venv/bin/python bench/outer.py --nightly --open-pr`
+
 ### The recursion: the editor's instructions are scored too
 
 The editor that writes program.md edits follows instructions of its own, seeded from
@@ -99,3 +117,39 @@ Other rules:
 - how the program.md experiments ended.
 
 A flat line there means the loop is not improving anything.
+
+## The public exam: does self-improvement compound?
+
+`bench/exam/` asks the same question of other people's code: real bugs that public Python
+projects fixed recently, and a race between the agent, a frozen twin of it, and everything
+merged on main. The rules, the sample size and what counts as yes, no and can't tell were
+fixed before any exam: [exam/PREREGISTRATION.md](exam/PREREGISTRATION.md).
+
+It needs `uv`, git and, on Linux, bubblewrap. The projects are cloned and their environments
+built from the pinned `exam/locks/` into `~/.cache/ouroboros-exam` (`EXAM_CACHE` moves it).
+Their code only ever runs in a sandbox without network, keys or home directory.
+
+```bash
+python bench/exam/race.py --estimate --price 0.09 0.50   # what it will cost, at $ per million tokens
+python bench/allowance.py --set-daily 10 --set-monthly 60
+
+# The first exam: one version per month since February 2026 on the same 75 bugs. When it
+# stops (money or time), the same command goes on where it was.
+BENCH_PAID_API_KEY=... python bench/exam/race.py --history
+
+# The race. --start freezes the twin and sets the sample size; --week does whatever is due:
+# finish an exam, or draw the next from bugs fixed since the last freeze. Run it daily.
+python bench/exam/race.py --start
+BENCH_PAID_API_KEY=... python bench/exam/race.py --week
+
+python bench/exam/race.py --report
+python bench/exam/page.py --out exam.html                # the results page, one file
+
+# No model: gold must solve every bug, null none
+python bench/exam/race.py --control gold
+python bench/exam/race.py --control null
+python bench/exam/mine.py                                # look for bugs again
+```
+
+`exam/tasks/` holds commits and test ids, not the projects' code. `exam/exams/<name>/` holds
+each exam's bugs and every run, and is tracked: commit it after each week.

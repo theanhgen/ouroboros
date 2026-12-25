@@ -196,19 +196,23 @@ def build() -> str:
     bugs_say, bugs_html = bugs()
     data = json.dumps({"weeks": weeks, "planned": cfg["weeks"]}).replace("<", "\\u003c")
     drawn = sum(e["drawn"] for e in exams)
-    missing = (f"{drawn - sum(len(e['sat']) for e in exams)} of {drawn} drawn bugs are not scored, because a copy "
-               "could not sit them or the exam is still running." if exams else "No exam data exists yet.")
+    unscored = drawn - sum(len(e["sat"]) for e in exams)
+    missing = ("No exam data exists yet." if not exams else f"All {drawn} drawn bugs are scored." if not unscored else
+               f"{unscored} of {drawn} drawn bugs are not scored, because a copy could not sit them or the exam is "
+               "still running.")
     text = (lib.HERE / "page.html").read_text()
     if not exams and "Nothing to show yet." in changes_html:
         # Four empty sections say less than one short table.
         a, b = text.index("<!--results-->"), text.index("<!--/results-->")
         tried = [e for e in experiments() if e["decision"] == "out_of_budget"]
-        text = text[:a] + '<section class="band deep"><h2>Where it stands</h2><p>Each line becomes a section of its own once there is something to show.</p>' + table(
+        text = text[:a] + '<section class="band"><h2>Where it stands</h2><p>Each line becomes a section of its own once there is something to show.</p>' + table(
             ["", "So far", "Next"], [
                 ["Weekly exams", f"None of {cfg['weeks']}", "Three copies on the same bugs, every week"],
                 ["Older versions", "Not scored", "The last version of each month since February 2026"],
                 ["Prompt experiments", f"None ran. The last try, on {esc(tried[-1]['date'])}: {esc(tried[-1]['note'])}"
                  if tried else "None ran", "Every night, on an allowance of its own"],
+                ["Waiting for", "A model key and a spending limit",
+                 "Both are the owner’s to give; the limit is $0 until then"],
                 ["Spent", "$0.00" if not allowance.spent()[1] else cost([]), "The bill of every exam"]]) + "</section>" + text[b:]
     history = next((e for e in exams if e["exam"]["kind"] == "history"), None)
     for key, value in {"ANSWER": word, "SAY": say, "CURVE": curve(weeks, cfg), "HISTORY": older(history),
