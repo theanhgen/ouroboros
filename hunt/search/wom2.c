@@ -23,7 +23,7 @@ int main(int c,char**v){
   int*off=malloc(4*(N+1));size_t tot=0;for(int y=0;y<N;y++){off[y]=tot;for(int x=y;;x=(x-1)&y){if(__builtin_popcount(x)<=wmax)tot++;if(!x)break;}}off[N]=tot;
   uint16_t*sub=malloc(tot*2);{size_t k=0;for(int y=0;y<N;y++)for(int x=y;;x=(x-1)&y){if(__builtin_popcount(x)<=wmax)sub[k++]=x;if(!x)break;}}
   double g[4096];for(int m=0;m<=q;m++)g[m]=m?sat-(sat-1)*pow(0.5,m-1):0; /* saturating: hopeless words stop pulling */
-  if(sat<=1.0001)for(int m=1;m<=q;m++)g[m]=1; if(sat>50)for(int m=1;m<=q;m++)g[m]=m;
+  if(sat>0&&sat<=1.0001)for(int m=1;m<=q;m++)g[m]=1; if(sat<0)for(int m=1;m<=q;m++)g[m]=pow(m,-sat); /* sat<0: power law, for large q */
   FILE*fi=c>9?fopen(v[9],"r"):0;
   for(int x=0;x<N;x++)miss[x]=q;
   for(int y=0;y<N;y++){D[y]=rnd()%q;if(fi){int t;if(fscanf(fi,"%d",&t)==1&&t>=0&&t<q)D[y]=t;}for(int k=off[y];k<off[y+1];k++)if(cnt[(size_t)sub[k]*q+D[y]]++==0)miss[sub[k]]--;}
