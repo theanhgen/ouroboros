@@ -1,5 +1,3 @@
-2026-12-24 | fix_bug | Improve `src/ouroboros/llm.py::parse_json_reply` to robustly | reverted | Test regression detected: 0 failures before, 3 after
-2026-12-24 | fix_bug | Fix `step_replies` in src/ouroboros/attention.py so `day["re | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-24 | add_test | Add unit tests for src/ouroboros/codebase.py in a new file t | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
 2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
@@ -98,3 +96,5 @@
 2026-12-25 | fix_bug | Fix run_issue_scouting_cycle in src/ouroboros/issue_scouting | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-25 | fix_bug | Implement confidence threshold checking in `src/ouroboros/gi | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-25 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` so t | failed | generation failed: EditMismatch: tests/test_backends.py: SEARCH block not found
+2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py pure helpers _fi | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-25 | refactor | Refactor src/ouroboros/metrics.py to use the centralized loa | failed | no code generated
