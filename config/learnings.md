@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::CLIClient._invoke` so that e | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | fix_bug | Add a regression test for apply_github_fix verifying it reje | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-24 | add_test | Add unit tests for CLIClient._invoke empty-output retry beha | reverted | New test errors detected: 0 errors before, 3 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/git_ops.py::_decode_git_path` so it corre | failed | out of scope: targets forbidden file(s): src/ouroboros/git_ops.py
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_analyze was al
 2026-12-25 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so text whose leng | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-25 | fix_bug | Fix `src/ouroboros/holographic.py::snr_estimate` so it no lo | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-25 | fix_bug | Fix `src/ouroboros/test_runner.py::_tree_key` so it hashes t | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
