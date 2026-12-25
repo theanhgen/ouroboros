@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Race the old pipeline, a plain loop and the new solver on the same bugs.
+"""Race versions of the pipeline on the same bugs: before, repaired, and the new solver.
 
     bench/compare.py                       # what it would cost; sends nothing
     bench/compare.py --go                  # run it, as far as today's cap allows
     bench/compare.py --go                  # tomorrow: the same command goes on
 
-old    the cycle at --old-rev, as it was
-plain  bench/mini.py: the same model with a shell, no pipeline
+old    the cycle as it was before any of this work (--old-rev)
+fixed  the same one-shot cycle with its eight faults repaired (--fixed-rev)
 new    the cycle at this checkout with the solver on
+plain  bench/mini.py: the same model with a shell, no pipeline. Not run unless asked
+       for: --versions old,plain,new
 
 Taken a few tasks at a time, each few by every version before the next few, so
 a day the model is bad hits all versions alike, and so that a stop costs at
@@ -35,12 +37,12 @@ import gateway  # noqa: E402
 import outer  # noqa: E402
 import run  # noqa: E402
 
-VERSIONS = ("old", "plain", "new")
+VERSIONS = ("old", "fixed", "plain", "new")
 BATCH = 5
 MAX_TRIES = 3  # per task, version and round, when quota or the gateway cut it short
 # Requests per task until this comparison has runs of its own to go by. old is
-# measured (results.tsv, 5.8 to 6.7); the other two are guesses.
-FIRST_GUESS = {"old": 6.5, "plain": 20.0, "new": 14.0}
+# measured (results.tsv, 5.8 to 6.7); the others are guesses.
+FIRST_GUESS = {"old": 6.5, "fixed": 6.5, "plain": 20.0, "new": 14.0}
 # Production's own models live on a gateway only the owner's network reaches.
 # These two are its OpenRouter ones: its overflow model, and its last reviewer.
 OPENROUTER = {
@@ -54,7 +56,7 @@ def ceilings() -> dict:
     """The most a task can cost: the loops' own limits. The new cycle adds up to
     two reviews of up to two requests."""
     solver = int(os.environ.get("BENCH_SOLVER_MAX_REQUESTS", "30"))
-    return {"old": 25, "plain": 40, "new": solver + 4}
+    return {"old": 25, "fixed": 25, "plain": 40, "new": solver + 4}
 
 
 def missing_models() -> list[str]:
@@ -141,8 +143,8 @@ def run_batch(args: argparse.Namespace, version: str, round_: int, tasks: list[s
         cmd += ["--task", t]
     if args.hide_tests:
         cmd.append("--hide-tests")
-    if version == "old":
-        with outer.Worktree(args.old_rev) as tree:
+    if version in ("old", "fixed"):
+        with outer.Worktree(args.old_rev if version == "old" else args.fixed_rev) as tree:
             return collect(version, round_, [*cmd, "--mode", "cycle", "--agent-src", str(tree / "src")])
     return collect(version, round_, [*cmd, *(["--mode", "mini"] if version == "plain"
                                              else ["--mode", "cycle", "--solver"])])
@@ -198,12 +200,13 @@ def report(state: State, versions: list) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--versions", default=",".join(VERSIONS))
+    ap.add_argument("--versions", default="old,fixed,new", help=f"any of {', '.join(VERSIONS)}")
     ap.add_argument("--split", choices=("dev", "smoke", "confirm"), default="dev")
     ap.add_argument("--task", action="append", default=[], help="only these task ids")
     ap.add_argument("--runs", type=int, default=1, help="rounds: how often each version does each task")
     ap.add_argument("--name", default="", help="which comparison this is (default: from the options)")
-    ap.add_argument("--old-rev", default="a4a94551")
+    ap.add_argument("--old-rev", default="978440c3")
+    ap.add_argument("--fixed-rev", default="d3b6ae92")
     ap.add_argument("--hide-tests", action="store_true", help="the live case (see run.py)")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--go", action="store_true", help="send the requests; without it only the plan is shown")
@@ -250,7 +253,7 @@ def main() -> int:
         attempts = run_batch(args, version, round_, batch, min(left, ceilings()[version] * len(batch)))
         state.add(attempts)
         state.save(name=args.name, models=models, task_set=run.task_set_hash(tasks), versions=versions,
-                   old_rev=args.old_rev, new_sha=common.git(common.REPO, "rev-parse", "HEAD").strip(),
+                   old_rev=args.old_rev, fixed_rev=args.fixed_rev, new_sha=common.git(common.REPO, "rev-parse", "HEAD").strip(),
                    machine=f"{platform.system()} {platform.machine()}", updated=time.strftime("%Y-%m-%d %H:%M"),
                    report=report(state, versions).splitlines())
         if attempts and all(a.get("invalid") for a in attempts):

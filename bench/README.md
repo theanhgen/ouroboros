@@ -36,9 +36,10 @@ export BENCH_LLM_API_KEY="$(bw get item 'OmniRoute / openrouter' | jq -r .notes 
 .venv/bin/python bench/outer.py --heldout <exp-id> --open-pr
 .venv/bin/python bench/habits.py                     # why the newest run missed what it missed
 
-# 5. Old pipeline, plain loop and new solver on the 29 dev bugs, in one command. Shows
-#    the cost and asks first, reads the key as in step 3, keeps to the daily cap; run it
-#    again each day until it says Done. Bring back bench/results/compare-dev.json.
+# 5. The pipeline before, repaired, and with the new solver, on the 29 dev bugs, in one
+#    command (add --versions old,fixed,plain,new for the plain loop too). Shows the cost and
+#    asks first, reads the key as in step 3, keeps to the daily cap; run it again each
+#    day until it says Done. Bring back bench/results/compare-dev.json.
 bench/first-comparison.sh
 
 # Harness tests

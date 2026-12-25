@@ -1,5 +1,5 @@
 #!/bin/bash
-# Old pipeline, plain loop and new solver on the 29 dev bugs, in one command:
+# The pipeline before, repaired, and with the new solver, on the 29 dev bugs, in one command:
 #
 #     bench/first-comparison.sh            # shows the cost, asks, then runs
 #     bench/first-comparison.sh --yes      # does not ask
