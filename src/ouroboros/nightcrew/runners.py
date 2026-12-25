@@ -114,6 +114,7 @@ class Runner:
         self.target = target
         self.state = target.state_path
         self.cargo_target = self.state / ("cargo-build" if trusted else "cargo-build-agent")
+        self.node_cache = self.state / ("node-build" if trusted else "node-build-agent")
         self.notes: List[str] = []
 
     # ---------------------------------------------------------------- entry
@@ -203,11 +204,13 @@ class Runner:
         node = sandbox.tool_dir("node")
         if node is None:
             return [TestRun(output="node is not installed", returncode=-1)] * repeats
-        read, scratch = [(node, str(node))], []
+        read, write = [(node, str(node))], []
         modules = self._node_modules(tree)
         if modules is not None:
             read.append((modules, f"{REPO}/node_modules"))
-            scratch.append(f"{REPO}/node_modules/.cache")  # where build tools keep theirs
+            # Where build tools keep results they do not want to compute twice.
+            self.node_cache.mkdir(parents=True, exist_ok=True)
+            write.append((self.node_cache, f"{REPO}/node_modules/.cache"))
         files = files or suites(tree)["node"]
         script = _package_json(tree).get("scripts", {}).get("test", "")
         steps = [s.strip() for s in script.split("&&")]
@@ -224,7 +227,7 @@ class Runner:
                     f"{build if i == 0 else ''}node --test "
                     "--test-reporter=/work/out/reporter.mjs --test-reporter-destination=/work/out/node.json "
                     f"--test-reporter=spec --test-reporter-destination=stdout {quoted}",
-                    tree, out, timeout, read=read, scratch=scratch, env=env)
+                    tree, out, timeout, read=read, write=list(write), env=env)
                 try:
                     outcomes = json.loads((out / "node.json").read_text())
                 except (OSError, ValueError):

@@ -137,7 +137,6 @@ def run(
     *,
     write: Iterable[Tuple[Path, str]] = (),
     read: Iterable[Tuple[Path, str]] = (),
-    scratch: Iterable[str] = (),
     cwd: str = "/",
     env: Optional[Dict[str, str]] = None,
     network: bool = False,
@@ -175,13 +174,9 @@ def run(
                 child_env[key] = value
                 if value.startswith("/"):
                     args += ["--ro-bind-try", value, value]
-    for src, dest in write:
-        args += ["--bind", str(src), dest]
-    # After the writable ones: installed packages are mounted inside the tree.
-    for src, dest in read:
-        args += ["--ro-bind", str(src), dest]
-    for dest in scratch:
-        args += ["--tmpfs", dest]
+    # By destination, so that a mount inside another one comes after it.
+    for dest, flag, src in sorted([(d, "--bind", s) for s, d in write] + [(d, "--ro-bind", s) for s, d in read]):
+        args += [flag, str(src), dest]
     child_env.update(env or {})
     for key, value in child_env.items():
         args += ["--setenv", key, value]
