@@ -1186,6 +1186,52 @@ def _record_cycle_memory(ctx: Dict[str, Any]) -> None:
         log.warning("Memory indexing failed", exc_info=True)
 
 
+_FAILING_TEST_RE = re.compile(r"(tests/[\w./-]+\.py)::(?:[\w.]+::)*(\w*)")
+
+
+def _backlog_item_blocked(item: Dict[str, Any], config: SafetyConfig, repo_root: Path) -> Optional[str]:
+    """Why the agent could never finish this item, or None: all the code it is
+    about is in files it may not change."""
+    from .policies import is_forbidden_modification_path
+
+    desc = item.get("description", "")
+    # The error text of a failing test may name another module (config.py in an
+    # ImportError of test_config_schema.py), so there the test's file decides.
+    test = _FAILING_TEST_RE.search(desc)
+    paths = modules_under_test(test.group(1) if test else desc, [], repo_root)
+    if paths and all(is_forbidden_modification_path(p, config.forbidden_modification_paths) for p in paths):
+        return f"only the owner may change {', '.join(paths)}"
+    return None
+
+
+def _took_backlog_item(item: Dict[str, Any], task: Any) -> Optional[str]:
+    """How sure it is that a task took the offered item: "sure", "likely" or None.
+
+    An item filed for a failing test is mostly boilerplate, so no task restates
+    enough of it. There, naming that test is taking the item, and working on
+    its test file probably is.
+    """
+    from . import backlog as _backlog
+
+    item_desc, task_desc = item.get("description", ""), getattr(task, "description", "")
+    overlap = max(
+        _backlog.content_overlap(item_desc, task_desc),
+        _backlog.item_coverage(item_desc, task_desc),
+    )
+    if overlap >= _BACKLOG_MATCH_THRESHOLD:
+        return "sure"
+    test = _FAILING_TEST_RE.search(item_desc)
+    if test:
+        said = f"{task_desc}\n{getattr(task, 'evidence', '')}"
+        file, name = test.groups()
+        same_file = file in said or file in (getattr(task, "target_files", None) or [])
+        if re.search(rf"\b{name}\b", said) if name else same_file:
+            return "sure"
+        if same_file:
+            return "likely"
+    return None
+
+
 def _finalize_backlog(ctx: Dict[str, Any]) -> None:
     """Close out the backlog item this cycle was offered, if it took it.
 
@@ -1200,32 +1246,32 @@ def _finalize_backlog(ctx: Dict[str, Any]) -> None:
     worse than leaving an item open one more cycle.
 
     `mark_failed` already counts attempts and abandons at three; it is called
-    once per failed attempt, not gated on a count here.
+    once per failed attempt, not gated on a count here. A proposal the gates
+    refused is an attempt too: such a cycle ends with no task, so the item it
+    was made for stayed at 0 attempts and was offered again (34 items, 0
+    attempts between them, 2026-12-24).
 
     Runs from a `finally` and must not raise.
     """
     item = ctx.get("backlog_item")
     task, result = ctx.get("task"), ctx.get("result")
     repo_root = ctx.get("repo_root")
-    if not item or task is None or result is None or repo_root is None:
+    if not item or not item.get("id") or repo_root is None:
         return
     try:
         from . import backlog as _backlog
 
-        item_desc = item.get("description", "")
-        task_desc = getattr(task, "description", "")
-        overlap = max(
-            _backlog.content_overlap(item_desc, task_desc),
-            _backlog.item_coverage(item_desc, task_desc),
-        )
-        if overlap < _BACKLOG_MATCH_THRESHOLD:
-            log.debug("Cycle did not take the offered backlog item (overlap %.2f)", overlap)
-            return
-        item_id = item.get("id")
-        if not item_id:
-            return
-        if result.status == "success":
-            _backlog.mark_done(repo_root, item_id)
+        item_id = item["id"]
+        took = _took_backlog_item(item, task) if task is not None and result is not None else None
+        if not took:
+            if any(_took_backlog_item(item, refused) for refused in ctx.get("refused", [])):
+                _backlog.mark_failed(repo_root, item_id)
+            else:
+                log.debug("Cycle did not take the offered backlog item")
+        elif result.status == "success":
+            # Closing the wrong item would drop real work, so only when sure.
+            if took == "sure":
+                _backlog.mark_done(repo_root, item_id)
         elif result.status in ("failed", "reverted"):
             _backlog.mark_failed(repo_root, item_id)
         # Anything else -- "skipped" (a dry run, improvement.py:1121) or the
@@ -1425,12 +1471,46 @@ def _run_improvement_cycle(
         )
         final_ctx = f"{priority_ctx}\n\n{final_ctx}"
 
+    baseline_red = test_results.failed > 0 or test_results.errors > 0
+
+    def _identify_gate(candidate: ImprovementTask) -> Optional[str]:
+        if candidate.task_type == "fix_test" and not baseline_red:
+            # hollow_reason reverts every such change at the end of the cycle:
+            # 18 attempts in 2026-12-21..24, none merged.
+            return ("no test is failing, so there is nothing for fix_test to fix; use add_test for "
+                    "new tests, or fix_bug with a test that fails on the current code")
+        if stale_type and candidate.task_type == stale_type:
+            return (f"task type '{stale_type}' made no test progress in its last "
+                    f"{_MAX_STALE_ATTEMPTS} attempts")
+        duplicate_of = _already_completed(candidate, history)
+        if duplicate_of is not None:
+            return f"already completed: {duplicate_of[:80]}"
+        # Lesson 2: done means done, keyed on (file, symbol) because rewording
+        # got past _already_completed (content_overlap "fixed" five times,
+        # #490..#501). Not while the suite is red, and never for fix_test: a
+        # change that broke a function this week has to be fixable this week.
+        if baseline_red or candidate.task_type == "fix_test":
+            return None
+        cooldown = lessons.task_cooldown(
+            candidate.task_type, candidate.description, candidate.target_files, history, repo_root,
+        )
+        return f"cooldown: {cooldown}" if cooldown else None
+
     # Inject high-priority backlog item if present
     try:
         from . import backlog as _backlog
-        pending = _backlog.get_pending(repo_root)
-        if pending and pending[0].get("priority", 0) >= 8:
-            top = pending[0]
+        for top in _backlog.get_pending(repo_root):
+            if top.get("priority", 0) < 8:
+                break
+            # One item nobody can do used to hold the head: from 2026-12-10 it
+            # was a test of a forbidden file, with 33 others behind it.
+            blocked = _backlog_item_blocked(top, config, repo_root) or _identify_gate(ImprovementTask(
+                task_id="", task_type=top.get("task_type", "fix_bug"),
+                description=top.get("description", ""), target_files=[], evidence="",
+            ))
+            if blocked:
+                log.info("[improve] Passing over backlog item %s: %s", top.get("id"), blocked)
+                continue
             # Remembered so the epilogue can close it out. Without this the item
             # is offered as HIGH-PRIORITY every cycle forever -- nothing ever
             # called mark_done, which is why "code-aware indexing in MemoryStore"
@@ -1442,6 +1522,7 @@ def _run_improvement_cycle(
                 f"{top.get('description', '')} (priority={top.get('priority', '?')})"
             )
             final_ctx = f"{backlog_ctx}\n\n{final_ctx}"
+            break
     except Exception:
         log.debug("Backlog context injection failed")
 
@@ -1484,31 +1565,6 @@ def _run_improvement_cycle(
     # On 2026-12-10 the first two supervised cycles under the cooldown both
     # proposed a cooling target and idled; one more ask, told why, is far
     # cheaper than a wasted 15-minute cycle.
-    baseline_red = test_results.failed > 0 or test_results.errors > 0
-
-    def _identify_gate(candidate: ImprovementTask) -> Optional[str]:
-        if candidate.task_type == "fix_test" and not baseline_red:
-            # hollow_reason reverts every such change at the end of the cycle:
-            # 18 attempts in 2026-12-21..24, none merged.
-            return ("no test is failing, so there is nothing for fix_test to fix; use add_test for "
-                    "new tests, or fix_bug with a test that fails on the current code")
-        if stale_type and candidate.task_type == stale_type:
-            return (f"task type '{stale_type}' made no test progress in its last "
-                    f"{_MAX_STALE_ATTEMPTS} attempts")
-        duplicate_of = _already_completed(candidate, history)
-        if duplicate_of is not None:
-            return f"already completed: {duplicate_of[:80]}"
-        # Lesson 2: done means done, keyed on (file, symbol) because rewording
-        # got past _already_completed (content_overlap "fixed" five times,
-        # #490..#501). Not while the suite is red, and never for fix_test: a
-        # change that broke a function this week has to be fixable this week.
-        if baseline_red or candidate.task_type == "fix_test":
-            return None
-        cooldown = lessons.task_cooldown(
-            candidate.task_type, candidate.description, candidate.target_files, history, repo_root,
-        )
-        return f"cooldown: {cooldown}" if cooldown else None
-
     rejections: List[str] = []
     task: Optional[ImprovementTask] = None
     for identify_attempt in range(1, _MAX_IDENTIFY_ATTEMPTS + 1):
@@ -1642,6 +1698,8 @@ def _run_improvement_cycle(
             f"{_today()} | {candidate.task_type} | {candidate.description[:60]} | duplicate | {reason[:70]}",
         )
         rejections.append(f"[{candidate.task_type}] {candidate.description[:120]} -- rejected: {reason}")
+        if not dry_run:
+            ctx.setdefault("refused", []).append(candidate)
 
     if task is None:
         log.info("[improve] No improvements identified (%d proposals rejected)", len(rejections))

@@ -101,6 +101,9 @@ written up, posting stops until the history grows.
   the same bar, and an edit reply with no SEARCH/REPLACE blocks is asked for
   once more. The suite runs once before a change, not twice; a new test that
   fails is put on the backlog as a bug to decide instead of being dropped.
+  An item whose code only the owner may change, or that a gate would refuse,
+  is passed over for the next one, and a refused proposal for the offered item
+  counts as one of its three attempts.
   Tests are compared by name, not count: a change that fixes one test and
   breaks another is a regression, a fix that leaves a failing test in scope
   (same file, or named by the task) is a partial fix, and a failing test that

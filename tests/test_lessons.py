@@ -1136,3 +1136,80 @@ def test_the_cycle_lets_a_first_fix_through(cycle, repo, earlier, task_type):
     cycle.changes = [CodeChange("src/ouroboros/backlog.py", BACKLOG, "def content_overlap(a, b):\n    return 1.0\n", "d")]
     result = _run(repo)
     assert result is not None and "content_overlap" in result.task.description
+
+
+# --------------------------------------------------------- the backlog's head moves on
+
+def _failing_item(repo, test, priority=8):
+    from ouroboros import backlog
+    return backlog.add_item(
+        repo, "fix_bug", f"Decide and act on a failing test the agent wrote: {test} fails with 'assert 1 == 2'. "
+        "Read the code under test and its docstring.", priority=priority, source="failing-new-test")
+
+
+def _offered(ctx):
+    return ctx.split("HIGH-PRIORITY BACKLOG ITEM", 1)[1].split("\n", 1)[0] if "HIGH-PRIORITY BACKLOG ITEM" in ctx else None
+
+
+def test_a_backlog_item_in_a_forbidden_file_is_passed_over(cycle, repo, monkeypatch):
+    """The head was a test of github_improvement.py, which the agent may not
+    change, from 2026-12-10 to 12-24; 33 other items waited behind it."""
+    for name in ("github_improvement", "config"):
+        (repo / f"src/ouroboros/{name}.py").write_text("def f():\n    pass\n", encoding="utf-8")
+    _failing_item(repo, "tests/test_github_improvement.py::TestX::test_low_confidence")
+    _failing_item(repo, "tests/test_config_loading.py::test_defaults")
+    _failing_item(repo, "tests/test_backlog_overlap.py::test_empty")
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "tests/test_backlog_overlap.py::test_empty" in _offered(seen[0])
+
+
+def test_a_backlog_item_the_gates_would_refuse_is_passed_over(cycle, repo, monkeypatch):
+    from ouroboros import backlog
+    backlog.add_item(repo, "fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py for empty input", priority=9)
+    _failing_item(repo, "tests/test_holographic_atoms.py::test_encode")
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    cycle.history[0].timestamp = time.time()
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "test_holographic_atoms" in _offered(seen[0])
+
+
+def test_an_error_that_names_a_forbidden_file_does_not_block_the_item(cycle, repo, monkeypatch):
+    from ouroboros import backlog
+    for name in ("config", "config_schema"):
+        (repo / f"src/ouroboros/{name}.py").write_text("", encoding="utf-8")
+    backlog.add_item(repo, "fix_bug", "Decide and act on a failing test the agent wrote: tests/test_config_schema.py:: "
+                     "fails with \"ImportError: cannot import name 'C' from 'ouroboros.config' (/x/config.py)\"", priority=8)
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "test_config_schema" in _offered(seen[0])
+
+
+def test_no_offer_when_no_item_can_be_done(cycle, repo, monkeypatch):
+    (repo / "src/ouroboros/config.py").write_text("", encoding="utf-8")
+    _failing_item(repo, "tests/test_config_loading.py::test_defaults")
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert _offered(seen[0]) is None
+
+
+def _whole_cycle(repo):
+    return improvement.run_improvement_cycle(MagicMock(), {}, config=SafetyConfig(reviewer_model="r"))
+
+
+@pytest.mark.parametrize("proposal,counted", [
+    # In the model's own words, as every real proposal was; refused by the cooldown.
+    ("Add an empty-input guard to `content_overlap` in src/ouroboros/backlog.py for test_empty_is_zero", 1),
+    ("Rework `content_overlap` in src/ouroboros/backlog.py", 0),
+    (None, 0),
+])
+def test_a_refused_attempt_at_the_offered_item_counts(cycle, repo, monkeypatch, proposal, counted):
+    """Every item stood at 0 attempts: a cycle whose proposals were all refused has no task to count."""
+    from ouroboros import backlog
+    _failing_item(repo, "tests/test_backlog_overlap.py::test_empty_is_zero")
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    cycle.history[0].timestamp = time.time()
+    cycle.task = _task("fix_bug", proposal, ["src/ouroboros/backlog.py"]) if proposal else {}
+    assert _whole_cycle(repo) is None
+    assert backlog.load_backlog(repo)[0]["attempts"] == counted
