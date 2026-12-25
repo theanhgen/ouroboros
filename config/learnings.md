@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
-2026-12-24 | add_test | Add unit tests for `src/ouroboros/llm.py::_is_empty_completi | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
-2026-12-24 | investigation | Check if estimate_tokens, model_input_budget, truncate_to_to | duplicate | cooldown: tests/ was already changed successfully in the last 7 days
 2026-12-24 | add_test | Add comprehensive unit tests for src/ouroboros/codebase.py i | duplicate | cooldown: tests/test_codebase.py was already changed successfully in t
 2026-12-24 | add_test | Add unit tests for src/ouroboros/memory.py::CodeASTVisitor i | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | add_test | Add unit tests for pure scheduling helpers in src/ouroboros/ | reverted | Test regression detected: 0 failures before, 7 after
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Fix `_run_agy` in `src/ouroboros/backends.py` so that when a | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py covering _metric | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/codebase.py::list_source_f | reverted | Test regression detected: 0 failures before, 3 after
+2026-12-25 | add_test | Add unit tests for src/ouroboros/lifecycle.py covering the s | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
+2026-12-25 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
+2026-12-25 | fix_bug | Fix the bare `except:` clause at src/ouroboros/test_runner.p | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
