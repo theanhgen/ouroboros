@@ -1,4 +1,3 @@
-2026-12-24 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | duplicate | cooldown: src/ouroboros/config_schema.py::coerce_suggestion was alread
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | duplicate | cooldown: tests/test_backends_invoke_missing_binary.py was already cha
 2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_agy so the temporary agy | success | tests: 2208 -> 2210
 2026-12-24 | add_test | Add unit tests for src/ouroboros/prompts.py, a module with z | duplicate | cooldown: tests/test_prompts.py was already changed successfully in th
@@ -98,3 +97,4 @@
 2026-12-25 | add_test | Add unit tests in tests/test_knowledge_base.py for the deter | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-25 | fix_bug | Modify src/ouroboros/holographic.py::snr_estimate to return  | duplicate | cooldown: tests/test_snr_estimate.py was already changed successfully 
 2026-12-25 | add_test | Add unit tests for src/ouroboros/backends.py::_build_agent_p | duplicate | cooldown: tests/test_backends_agent_prompt.py failed 3 times in the la
+2026-12-25 | fix_bug | Fix `parse_codex_output` in `src/ouroboros/backends.py` so t | failed | generation failed: EditMismatch: tests/test_backends.py: SEARCH block not found
