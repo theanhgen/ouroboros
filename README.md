@@ -115,6 +115,20 @@ written up, posting stops until the history grows.
   for 48h, and closes it when activity returns. Expect it to fire while you
   have the timer stopped.
 
+## Working on other repositories
+
+    ouroboros crew onboard <path>        # install, test, build an exam from past bugs, write READINESS.md
+    ouroboros crew permissions           # what may be merged where, and why not
+    ouroboros improve run --target <name> --dry-run
+
+The target is only read while onboarding, and its tests run without network in
+a sandbox (Linux with `bubblewrap`). State lives outside it, in
+`~/.local/share/ouroboros/targets/`. Every kind of change starts as a proposal.
+Merging takes a passed exam on past bugs the agent has not seen plus the
+owner's word in `owner.json`, which the program only reads; one undone change
+takes it back. Issues, comments and community posts are never shown to a cycle
+that works on another repository.
+
 ## Documentation
 
 All docs live in the [Wiki](https://github.com/theanhgen/ouroboros/wiki):
