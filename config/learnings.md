@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::_run_claude` so the temporar | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::parse_json_reply` so that when a  | success | tests: 2213 -> 2218
-2026-12-24 | fix_bug | Fix `retry.backoff_delay` so it raises `ValueError` for non- | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
 2026-12-24 | fix_bug | Fix identify_improvements in src/ouroboros/llm.py so it uses | success | tests: 2218 -> 2219
 2026-12-24 | add_test | Add deterministic unit tests for the pure edit-block helpers | failed | generation failed: EditMismatch: src/target.py: SEARCH block not found: 'incomp
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_parse_json_object` so that | success | tests: 2222 -> 2223
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Fix `moltbook.py::_shorten` so text whose length equals the  | duplicate | cooldown: src/ouroboros/moltbook.py::_shorten was already changed succ
 2026-12-25 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-25 | fix_bug | Fix `migration_done` in `src/ouroboros/storage.py` so it ret | failed | reviewer rejected
+2026-12-25 | add_test | Add unit tests in a new file `tests/test_llm_empty.py` for ` | duplicate | cooldown: src/ouroboros/llm.py::_is_empty_completion failed 3 times in
+2026-12-25 | add_test | Add unit tests for src/ouroboros/holographic.py::snr_estimat | duplicate | cooldown: tests/test_holographic_snr.py failed 3 times in the last 7 d
+2026-12-25 | add_test | Add unit tests for src/ouroboros/improvement_runner.py pure  | reverted | Test regression detected: 0 failures before, 10 after
