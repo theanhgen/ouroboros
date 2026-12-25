@@ -118,7 +118,9 @@ def materialize(repo: Path, rev: str, dest: Path, test_patch: str = "",
 
 def _clean_env(**extra: str) -> dict:
     env = {k: v for k, v in os.environ.items()
-           if k not in SECRET_ENV and k != "PYTHONPATH" and not k.startswith("PYTEST_")}
+           if k not in SECRET_ENV and k != "PYTHONPATH" and not k.startswith("PYTEST_")
+           # Tests run without network, and in the jail a proxy's CA file does not exist.
+           and not k.lower().endswith("_proxy") and k not in ("SSL_CERT_FILE", "SSL_CERT_DIR")}
     env.update(extra)
     return env
 
