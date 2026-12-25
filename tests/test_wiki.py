@@ -8,7 +8,9 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from ouroboros.wiki import (
+    _wiki_path,
     _write_page,
+    WIKI_DIR,
     generate_architecture_page,
     generate_metrics_page,
     generate_changelog_page,
@@ -25,6 +27,15 @@ class TestWiki:
 
     def teardown_method(self):
         shutil.rmtree(self.tmp_dir)
+
+    def test_wiki_path_returns_standardized_state_path(self):
+        from ouroboros.state_persistence import _state_path
+
+        expected = _state_path(self.tmp_dir, WIKI_DIR)
+        actual = _wiki_path(self.tmp_dir)
+
+        assert actual == expected
+        assert actual.exists()  # _wiki_path still creates the directory
 
     @patch("ouroboros.codebase.get_function_signatures")
     def test_generate_architecture_page(self, mock_sigs):

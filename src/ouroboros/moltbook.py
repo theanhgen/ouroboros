@@ -284,6 +284,13 @@ class RunnerConfig:
     plan_backend: str = "openai"
     generator_backend: str = "openai"
     reviewer_backend: str = "openai"
+    # The multi-step solver in place of the one-shot plan and generate calls.
+    # Needs bubblewrap: it runs tests before review. See solver.py, config.py.
+    enable_solver: bool = False
+    solver_max_requests: int = 30
+    solver_max_tokens: int = 1_500_000
+    solver_daily_requests: int = 450
+    solver_tool_mode: str = "auto"
     generator_model: str = ""
     identify_model: str = ""
     plan_model: str = ""
@@ -441,6 +448,11 @@ def load_runner_config() -> RunnerConfig:
         plan_backend=str(data.get("plan_backend", "openai")),
         generator_backend=str(data.get("generator_backend", "openai")),
         reviewer_backend=str(data.get("reviewer_backend", "openai")),
+        enable_solver=bool(data.get("enable_solver", False)),
+        solver_max_requests=int(data.get("solver_max_requests", 30)),
+        solver_max_tokens=int(data.get("solver_max_tokens", 1_500_000)),
+        solver_daily_requests=int(data.get("solver_daily_requests", 450)),
+        solver_tool_mode=str(data.get("solver_tool_mode") or "auto"),
         generator_model=str(data.get("generator_model", "")),
         identify_model=str(data.get("identify_model", "")),
         plan_model=str(data.get("plan_model", "")),
@@ -1801,7 +1813,9 @@ def run_loop() -> int:
                     try:
                         from .improvement import run_improvement_cycle
                         from .evaluation import check_pr_outcomes
-                        from .config import SafetyConfig, reviewer_safety_kwargs as _reviewer_safety_kwargs
+                        from .config import (
+                            SafetyConfig, reviewer_safety_kwargs as _reviewer_safety_kwargs, solver_safety_kwargs,
+                        )
 
                         safety = SafetyConfig(
                             enable_auto_merge=cfg.enable_auto_merge,
@@ -1814,6 +1828,7 @@ def run_loop() -> int:
                             plan_model=getattr(cfg, "plan_model", "") or None,
                             codex_base_url=getattr(cfg, "codex_base_url", "") or None,
                             **_reviewer_safety_kwargs(cfg),
+                            **solver_safety_kwargs(cfg),
                         )
 
                         # Telegram notification callback for improvement events

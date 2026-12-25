@@ -59,6 +59,10 @@ _BOUNDS: Dict[str, Bounds] = {
     "max_posts_per_day": Bounds(0, 48),
     "max_replies_per_cycle": Bounds(0, 10),
     "max_replies_per_day": Bounds(0, 50),
+    # The solver: requests per task and per day (0 = none today), and tokens per task.
+    "solver_max_requests": Bounds(1, 200),
+    "solver_daily_requests": Bounds(0, 1_000),
+    "solver_max_tokens": Bounds(10_000, 20_000_000),
     # An hour of the day.
     "oddities_digest_hour": Bounds(0, 23),
 }

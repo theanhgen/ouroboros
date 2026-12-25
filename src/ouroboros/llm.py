@@ -1,5 +1,6 @@
 """LLM provider wrapper -- supports OpenAI and Anthropic."""
 
+import ast
 import json
 import logging
 import os
@@ -161,7 +162,9 @@ def _quota_reset_ts(exc: BaseException) -> float:
     return time.time() + 3600
 
 
-def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any], retry_empty: bool = True) -> Any:
+def _overflow_completion(
+    overflow: Tuple[Any, str], kwargs: Dict[str, Any], retry_empty: bool = True, retry: bool = True,
+) -> Any:
     """Send one completion to the overflow gateway in place of the primary."""
     overflow_client, overflow_model = overflow
     kwargs = dict(kwargs)
@@ -170,7 +173,7 @@ def _overflow_completion(overflow: Tuple[Any, str], kwargs: Dict[str, Any], retr
     kwargs.pop("extra_body", None)
     if kwargs.get("messages"):
         kwargs["messages"] = fit_messages_to_budget(kwargs["messages"], overflow_model)
-    return _complete(overflow_client, kwargs, retry_empty)
+    return _complete(overflow_client, kwargs, retry_empty, retry)
 
 
 def create_completion(client: Any, **kwargs: Any) -> Any:
@@ -179,18 +182,22 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
     With an overflow gateway attached (make_runner_client), a daily-quota 429
     from the primary moves this call, and every later one until the quota
     resets, to the overflow gateway.
+
+    retry=False sends one request and lets its error through: the solver counts
+    every request against a budget and has its own answer to each error.
     """
     import time
 
     global _primary_exhausted_until
     retry_empty = kwargs.pop("retry_empty", True)
+    retry = kwargs.pop("retry", True)
     overflow = getattr(client, "_ouroboros_overflow", None)
     if not isinstance(overflow, tuple):
         overflow = None
     if overflow and time.time() < _primary_exhausted_until:
-        return _overflow_completion(overflow, kwargs, retry_empty)
+        return _overflow_completion(overflow, kwargs, retry_empty, retry)
     try:
-        return _complete(client, kwargs, retry_empty)
+        return _complete(client, kwargs, retry_empty, retry)
     except Exception as exc:
         if not (overflow and is_daily_quota_exhausted(exc)):
             raise
@@ -200,7 +207,7 @@ def create_completion(client: Any, **kwargs: Any) -> Any:
             time.strftime("%Y-%m-%d %H:%M", time.localtime(_primary_exhausted_until)),
             overflow[1],
         )
-        return _overflow_completion(overflow, kwargs, retry_empty)
+        return _overflow_completion(overflow, kwargs, retry_empty, retry)
 
 
 # One immediate resend, no more: callers (review, identify, ReAct) already
@@ -244,7 +251,7 @@ def _add_usage(resp: Any, spent: Any) -> None:
                 pass
 
 
-def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True) -> Any:
+def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True, retry: bool = True) -> Any:
     """Run the retried request, resending once if the reply comes back empty.
 
     An empty reply that survives the resend is still returned, so callers keep
@@ -253,6 +260,8 @@ def _complete(client: Any, kwargs: Dict[str, Any], retry_empty: bool = True) -> 
     deadline of its own. Tokens spent on a discarded reply are added to the
     usage of the one returned.
     """
+    if not retry:
+        return _create_completion_once.__wrapped__(client, **kwargs)
     resp = _create_completion_once(client, **kwargs)
     for _ in range(EMPTY_REPLY_ATTEMPTS - 1):
         if not retry_empty or not _is_empty_completion(resp) or lifecycle.is_shutting_down():
@@ -764,6 +773,35 @@ def plan_code_change(
     return None, usage
 
 
+def _replace_end(lines: List[str], start: int, new_python_file: bool) -> Optional[int]:
+    """Index of the marker that closes the REPLACE section starting at `start`.
+
+    The first one, unless the section itself contains edit markers, as a test
+    of this parser does. For a new Python file the text says so: cut short
+    inside a string it does not parse, and two blocks run together do not
+    either. Otherwise count the markers, so that a complete block inside the
+    section belongs to it. None when the section is never closed.
+    """
+    if new_python_file:
+        for j in range(start, len(lines)):
+            if lines[j].strip() == ">>>>>>> REPLACE":
+                try:
+                    ast.parse("\n".join(lines[start:j]))
+                    return j
+                except (SyntaxError, ValueError):
+                    pass
+    depth = 0
+    for j in range(start, len(lines)):
+        marker = lines[j].strip()
+        if marker == "<<<<<<< SEARCH":
+            depth += 1
+        elif marker == ">>>>>>> REPLACE":
+            if depth == 0:
+                return j
+            depth -= 1
+    return None
+
+
 def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
     """Return (path, search, replace) for each SEARCH/REPLACE block in text.
 
@@ -778,24 +816,24 @@ def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
         line = lines[i]
         if line.strip() == "<<<<<<< SEARCH":
             search: List[str] = []
-            replace: List[str] = []
             start = i
             i += 1
             while i < len(lines) and lines[i].strip() not in ("=======", "<<<<<<< SEARCH"):
                 search.append(lines[i])
                 i += 1
+            end = None
             if i < len(lines) and lines[i].strip() == "=======":
                 i += 1
-            while i < len(lines) and lines[i].strip() not in (">>>>>>> REPLACE", "<<<<<<< SEARCH"):
-                replace.append(lines[i])
-                i += 1
-            if i < len(lines) and lines[i].strip() == "<<<<<<< SEARCH":
-                # Unterminated, and another block follows. Drop this one and
-                # reread its lines: the next block's path is among them.
-                i = start + 1
-                continue
-            if i >= len(lines):
+                end = _replace_end(lines, i, path.endswith(".py") and not "".join(search).strip())
+            if end is None:
+                if any(l.strip() == "<<<<<<< SEARCH" for l in lines[start + 1:]):
+                    # Unterminated, and another block follows. Drop this one and
+                    # reread its lines: the next block's path is among them.
+                    i = start + 1
+                    continue
                 break  # unterminated block: ignore it rather than guess
+            replace = lines[i:end]
+            i = end
             blocks.append((
                 path,
                 "\n".join(search) + ("\n" if search else ""),

@@ -1001,9 +1001,215 @@ def test_a_reviewer_rejection_carries_the_baseline_but_records_without_it(cycle,
     recorded = []
     monkeypatch.setattr(improvement, "record_improvement", lambda r, *a, **k: recorded.append(r.test_before))
     monkeypatch.setattr(improvement.llm, "review_code_changes", lambda *a, **k: (False, "vacuous test", None))
-    cycle.task = _task("fix_test", "Add tests for div", ["tests/test_new.py"])
+    # Mislabelled, as #727 was. #747 was a fix_test, but on a green suite identify now refuses those.
+    cycle.task = _task("fix_bug", "Add tests for div", ["tests/test_new.py"])
     cycle.changes = [CodeChange("tests/test_new.py", "", "def test_x():\n    pass\n", "t")]
     result = _run(repo)
     assert result.details.startswith("Reviewer rejection")
     assert result.test_before is not None and recorded == [None]
     assert lessons.only_adds_tests(result.task.target_files, result.changes, result.test_before)
+
+
+# ------------------------------------------- what the cycle tells the model (2026-12-24)
+
+def _asked(monkeypatch):
+    """Every identify prompt's additional context, in order; the model proposes nothing."""
+    seen = []
+    monkeypatch.setattr(improvement.llm, "identify_improvements",
+                        lambda *a, **k: seen.append(k["additional_context"]) or ({}, None))
+    return seen
+
+
+def test_a_red_suite_tells_identify_why_each_test_fails(cycle, repo, monkeypatch):
+    """115 of 115 messages in the dev bench tasks arrived blank or cut."""
+    from ouroboros.test_runner import FailureDetail
+    cycle.before = RunnerOutcome(passed=9, failed=1, returncode=1, failure_details=[FailureDetail(
+        "test_div", "tests/test_calc.py", 5, "assert 0 == 2",
+        "tests/test_calc.py:5: in test_div\n    assert div(4, 2) == 2\nE   assert 0 == 2\nE    +  where 0 = div(4, 2)")])
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "tests/test_calc.py::test_div: assert 0 == 2" in seen[0]
+    assert "where 0 = div(4, 2)" in seen[0]
+
+
+def _tool_call(name="read_file_content", args='{"file_path": "src/ouroboros/backlog.py"}', id="1"):
+    return SimpleNamespace(id=id, function=SimpleNamespace(name=name, arguments=args))
+
+
+def _completion(content=None, tool_calls=None):
+    return SimpleNamespace(usage=None, choices=[SimpleNamespace(
+        message=SimpleNamespace(tool_calls=tool_calls, content=content))])
+
+
+def _investigate(monkeypatch, replies):
+    """identify opens with a tool call; `replies` answer the follow-ups. Returns those calls."""
+    import json as _json
+    monkeypatch.setattr(improvement.llm, "identify_improvements", lambda *a, **k: ({
+        "_tool_calls": [_tool_call()], "_messages": [{"role": "system", "content": "s"}]}, None))
+    good = _json.dumps(_task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"]))
+    calls = []
+
+    def create(_client, **kw):
+        calls.append({**kw, "messages": list(kw["messages"])})
+        reply = replies[len(calls) - 1] if kw.get("tools") and len(calls) <= len(replies) else good
+        return _completion(content=reply) if isinstance(reply, str) else _completion(tool_calls=reply)
+
+    monkeypatch.setattr(improvement.llm, "create_completion", create)
+    return calls
+
+
+def _finish(cycle, repo):
+    cycle.changes = [CodeChange("src/ouroboros/holographic.py", HOLOGRAPHIC, "def encode_text(t):\n    return t.strip()\n", "d")]
+    return _run(repo)
+
+
+def test_a_follow_up_call_can_look_again(cycle, repo, monkeypatch):
+    """945 investigations in 2026-12-14..21 and none reached a second round:
+    the follow-up calls were sent without the tools."""
+    calls = _investigate(monkeypatch, [[_tool_call("grep_codebase", '{"pattern": "encode_text"}', "2")]])
+    result = _finish(cycle, repo)
+    assert result is not None and result.task.task_type == "refactor"
+    offered = [[t["function"]["name"] for t in c.get("tools") or []] for c in calls]
+    assert len(calls) == 2 and all("grep_codebase" in names for names in offered)
+    assert all("response_format" not in c for c in calls), "some gateways refuse JSON mode together with tools"
+    assert "encode_text" in calls[1]["messages"][-1]["content"], "the second look's result was sent back"
+
+
+def test_an_investigation_ends_with_a_plain_ask(cycle, repo, monkeypatch):
+    calls = _investigate(monkeypatch, [[_tool_call(id=str(i))] for i in range(5)])
+    assert _finish(cycle, repo) is not None
+    assert len(calls) == 6
+    assert "tools" not in calls[-1] and "JSON" in calls[-1]["messages"][-1]["content"]
+
+
+def test_tool_results_cannot_flood_the_prompt(cycle, repo, monkeypatch):
+    """Every round resends the results before it, so they are bounded together."""
+    monkeypatch.setattr(improvement.ToolRunner, "execute", lambda self, name, args: "line of source\n" * 20_000)
+    calls = _investigate(monkeypatch, [[_tool_call(id=str(i))] for i in range(5)])
+    assert _finish(cycle, repo) is not None
+    read = sum(len(m["content"]) for m in calls[-1]["messages"] if m["role"] == "tool")
+    assert read <= 130_000
+    assert "tools" not in calls[-1]
+
+
+def test_the_run_tests_tool_reuses_the_cycles_own_run(cycle, repo, monkeypatch):
+    from ouroboros import test_runner
+    monkeypatch.setattr(test_runner, "run_tests", lambda *_a, **_k: pytest.fail("ran the suite again"))
+    calls = _investigate(monkeypatch, [[_tool_call("run_tests", "{}", "2")]])
+    _finish(cycle, repo)
+    assert "10 passed" in calls[1]["messages"][-1]["content"]
+
+
+def test_fix_test_on_a_green_suite_is_refused_before_any_work(cycle, repo, monkeypatch):
+    """18 attempts in 2026-12-21..24, none merged: the gate at the end always
+    reverts them, after a plan, an edit, a review and two test runs."""
+    wrong = _task("fix_test", "Fix the tests in tests/test_holographic.py", ["tests/test_holographic.py"])
+    right = _task("refactor", "Tidy src/ouroboros/holographic.py", ["src/ouroboros/holographic.py"])
+    calls = _seq(monkeypatch, improvement.llm, "identify_improvements", [(wrong, None), (right, None)])
+    result = _finish(cycle, repo)
+    assert result.task.task_type == "refactor"
+    told = calls[1][1]["additional_context"]
+    assert "no test is failing" in told and "add_test" in told
+    assert lessons.hollow_reason("fix_test", cycle.before, cycle.after), "the end gate stays"
+
+
+@pytest.mark.parametrize("before", [
+    RunnerOutcome(passed=9, failed=1, returncode=1), RunnerOutcome(passed=9, errors=1, returncode=1)])
+def test_fix_test_on_a_red_suite_is_still_accepted(cycle, repo, monkeypatch, before):
+    cycle.before = before
+    cycle.task = _task("fix_test", "Fix the failing test in tests/test_holographic.py", ["src/ouroboros/holographic.py"])
+    assert _finish(cycle, repo).task.task_type == "fix_test"
+
+
+@pytest.mark.parametrize("earlier,task_type", [
+    # A name mentioned in passing, on either side.
+    (f"Change {_q('item_coverage')} in src/ouroboros/backlog.py to call {_q('content_overlap')} once", "fix_bug"),
+    # The function was given tests, not a fix.
+    (f"Add tests for {_q('content_overlap')} in src/ouroboros/backlog.py", "add_test"),
+])
+def test_the_cycle_lets_a_first_fix_through(cycle, repo, earlier, task_type):
+    """At least 18 fixes were turned away for these two reasons in 2026-12-18..24."""
+    cycle.history = [_rec(earlier, "merged", task_type=task_type)]
+    cycle.history[0].timestamp = time.time()
+    cycle.task = _task("fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py to score empty input 0",
+                       ["src/ouroboros/backlog.py", "tests/test_backlog.py"])
+    cycle.changes = [CodeChange("src/ouroboros/backlog.py", BACKLOG, "def content_overlap(a, b):\n    return 1.0\n", "d")]
+    result = _run(repo)
+    assert result is not None and "content_overlap" in result.task.description
+
+
+# --------------------------------------------------------- the backlog's head moves on
+
+def _failing_item(repo, test, priority=8):
+    from ouroboros import backlog
+    return backlog.add_item(
+        repo, "fix_bug", f"Decide and act on a failing test the agent wrote: {test} fails with 'assert 1 == 2'. "
+        "Read the code under test and its docstring.", priority=priority, source="failing-new-test")
+
+
+def _offered(ctx):
+    return ctx.split("HIGH-PRIORITY BACKLOG ITEM", 1)[1].split("\n", 1)[0] if "HIGH-PRIORITY BACKLOG ITEM" in ctx else None
+
+
+def test_a_backlog_item_in_a_forbidden_file_is_passed_over(cycle, repo, monkeypatch):
+    """The head was a test of github_improvement.py, which the agent may not
+    change, from 2026-12-10 to 12-24; 33 other items waited behind it."""
+    for name in ("github_improvement", "config"):
+        (repo / f"src/ouroboros/{name}.py").write_text("def f():\n    pass\n", encoding="utf-8")
+    _failing_item(repo, "tests/test_github_improvement.py::TestX::test_low_confidence")
+    _failing_item(repo, "tests/test_config_loading.py::test_defaults")
+    _failing_item(repo, "tests/test_backlog_overlap.py::test_empty")
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "tests/test_backlog_overlap.py::test_empty" in _offered(seen[0])
+
+
+def test_a_backlog_item_the_gates_would_refuse_is_passed_over(cycle, repo, monkeypatch):
+    from ouroboros import backlog
+    backlog.add_item(repo, "fix_bug", f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py for empty input", priority=9)
+    _failing_item(repo, "tests/test_holographic_atoms.py::test_encode")
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    cycle.history[0].timestamp = time.time()
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "test_holographic_atoms" in _offered(seen[0])
+
+
+def test_an_error_that_names_a_forbidden_file_does_not_block_the_item(cycle, repo, monkeypatch):
+    from ouroboros import backlog
+    for name in ("config", "config_schema"):
+        (repo / f"src/ouroboros/{name}.py").write_text("", encoding="utf-8")
+    backlog.add_item(repo, "fix_bug", "Decide and act on a failing test the agent wrote: tests/test_config_schema.py:: "
+                     "fails with \"ImportError: cannot import name 'C' from 'ouroboros.config' (/x/config.py)\"", priority=8)
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert "test_config_schema" in _offered(seen[0])
+
+
+def test_no_offer_when_no_item_can_be_done(cycle, repo, monkeypatch):
+    (repo / "src/ouroboros/config.py").write_text("", encoding="utf-8")
+    _failing_item(repo, "tests/test_config_loading.py::test_defaults")
+    seen = _asked(monkeypatch)
+    _run(repo)
+    assert _offered(seen[0]) is None
+
+
+def _whole_cycle(repo):
+    return improvement.run_improvement_cycle(MagicMock(), {}, config=SafetyConfig(reviewer_model="r"))
+
+
+@pytest.mark.parametrize("proposal,counted", [
+    # In the model's own words, as every real proposal was; refused by the cooldown.
+    ("Add an empty-input guard to `content_overlap` in src/ouroboros/backlog.py for test_empty_is_zero", 1),
+    ("Rework `content_overlap` in src/ouroboros/backlog.py", 0),
+    (None, 0),
+])
+def test_a_refused_attempt_at_the_offered_item_counts(cycle, repo, monkeypatch, proposal, counted):
+    """Every item stood at 0 attempts: a cycle whose proposals were all refused has no task to count."""
+    from ouroboros import backlog
+    _failing_item(repo, "tests/test_backlog_overlap.py::test_empty_is_zero")
+    cycle.history = [_rec(f"Fix {_q('content_overlap')} in src/ouroboros/backlog.py", "merged")]
+    cycle.history[0].timestamp = time.time()
+    cycle.task = _task("fix_bug", proposal, ["src/ouroboros/backlog.py"]) if proposal else {}
+    assert _whole_cycle(repo) is None
+    assert backlog.load_backlog(repo)[0]["attempts"] == counted

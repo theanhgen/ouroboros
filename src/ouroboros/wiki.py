@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .state_persistence import _state_path
 from .storage_helper import (
     _resolve_repo_path,
     _atomic_write_content,
@@ -20,7 +21,7 @@ WIKI_DIR = "docs/wiki"
 
 
 def _wiki_path(repo_root: Path) -> Path:
-    p = _resolve_repo_path(repo_root, WIKI_DIR)
+    p = _state_path(repo_root, WIKI_DIR)
     p.mkdir(parents=True, exist_ok=True)
     return p
 

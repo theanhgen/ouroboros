@@ -78,6 +78,15 @@ class SafetyConfig:
     max_changed_files_per_pr: int = 3
     max_lines_changed_per_pr: int = 200
 
+    # The multi-step solver (solver.py) in place of the one-shot plan and
+    # generate calls. Its result passes the same review, gates and caps.
+    enable_solver: bool = False
+    solver_max_requests: int = 30        # per task
+    solver_max_tokens: int = 1_500_000   # per task, prompt and completion together
+    solver_daily_requests: int = 450     # per UTC day; the free quota is 1,000 and shared
+    solver_tool_mode: str = "auto"       # auto | native | text
+    solver_fallback_models: Tuple[str, ...] = ()
+
     # Path restrictions for the improvement engine
     allowed_modification_paths: Tuple[str, ...] = (
         "src/ouroboros/",
@@ -104,6 +113,12 @@ class SafetyConfig:
         # The gates that decide whether a change counts as a gain (repro test,
         # hollow-change check, target cooldown). The agent is scored by them.
         "lessons.py",
+        # The multi-step solver: what it may touch, what counts as proof, and the
+        # jail its test runs are kept in.
+        "solver.py",
+        "solver_tools.py",
+        "solver_protocol.py",
+        "jail.py",
     )
 
     # GitHub logins whose issues may drive an autonomous fix. This repository is
@@ -134,6 +149,16 @@ class SafetyConfig:
         "shelve",
         "socket",
     )
+
+
+def solver_safety_kwargs(cfg: Any) -> Dict[str, Any]:
+    """Map a runner config's solver settings onto SafetyConfig kwargs."""
+    defaults = SafetyConfig()
+    kwargs = {name: getattr(cfg, name, getattr(defaults, name)) for name in (
+        "enable_solver", "solver_max_requests", "solver_max_tokens", "solver_daily_requests",
+        "solver_tool_mode")}
+    kwargs["solver_fallback_models"] = tuple(getattr(cfg, "llm_fallback_models", None) or ())
+    return kwargs
 
 
 def reviewer_safety_kwargs(cfg: Any) -> Dict[str, Any]:

@@ -132,6 +132,12 @@ written down anywhere. See §7 for why that was left alone.
   containment. 1 failure in 52 hit them. Do not raise them.
 - **The model reviewer's bar is correctly calibrated** — see §8. Do not loosen it.
 
+- **`enable_solver` (off)** replaces plan and generate with a multi-step loop
+  (`solver.py`). It runs tests the model wrote *before* the reviewer has read them, so it
+  needs bubblewrap (`apt install bubblewrap`) and falls back to the old steps without it.
+  Caps, forbidden paths, reviewer and every gate after it are the same. It spends at most
+  `solver_max_requests` a cycle and `solver_daily_requests` a day.
+
 **Staging for anything that touches the cycle:**
 1. stop the systemd timer/service
 2. land the change, run the full suite on the Pi
