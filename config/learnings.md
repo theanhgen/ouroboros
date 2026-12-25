@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix src/ouroboros/test_runner.py::_tree_key so it returns No | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
 2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::truncate_to_tokens` so that when  | duplicate | cooldown: src/ouroboros/llm.py::model_input_budget was already changed
 2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Fix `load_kb` in `src/ouroboros/knowledge_base.py` so it imp | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb was already changed
 2026-12-25 | fix_bug | Fix _complete in src/ouroboros/llm.py so that when the LLM r | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-25 | fix_bug | Modify src/ouroboros/llm.py::_complete to retry once on empt | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
+2026-12-25 | fix_bug | Increase EMPTY_REPLY_ATTEMPTS in src/ouroboros/llm.py from 2 | reverted | Test regression detected: 0 failures before, 1 after
