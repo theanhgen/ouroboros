@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | success | tests: 2158 -> 2159
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::truncate_to_tokens  | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-24 | fix_bug | Read apply_github_fix source to understand its confidence ha | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
 2026-12-24 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` to validat | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/retry.py (bac | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-25 | add_test | Add deterministic unit tests for the pure edit-block helpers | success | tests: 2225 -> 2242
+2026-12-25 | fix_bug | Fix `cross_post_bluesky` in `src/ouroboros/attention.py` so  | success | tests: 2242 -> 2243
