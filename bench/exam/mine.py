@@ -133,6 +133,8 @@ def build(name: str, cfg: dict, repo: Path, cand: dict) -> dict:
                     "log": after[0]["stdout"][-600:]}
         if not lib.passed(after[0]) - lib.passed(before[0]):
             return {**verdict, "drop": "no fail-to-pass test"}
+        if min(before[0]["seconds"], after[0]["seconds"]) > lib.TARGETED_TIMEOUT:
+            raise TimeoutError
         for seed in range(1, REPEATS):
             before.append(run(old, seed))
             after.append(run(new, seed))
@@ -215,7 +217,8 @@ def main() -> int:
     ap.add_argument("--fetch", action="store_true", help="bring the clones up to date first")
     ap.add_argument("--relock", action="store_true", help="resolve dependencies again")
     args = ap.parse_args()
-    todo = {n: c for n, c in lib.projects().items() if not args.project or n in args.project}
+    known = lib.projects()
+    todo = {n: known[n] for n in args.project or known}
     args.out.mkdir(parents=True, exist_ok=True)
     build_path = args.out / "BUILD.json"
     built = json.loads(build_path.read_text()) if build_path.exists() else {}

@@ -257,9 +257,9 @@ def build_env(name: str, cfg: dict, repo: Path, rev: str, *, fresh_lock: bool) -
     exe = str(env / "bin" / "python")
     if fresh_lock or not lock.exists():
         reqs = "\n".join(requirements(cfg, repo, rev)) + "\n"
-        sh("pip", "install", "--python", exe, "--only-binary", ":all:", "-r", "-", stdin=reqs)
+        sh("pip", "install", "--compile-bytecode", "--python", exe, "--only-binary", ":all:", "-r", "-", stdin=reqs)
     else:
-        sh("pip", "install", "--python", exe, "--only-binary", ":all:", "--no-deps", "-r", str(lock))
+        sh("pip", "install", "--compile-bytecode", "--python", exe, "--only-binary", ":all:", "--no-deps", "-r", str(lock))
     dist, points = scripts(cfg, repo, rev)
     frozen = [ln for ln in sh("pip", "freeze", "--python", exe).splitlines()
               if _req_name(ln) != norm(dist)]
