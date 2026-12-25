@@ -1,4 +1,3 @@
-2026-12-24 | fix_test | Remove references to the deleted tests/test_github_improveme | reverted | Test regression detected: 0 failures before, 2 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::step_replies` so that `day[ | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
 2026-12-24 | fix_bug | Fix `src/ouroboros/memory.py` to remove references to undefi | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Fix bare except: at src/ouroboros/test_runner.py:512 that sw | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-25 | fix_bug | Fix `parse_edit_blocks` in `src/ouroboros/llm.py` so that it | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-25 | fix_bug | Fix `src/ouroboros/wiki.py::_write_page` to ensure the wiki  | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
+2026-12-25 | refactor | Standardize path resolution in `src/ouroboros/evaluation.py` | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
