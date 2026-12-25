@@ -10,7 +10,6 @@ import http.server
 import importlib.util
 import json
 import shutil
-import socket
 import tarfile
 import threading
 from pathlib import Path
@@ -83,8 +82,9 @@ def hosts(tmp_path, monkeypatch):
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}"
-    with socket.create_server(("127.0.0.1", 0)) as free:
-        monkeypatch.setattr(brain, "PORT", free.getsockname()[1])
+    free = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    free.server_close()
+    monkeypatch.setattr(brain, "PORT", free.server_port)
     monkeypatch.setattr(brain, "HF", url)
     monkeypatch.setattr(brain, "GITHUB", url)
     monkeypatch.setattr(brain, "SPARE_GB", 0)

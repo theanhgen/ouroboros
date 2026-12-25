@@ -1,11 +1,14 @@
 """The model-free repairer, on made-up bugs in a throwaway package."""
 
 import ast
+import sys
 import textwrap
+from pathlib import Path
 
 import pytest
 
-from ouroboros import repair
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import repair  # noqa: E402
 
 
 def _tree(tmp_path, source, tests, extra=""):

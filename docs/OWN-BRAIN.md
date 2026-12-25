@@ -82,7 +82,7 @@ Expect hours for the 29 bugs. A solver gets 2 hours per bug here instead of 25 m
 
 ## 3. The repairer without a model
 
-`src/ouroboros/repair.py` finds the lines that failing tests run most, tries single edits there in the
+`bench/repair.py` finds the lines that failing tests run most, tries single edits there in the
 order published studies found them common (TSSB-3M, https://github.com/cedricrupb/TSSB3M; TBar,
 https://arxiv.org/abs/1903.08409), and keeps one only if the failing tests pass and nothing else breaks.
 The edit list was committed (`a35ba674`) before it was scored and has not changed since.
@@ -100,7 +100,7 @@ bug, 99,908 edits tried). It offered no wrong fix either: it returned no patch f
 So it adds nothing to the target by itself. A longer list of single edits is not worth writing; its test
 runner and localiser may still be of use to the solver.
 
-It is not wired into the live cycle.
+It stays in `bench/` and out of the agent's package, since it solved nothing.
 
 ## 4. Training, only if it is needed
 

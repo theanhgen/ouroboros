@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score the model-free repairer (src/ouroboros/repair.py) on the bench's tasks.
+"""Score the model-free repairer (bench/repair.py) on the bench's tasks.
 
 It gets what the cycle gets: the snapshot with its failing tests, nothing about
 which tests or files matter. Its patch then goes through run.run_task's own
@@ -67,7 +67,7 @@ def repair_task(task: dict, budget: float, lanes: int) -> tuple[dict, str]:
         common.materialize(common.REPO, task["parent"], snap,
                            (Path(task["dir"]) / "test.patch").read_text(), init_git=True)
         report = work / "report.json"
-        cmd = [sys.executable, "-I", str(common.REPO / "src" / "ouroboros" / "repair.py"), str(snap),
+        cmd = [sys.executable, "-I", str(common.BENCH / "repair.py"), str(snap),
                "--budget", str(budget), "--lanes", str(lanes), "--json", str(report)]
         for name in common.forbidden_paths():
             cmd += ["--forbid", name]
