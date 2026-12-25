@@ -1,5 +1,3 @@
-2026-12-24 | fix_bug | Mark `CLIBackendError` as `retryable=True` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::fit_messages_to_bud | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that F | success | tests: 2159 -> 2161
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so it ret | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/codebase.py` | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
@@ -98,3 +96,5 @@
 2026-12-25 | fix_bug | Fix `step_replies` in `src/ouroboros/attention.py` so that w | duplicate | cooldown: src/ouroboros/attention.py::step_replies was already changed
 2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
 2026-12-25 | add_test | Add deterministic unit tests for the pure config-schema help | duplicate | cooldown: tests/test_config_schema.py was already changed successfully
+2026-12-25 | fix_bug | Fix the bare `except:` at src/ouroboros/test_runner.py:512 i | duplicate | cooldown: src/ouroboros/test_runner.py::run_tests failed 3 times in th
+2026-12-25 | add_test | Add unit tests for `src/ouroboros/backlog.py::_normalize_tex | success | tests: 2246 -> 2261
