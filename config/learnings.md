@@ -1,4 +1,3 @@
-2026-12-24 | refactor | Refactor `src/ouroboros/backends.py` to use the centralized  | duplicate | cooldown: src/ouroboros/backends.py::_git was already changed successf
 2026-12-24 | add_test | Add unit tests for src/ouroboros/backlog.py::organize_backlo | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-24 | fix_test | Add unit tests for llm.py::parse_edit_blocks and related edi | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-24 | add_test | Add a new unit test file tests/test_config_schema.py with de | duplicate | cooldown: src/ouroboros/config_schema.py::_closest was already changed
@@ -98,3 +97,4 @@
 2026-12-25 | add_test | Add comprehensive unit tests for `src/ouroboros/knowledge_ba | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-25 | add_test | Add comprehensive unit tests for `src/ouroboros/llm.py::pars | reverted | Test regression detected: 0 failures before, 5 after
 2026-12-25 | add_test | Add a unit test in tests/test_attention.py that verifies `_a | success | tests: 2261 -> 2262
+2026-12-25 | add_test | Add unit tests for `src/ouroboros/llm.py::fit_messages_to_bu | reverted | Test regression detected: 0 failures before, 5 after
