@@ -36,7 +36,8 @@ count as people's work, even though a model wrote them.
   `mine.py`: the fix's own tests fail 3 of 3 times before it and pass 3 of 3 after.
 - Each week's three versions are frozen first. Their exam is drawn at least seven days
   later, from bugs fixed in their projects on later dates than the freeze.
-- The draw is random, seeded by the exam's name, at most 4 bugs per project.
+- The draw is random, seeded by the exam's name, at most 6 bugs per project
+  (4 until the first amendment).
 - The first versions are frozen seven days after the start, because until then all three
   are the same code.
 
@@ -119,4 +120,8 @@ The lead is an average over eight weeks. If it grows steadily from nothing, an a
 
 ## Amendments
 
-None.
+**2026-12-25, before any exam.** At most 6 bugs per project instead of 4. Counting the
+last five weeks of fixes, the 41 projects proven so far would have given about 50-70 usable
+bugs a week at 4 per project and 60-90 at 6, against 75 planned. If a week still has fewer
+fresh bugs than planned, its exam uses all there are and the planned total does not shrink:
+under 80% of it, the answer is "can't tell".
