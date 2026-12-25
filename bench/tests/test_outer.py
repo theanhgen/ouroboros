@@ -261,6 +261,7 @@ def test_new_experiment_runs_end_to_end_and_starts_an_editor_trial(tmp_path, mon
     step proposes a new editor that the next screen tries."""
     monkeypatch.setattr(outer, "EXPERIMENTS", tmp_path / "experiments.tsv")
     monkeypatch.setattr(outer, "EDITORS", tmp_path / "editors")
+    monkeypatch.setattr(outer, "STATE", tmp_path / "outer-state.json")
     monkeypatch.setattr(common, "RESULTS_DIR", tmp_path / "results")
     mains = [run({"a", "b"}), run({"a", "b", "c"})]
     monkeypatch.setattr(outer, "scored_runs", lambda tree, ref: [dict(m, run_id="r") for m in mains])
