@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Improve `src/ouroboros/llm.py::apply_edit_blocks` to validat | success | tests: 2155 -> 2158
-2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::parse_claude_output` so that | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
-2026-12-24 | add_test | Add a new unit test file `tests/test_memory.py` to provide b | duplicate | cooldown: tests/test_memory.py was already changed successfully in the
 2026-12-24 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | success | tests: 2158 -> 2159
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::truncate_to_tokens  | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-24 | fix_bug | Read apply_github_fix source to understand its confidence ha | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Replace the direct json.loads(...) calls on model replies in | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
 2026-12-25 | fix_bug | Replace the bare `except:` clause at src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-25 | add_test | Add deterministic unit tests for the pure module-level helpe | reverted | Test regression detected: 0 failures before, 7 after
+2026-12-25 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
+2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/retry.py (bac | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
+2026-12-25 | add_test | Add deterministic unit tests for the pure edit-block helpers | success | tests: 2225 -> 2242
