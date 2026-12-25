@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix `agent_generate_changes` in `src/ouroboros/backends.py`  | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-24 | add_test | Add unit tests for `src/ouroboros/llm.py::_is_empty_completi | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
 2026-12-24 | investigation | Check if estimate_tokens, model_input_budget, truncate_to_to | duplicate | cooldown: tests/ was already changed successfully in the last 7 days
@@ -98,3 +97,4 @@
 2026-12-25 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure help | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
 2026-12-25 | fix_bug | Fix `_run_agy` in `src/ouroboros/backends.py` so that when a | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py covering _metric | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-25 | add_test | Add unit tests for `src/ouroboros/codebase.py::list_source_f | reverted | Test regression detected: 0 failures before, 3 after
