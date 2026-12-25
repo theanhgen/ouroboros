@@ -180,7 +180,7 @@ def mine(name: str, cfg: dict, args) -> dict:
     kept, dropped, logs = [], {}, []
     tried = 0
     for cand in cands:
-        if len(kept) >= args.per_project or tried >= args.tries:
+        if len(kept) >= args.per_project or tried >= args.tries or time.time() - t0 > args.minutes * 60:
             break
         try:
             res = build(name, cfg, repo, cand)
@@ -211,6 +211,7 @@ def main() -> int:
     ap.add_argument("--per-project", type=int, default=PER_PROJECT)
     ap.add_argument("--tries", type=int, default=TRIES)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--minutes", type=float, default=60, help="stop looking in a project after this long")
     ap.add_argument("--fetch", action="store_true", help="bring the clones up to date first")
     ap.add_argument("--relock", action="store_true", help="resolve dependencies again")
     args = ap.parse_args()

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouroboros twin race</title>
+<meta name="claude:search" content="The public scoreboard of the Ouroboros twin race: does an agent that keeps the changes it makes to itself fix more real bugs than a frozen copy? Shows the weekly curve, the score of each older version, every change kept or dropped, and what the exams cost.">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--line:#24476b;--ink:#fff;--soft:#b9cbdd;--agent:#e76624;--main:#338ced;--twin:#00a888;--link:#8fc6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.deep{background:var(--deep)}
+h1{font-size:clamp(20px,2.4vw,26px);font-weight:400;margin:0 auto 12px;color:var(--soft)}
+.answer{font-size:clamp(44px,8vw,104px);line-height:1;font-weight:300;letter-spacing:-.02em;margin:0 auto 20px}
+.say{font-size:clamp(17px,1.6vw,20px);margin:0 auto;max-width:1240px}.say p{max-width:66ch;margin:0 0 .6em}
+h2{font-size:clamp(26px,3vw,38px);font-weight:300;line-height:1.1;margin:0 auto 8px}
+h2+p{margin:0 auto 24px;color:var(--soft)}
+p{max-width:70ch}.band>p{max-width:1240px}
+figure{margin:0 auto}
+svg{display:block;width:100%;height:340px;overflow:visible}
+svg text{fill:var(--soft);font-size:13px}svg .k{fill:var(--ink);font-size:14px}
+.tip{min-height:1.6em;color:var(--soft);font-size:14px}
+.empty{border-block:1px solid var(--line);padding-block:26px;color:var(--soft)}
+.empty b{color:var(--ink);font-weight:500}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 5.5em;gap:12px;align-items:center}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--main);min-width:2px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:24px}
+.nums b{display:block;font-size:clamp(32px,4vw,48px);font-weight:300;line-height:1.1}
+.nums span{color:var(--soft)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--soft)}
+th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+a{color:var(--link)}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}svg{height:280px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="band"><h1>Does Ouroboros improve itself?</h1>
+<div class="answer">{{ANSWER}}</div><div class="say">{{SAY}}</div></section>
+<!--results--><section class="band deep"><h2>The weekly curve</h2><p>Bugs solved by each copy in the same weekly exam.</p>{{CURVE}}</section>
+<section class="band"><h2>Its older selves</h2><p>The last version of each month, all on one exam.</p>{{HISTORY}}</section>
+<section class="band deep"><h2>Every change, kept or dropped</h2><p>{{CHANGES_SAY}}</p>{{CHANGES}}</section>
+<section class="band"><h2>What it cost</h2><p>Measured from the bill for each request.</p>{{COST}}</section><!--/results-->
+<section class="band deep"><h2>The bugs</h2><p>{{BUGS_SAY}}</p>{{BUGS}}</section>
+<section class="band"><h2>How it is decided</h2><p>Written down before the first exam.</p>{{RULES}}</section>
+<footer class="band deep"><p>Built {{BUILT}} from the files in <code>bench/exam</code>. {{MISSING}}</p></footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{
+const d=JSON.parse(document.getElementById('data').textContent),svg=document.getElementById('curve');
+if(svg&&d.weeks.length){
+const NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.append(e);return e};
+const arms=[['twin','Twin, frozen'],['main','Everything'],['agent','Keeps its own changes']];
+const draw=()=>{svg.replaceChildren();
+const W=svg.clientWidth,H=svg.clientHeight,small=W<560,l=40,r=small?14:190,t=small?64:16,b=34;
+const top=Math.max(10,Math.ceil(Math.max(...d.weeks.flatMap(w=>arms.map(a=>100*w[a[0]]/w.of)))/10)*10);
+const x=i=>l+(W-l-r)*(d.planned<2?0:i/(d.planned-1)),y=v=>t+(H-t-b)*(1-v/top);
+for(let v=0;v<=top;v+=top/5){el('line',{x1:l,x2:W-r,y1:y(v),y2:y(v),stroke:'var(--line)'});el('text',{x:l-8,y:y(v)+4,'text-anchor':'end'},Math.round(v)+'%')}
+for(let i=0;i<d.planned;i++)el('text',{x:x(i),y:H-10,'text-anchor':'middle'},small?i+1:'Week '+(i+1));
+const n=d.weeks.length,ends=arms.map(([k,name])=>({k,name,y:y(100*d.weeks[n-1][k]/d.weeks[n-1].of)})).sort((p,q)=>p.y-q.y);
+ends.forEach((e,i)=>{if(i&&e.y-ends[i-1].y<20)e.y=ends[i-1].y+20});
+for(const [k] of arms){const p=d.weeks.map((w,i)=>[x(i),y(100*w[k]/w.of)]);
+el('path',{d:'M'+p.map(q=>q.join()).join('L'),fill:'none',stroke:`var(--${k})`,'stroke-width':k=='agent'?3:2,'stroke-dasharray':k=='twin'?'6 5':'none'});
+for(const q of p)el('circle',{cx:q[0],cy:q[1],r:4.5,fill:`var(--${k})`,stroke:'var(--deep)','stroke-width':2})}
+if(small)arms.forEach(([k,name],i)=>{el('circle',{cx:8,cy:12+i*18,r:5,fill:`var(--${k})`});el('text',{x:20,y:17+i*18},name)});
+else for(const e of ends){el('circle',{cx:x(n-1)+14,cy:e.y,r:4,fill:`var(--${e.k})`});el('text',{x:x(n-1)+24,y:e.y+5,class:'k'},e.name)}
+const hair=el('line',{y1:t,y2:H-b,stroke:'var(--soft)',opacity:0});
+svg.onpointermove=ev=>{const px=ev.clientX-svg.getBoundingClientRect().left;let i=0;d.weeks.forEach((w,j)=>{if(Math.abs(x(j)-px)<Math.abs(x(i)-px))i=j});
+const w=d.weeks[i];hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('opacity',.6);
+tip.textContent=`Week ${i+1}, ${w.of} bugs: keeps its own changes ${w.agent}, twin ${w.twin}, everything ${w.main}`}};
+new ResizeObserver(draw).observe(svg)}
+}</script>
+</body></html>
