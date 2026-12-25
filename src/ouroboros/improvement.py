@@ -13,9 +13,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from . import backends, git_ops, jail, lessons, llm, prompts, solver
+from . import backends, git_ops, lessons, llm, prompts
 from .codebase import get_codebase_summary, get_repo_root, read_file_raw
 from .config import SafetyConfig
+from . import jail, solver
+from .solver_tools import Workspace
 from .evaluation import (
     EvaluationRecord,
     improvements_today,
@@ -24,7 +26,6 @@ from .evaluation import (
     summarize_history,
 )
 from .model_defaults import DEFAULT_OPENAI_MODEL
-from .solver_tools import Workspace
 from .test_runner import FailureDetail, RunnerOutcome, run_tests
 
 log = logging.getLogger(__name__)
