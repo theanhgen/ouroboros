@@ -131,6 +131,9 @@ def build(name: str, cfg: dict, repo: Path, cand: dict) -> dict:
         if not after[0]["outcomes"]:
             return {**verdict, "drop": "tests do not run on the fixed tree",
                     "log": after[0]["stdout"][-600:]}
+        if before[0]["collect_errors"]:
+            # They use a name the fix adds. Ouroboros since #778 calls such a fix unproven, by rule.
+            return {**verdict, "drop": "tests cannot load without the fix"}
         if not lib.passed(after[0]) - lib.passed(before[0]):
             return {**verdict, "drop": "no fail-to-pass test"}
         if min(before[0]["seconds"], after[0]["seconds"]) > lib.TARGETED_TIMEOUT:
@@ -154,7 +157,7 @@ def build(name: str, cfg: dict, repo: Path, cand: dict) -> dict:
         keep = b[0] - f2p - unstable
         assert keep == p2p, "stable passes differ"
         task.update(f2p=sorted(f2p), p2p_count=len(keep), p2p_hash=lib.ids_hash(keep),
-                    unstable=sorted(unstable & b[0]), collect_error=bool(before[0]["collect_errors"]),
+                    unstable=sorted(unstable & b[0]),
                     seconds=round(min(r["seconds"] for r in after), 1))
         return {**verdict, "task": task}
     except TimeoutError:

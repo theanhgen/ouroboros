@@ -29,6 +29,7 @@ import os
 import random
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -45,9 +46,10 @@ import stats  # noqa: E402
 EXAMS = lib.HERE / "exams"          # one directory per exam: exam.json, tasks.jsonl, rows.jsonl
 SETTINGS = lib.HERE / "exam.json"
 LOGS = lib.HERE.parent / "results" / "exam-logs"
-# Tokens a bug takes, from the two complete dev runs of December (bench/results.tsv):
-# 39,400 in and 8,500 out. Foreign projects may differ; replaced by real use once there is any.
-TOKENS = (39_400, 8_500)
+# Tokens in and out per version and bug, until 30 exam runs are measured. December's bench
+# runs used 5.8 requests and 8,500 tokens out per bug. Other projects' files are longer than
+# Ouroboros's: 47 runs with a scripted model sent about 15,400 tokens per request.
+TOKENS = (90_000, 8_500)
 MAX_ATTEMPTS = 3        # tries at a run that failed for reasons outside the version
 
 
@@ -327,7 +329,7 @@ def estimate(cfg: dict, prices: list[tuple[float, float]]) -> list[str]:
     measured = [r for p in (EXAMS.glob("*/rows.jsonl") if EXAMS.exists() else [])
                 for r in map(json.loads, p.read_text().splitlines()) if r.get("prompt_tokens")]
     tin, tout = TOKENS
-    basis = "December's bench runs on Ouroboros's own code"
+    basis = "a guess from December's bench and scripted runs of this exam"
     if len(measured) >= 30:
         tin = sum(r["prompt_tokens"] for r in measured) / len(measured)
         tout = sum(r["completion_tokens"] for r in measured) / len(measured)
@@ -386,6 +388,34 @@ def control(mode: str, names: list[str], workers: int, limit: int, drop: bool = 
     return 0 if not wrong or drop and all(r["resolved"] is not None for r in rows) else 1
 
 
+def leaks(names: list[str]) -> int:
+    """No fix may be readable in anything the sandbox shows the agent.
+
+    That is the snapshot (the tree before the fix, and the fix's tests), the
+    project's environment, the agent's own, and the system's libraries.
+    """
+    projects, by, found = lib.projects(), {}, []
+    for t in lib.load_tasks(names):
+        by.setdefault(t["project"], []).append(t)
+    system = lib.readable(Path("/usr/lib"), Path("/usr/local/lib"), runner.agent_env() / "lib")
+    for name, tasks in sorted(by.items()):
+        for n, t in enumerate(tasks):
+            repo = lib.ensure_commits(name, projects[name], t["parent"], t["commit"])
+            if not n:
+                env = lib.readable(lib.build_env(name, projects[name], repo, t["parent"], fresh_lock=False) / "lib")
+            with tempfile.TemporaryDirectory(dir=lib.scratch()) as tmp:
+                lib.snapshot(repo, projects[name], t, Path(tmp) / "snap")
+                shown = lib.readable(Path(tmp) / "snap")
+                for path in filter(None, (lib.fix_in_sight(repo, t, m) for m in (shown, env, system))):
+                    found.append({"id": t["id"], "file": path.replace(f"{tmp}/", "")})
+                    print(f"  LEAK {json.dumps(found[-1])}", flush=True)
+    out = {"mode": "leak", "date": today(), "tasks": sum(map(len, by.values())), "leaks": found}
+    if not names:
+        (lib.TASKS / "CONTROL-leak.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"{out['tasks']} bugs checked, {len(found)} fixes in sight")
+    return 1 if found else 0
+
+
 def report(cfg: dict) -> str:
     out = []
     for path in sorted(EXAMS.iterdir()) if EXAMS.exists() else []:
@@ -408,7 +438,7 @@ def main() -> int:
     g.add_argument("--history", action="store_true")
     g.add_argument("--start", action="store_true")
     g.add_argument("--week", action="store_true")
-    g.add_argument("--control", choices=("gold", "null"))
+    g.add_argument("--control", choices=("gold", "null", "leak"))
     g.add_argument("--report", action="store_true")
     ap.add_argument("--price", type=float, nargs=2, metavar=("IN", "OUT"), help="with --estimate: $ per million tokens")
     ap.add_argument("--project", action="append", default=[], help="with --control")
@@ -417,6 +447,8 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
     cfg = settings()
+    if args.control == "leak":
+        return leaks(args.project)
     if args.control:
         return control(args.control, args.project, args.workers, args.limit, args.drop)
     if args.estimate:

@@ -209,7 +209,8 @@ def requirements(cfg: dict, repo: Path, rev: str) -> list[str]:
     skip = {norm(s) for s in cfg.get("skip", [])} | {
         own, "pytest-cov", "coverage", "covdefaults", "coverage-enable-subprocess", "tox", "mypy", "ruff",
         "pre-commit", "black" if own != "black" else "", "pyright", "ty", "diff-cover", "sphinx-lint",
-        "codecov", "pytest-codspeed", "atheris", "codespell", "tox-uv"}
+        "codecov", "pytest-codspeed", "atheris", "codespell", "tox-uv",
+        "pytest-pretty"}  # it rewrites the summary line that every version of the agent reads
     skip -= {norm(s) for s in cfg.get("extra", [])}
     seen, out = set(), []
     for r in reqs:
@@ -282,11 +283,16 @@ def _build_env(name: str, cfg: dict, repo: Path, rev: str, *, fresh_lock: bool) 
               if _req_name(ln) != norm(dist)]
     if subprocess.run([*uv, "pip", "show", "--python", exe, dist], capture_output=True).returncode == 0:
         sh("pip", "uninstall", "--python", exe, dist)  # a test tool pulled in a release of it
+    site = next((env / "lib").glob("python*/site-packages"))
+    own = [Path(r.rstrip("/")).name for r in package_roots(cfg, repo, rev)]
+    released = [n for n in own if (site / n).exists() or (site / f"{n}.py").exists()]
+    if released:
+        # Under another distribution's name, say. A release made after the fix would hold it.
+        raise ExamError(f"a released copy of the project is installed: {', '.join(released)}; set its \"dist\"")
     LOCKS.mkdir(exist_ok=True)
     if fresh_lock or not lock.exists():
         lock.write_text(f"# {name}: python {python}, wheels only, resolved at {rev[:12]}\n"
                         + "\n".join(frozen) + "\n")
-    site = next((env / "lib").glob("python*/site-packages"))
     info = site / f"{norm(dist).replace('-', '_')}-{VERSION}.dist-info"
     info.mkdir()
     (info / "METADATA").write_text(f"Metadata-Version: 2.1\nName: {dist}\nVersion: {VERSION}\n")
@@ -367,6 +373,36 @@ def snapshot(repo: Path, cfg: dict, task: dict, dest: Path) -> None:
 
 def gold(repo: Path, task: dict) -> bytes:
     return patch(repo, task["parent"], task["commit"], task["source_paths"])
+
+
+def long_lines(text: str) -> set[str]:
+    return {ln for ln in map(str.strip, text.splitlines()) if len(ln) >= 25 and not ln.startswith(("#", "def __"))}
+
+
+def readable(*roots: Path) -> dict[str, set[Path]]:
+    """Each long line of text under the roots, and the files it is in."""
+    out: dict[str, set[Path]] = {}
+    hidden = set(sandbox.installed())
+    for root in roots:
+        for path in root.rglob("*") if root.exists() else []:
+            if hidden.isdisjoint(path.parents) and path.suffix in (".py", ".pyi", ".pyx", ".md", ".rst", ".txt") and path.is_file():
+                for ln in long_lines(path.read_text(errors="replace")):
+                    out.setdefault(ln, set()).add(path)
+    return out
+
+
+def fix_in_sight(repo: Path, task: dict, mounted: dict[str, set[Path]]) -> str | None:
+    """A file the agent could read that holds half or more of what only the fix adds."""
+    diff = gold(repo, task).decode("utf-8", "replace").splitlines()
+    new = long_lines("\n".join(ln[1:] for ln in diff if ln.startswith("+") and not ln.startswith("+++")))
+    old = git(repo, "grep", "-hI", "-e", "", task["parent"], "--", *task["roots"], text=False)
+    new -= long_lines(old.decode("utf-8", "replace"))
+    found: dict[Path, int] = {}
+    for ln in new:
+        for path in mounted.get(ln, ()):
+            found[path] = found.get(path, 0) + 1
+    path = max(found, key=found.get, default=None)
+    return str(path) if path and found[path] >= 2 and found[path] * 2 >= len(new) else None
 
 
 # --------------------------------------------------------------------------- tests

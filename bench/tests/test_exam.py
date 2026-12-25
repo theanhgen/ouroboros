@@ -147,6 +147,33 @@ def test_the_sandbox_has_no_network_no_secrets_and_no_host_files(tmp_path, monke
     assert "offline" in out and "read-only" in out and "ONLINE" not in out and "WROTE" not in out
 
 
+def test_a_released_copy_of_the_fix_in_the_environment_is_noticed(world, tmp_path):
+    lib_dir = tmp_path / "site"
+    lib_dir.mkdir()
+    task, repo = world["task"], world["repo"]
+    fix = "def add_everything(values):\n    return functools.reduce(add, values)\n"
+    (repo / "calc" / "core.py").write_text(CODE + fix)
+    sh(repo, "git", "commit", "-qam", "more")
+    more = {**task, "parent": task["commit"], "commit": sh(repo, "git", "rev-parse", "HEAD")}
+    (lib_dir / "copy.py").write_text("import functools\n" + CODE)
+    assert lib.fix_in_sight(repo, more, lib.readable(lib_dir)) is None
+    (lib_dir / "copy.py").write_text(CODE + fix)
+    assert lib.fix_in_sight(repo, more, lib.readable(lib_dir)) == str(lib_dir / "copy.py")
+
+
+def test_the_sandbox_does_not_show_what_could_hold_a_fix(tmp_path, monkeypatch):
+    if sandbox.backend() == "bwrap":
+        probe = "import os\nprint([p for p in %r if os.listdir(p)], os.path.exists(%r))" % (
+            [str(p) for p in sandbox.installed()], str(EXAM / "tasks"))
+        out = sandbox.run(["/usr/bin/python3", "-c", probe], cwd=tmp_path, rw=[tmp_path], ro=[], env={}, timeout=60)
+        assert out["stdout"].strip() == "[] False"
+    monkeypatch.setattr(sandbox, "backend", lambda: "sandbox-exec")
+    argv, _ = sandbox.command(["true"], cwd=tmp_path, rw=[tmp_path], ro=[EXAM / "shim.py"], env={})
+    rules = argv[2]
+    hide, show = rules.index("(deny file-read* (subpath \"%s\")" % EXAM.parents[1]), rules.index(str(EXAM / "shim.py"))
+    assert hide < show and "(site|dist)-packages" in rules        # the last rule that matches wins
+
+
 def test_focus_follows_the_tests_imports(tmp_path):
     for rel, text in {"pkg/__init__.py": "from .api import go\n", "pkg/api.py": "from pkg.util import x\n",
                       "pkg/util.py": "", "pkg/unused.py": "", "tests/test_a.py": "import pkg\n"}.items():

@@ -132,7 +132,7 @@ Their code only ever runs in a sandbox without network, keys or home directory.
 
 ```bash
 python bench/exam/race.py --estimate --price 0.09 0.50   # what it will cost, at $ per million tokens
-python bench/allowance.py --set-daily 10 --set-monthly 60
+python bench/allowance.py --set-daily 15 --set-monthly 40
 
 # The first exam: one version per month since February 2026 on the same 75 bugs. When it
 # stops (money or time), the same command goes on where it was.
@@ -146,9 +146,10 @@ BENCH_PAID_API_KEY=... python bench/exam/race.py --week
 python bench/exam/race.py --report
 python bench/exam/page.py --out exam.html                # the results page, one file
 
-# No model: gold must solve every bug, null none
+# No model: gold must solve every bug, null none, and no fix may be readable in the sandbox
 python bench/exam/race.py --control gold
 python bench/exam/race.py --control null                 # --drop takes wrong ones off the list
+python bench/exam/race.py --control leak
 python bench/exam/mine.py                                # look for bugs again
 ```
 

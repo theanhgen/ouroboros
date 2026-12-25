@@ -125,3 +125,7 @@ last five weeks of fixes, the 41 projects proven so far would have given about 5
 bugs a week at 4 per project and 60-90 at 6, against 75 planned. If a week still has fewer
 fresh bugs than planned, its exam uses all there are and the planned total does not shrink:
 under 80% of it, the answer is "can't tell".
+
+**2026-12-25, before any exam.** Bugs whose new tests cannot even be imported without the
+fix are no longer used (3 of 313). Since #778 Ouroboros rejects such a fix by rule, so they
+could not tell the versions apart.

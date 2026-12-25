@@ -3,7 +3,8 @@
 Linux uses bubblewrap: its own network, process and user namespaces, a cleared
 environment, and only the paths named here mounted. macOS has no equivalent
 without a container, so it falls back to sandbox-exec (network and writes
-denied, home unreadable). There is no unsandboxed fallback: without either
+denied; home, this checkout, the exam's cache and installed packages unreadable).
+The agent could otherwise find a fix there. There is no unsandboxed fallback: without either
 tool, nothing runs.
 """
 
@@ -23,6 +24,11 @@ ETC = ("passwd", "group", "hosts", "nsswitch.conf", "ld.so.cache", "ld.so.conf",
 MAX_MEMORY = 8 * 1024 ** 3
 MAX_FILE = 512 * 1024 ** 2
 
+# What may hold a project's fix, and is not for the sandbox: the clones, the task
+# lists, and whatever Python packages this machine happens to have installed.
+HIDDEN = (Path(__file__).resolve().parents[2],
+          Path(os.environ.get("EXAM_CACHE") or Path(__file__).resolve().parent.parent / "results" / "exam-cache"))
+
 MAC_PROFILE = """(version 1)
 (allow default)
 (deny network*)
@@ -30,8 +36,16 @@ MAC_PROFILE = """(version 1)
 (deny file-write*)
 (allow file-write* {writes} (subpath "/dev"))
 (deny file-read* (subpath "{home}"))
-(allow file-read* (subpath "{home}/.local/share/uv"))
+(deny file-read* {hidden} (regex #"/(site|dist)-packages/"))
+(allow file-read* (subpath "{home}/.local/share/uv") {reads})
+(allow file-read-metadata)
 """
+
+
+def installed() -> list[Path]:
+    """The system's Python package directories, which the sandbox sees empty."""
+    return sorted(p for lib in ("/usr/lib", "/usr/local/lib") for kind in ("dist-packages", "site-packages")
+                  for p in Path(lib).glob(f"python3*/{kind}") if p.is_dir() and not p.is_symlink())
 
 
 class SandboxMissing(RuntimeError):
@@ -51,13 +65,17 @@ def command(argv: list[str], *, cwd: Path, rw: list[Path], ro: list[Path],
     """The sandboxed argv and the environment to start it with."""
     # HOME is created by the caller inside a writable path, never the real one.
     if backend() == "sandbox-exec":
-        writes = " ".join(f'(subpath "{Path(p).resolve()}")' for p in rw)
-        profile = MAC_PROFILE.format(writes=writes, home=Path.home().resolve())
+        def under(paths) -> str:
+            return " ".join(f'(subpath "{Path(p).resolve()}")' for p in paths)
+        profile = MAC_PROFILE.format(writes=under(rw), reads=under([*rw, *ro]), hidden=under(HIDDEN),
+                                     home=Path.home().resolve())
         return ["sandbox-exec", "-p", profile, *argv], {"PATH": "/usr/bin:/bin", **env}
     cmd = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
            "--uid", "1000", "--gid", "1000", "--hostname", "exam",
            "--ro-bind", "/usr", "/usr", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
            "--tmpfs", "/var/tmp"]
+    for p in installed():
+        cmd += ["--tmpfs", str(p)]
     for name in ("bin", "sbin", "lib", "lib64"):
         path = Path("/") / name
         if path.is_symlink():
