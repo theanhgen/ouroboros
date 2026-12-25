@@ -1,6 +1,3 @@
-2026-12-24 | add_test | Add unit tests for src/ouroboros/metrics.py in a new file te | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
-2026-12-24 | fix_test | Add unit tests for src/ouroboros/backends.py::CLIClient._inv | reverted | New test errors detected: 0 errors before, 3 after
-2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-24 | fix_bug | Fix `agent_generate_changes` in `src/ouroboros/backends.py`  | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | fix_bug | Fix apply_github_fix in src/ouroboros/github_improvement.py  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
 2026-12-24 | add_test | Add unit tests for `src/ouroboros/llm.py::_is_empty_completi | failed | generation failed: EmptyChanges: reply had no SEARCH/REPLACE blocks
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Fix a retry-logic bug in src/ouroboros/backends.py CLIClient | duplicate | cooldown: tests/test_backends_invoke_empty_retry.py failed 3 times in 
 2026-12-25 | fix_bug | Fix `apply_github_fix` in `src/ouroboros/github_improvement. | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/holographic.py::similarity | duplicate | cooldown: src/ouroboros/holographic.py::bind was already changed succe
+2026-12-25 | add_test | Add unit tests for src/ouroboros/issue_scouting.py pure help | duplicate | cooldown: tests/test_issue_scouting.py failed 3 times in the last 7 da
+2026-12-25 | fix_bug | Fix `_run_agy` in `src/ouroboros/backends.py` so that when a | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
+2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py covering _metric | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
