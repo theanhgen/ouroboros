@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so that when text  | success | tests: 2184 -> 2185
 2026-12-24 | add_test | Add unit tests for `src/ouroboros/llm.py::_is_empty_completi | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-24 | add_test | Add unit tests for four pure helper functions in src/ourobor | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
 2026-12-24 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::entry_fi | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
@@ -98,3 +97,4 @@
 2026-12-25 | add_test | Add `tests/test_cli.py` to verify the `src/ouroboros/cli.py: | duplicate | cooldown: src/ouroboros/cli.py::build_parser was already changed succe
 2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::create_completion` so that when ` | duplicate | cooldown: src/ouroboros/llm.py::create_completion was already changed 
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/retry.py` in `tests/test_r | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
+2026-12-25 | add_test | Add unit tests in tests/test_policies.py for src/ouroboros/p | success | tests: 2287 -> 2302
