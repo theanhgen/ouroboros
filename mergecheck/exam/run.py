@@ -1,7 +1,7 @@
 """Run the check over mined cases and count its mistakes.
 
-    run.py CASES_DIR REPOS_DIR WORK_DIR --half tune
-    run.py CASES_DIR REPOS_DIR WORK_DIR --half sealed --open-sealed     # once
+    run.py cases.jsonl REPOS_DIR WORK_DIR --half tune
+    run.py cases.jsonl REPOS_DIR WORK_DIR --half sealed --open-sealed     # once
 
 Every change is judged with the packages that existed when it was made. Packages come as
 wheels only, so installing them runs none of their code; the project's own tests run in
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mergecheck.change import git  # noqa: E402
 from mergecheck.check import run_check  # noqa: E402
-from split import PROJECTS, half  # noqa: E402
+from split import half  # noqa: E402
 
 COMMON = ["pytest", "pytest-asyncio", "pytest-mock", "hypothesis", "mock", "freezegun", "pytest-timeout", "setuptools", "attrs",
           "requests", "responses", "pyyaml", "typing-extensions", "trustme", "pytest-xdist", "pytest-cov", "pretend"]
@@ -148,13 +148,13 @@ def table(rows: list) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cases", type=Path)
+    ap.add_argument("cases", type=Path, help="cases.jsonl, written once by freeze.py")
     ap.add_argument("repos", type=Path)
     ap.add_argument("work", type=Path)
     ap.add_argument("--half", choices=("tune", "sealed"), required=True)
     ap.add_argument("--open-sealed", action="store_true")
     ap.add_argument("--envs-only", action="store_true", help="install packages, run nothing")
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--only", nargs="*", help="project names")
     ap.add_argument("--tag", default="", help="results folder suffix")
     a = ap.parse_args()
@@ -163,11 +163,8 @@ def main() -> int:
     out = a.work / f"results-{a.half}{a.tag}"
     out.mkdir(parents=True, exist_ok=True)
     (a.work / "envs").mkdir(exist_ok=True)
-    jobs = []
-    for project in PROJECTS:
-        path = a.cases / f"{project.replace('/', '_').lower()}.json"
-        if half(project) == a.half and path.exists() and (not a.only or project in a.only):
-            jobs += [(project, c) for c in json.loads(path.read_text())["cases"]]
+    rows = [json.loads(line) for line in a.cases.read_text().splitlines()]
+    jobs = [(r["project"], r) for r in rows if r["half"] == a.half and half(r["project"]) == a.half and (not a.only or r["project"] in a.only)]
     if a.envs_only:
         for project, case in jobs:
             try:
