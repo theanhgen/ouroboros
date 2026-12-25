@@ -1,5 +1,3 @@
-2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that F | success | tests: 2159 -> 2161
-2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so it ret | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add comprehensive unit tests for `src/ouroboros/codebase.py` | failed | generation failed: EditMismatch: tests/test_codebase.py: SEARCH block not found
 2026-12-24 | fix_bug | Fix src/ouroboros/moltbook.py::_shorten so that when input t | duplicate | cooldown: tests/test_moltbook_shorten.py failed 3 times in the last 7 
 2026-12-24 | add_test | Add a new unit test file tests/test_codebase_get_test_files. | reverted | Test regression detected: 0 failures before, 3 after
@@ -98,3 +96,5 @@
 2026-12-25 | add_test | Add deterministic unit tests for the pure config-schema help | duplicate | cooldown: tests/test_config_schema.py was already changed successfully
 2026-12-25 | fix_bug | Fix the bare `except:` at src/ouroboros/test_runner.py:512 i | duplicate | cooldown: src/ouroboros/test_runner.py::run_tests failed 3 times in th
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/backlog.py::_normalize_tex | success | tests: 2246 -> 2261
+2026-12-25 | refactor | Extract the string truncation helper `_shorten` from `src/ou | duplicate | cooldown: src/ouroboros/moltbook.py::_shorten was already changed succ
+2026-12-25 | fix_bug | Increase `EMPTY_REPLY_ATTEMPTS` from 2 to 3 in `src/ouroboro | reverted | Test regression detected: 0 failures before, 2 after
