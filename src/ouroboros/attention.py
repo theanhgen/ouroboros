@@ -115,7 +115,10 @@ def _ask(
         retry_empty=retry_empty,
         **llm._completion_token_kwargs(model, max_tokens),
     )
-    return resp.choices[0].message.content
+    content = resp.choices[0].message.content
+    if not content and not retry_empty:
+        return None
+    return content
 
 
 def solve_challenge(client: Any, model: str, challenge_text: str) -> Optional[str]:
@@ -625,6 +628,8 @@ def cross_post_bluesky(
         log.info("[bluesky] Published %d-part thread: %s", len(posted), url)
         notify(f"Bluesky: {post['title']}\nURL: {url}")
         return url
+    except bluesky.BlueskyError:
+        raise
     except Exception:
         log.warning("[bluesky] cross-post failed", exc_info=True)
         return None
