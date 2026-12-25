@@ -343,7 +343,17 @@ def estimate(cfg: dict, prices: list[tuple[float, float]]) -> list[str]:
     return out
 
 
-def control(mode: str, names: list[str], workers: int, limit: int) -> int:
+def drop_tasks(ids: list[str]) -> None:
+    for path in lib.TASKS.glob("*.jsonl"):
+        lines = path.read_text().splitlines()
+        keep = [ln for ln in lines if json.loads(ln)["id"] not in ids]
+        if len(keep) < len(lines):
+            path.write_text("".join(ln + "\n" for ln in keep))
+            if not keep:
+                path.unlink()
+
+
+def control(mode: str, names: list[str], workers: int, limit: int, drop: bool = False) -> int:
     """No model: gold must solve every task and null none, or the exam itself is broken."""
     tasks, projects = lib.load_tasks(names), lib.projects()
     if limit:
@@ -364,13 +374,16 @@ def control(mode: str, names: list[str], workers: int, limit: int) -> int:
         rows = list(pool.map(one, tasks))
     solved = sum(r["resolved"] is True for r in rows)
     drift = sum(not r["environment_ok"] for r in rows)
+    wrong = sorted(r["id"] for r in rows if r["resolved"] is not (mode == "gold") or not r["environment_ok"])
     out = {"mode": mode, "date": today(), "tasks": len(rows), "solved": solved, "environment_drift": drift,
-           "ids": lib.ids_hash([t["id"] for t in tasks]), "wrong": sorted(
-               r["id"] for r in rows if r["resolved"] is not (mode == "gold") or not r["environment_ok"])}
+           "wrong": wrong}
+    if drop:
+        drop_tasks([r["id"] for r in rows if r["id"] in wrong and r["resolved"] is not None])  # not what never ran
     if not names and not limit:
-        (lib.TASKS / f"CONTROL-{mode}.json").write_text(json.dumps(out, indent=1) + "\n")
+        right = sorted(r["id"] for r in rows if r["id"] not in wrong)
+        (lib.TASKS / f"CONTROL-{mode}.json").write_text(json.dumps({**out, "right": right}, indent=1) + "\n")
     print(json.dumps(out, indent=1))
-    return 0 if not out["wrong"] else 1
+    return 0 if not wrong or drop and all(r["resolved"] is not None for r in rows) else 1
 
 
 def report(cfg: dict) -> str:
@@ -400,11 +413,12 @@ def main() -> int:
     ap.add_argument("--price", type=float, nargs=2, metavar=("IN", "OUT"), help="with --estimate: $ per million tokens")
     ap.add_argument("--project", action="append", default=[], help="with --control")
     ap.add_argument("--limit", type=int, default=0, help="with --control: a random sample")
+    ap.add_argument("--drop", action="store_true", help="with --control: take the bugs that come out wrong off the list")
     ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
     cfg = settings()
     if args.control:
-        return control(args.control, args.project, args.workers, args.limit)
+        return control(args.control, args.project, args.workers, args.limit, args.drop)
     if args.estimate:
         prices = [tuple(args.price)] if args.price else None
         if not prices:

@@ -55,6 +55,11 @@ REFUSE = "#!/bin/sh\necho \"$(basename \"$0\") is disabled in the exam\" >&2\nex
 
 
 def agent_env() -> Path:
+    with lib.alone("env-_agent"):
+        return _agent_env()
+
+
+def _agent_env() -> Path:
     """The interpreter the versions of Ouroboros themselves run in."""
     env = lib.env_dir("_agent")
     want = AGENT_LOCK.read_text() if AGENT_LOCK.exists() else None
@@ -143,6 +148,7 @@ def run_arm(task: dict, cfg: dict, agent_src: Path, *, model: str, requests: int
         shim = lib.HERE / "shim.py"
         environ = {"PATH": f"{bins}:{env}/bin:/usr/bin:/bin", "HOME": str(out / "home"), "LANG": "C.UTF-8",
                    "TZ": "UTC", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": "0",
+                   "OUROBOROS_IN_JAIL": "1",  # true: newer versions build their own jail a little differently here
                    "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "safe.directory", "GIT_CONFIG_VALUE_0": "*"}
         kw = {"post": post} if post else {}
         with gateway.Gateway(meter, model, key, price, socket=sock_dir / "g", upstream=upstream,

@@ -5,6 +5,7 @@ import os
 import random
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -101,6 +102,15 @@ def test_gold_solves_and_null_does_not(world):
     gold, null = (lib.score(world["task"], world["cfg"], use_gold=g) for g in (True, False))
     assert gold["resolved"] and gold["environment_ok"]
     assert not null["resolved"] and null["environment_ok"]
+
+
+def test_two_workers_can_start_a_project_on_an_empty_cache(world, tmp_path, monkeypatch):
+    monkeypatch.setattr(lib, "CACHE", tmp_path)
+    sh(world["repo"], "git", "config", "uploadpack.allowAnySHA1InWant", "true")
+    t = world["task"]
+    with ThreadPoolExecutor(4) as pool:
+        for repo in pool.map(lambda _: lib.ensure_commits("calc", world["cfg"], t["parent"], t["commit"]), range(4)):
+            assert sh(repo, "git", "cat-file", "-t", t["commit"]) == "commit"
 
 
 def test_only_the_projects_source_counts(world):

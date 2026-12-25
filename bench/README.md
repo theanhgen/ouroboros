@@ -148,7 +148,7 @@ python bench/exam/page.py --out exam.html                # the results page, one
 
 # No model: gold must solve every bug, null none
 python bench/exam/race.py --control gold
-python bench/exam/race.py --control null
+python bench/exam/race.py --control null                 # --drop takes wrong ones off the list
 python bench/exam/mine.py                                # look for bugs again
 ```
 

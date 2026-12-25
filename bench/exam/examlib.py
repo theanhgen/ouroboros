@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import configparser
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
@@ -73,17 +75,27 @@ def fetch(name: str, cfg: dict, since: str) -> Path:
     return repo
 
 
+@contextlib.contextmanager
+def alone(what: str):
+    """One worker at a time, in any process: two tasks of a project start on an empty cache together."""
+    (CACHE / "busy").mkdir(parents=True, exist_ok=True)
+    with open(CACHE / "busy" / what, "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def ensure_commits(name: str, cfg: dict, *shas: str) -> Path:
     """Make single commits available without the history around them."""
     repo = repo_dir(name)
-    if not (repo / ".git").exists():
-        repo.mkdir(parents=True, exist_ok=True)
-        git(repo, "init", "-q")
-        git(repo, "remote", "add", "origin", cfg["url"])
-    for sha in shas:
-        if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{sha}^{{tree}}"],
-                          capture_output=True).returncode != 0:
-            git(repo, "fetch", "-q", "--no-tags", "--depth=1", "origin", sha)
+    with alone(f"repo-{name}"):
+        if not (repo / ".git").exists():
+            repo.mkdir(parents=True, exist_ok=True)
+            git(repo, "init", "-q")
+            git(repo, "remote", "add", "origin", cfg["url"])
+        for sha in shas:
+            if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{sha}^{{tree}}"],
+                              capture_output=True).returncode != 0:
+                git(repo, "fetch", "-q", "--no-tags", "--depth=1", "origin", sha)
     return repo
 
 
@@ -226,6 +238,11 @@ def scripts(cfg: dict, repo: Path, rev: str) -> tuple[str, dict[str, dict[str, s
 
 
 def build_env(name: str, cfg: dict, repo: Path, rev: str, *, fresh_lock: bool) -> Path:
+    with alone(f"env-{name}"):
+        return _build_env(name, cfg, repo, rev, fresh_lock=fresh_lock)
+
+
+def _build_env(name: str, cfg: dict, repo: Path, rev: str, *, fresh_lock: bool) -> Path:
     """A virtualenv with the project's dependencies and only a stub of the project.
 
     Dependencies come as wheels, never source builds: building runs the
