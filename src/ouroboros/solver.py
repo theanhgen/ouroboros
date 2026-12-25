@@ -21,6 +21,7 @@ import ast
 import datetime
 import json
 import logging
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -56,7 +57,8 @@ Gate = Callable[[List[FileEdit], Any, Any, Callable], Optional[str]]
 class Settings:
     max_requests: int = 30
     max_tokens: int = 1_500_000
-    max_seconds: int = 1_500
+    max_seconds: int = field(  # a model on this machine needs longer
+        default_factory=lambda: int(os.environ.get("SOLVER_MAX_SECONDS") or 1_500))
     tool_mode: str = "auto"  # auto | native | text
     fallback_models: Tuple[str, ...] = ()
 
