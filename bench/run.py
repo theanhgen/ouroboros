@@ -122,6 +122,7 @@ def worker(args: argparse.Namespace) -> int:
         record["run_status"], record["run_message"] = run.status, (run.message or "")[:2000]
     except Exception as exc:  # recorded, scored as unresolved
         record["run_status"], record["run_message"] = "harness_error", repr(exc)[:2000]
+        logging.getLogger("bench").exception("the run crashed")
     record["seconds"] = round(time.time() - t0, 1)
     res = captured.get("result")
     if res is not None:
@@ -212,6 +213,7 @@ def mini_worker(args: argparse.Namespace, record: dict, snap: Path, out: Path) -
         record["usage"], record["steps"] = res["usage"], res["steps"]
     except Exception as exc:  # recorded, scored as unresolved
         record["run_status"], record["run_message"] = "harness_error", repr(exc)[:2000]
+        logging.getLogger("bench").exception("the run crashed")
     record["seconds"] = round(time.time() - t0, 1)
     out.write_text(json.dumps(record, indent=2))
     return 0
@@ -484,14 +486,16 @@ def run_task(task: dict, mode: str, run_dir: Path, args: argparse.Namespace) -> 
             gh.write_text("#!/bin/sh\necho 'gh disabled in bench sandbox' >&2\nexit 1\n")
             gh.chmod(0o755)
             env = {k: v for k, v in os.environ.items() if k not in common.SECRET_ENV and k != "PYTHONPATH"}
+            if args.gateway:
+                # It only talks to the gateway, in the clear; the proxy and its CA
+                # file are the gateway's to use and do not exist in the sandbox.
+                env = {k: v for k, v in env.items()
+                       if not k.lower().endswith("_proxy") and k not in ("SSL_CERT_FILE", "SSL_CERT_DIR")}
             env.update(HOME=str(home), PATH=f"{fakebin}:{env.get('PATH', '')}",
                        LLM_API_KEY=key, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(tmp),
                        **{common.jail.IN_JAIL_ENV: "1"})
             env.pop("BENCH_LLM_API_KEY", None)
             wout = work / "worker.json"
-            if args.gateway:  # the way out is through the gateway only
-                for name in [k for k in env if k.lower().endswith("_proxy")]:
-                    del env[name]
             cmd = [sys.executable, str(Path(__file__).resolve()), "--worker",
                    "--mode", mode, "--worker-out", str(wout), "--agent-src", str(args.agent_src),
                    "--claim", claim, "--gateway-sock", str(args.gateway_sock or ""),
