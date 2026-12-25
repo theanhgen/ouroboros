@@ -36,9 +36,40 @@ export BENCH_LLM_API_KEY="$(bw get item 'OmniRoute / openrouter' | jq -r .notes 
 .venv/bin/python bench/outer.py --heldout <exp-id> --open-pr
 .venv/bin/python bench/habits.py                     # why the newest run missed what it missed
 
+# 5. Old pipeline, plain loop and new solver on the 29 dev bugs, in one command. Shows
+#    the cost and asks first, reads the key as in step 3, keeps to the daily cap; run it
+#    again each day until it says Done. Bring back bench/results/compare-dev.json.
+bench/first-comparison.sh
+
 # Harness tests
-.venv/bin/python -m pytest bench/tests -q
+.venv/bin/python -m pytest bench/tests -q    # test_solver_e2e.py takes minutes
 ```
+
+`bench/compare.py` is what step 5 runs; without `--go` it only prints the estimate.
+`--runs 3` repeats, `--split smoke` is the cheap one, `--hide-tests` the live case below.
+Its models are OpenRouter's (`BENCH_IMPROVEMENT_MODEL`, `BENCH_REVIEWER_MODEL` change
+them), because production's own gateway is not reachable from everywhere.
+
+Other ways to run `run.py`:
+
+- `--solver` turns `enable_solver` on: the multi-step solver replaces plan and generate.
+- `--mode mini` is the plain loop (`mini.py`): the same model with a shell and no pipeline.
+- `--hide-tests` withholds the failing tests and hands the agent the bug as a claim, which
+  is what production looks like: it has to write the failing test itself.
+- `--probe` tries what the sandbox lets through and sends nothing.
+
+`BENCH_LEDGER` points several checkouts at one ledger, so they share one daily cap.
+`fake_model.py` serves a scripted model for trying any of this without a key.
+
+## Sandbox
+
+macOS uses `sandbox-exec`. Linux uses bubblewrap (`apt install bubblewrap`), which shows
+the worker nothing but its task dir, the system's libraries and, for the cycle, the source
+of the agent under test; without it `run.py` refuses to run the agent. On both, the worker
+has no network and no key: `gateway.py`, outside, holds the key (and uses `HTTPS_PROXY`
+and `SSL_CERT_FILE` if set) and forwards chat completions only. Where an HTTPS proxy adds
+the real key, any dummy `BENCH_LLM_API_KEY` will do. If the macOS profile without network
+does not work, `run.py` warns, notes it in the row and falls back to the older profile.
 
 `--agent-src path/to/other/checkout/src` scores a different version of the pipeline
 against the same tasks. That's how a candidate change gets compared with `main`.
