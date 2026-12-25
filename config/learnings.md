@@ -1,6 +1,3 @@
-2026-12-24 | add_test | Add unit tests for src/ouroboros/lifecycle.py in tests/test_ | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
-2026-12-24 | add_test | Add unit tests for pure holographic vector operations in src | success | tests: 2179 -> 2184
-2026-12-24 | add_test | Add unit tests for `organize_backlog` in src/ouroboros/backl | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-24 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | refactor | Refactor src/ouroboros/wiki.py to use the centralized _atomi | success | tests: 2184 -> 2184
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Fix the bare `except:` clause at src/ouroboros/test_runner.p | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-25 | add_test | Add unit tests for src/ouroboros/memory.py pure helpers _cla | success | tests: 2263 -> 2287
 2026-12-25 | fix_bug | Increase EMPTY_REPLY_ATTEMPTS in src/ouroboros/llm.py so emp | reverted | Test regression detected: 0 failures before, 2 after
+2026-12-25 | fix_bug | Fix `_ask` in src/ouroboros/attention.py so that when `llm.c | duplicate | cooldown: src/ouroboros/attention.py::_parse_json_object was already c
+2026-12-25 | fix_bug | Add a confidence gate to `apply_github_fix` in `src/ouroboro | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
+2026-12-25 | add_test | Add comprehensive unit tests in a new `tests/test_memory_ast | failed | Unparseable: tests/test_memory_ast.py (line 139: invalid syntax)
