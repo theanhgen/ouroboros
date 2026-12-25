@@ -1,4 +1,3 @@
-2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/knowledge_bas | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-25 | fix_bug | Fix `src/ouroboros/community_improvement.py::_step_analyze`  | duplicate | cooldown: src/ouroboros/community_improvement.py::_step_analyze was al
 2026-12-25 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so text whose leng | reverted | Test regression detected: 0 failures before, 4 after
 2026-12-25 | fix_bug | Fix `src/ouroboros/holographic.py::snr_estimate` so it no lo | reverted | Test regression detected: 0 failures before, 4 after
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Increase EMPTY_REPLY_ATTEMPTS in src/ouroboros/llm.py from 2 | reverted | Test regression detected: 0 failures before, 1 after
 2026-12-25 | fix_bug | Fix `migration_done` in `src/ouroboros/storage.py` to preven | failed | generation failed: EditMismatch: tests/test_storage.py: SEARCH block not found:
 2026-12-25 | fix_bug | Fix `migration_done` in `src/ouroboros/storage.py` to preven | failed | generation failed: EditMismatch: tests/test_storage.py: SEARCH block not found:
+2026-12-25 | fix_bug | Update `_load_feed_context_state` in `src/ouroboros/improvem | success | tests: 2302 -> 2305
