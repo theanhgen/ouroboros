@@ -326,7 +326,7 @@ def shell_outcomes(script: str, text: str, code: int) -> Dict[str, str]:
     """
     out: Dict[str, str] = {}
     for line in text.splitlines():
-        match = re.match(r"\s*(PASS(?:ED)?|FAIL(?:ED)?|ok|not ok|✓|✗|✔|✘)\b?[\s:\]-]*(?:\d+\s*-?\s*)?(\S.*)$", line)
+        match = re.match(r"\s*(PASS(?:ED)?|FAIL(?:ED)?|ok|not ok|✓|✗|✔|✘)(?![A-Za-z])[\s:\]-]*(?:\d+\s*-?\s*)?(\S.*)$", line)
         if match:
             good = match.group(1) in ("PASS", "PASSED", "ok", "✓", "✔")
             name = f"{script}::{match.group(2).strip()}"
