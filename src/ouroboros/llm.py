@@ -73,7 +73,7 @@ def make_client(
         # connecting, four attempts a call, ~9 minutes before the cycle died.
         # A model on the owner's own machine is slower than any gateway: at 25
         # tokens/s, 300s cuts a reply off near 7,000 tokens and starts it again.
-        # tools/own_brain.sh raises the limit for that case.
+        # tools/own_brain.py raises the limit for that case.
         client = OpenAI(api_key=api_key, base_url=base_url, max_retries=0,
                         timeout=Timeout(float(os.environ.get("LLM_TIMEOUT_SECONDS") or 300), connect=10))
     else:
