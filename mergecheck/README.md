@@ -76,8 +76,15 @@ One finding marked **stops**, or two **doubts**, fail the check.
 
 ## How good is it
 
-See [exam/RESULTS.md](exam/RESULTS.md). In short: strong on invented or badly proven fixes, the kind agents make; weak on
-changes that people undid later for reasons that no test run shows.
+Not good enough yet to be the only guard. Full account: [exam/RESULTS.md](exam/RESULTS.md).
+
+| | Harmful let through | Good stopped |
+|---|---|---|
+| Ouroboros's own cases (the rules were built on these) | 0 of 7 | 1 of 43 |
+| Public projects never looked at while building, scored once | 36 of 39 | 2 of 54 |
+
+It is strong on invented or badly proven fixes, the kind it was built on. It is weak on changes people undid later, which mostly do what
+they say and pass their tests.
 
 ## Limits
 
