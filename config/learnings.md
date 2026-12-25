@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::apply_edit_blocks` so that when a | duplicate | cooldown: tests/test_apply_edit_blocks_error.py was already changed su
-2026-12-24 | fix_bug | Fix `src/ouroboros/backends.py::_run_agy` so the temporary a | duplicate | cooldown: src/ouroboros/backends.py::_invoke was already changed succe
-2026-12-24 | add_test | Add deterministic unit tests for src/ouroboros/retry.py retr | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
 2026-12-24 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
 2026-12-24 | fix_bug | Fix src/ouroboros/test_runner.py::_tree_key so it returns No | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::pick_focus` so that when ev | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
@@ -98,3 +95,6 @@
 2026-12-25 | add_test | Add unit tests for src/ouroboros/knowledge_base.py pure func | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-25 | add_test | Add unit tests for src/ouroboros/lifecycle.py (shutdown flag | duplicate | cooldown: tests/test_lifecycle.py failed 3 times in the last 7 days
 2026-12-25 | add_test | Add comprehensive unit tests for `src/ouroboros/llm.py::_is_ | reverted | Test regression detected: 0 failures before, 10 after
+2026-12-25 | fix_bug | Add regression test 'test_apply_github_fix_fails_on_low_conf | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
+2026-12-25 | fix_bug | Fix `load_kb` in `src/ouroboros/knowledge_base.py` so it imp | duplicate | cooldown: src/ouroboros/knowledge_base.py::load_kb was already changed
+2026-12-25 | fix_bug | Fix _complete in src/ouroboros/llm.py so that when the LLM r | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
