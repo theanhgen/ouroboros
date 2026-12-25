@@ -1,5 +1,3 @@
-2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
-2026-12-24 | fix_bug | Fix `src/ouroboros/llm.py::_find_block`'s `shifted` inner fu | duplicate | cooldown: src/ouroboros/llm.py::_find_block was already changed succes
 2026-12-24 | fix_test | Add unit tests for CLIClient._invoke empty-output retry beha | failed | Refusing to overwrite src/ouroboros/backends.py: it exists but the change was ma
 2026-12-24 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
 2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_reason(feedback)` so it co | duplicate | cooldown: src/ouroboros/attention.py::_reason failed 4 times in the la
@@ -98,3 +96,5 @@
 2026-12-25 | refactor | Standardize path resolution in `src/ouroboros/evaluation.py` | failed | out of scope: targets forbidden file(s): src/ouroboros/evaluation.py
 2026-12-25 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so that text whose | duplicate | cooldown: src/ouroboros/moltbook.py::_shorten was already changed succ
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/codebase.py::extract_code_ | success | tests: 2243 -> 2246
+2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py pure helpers — l | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
+2026-12-25 | fix_bug | Remove the strict `ValueError` in `src/ouroboros/holographic | reverted | Test regression detected: 0 failures before, 4 after
