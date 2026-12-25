@@ -666,9 +666,8 @@ def get_merge_commit(repo: Path, pr_url: str) -> str:
 def get_pr_feedback(repo: Path, pr_url: str, max_chars: int = 2000) -> Optional[str]:
     """Extract the owner's review and comment bodies from a PR, truncated.
 
-    Only from allowlisted authors: this text is stored as the record's
-    feedback and shown to later cycles as "previously failed attempts", and
-    anyone can comment on a public PR.
+    Only from allowlisted authors: the text is stored as the record's feedback
+    and shown to later cycles, and anyone can comment on a public PR.
 
     Returns "" when the PR genuinely has no feedback, and None when it could
     not be fetched. The caller records this against a terminal outcome and
