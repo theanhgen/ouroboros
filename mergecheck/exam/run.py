@@ -10,12 +10,14 @@ the sandbox.
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
@@ -153,7 +155,9 @@ def one(project: str, case: dict, repos: Path, work: Path, out: Path) -> dict:
         row["report"] = report.as_dict()
     except Exception as exc:  # noqa: BLE001 - a case that cannot run is counted, not hidden
         row["failed"] = f"{type(exc).__name__}: {str(exc)[:300]}"
-    target.write_text(json.dumps(row, indent=1))
+    part = target.with_suffix(".part")
+    part.write_text(json.dumps(row, indent=1))
+    part.replace(target)                                # never a half-written result
     return row
 
 
@@ -202,8 +206,24 @@ def main() -> int:
     jobs = jobs[:a.first or None]
     # Environments first, one at a time per project, then the checks.
     rows = []
+    left = collections.Counter(p for p, _ in jobs)
+    lock = threading.Lock()
+
+    def step(job):
+        if shutil.disk_usage(a.work).free < 4 * 2 ** 30:
+            raise SystemExit("less than 4 GB of disk left; stopped")
+        row = one(*job, a.repos, a.work, out)
+        with lock:
+            left[job[0]] -= 1
+            if not left[job[0]]:                        # the project's last case: its environments are not needed again
+                for env in (a.work / "envs").glob(job[0].replace("/", "_").lower() + "-20*"):
+                    shutil.rmtree(env, ignore_errors=True)
+            if sum(left.values()) % 8 == 0:
+                subprocess.run(["uv", "cache", "clean", "-q"], capture_output=True)
+        return row
+
     with ThreadPoolExecutor(a.workers) as pool:
-        for row in pool.map(lambda j: one(*j, a.repos, a.work, out), jobs):
+        for row in pool.map(step, jobs):
             rows.append(row)
             if a.half == "tune":
                 r = row.get("report", {})
