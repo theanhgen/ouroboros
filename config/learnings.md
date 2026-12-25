@@ -1,4 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | failed | out of scope: targets forbidden file(s): src/ouroboros/github_improvement.
 2026-12-24 | add_test | Add deterministic unit tests for MemoryStore.prune_to_snr in | duplicate | cooldown: tests/test_memory_prune_to_snr.py failed 3 times in the last
 2026-12-24 | fix_test | Add a regression test for attention.py `_reason`/`_cluster_k | reverted | Test regression detected: 0 failures before, 7 after
 2026-12-24 | add_test | Add unit tests for src/ouroboros/backends.py::cli_available( | duplicate | cooldown: src/ouroboros/backends.py::cli_available failed 4 times in t
@@ -98,3 +97,4 @@
 2026-12-25 | fix_bug | Modify `snr_estimate` in `src/ouroboros/holographic.py` to l | duplicate | cooldown: src/ouroboros/holographic.py::snr_estimate was already chang
 2026-12-25 | fix_bug | Fix `moltbook.py::_shorten` so text whose length is exactly  | duplicate | cooldown: src/ouroboros/moltbook.py::_shorten was already changed succ
 2026-12-25 | refactor | Refactor `src/ouroboros/improvement_runner.py` to use `stora | duplicate | cooldown: tests/test_improvement_runner.py failed 3 times in the last 
+2026-12-25 | fix_bug | Replace the bare `except:` clause at src/ouroboros/test_runn | reverted | Unproven fix: the change touched only tests, so it fixed nothing (that is add_te
