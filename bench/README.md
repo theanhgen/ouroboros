@@ -36,10 +36,6 @@ export BENCH_LLM_API_KEY="$(bw get item 'OmniRoute / openrouter' | jq -r .notes 
 .venv/bin/python bench/outer.py --heldout <exp-id> --open-pr
 .venv/bin/python bench/habits.py                     # why the newest run missed what it missed
 
-# 4b. The same loop as a nightly job on its own paid key. Spends nothing until limits are set.
-.venv/bin/python bench/allowance.py --set-daily 5 --set-monthly 50      # dollars; 0 stops it again
-BENCH_PAID_API_KEY=... .venv/bin/python bench/outer.py --nightly --open-pr
-
 # Harness tests
 .venv/bin/python -m pytest bench/tests -q
 ```
@@ -82,13 +78,18 @@ screen or paired-confirm numbers (wins, losses, McNemar p), and the decision.
 
 No experiment ran before 2026-12-24: an idea needs about 1,300 requests, one invocation did
 one step, and all bench use shares 300 requests a day on the live agent's key. `--nightly`
-does step after step until the night (`--hours`, default 7) or the money ends. It uses
+does step after step until the night (`--hours`, default 8) or the money ends. It uses
 `BENCH_PAID_API_KEY`, never the live agent's key, and `bench/allowance.json` caps what that
 key may spend per UTC day and month. Both limits are 0 until the owner sets them. Before each
 request `paid_gateway.py` reserves the most it could cost and refuses it if that would pass a
 limit, so the cap holds even with runs side by side. Spending is in `bench/results/spend.tsv`,
 which is not tracked: run everything that uses the key from one checkout, and set the same
 limit on the key itself at OpenRouter as a second lock.
+
+```bash
+python bench/allowance.py --set-daily 5 --set-monthly 50      # dollars; 0 stops it again
+BENCH_PAID_API_KEY=... python bench/outer.py --nightly --open-pr
+```
 
 A crontab line for 01:00: `0 1 * * * cd /path/to/checkout && BENCH_PAID_API_KEY=... .venv/bin/python bench/outer.py --nightly --open-pr`
 
