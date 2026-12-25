@@ -42,6 +42,11 @@ export BENCH_LLM_API_KEY="$(bw get item 'OmniRoute / openrouter' | jq -r .notes 
 #    day until it says Done. Bring back bench/results/compare-dev.json.
 bench/first-comparison.sh
 
+# 6. No outside model at all (docs/OWN-BRAIN.md). A model on this Mac: installs it after asking,
+#    measures it, scores it on the dev split. And the repairer that uses no model (hours).
+python3 tools/own_brain.py
+.venv/bin/python bench/score_repair.py
+
 # Harness tests
 .venv/bin/python -m pytest bench/tests -q    # test_solver_e2e.py takes minutes
 ```
