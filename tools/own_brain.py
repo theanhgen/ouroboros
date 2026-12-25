@@ -203,20 +203,27 @@ def ask_server(folder: Path, path: str, body: dict | None = None, timeout: int =
         return json.loads(resp.read())
 
 
-def start(folder: Path, name: str, binary: Path, files: dict) -> None:
+def start(folder: Path, name: str, binary: Path, files: dict, drafts: bool = True) -> None:
     stop(folder)
     key = folder / "key"
     if not key.exists():
         key.touch(mode=0o600)
         key.write_text(secrets.token_hex(24) + "\n")
+    cmd = server_command(binary, name, files, folder)
+    if not drafts:
+        at = cmd.index("--spec-type")
+        cmd = cmd[:at] + cmd[at + 4:]
     with open(folder / "server.log", "w") as log:
-        proc = subprocess.Popen(server_command(binary, name, files, folder), stdout=log, stderr=log,
+        proc = subprocess.Popen(cmd, stdout=log, stderr=log,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
     (folder / "server.pid").write_text(str(proc.pid))
     print("loading the model", flush=True)
     for _ in range(600):
         if proc.poll() is not None:
             tail = (folder / "server.log").read_text(errors="replace")[-1500:]
+            if "MTP" in tail and "--spec-type" in cmd:
+                print("this file cannot draft ahead; going on without, at a lower speed")
+                return start(folder, name, binary, files, drafts=False)
             raise Problem(f"the server stopped while loading ({folder / 'server.log'}):\n{tail}")
         try:
             # /v1/models needs the key, so another program on this port does not pass for ours.
@@ -337,7 +344,7 @@ def undo(folder: Path, yes: bool) -> int:
     if not (folder / MARK).exists():
         raise Problem(f"{folder} was not made by this script; left alone")
     size = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file() and not p.is_symlink())
-    if not yes and not agreed(f"Delete {folder} ({size / 1e9:.1f} GB)? Bench results in {REPO / 'bench/results'} stay."):
+    if not yes and not agreed(f"Delete {folder} ({size / 1e9:.1f} GB)? Bench results in this checkout stay."):
         return 1
     stop(folder)
     shutil.rmtree(folder)
