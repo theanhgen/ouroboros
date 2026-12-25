@@ -31,3 +31,14 @@ def _never_touch_the_real_test_result_cache(tmp_path, monkeypatch):
     from ouroboros import test_runner
 
     monkeypatch.setattr(test_runner, "_RESULT_CACHE_DIR", tmp_path / "test-run-cache", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _every_test_starts_and_ends_on_ouroboros_itself(monkeypatch):
+    """A test that activates another repository must not leave it active for the next one.
+
+    Set, then deleted: deleting a variable that is not there gives monkeypatch
+    nothing to restore, so what the test itself sets would stay.
+    """
+    monkeypatch.setenv("OUROBOROS_TARGET", "")
+    monkeypatch.delenv("OUROBOROS_TARGET")
