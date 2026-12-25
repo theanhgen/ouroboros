@@ -1,6 +1,3 @@
-2026-12-24 | refactor | Consolidate duplicated JSON file I/O logic by migrating the  | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 5 tim
-2026-12-24 | add_test | Add unit tests for src/ouroboros/retry.py in a new file test | duplicate | cooldown: tests/test_retry.py failed 4 times in the last 7 days
-2026-12-24 | refactor | Refactor `fit_messages_to_budget` in `src/ouroboros/llm.py`  | duplicate | cooldown: src/ouroboros/llm.py::fit_messages_to_budget failed 4 times 
 2026-12-24 | refactor | Extract command registration logic from `src/ouroboros/cli.p | success | tests: 2155 -> 2155
 2026-12-24 | add_test | Add unit tests for `MemoryStore.prune_to_snr` in a new file  | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-24 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` so that wh | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
@@ -98,3 +95,6 @@
 2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py pure policy-metr | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-25 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
 2026-12-25 | fix_bug | Fix `src/ouroboros/backlog.py::organize_backlog` so it uses  | duplicate | cooldown: src/ouroboros/backlog.py::organize_backlog failed 3 times in
+2026-12-25 | refactor | Unify the duplicated `load_json_file` implementations in `sr | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 4 tim
+2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::review_code_changes` so that when | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
+2026-12-25 | fix_bug | Fix identify_improvements in src/ouroboros/llm.py so it uses | duplicate | already completed: Fix identify_improvements in src/ouroboros/llm.py s
