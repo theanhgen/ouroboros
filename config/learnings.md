@@ -1,4 +1,3 @@
-2026-12-24 | refactor | Extract command registration logic from `src/ouroboros/cli.p | success | tests: 2155 -> 2155
 2026-12-24 | add_test | Add unit tests for `MemoryStore.prune_to_snr` in a new file  | reverted | New test errors detected: 0 errors before, 1 after
 2026-12-24 | fix_bug | Fix `apply_edit_blocks` in `src/ouroboros/llm.py` so that wh | duplicate | cooldown: src/ouroboros/llm.py::apply_edit_blocks was already changed 
 2026-12-24 | fix_bug | Fix step_replies in attention.py: publish() is called after  | duplicate | cooldown: src/ouroboros/attention.py::publish failed 3 times in the la
@@ -98,3 +97,4 @@
 2026-12-25 | refactor | Unify the duplicated `load_json_file` implementations in `sr | duplicate | cooldown: src/ouroboros/storage_helper.py::load_json_file failed 4 tim
 2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::review_code_changes` so that when | duplicate | cooldown: src/ouroboros/llm.py::parse_json_reply was already changed s
 2026-12-25 | fix_bug | Fix identify_improvements in src/ouroboros/llm.py so it uses | duplicate | already completed: Fix identify_improvements in src/ouroboros/llm.py s
+2026-12-25 | fix_bug | Increase EMPTY_REPLY_ATTEMPTS to 3 in src/ouroboros/llm.py s | reverted | Test regression detected: 0 failures before, 1 after
