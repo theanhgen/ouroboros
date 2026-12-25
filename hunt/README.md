@@ -18,3 +18,11 @@ All finds use the "known write number" rule: the reader knows whether one or two
 Of the printed rows beaten, those marked `derived` are weak: the author filled them in by combining shorter codes, and a plain linear search beats them too.
 Nothing here has been submitted. "Beats the table" is confirmed; "new to the literature" is not, see `status` in each file.
 The paper that most needs checking is Chee, Kiah, Vardy, Yaakobi, IEEE Trans. Inf. Theory 66(5), 2020: its Table I compares with this same table.
+
+## Against the 2020 paper
+
+Chee, Kiah, Vardy, Yaakobi, "Explicit and Efficient WOM Codes of Finite Length" (IEEE Trans. Inf. Theory 66(5), 2020) was read on
+2026-12-25. Its Tables I and II cover two and three writes only, so it has no five-write value to compare with `<7,6,4,7,2>/6` and
+`<35,7,6,7,4>/8`. Its best two-write sum-rate at length 6 is 1.37465, taken from Dobbelaere; `<22,14>/6` reaches 1.37781. It lists
+rates, not single `<M1,4>` or `<M1,8>` entries, so it does not settle the length 7, 8 and 16 finds. Not read: Baruch, Klein,
+Shapira, "Guided blocks WOM codes" (Inf. Process. Lett. 179, 2023). The `status` fields in `candidates/` predate this check.
