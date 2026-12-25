@@ -1,6 +1,3 @@
-2026-12-24 | add_test | Add unit tests for `src/ouroboros/llm.py::_is_empty_completi | reverted | Test regression detected: 0 failures before, 4 after
-2026-12-24 | add_test | Add unit tests for four pure helper functions in src/ourobor | duplicate | cooldown: src/ouroboros/memory.py::_clamp_trust was already changed su
-2026-12-24 | add_test | Add unit tests for src/ouroboros/knowledge_base.py::entry_fi | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
 2026-12-24 | add_test | Add unit tests for src/ouroboros/config_schema.py pure valid | duplicate | cooldown: src/ouroboros/config_schema.py::coerce_suggestion was alread
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that w | duplicate | cooldown: tests/test_backends_invoke_missing_binary.py was already cha
 2026-12-24 | fix_bug | Fix src/ouroboros/backends.py::_run_agy so the temporary agy | success | tests: 2208 -> 2210
@@ -98,3 +95,6 @@
 2026-12-25 | fix_bug | Fix `src/ouroboros/llm.py::create_completion` so that when ` | duplicate | cooldown: src/ouroboros/llm.py::create_completion was already changed 
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/retry.py` in `tests/test_r | duplicate | cooldown: src/ouroboros/retry.py::backoff_delay was already changed su
 2026-12-25 | add_test | Add unit tests in tests/test_policies.py for src/ouroboros/p | success | tests: 2287 -> 2302
+2026-12-25 | add_test | Add unit tests in tests/test_knowledge_base.py for the deter | duplicate | cooldown: tests/test_knowledge_base.py was already changed successfull
+2026-12-25 | fix_bug | Modify src/ouroboros/holographic.py::snr_estimate to return  | duplicate | cooldown: tests/test_snr_estimate.py was already changed successfully 
+2026-12-25 | add_test | Add unit tests for src/ouroboros/backends.py::_build_agent_p | duplicate | cooldown: tests/test_backends_agent_prompt.py failed 3 times in the la
