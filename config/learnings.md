@@ -1,6 +1,3 @@
-2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: tests/test_github_improvement.py failed 7 times in the last 
-2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
-2026-12-24 | fix_bug | Fix `src/ouroboros/github_improvement.py::apply_github_fix`  | duplicate | cooldown: src/ouroboros/github_improvement.py::apply_github_fix failed
 2026-12-24 | add_test | Add a new test file tests/test_metrics.py with deterministic | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-24 | fix_test | Add unit tests for `src/ouroboros/llm.py::truncate_to_tokens | reverted | Test regression detected: 0 failures before, 3 after
 2026-12-24 | fix_bug | Fix `src/ouroboros/memory.py::MemoryStore.index_code` so tha | reverted | Unproven fix: the new tests already pass without the fix, so the bug was never s
@@ -98,3 +95,6 @@
 2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py pure helpers _fi | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-25 | refactor | Refactor src/ouroboros/metrics.py to use the centralized loa | failed | no code generated
 2026-12-25 | fix_bug | Fix `_load_feed_context_state` in `src/ouroboros/improvement | reverted | Test regression detected: 0 failures before, 1 after
+2026-12-25 | fix_bug | Fix `src/ouroboros/moltbook.py::_shorten` so that text whose | duplicate | cooldown: src/ouroboros/moltbook.py::_shorten was already changed succ
+2026-12-25 | fix_bug | Read tests/test_github_improvement.py::test_apply_github_fix | duplicate | cooldown: tests/test_github_improvement.py failed 6 times in the last 
+2026-12-25 | add_test | Add unit tests in tests/test_prompts.py for src/ouroboros/pr | duplicate | cooldown: tests/test_prompts.py was already changed successfully in th
