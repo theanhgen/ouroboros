@@ -125,14 +125,15 @@ def get_repo_root() -> Path:
     return here.parents[2]
 
 
-def _python_files(root: Path, roots: Any, tests: bool) -> List[Path]:
-    """Python files under a target's paths, tests or everything but."""
-    from .nightcrew.detect import is_test_path
+def _target_files(root: Path, roots: Any, tests: bool) -> List[Path]:
+    """Code files under a target's paths, tests or everything but."""
+    from .nightcrew.detect import LANGUAGE, is_test_path
 
     files = set()
     for rel in roots:
         path = root / rel
-        files.update(path.rglob("*.py") if path.is_dir() else [path] if path.is_file() else [])
+        inside = path.rglob("*") if path.is_dir() else [path]
+        files.update(f for f in inside if f.suffix in LANGUAGE and f.is_file() and "node_modules" not in f.parts)
     return sorted(f for f in files if is_test_path(f.relative_to(root).as_posix()) == tests)
 
 
@@ -141,7 +142,7 @@ def list_source_files(repo_root: Path | None = None) -> List[Path]:
     root = repo_root or get_repo_root()
     target = crew.for_repo(root)
     if target is not None:
-        return _python_files(root, target.source_paths, tests=False)
+        return _target_files(root, target.source_paths, tests=False)
     src_dir = root / "src" / "ouroboros"
     if not src_dir.exists():
         return []
@@ -153,7 +154,7 @@ def get_test_files(repo_root: Path | None = None) -> List[Path]:
     root = repo_root or get_repo_root()
     target = crew.for_repo(root)
     if target is not None:
-        return _python_files(root, target.test_paths, tests=True)
+        return _target_files(root, target.test_paths, tests=True)
     test_dir = root / "tests"
     if not test_dir.exists():
         return []
@@ -180,8 +181,10 @@ def get_function_signatures(path: Path) -> List[Dict[str, Any]]:
     """Extract function/method signatures using AST parsing.
 
     Returns list of dicts with keys: name, args, line, type ('function' or 'method'),
-    and optionally 'class' for methods.
+    and optionally 'class' for methods. Only Python is read.
     """
+    if path.suffix != ".py":
+        return []
     source = path.read_text(encoding="utf-8")
     try:
         tree = ast.parse(source, filename=str(path))

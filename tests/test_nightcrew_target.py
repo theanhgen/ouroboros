@@ -84,6 +84,17 @@ def test_the_grep_tool_searches_the_target(other):
     assert "calc/__init__.py" in found
 
 
+def test_code_that_is_not_python_is_seen_too(other):
+    root = Path(other.root)
+    (root / "calc" / "page.js").write_text("export const half = (x) => x / 2;\n")
+    (root / "tests" / "page.test.js").write_text("import test from 'node:test';\n")
+    crew.activate(other.root)
+    summary = codebase.get_codebase_summary()
+    assert "calc/page.js" in summary and "tests/page.test.js" in summary
+    assert codebase.get_function_signatures(root / "calc" / "page.js") == []
+    assert "page.js" in improvement.ToolRunner(root).execute("grep_codebase", {"pattern": "const half"})
+
+
 @pytest.mark.parametrize("ref", ["/nowhere/at/all", "unknown-name"])
 def test_a_target_that_cannot_be_read_stops_the_cycle(monkeypatch, tmp_path, ref):
     """Falling back to self here would edit the wrong repository."""

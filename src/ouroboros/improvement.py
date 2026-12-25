@@ -16,6 +16,7 @@ from . import backends, git_ops, lessons, llm, prompts
 from .codebase import get_codebase_summary, get_repo_root, read_file_raw
 from .nightcrew import permissions as crew_permissions
 from .nightcrew import target as crew
+from .nightcrew.detect import LANGUAGE
 from .config import SafetyConfig
 from .evaluation import (
     EvaluationRecord,
@@ -1026,11 +1027,12 @@ class ToolRunner:
             pattern = args.get("pattern", "")
             target = crew.for_repo(self.repo_root)
             roots = target.source_paths if target else ("src",)
+            suffixes = LANGUAGE if target else (".py",)
             try:
                 import subprocess
                 # grep exits 1 when it simply found nothing; only >=2 is a real error.
                 proc = subprocess.run(
-                    ["grep", "-r", "-n", "--include=*.py", pattern,
+                    ["grep", "-r", "-n", *(f"--include=*{s}" for s in suffixes), pattern,
                      *(str(self.repo_root / r) for r in roots)],
                     text=True, capture_output=True
                 )
