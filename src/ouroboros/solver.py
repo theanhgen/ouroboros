@@ -450,6 +450,9 @@ class Solver:
             why = self._locked(action)
             if why:
                 return f"error: {why}"
+            if action.name == "edit" and a["old"] in a["new"] and a["new"] in (
+                    ws.text(ws.clean_path(a["path"])) or ""):
+                return "error: that edit is already in the file; sent again it would only be there twice"
             if action.name == "edit":
                 result = ws.edit(a["path"], a["old"], a["new"])
             else:

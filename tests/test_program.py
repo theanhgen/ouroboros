@@ -7,7 +7,8 @@ from ouroboros.config import SafetyConfig
 from ouroboros.improvement import _is_path_allowed
 from ouroboros.llm import identify_improvements
 
-SECTIONS = ("identify", "react_final", "plan", "edit", "review")
+SECTIONS = ("identify", "react_final", "plan", "edit", "review",
+            "solve", "solve_fix", "solve_hunt", "solve_change", "solve_text")
 
 
 @pytest.mark.parametrize("name", SECTIONS)

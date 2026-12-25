@@ -921,7 +921,7 @@ def _failing_tests_task(test_results: RunnerOutcome, history: List[EvaluationRec
 def _make_solver(
     client: Any, task: ImprovementTask, repo_root: Path, config: SafetyConfig, model: str, red: bool,
 ) -> "solver.Solver":
-    """The solver for one task, held to this module's gates.."""
+    """The solver for one task, held to this module's gates."""
 
     def can_write(path: str) -> Optional[str]:
         if _is_path_allowed(path, config):
