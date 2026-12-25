@@ -1,6 +1,3 @@
-2026-12-24 | fix_test | Add unit tests for CLIClient._invoke empty-output retry beha | failed | Refusing to overwrite src/ouroboros/backends.py: it exists but the change was ma
-2026-12-24 | add_test | Add unit tests for pure helper functions in src/ouroboros/me | duplicate | cooldown: tests/test_memory_helpers.py failed 3 times in the last 7 da
-2026-12-24 | fix_bug | Fix `src/ouroboros/attention.py::_reason(feedback)` so it co | duplicate | cooldown: src/ouroboros/attention.py::_reason failed 4 times in the la
 2026-12-24 | fix_bug | Mark `CLIBackendError` as `retryable=True` in `src/ouroboros | duplicate | cooldown: src/ouroboros/backends.py::CLIBackendError was already chang
 2026-12-24 | add_test | Add unit tests for src/ouroboros/llm.py::fit_messages_to_bud | reverted | Test regression detected: 0 failures before, 6 after
 2026-12-24 | fix_bug | Fix CLIClient._invoke in src/ouroboros/backends.py so that F | success | tests: 2159 -> 2161
@@ -98,3 +95,6 @@
 2026-12-25 | add_test | Add unit tests for `src/ouroboros/codebase.py::extract_code_ | success | tests: 2243 -> 2246
 2026-12-25 | add_test | Add unit tests for src/ouroboros/metrics.py pure helpers — l | duplicate | cooldown: tests/test_metrics.py was already changed successfully in th
 2026-12-25 | fix_bug | Remove the strict `ValueError` in `src/ouroboros/holographic | reverted | Test regression detected: 0 failures before, 4 after
+2026-12-25 | fix_bug | Fix `step_replies` in `src/ouroboros/attention.py` so that w | duplicate | cooldown: src/ouroboros/attention.py::step_replies was already changed
+2026-12-25 | add_test | Add deterministic unit tests for src/ouroboros/lifecycle.py  | duplicate | cooldown: src/ouroboros/lifecycle.py::is_shutting_down was already cha
+2026-12-25 | add_test | Add deterministic unit tests for the pure config-schema help | duplicate | cooldown: tests/test_config_schema.py was already changed successfully
