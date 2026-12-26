@@ -9,8 +9,7 @@ name: Merge check
 
 on:
   push:
-    branches: [main]
-    paths: ["src/ouroboros/**", "tests/**"]   # not the state commits every 15 minutes
+    branches: [claude/merge-check-try]
   workflow_dispatch:
     inputs:
       commit:
@@ -28,7 +27,7 @@ jobs:
     outputs:
       stop: ${{ steps.check.outputs.stop }}
     env:
-      COMMIT: ${{ inputs.commit || github.sha }}
+      COMMIT: b98e2c50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,9 +74,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          COMMIT: ${{ inputs.commit || github.sha }}
+          COMMIT: b98e2c50
         run: |
-          pr=$(gh api "repos/$GH_REPO/commits/$COMMIT/pulls" --jq '.[0].number // empty')
+          gh api "repos/$GH_REPO/commits/$COMMIT/pulls" --jq '.[0].number // empty'; pr=781
           [ -n "$pr" ] || { echo "no pull request for $COMMIT"; exit 0; }
           { echo "**Merge check, trial run:** it would have stopped this change. Nothing was blocked."; echo; cat summary.md; } > body.md
           gh pr comment "$pr" --body-file body.md
