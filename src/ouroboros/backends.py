@@ -29,6 +29,7 @@ import logging
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -347,6 +348,8 @@ def _run_agy(
     proc = subprocess.Popen(
         cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
         stdin=subprocess.DEVNULL,
+        # Its own process group, so a timeout can stop what the CLI started too.
+        start_new_session=True,
     )
     try:
         try:
@@ -366,7 +369,12 @@ def _run_agy(
                         raise subprocess.TimeoutExpired(cmd, timeout)
         finally:
             if proc.poll() is None:
-                proc.kill()
+                # The whole group: a child left running keeps the output pipe
+                # open, and communicate() waits for it however long it takes.
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 proc.communicate()
 
         quota = _agy_quota_error(log_path)

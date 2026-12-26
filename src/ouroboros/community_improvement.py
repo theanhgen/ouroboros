@@ -26,7 +26,7 @@ from .improvement import (
     validate_improvement,
 )
 from .model_defaults import DEFAULT_OPENAI_MODEL
-from .test_runner import run_tests
+from .test_runner import describe_failures, run_tests
 
 log = logging.getLogger(__name__)
 
@@ -123,11 +123,7 @@ def _step_identify(
     # Build test failure text
     test_text = test_results.summary()
     if test_results.failure_details:
-        test_text += "\n\nFailure details:\n"
-        for fail in test_results.failure_details:
-            test_text += f"- {fail.file}::{fail.test_name}: {fail.message}\n"
-            if fail.traceback:
-                test_text += f"  {fail.traceback[:200]}\n"
+        test_text += f"\n\nFailure details:\n{describe_failures(test_results.failure_details)}\n"
 
     # Dedup: if last N community attempts were the same task_type, add avoidance context
     additional_context = ""

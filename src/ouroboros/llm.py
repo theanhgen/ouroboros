@@ -1,5 +1,6 @@
 """LLM provider wrapper -- supports OpenAI and Anthropic."""
 
+import ast
 import json
 import logging
 import os
@@ -761,6 +762,35 @@ def plan_code_change(
     return None, usage
 
 
+def _replace_end(lines: List[str], start: int, new_python_file: bool) -> Optional[int]:
+    """Index of the marker that closes the REPLACE section starting at `start`.
+
+    The first one, unless the section itself contains edit markers, as a test
+    of this parser does. For a new Python file the text says so: cut short
+    inside a string it does not parse, and two blocks run together do not
+    either. Otherwise count the markers, so that a complete block inside the
+    section belongs to it. None when the section is never closed.
+    """
+    if new_python_file:
+        for j in range(start, len(lines)):
+            if lines[j].strip() == ">>>>>>> REPLACE":
+                try:
+                    ast.parse("\n".join(lines[start:j]))
+                    return j
+                except (SyntaxError, ValueError):
+                    pass
+    depth = 0
+    for j in range(start, len(lines)):
+        marker = lines[j].strip()
+        if marker == "<<<<<<< SEARCH":
+            depth += 1
+        elif marker == ">>>>>>> REPLACE":
+            if depth == 0:
+                return j
+            depth -= 1
+    return None
+
+
 def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
     """Return (path, search, replace) for each SEARCH/REPLACE block in text.
 
@@ -775,24 +805,24 @@ def parse_edit_blocks(text: str) -> List[Tuple[str, str, str]]:
         line = lines[i]
         if line.strip() == "<<<<<<< SEARCH":
             search: List[str] = []
-            replace: List[str] = []
             start = i
             i += 1
             while i < len(lines) and lines[i].strip() not in ("=======", "<<<<<<< SEARCH"):
                 search.append(lines[i])
                 i += 1
+            end = None
             if i < len(lines) and lines[i].strip() == "=======":
                 i += 1
-            while i < len(lines) and lines[i].strip() not in (">>>>>>> REPLACE", "<<<<<<< SEARCH"):
-                replace.append(lines[i])
-                i += 1
-            if i < len(lines) and lines[i].strip() == "<<<<<<< SEARCH":
-                # Unterminated, and another block follows. Drop this one and
-                # reread its lines: the next block's path is among them.
-                i = start + 1
-                continue
-            if i >= len(lines):
+                end = _replace_end(lines, i, path.endswith(".py") and not "".join(search).strip())
+            if end is None:
+                if any(l.strip() == "<<<<<<< SEARCH" for l in lines[start + 1:]):
+                    # Unterminated, and another block follows. Drop this one and
+                    # reread its lines: the next block's path is among them.
+                    i = start + 1
+                    continue
                 break  # unterminated block: ignore it rather than guess
+            replace = lines[i:end]
+            i = end
             blocks.append((
                 path,
                 "\n".join(search) + ("\n" if search else ""),

@@ -9,7 +9,7 @@ from unittest import mock
 import pytest
 
 from openai.resources.chat.completions import Completions
-from ouroboros import attention, moltbook
+from ouroboros import attention, llm, moltbook
 
 
 def _response(content: str):
@@ -141,6 +141,10 @@ def test_solver_falls_back_to_first_answer_without_agreement():
 def test_solver_returns_none_when_no_number_comes_back():
     client = _client("I cannot tell", "", "no idea")
     assert attention.solve_challenge(client, "m", "x") is None
+
+def test_ask_returns_none_on_empty_completion_with_retry_empty_false():
+    with mock.patch.object(llm, "create_completion", return_value=_response("")) as create:
+        assert attention._ask(None, "model", "system", "user", 100, retry_empty=False) is None
 
 
 def test_wrong_answer_is_counted():

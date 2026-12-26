@@ -634,19 +634,27 @@ def get_pr_checks_status(repo: Path, pr_url: str) -> Optional[str]:
 
 
 def get_pr_feedback(repo: Path, pr_url: str, max_chars: int = 2000) -> Optional[str]:
-    """Extract review and comment bodies from a PR, truncated.
+    """Extract the owner's review and comment bodies from a PR, truncated.
+
+    Only from allowlisted authors: the text is stored as the record's feedback
+    and shown to later cycles, and anyone can comment on a public PR.
 
     Returns "" when the PR genuinely has no feedback, and None when it could
     not be fetched. The caller records this against a terminal outcome and
     then stops polling that record, so collapsing a timeout into "" would
     discard the review permanently.
     """
+    from .config import SafetyConfig
+
+    allowed = json.dumps([a.lower() for a in SafetyConfig().github_issue_author_allowlist if a])
     try:
         result = subprocess.run(
             [
                 "gh", "pr", "view", pr_url,
                 "--json", "reviews,comments",
-                "-q", '[.reviews[].body, .comments[].body] | map(select(. != null and . != "")) | join("\n---\n")',
+                "-q", '[.reviews[], .comments[]'
+                ' | select(.author.login // "" | ascii_downcase | IN(' + allowed + '[]))'
+                ' | .body] | map(select(. != null and . != "")) | join("\n---\n")',
             ],
             cwd=repo,
             capture_output=True,

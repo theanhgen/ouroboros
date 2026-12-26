@@ -798,3 +798,43 @@ def test_validate_modification_scope_allowed_prefixes_restricts_to_prefix():
     violations = validate_modification_scope(["tests/test_foo.py"], config)
     assert len(violations) == 1
     assert "Out of scope" in violations[0]
+
+# -- is_safe_relative_path ---------------------------------------------------
+
+@pytest.mark.parametrize("path", [
+    "src/ouroboros/x.py",
+    "./src/x.py",
+    "a/b/c.py",
+])
+def test_is_safe_relative_path_accepts_relative_paths(path):
+    from ouroboros.policies import is_safe_relative_path
+
+    assert is_safe_relative_path(path) is True
+
+@pytest.mark.parametrize("path", [
+    "/etc/passwd",
+    "/src/ouroboros/x.py",
+    "../x.py",
+    "src/../../etc/passwd",
+    "",
+    "x.py\x00",
+])
+def test_is_safe_relative_path_rejects_unsafe_paths(path):
+    from ouroboros.policies import is_safe_relative_path
+
+    assert is_safe_relative_path(path) is False
+
+# -- is_within_allowed_paths -------------------------------------------------
+
+@pytest.mark.parametrize(("path", "allowed", "expected"), [
+    ("policies.py", ["policies.py"], True),
+    ("policies.pyx", ["policies.py"], False),
+    ("src/a/x.py", ["src/a/"], True),
+    ("src/ab/x.py", ["src/a/"], False),
+    ("src/ab/x.py", ["src/a"], False),
+    ("unrelated/x.py", ["src/a/"], False),
+])
+def test_is_within_allowed_paths_matches_whole_components(path, allowed, expected):
+    from ouroboros.policies import is_within_allowed_paths
+
+    assert is_within_allowed_paths(path, allowed) is expected

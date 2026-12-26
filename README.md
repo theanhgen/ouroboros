@@ -88,7 +88,9 @@ written up, posting stops until the history grows.
   without the fix (checked by putting the old source back and running it);
   an `add_test` has to raise the passing count; an edit that changes nothing
   stops before review. A (file, function) that shipped in the last 7 days, or
-  failed 3 times, is skipped unattempted. Identify sees a scoreboard (ship
+  failed 3 times, is skipped unattempted; a `fix_bug` only if the function it
+  is about shipped or failed as a fix, not because the task mentions a name or
+  the function was given tests. Identify sees a scoreboard (ship
   rate, how many failures were the pipeline's fault, Moltbook upvotes), the
   targets cooling down and the open follow-up issues; follow-ups are no longer
   filed for mechanical failures and are closed when a merged PR changes the
@@ -99,6 +101,9 @@ written up, posting stops until the history grows.
   the same bar, and an edit reply with no SEARCH/REPLACE blocks is asked for
   once more. The suite runs once before a change, not twice; a new test that
   fails is put on the backlog as a bug to decide instead of being dropped.
+  An item whose code only the owner may change, or that a gate would refuse,
+  is passed over for the next one, and a refused proposal for the offered item
+  counts as one of its three attempts.
   Tests are compared by name, not count: a change that fixes one test and
   breaks another is a regression, a fix that leaves a failing test in scope
   (same file, or named by the task) is a partial fix, and a failing test that

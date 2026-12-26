@@ -86,6 +86,18 @@ def test_a_non_zero_exit_is_a_backend_error(tmp_path, fast_poll):
         backends._run_agy(agy, "hi", timeout=20)
 
 
+def test_a_timeout_does_not_wait_for_the_clis_own_children(tmp_path):
+    """Killing agy alone leaves its children holding the output pipe, and the call
+    waits for them: a 1 s timeout in test_backends_agy_log_cleanup took 30 s."""
+    agy = tmp_path / "agy"
+    agy.write_text("#!/bin/sh\nsleep 6\necho done\n", encoding="utf-8")
+    agy.chmod(0o755)
+    started = time.monotonic()
+    with pytest.raises(subprocess.TimeoutExpired):
+        backends._run_agy(str(agy), "hi", timeout=1)
+    assert time.monotonic() - started < 4
+
+
 def test_empty_reply_is_retryable():
     """Empty reply CLIBackendError should be marked retryable."""
     exc = backends.CLIBackendError("agy exited 0 but printed nothing", retryable=True)

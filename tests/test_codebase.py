@@ -388,3 +388,51 @@ def test_every_package_module_has_an_importer():
         f"No module in src/ouroboros/ imports: {orphans}. "
         "Wire each one in, delete it, or add it to PACKAGE_ENTRYPOINTS."
     )
+
+def test_extract_code_metadata_basic_extraction():
+    code = textwrap.dedent('''
+        def greet(name: str) -> str:
+            """Say hello."""
+            return f"hi {name}"
+
+        class Calculator:
+            """A simple calculator."""
+            def add(self, a, b):
+                return a + b
+    ''').lstrip()
+
+    metadata = extract_code_metadata(code, "calc.py")
+
+    assert len(metadata.functions) == 1
+    greet = metadata.functions[0]
+    assert greet.name == "greet"
+    assert greet.args == ["name"]
+    assert greet.docstring == "Say hello."
+
+    assert len(metadata.classes) == 1
+    calc = metadata.classes[0]
+    assert calc.name == "Calculator"
+    assert calc.docstring == "A simple calculator."
+    assert [m.name for m in calc.methods] == ["add"]
+    assert calc.methods[0].args == ["self", "a", "b"]
+
+def test_extract_code_metadata_class_without_methods():
+    code = textwrap.dedent('''
+        class Empty:
+            x = 1
+    ''').lstrip()
+
+    metadata = extract_code_metadata(code, "empty.py")
+
+    assert len(metadata.classes) == 1
+    assert metadata.classes[0].name == "Empty"
+    assert metadata.classes[0].methods == []
+
+def test_extract_code_metadata_empty_source():
+    metadata = extract_code_metadata("", "empty.py")
+    assert metadata.functions == []
+    assert metadata.classes == []
+
+    metadata = extract_code_metadata("   \n\n", "whitespace.py")
+    assert metadata.functions == []
+    assert metadata.classes == []
