@@ -1,0 +1,83 @@
+name: Merge check
+
+# Report only. Runs the old and the new code on the same inputs after a change
+# has merged, and comments on its pull request when it would have stopped it.
+# After a few weeks the comments show how often it is right (mergecheck/README.md).
+#
+# On main, never on pull requests: get_pr_check_status counts every check on a
+# pull request, so even one that always passes would hold up auto-merge.
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/ouroboros/**", "tests/**"]   # not the state commits every 15 minutes
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: A merged commit to check
+        required: true
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      stop: ${{ steps.check.outputs.stop }}
+    env:
+      COMMIT: ${{ inputs.commit || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # it looks at what was fixed earlier in the week
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prepare
+        run: |
+          pip install -q -e ".[test]"
+          command -v bwrap >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap; }
+          # Ubuntu 24.04 stops ordinary programs from making a sandbox unless told otherwise.
+          sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - id: check
+        name: Compare old and new code
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          git log -1 --format=%B "$COMMIT" > "$RUNNER_TEMP/claim.txt"
+          PYTHONPATH=mergecheck python -m mergecheck "$COMMIT^" "$COMMIT" --application --never-fail \
+            --claim-file "$RUNNER_TEMP/claim.txt" --python "$(command -v python)" \
+            --json "$RUNNER_TEMP/out/result.json" --summary "$RUNNER_TEMP/out/summary.md"
+          cat "$RUNNER_TEMP/out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          python -c 'import json,sys; print("stop=" + str(bool(json.load(open(sys.argv[1]))["block"])).lower())' \
+            "$RUNNER_TEMP/out/result.json" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mergecheck
+          path: ${{ runner.temp }}/out
+          retention-days: 90
+
+  comment:
+    needs: check
+    if: needs.check.outputs.stop == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mergecheck
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+        run: |
+          pr=$(gh api "repos/$GH_REPO/commits/$COMMIT/pulls" --jq '.[0].number // empty')
+          [ -n "$pr" ] || { echo "no pull request for $COMMIT"; exit 0; }
+          { echo "**Merge check, trial run:** it would have stopped this change. Nothing was blocked."; echo; cat summary.md; } > body.md
+          gh pr comment "$pr" --body-file body.md
