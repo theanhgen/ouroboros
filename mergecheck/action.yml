@@ -1,0 +1,62 @@
+name: Merge check
+description: Runs the old and the new code on the same inputs and says whether the change helps, does nothing, or breaks something.
+branding: { icon: git-merge, color: green }
+
+inputs:
+  python:
+    description: The Python that has your project's dependencies and pytest installed.
+    default: python
+  application:
+    description: "'true' when nobody imports this project: only calls inside it count as callers."
+    default: "false"
+  fail:
+    description: "'false' to report only, without ever failing the check."
+    default: "true"
+  seconds:
+    description: Time limit for each run of the tests.
+    default: "300"
+  args:
+    description: More options for the command, for example --max-test-files 60.
+    default: ""
+
+outputs:
+  answer:
+    description: helps, does nothing, breaks something, unclear, or nothing to check
+    value: ${{ steps.check.outputs.answer }}
+  json:
+    description: Path of the full result
+    value: ${{ steps.check.outputs.json }}
+
+runs:
+  using: composite
+  steps:
+    - name: Prepare the sandbox
+      shell: bash
+      run: |
+        command -v bwrap >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap; }
+        # Ubuntu 24.04 stops ordinary programs from making a sandbox unless told otherwise.
+        sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0 || true
+    - id: check
+      name: Compare old and new code
+      shell: bash
+      env:
+        MC_HOME: ${{ github.action_path }}
+        MC_PYTHON: ${{ inputs.python }}
+        MC_APPLICATION: ${{ inputs.application }}
+        MC_FAIL: ${{ inputs.fail }}
+        MC_SECONDS: ${{ inputs.seconds }}
+        MC_ARGS: ${{ inputs.args }}
+      run: |
+        out="$RUNNER_TEMP/mergecheck.json"
+        echo "json=$out" >> "$GITHUB_OUTPUT"
+        extra=()
+        [ "$MC_APPLICATION" = true ] && extra+=(--application)
+        [ "$MC_FAIL" = true ] || extra+=(--never-fail)
+        code=0
+        # -P and a neutral folder: nothing in the pull request can stand in for a module of this check.
+        repo="$PWD"; cd "$RUNNER_TEMP"
+        PYTHONPATH="$MC_HOME" python3 -m mergecheck --github-event "$GITHUB_EVENT_PATH" --repo "$repo" \
+          --python "$(cd "$repo" && command -v "$MC_PYTHON")" --seconds "$MC_SECONDS" \
+          --json "$out" --summary "$GITHUB_STEP_SUMMARY" "${extra[@]}" $MC_ARGS || code=$?
+        [ -f "$out" ] && echo "answer=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["answer"])' "$out")" >> "$GITHUB_OUTPUT"
+        exit $code
